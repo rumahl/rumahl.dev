@@ -18,7 +18,7 @@ export const home = {
       </div>
       <div class="hero-meta">
         <span><i class="status-dot"></i> rumahl OS 0.8 · in development</span>
-        <span>Apache-2.0</span>
+        <span>Apache-2.0 code</span>
         <span>${icon('shield')} local-first by design</span>
       </div>
     </div>

@@ -15,8 +15,10 @@ API reference: https://rumahl.dev/docs/api/
 - [App lifecycle and data](https://rumahl.dev/docs/app-lifecycle/): The durable install and uninstall journal, app databases, secrets, OIDC registration and crash recovery.
 - [Connect a service](https://rumahl.dev/docs/integrations/): Integration levels, connector bundles, brokered network access and OpenID Connect for local services.
 - [Identity and OpenID Connect](https://rumahl.dev/docs/identity/): Local accounts, sessions, the OpenID Provider and consent for installed applications.
+- [Create a theme](https://rumahl.dev/docs/themes/): Author, package and install a rumahl UI theme: tokens, modes, parameters, CSS, safe code and validation.
 - [Secrets and storage](https://rumahl.dev/docs/secrets/): How app secrets are sealed at rest, delivered to the runtime and kept out of logs, bundles and the frontend.
 - [Storage and updates](https://rumahl.dev/docs/storage-updates/): Volumes, private state, schema safety and the current boundary around system updates.
+- [Runtime kinds](https://rumahl.dev/docs/runtime-kinds/): What web, container and native apps can do today, what the package contract requires and where the current implementation stops.
 - [Shell and UI contracts](https://rumahl.dev/docs/shell-ui/): One address, two presentations, route ownership, shell snapshots, preferences and theme contracts.
 - [Testing and release](https://rumahl.dev/docs/testing/): The frontend, Rust, browser, shell and Buildroot checks expected before shipping a rumahl change.
 - [API reference](https://rumahl.dev/docs/api/): The current rumahl OS route catalog: shell, apps, files, streams, consent, admin, recovery, OIDC and the bridge.

@@ -16,6 +16,7 @@ export const navGroups = [
       {href: '/docs/app-packages/', label: 'App packages', slug: 'app-packages'},
       {href: '/docs/app-hosting/', label: 'Hosting & bridge', slug: 'app-hosting'},
       {href: '/docs/app-lifecycle/', label: 'Lifecycle & data', slug: 'app-lifecycle'},
+      {href: '/docs/runtime-kinds/', label: 'Runtime kinds', slug: 'runtime-kinds'},
       {href: '/docs/integrations/', label: 'Connect a service', slug: 'integrations'},
     ],
   },
@@ -23,6 +24,7 @@ export const navGroups = [
     label: 'Platform',
     links: [
       {href: '/docs/identity/', label: 'Identity & OIDC', slug: 'identity'},
+      {href: '/docs/themes/', label: 'Themes', slug: 'themes'},
       {href: '/docs/secrets/', label: 'Secrets & storage', slug: 'secrets'},
       {href: '/docs/storage-updates/', label: 'Storage & updates', slug: 'storage-updates'},
       {href: '/docs/shell-ui/', label: 'Shell & UI', slug: 'shell-ui'},
@@ -80,7 +82,7 @@ function header() {
   return `<header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/" aria-label="rumahl.dev home">
-        <span class="brand-wordmark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+        <span class="brand-mark" aria-hidden="true"></span><i class="brand-divider" aria-hidden="true"></i><span class="brand-dev">dev</span>
       </a>
       <nav class="topnav" aria-label="Main">
         <a href="/docs/"${''}>Docs</a>

@@ -19,6 +19,14 @@ export const docsIndex = {
   <a class="rwds-card docs-path" href="/docs/quickstart/">${icon('terminal')}<strong>Set up locally</strong><span>Run the Rust platform, local accounts and the shell on Linux or WSL2.</span></a>
   <a class="rwds-card docs-path" href="/docs/integrations/">${icon('plug')}<strong>Connect a service</strong><span>Bring a NAS, private cloud or smart home alongside rumahl.</span></a>
   <a class="rwds-card docs-path" href="/docs/api/">${icon('code')}<strong>API reference</strong><span>Every documented route, the bridge and the authorization boundary.</span></a>
+  <a class="rwds-card docs-path" href="/docs/themes/">${icon('layer')}<strong>Create a theme</strong><span>Tokens, appearance modes, parameters and a portable theme package.</span></a>
+  <a class="rwds-card docs-path" href="/docs/runtime-kinds/">${icon('package')}<strong>Runtime kinds</strong><span>What web, container and native apps can do today — and what is blocked.</span></a>
+</div>
+<div class="runtime-strip">
+  <span class="eyebrow">Runtime support</span>
+  <a class="rwds-tag" data-tone="accent" href="/docs/build-an-app/">Web · available</a>
+  <a class="rwds-tag" data-tone="warning" href="/docs/runtime-kinds/">Container · contract only</a>
+  <a class="rwds-tag" href="/docs/runtime-kinds/">Native · not available</a>
 </div>
 <h2>Featured guides</h2>
 <div class="docs-featured">
