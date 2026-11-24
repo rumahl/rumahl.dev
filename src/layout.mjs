@@ -111,7 +111,7 @@ function footer() {
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design/rwds">RWDS design system</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
-    <div class="footer-bottom"><span>© ${new Date().getFullYear()} rumahl</span><span>Apache-2.0 · Status: in development</span><span>rumahl.dev</span></div>
+    <div class="footer-bottom"><span>© ${new Date().getFullYear()} rumahl</span><span>Apache-2.0 code · Status: in development</span><span>rumahl.dev</span></div>
   </footer>`;
 }
 
