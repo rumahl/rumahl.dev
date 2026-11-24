@@ -101,7 +101,6 @@ function header(active = '') {
     <div class="site-header-inner">
       <a class="site-brand" href="/" aria-label="rumahl.dev home">
         <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
-        <span class="site-brand-label">Developer documentation</span>
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="/docs/"${active ? ' aria-current="page"' : ''}>Docs</a>
@@ -124,13 +123,14 @@ function footer() {
   return `<footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="/assets/rumahl-wordmark.svg" alt="rumahl" width="126" height="30" />
+        <span class="footer-wordmark" role="img" aria-label="rumahl"></span>
         <p>An independent open-source platform for local apps and home services. Built in public.</p>
       </div>
       <div class="footer-cols">
-        <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a></div>
-        <div><p>Reference</p><a href="/docs/api/">API</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source ${icon('external')}</a><a href="https://github.com/rumahl/rumahl/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing ${icon('external')}</a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design/rwds">RWDS design system</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a><a href="/docs/permissions/">Permissions</a></div>
+        <div><p>Distribute</p><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/store-guidelines/">Store guidelines</a><a href="/docs/publish/">Publish an app</a></div>
+        <div><p>Reference</p><a href="/docs/api/">HTTP API</a><a href="/docs/bridge-reference/">Bridge SDK</a><a href="/docs/versioning/">Versions</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source ${icon('external')}</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© ${new Date().getFullYear()} rumahl</span><span>Apache-2.0 code · Status: in development</span><span>rumahl.dev</span></div>
@@ -157,14 +157,14 @@ export function page({title, description, active = '', content, tocContent = con
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${title}</title>
   <meta name="description" content="${description}" />
-  <meta name="theme-color" content="#123528" />
+  <meta name="theme-color" content="#0b2244" />
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${description}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rumahl.dev${canonical}" />
   <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://rumahl.dev${canonical}" />
-  <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/rumahl-mark-blue.svg" type="image/svg+xml" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/rwds-tokens.css" />
   <link rel="stylesheet" href="/assets/rwds.css" />

@@ -13,6 +13,18 @@ pnpm preview     # or: python3 -m http.server 4300 --directory .
 
 Open <http://localhost:4300>. Re-run `node build.mjs` after editing content.
 
+## Design
+
+The shell follows the layout language of the rumahl Design microsite
+(`rumahl.com/design`) with a blue RWDS theme: blue wayfinding accent,
+blue-tinted neutrals and the same flat page headers, section rhythm and
+surfaces. Documentation pages use a Shopify-style reading frame with a
+persistent section sidebar, a white article surface and an on-this-page rail.
+
+`assets/rwds-tokens.css` and `assets/rwds.css` stay byte-for-byte synced with
+rumahl.com. The blue palette is a semantic-role override in `assets/site.css`;
+it does not fork component CSS.
+
 ## Structure
 
 - `build.mjs` — writes the HTML, search index, sitemap and robots file

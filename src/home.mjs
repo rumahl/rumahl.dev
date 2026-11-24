@@ -6,25 +6,23 @@ export const home = {
   slug: 'home',
   bodyClass: 'home',
   canonical: '/',
-  content: `<section class="content-hero home-hero">
-  <div class="content-hero-inner home-hero-inner">
-    <div class="home-hero-copy">
-      <span class="content-eyebrow">${icon('terminal')} rumahl.dev · developer platform</span>
+  content: `<section class="page-header home-page-header">
+  <div class="page-header-inner">
+    <div class="page-header-copy">
+      <span class="content-eyebrow">${icon('terminal')} rumahl developers</span>
       <h1>Build software that lives <span class="gradient-text">at home.</span></h1>
       <p class="lead">Apps, stores and APIs for rumahl OS — a local-first platform for the services people already run. Signed packages, explicit permissions and one shared Store frontend.</p>
-      <div class="home-actions">
+      <div class="page-actions">
         <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Start building ${icon('arrow-right')}</a>
         <a class="rwds-button" data-variant="secondary" href="/docs/api/">Read the API</a>
       </div>
-      <div class="content-pills">
-        <a class="content-pill" href="/docs/store/">${icon('package')} Build a store</a>
-        <a class="content-pill" href="/docs/storefront/">${icon('external')} Custom storefront</a>
-        <a class="content-pill" href="/docs/bridge-reference/">${icon('plug')} Bridge reference</a>
-        <a class="content-pill" href="/docs/permissions/">${icon('shield')} Permissions</a>
+      <div class="page-tags">
+        <span class="rwds-tag">rumahl OS 0.8 · in development</span>
+        <span class="rwds-tag">Apache-2.0</span>
+        <span class="rwds-tag">Local-first by design</span>
       </div>
-      <p class="home-status"><span><i class="status-dot"></i> rumahl OS 0.8 · in development</span><span>Apache-2.0 code</span><span>Local-first by design</span></p>
     </div>
-    <div class="home-hero-code">
+    <div class="page-header-code">
       ${code('bash', `$ rumahl-package verify --package dist/notes
 ✓ manifest signature   ed25519:9f2c…41ad
 ✓ 14 payload files      sha256 verified
@@ -37,7 +35,7 @@ $ rumahl-package sign --package dist/notes
 # import through the shell API
 POST /api/v1/shell/apps/import
 201 Created · installation 6f18…a2`, 'terminal / package')}
-      <div class="home-code-note"><span>One package. One installation.</span><span>POST /apps/import</span></div>
+      <div class="page-code-note"><span>One package. One installation.</span><span>POST /apps/import</span></div>
     </div>
   </div>
 </section>
@@ -167,14 +165,14 @@ POST /api/v1/shell/apps/{id}/launch
 </section>
 
 <section class="home-cta-section">
-  <div class="home-cta-panel">
+  <div class="home-cta-card">
     <div>
       <span class="content-eyebrow">Read the source</span>
       <h2>Build the missing piece.</h2>
       <p>rumahl is developed in public. Architecture, tests, package tooling and this documentation live in the repository.</p>
     </div>
-    <div class="home-actions">
-      <a class="rwds-button" data-variant="inverse" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Open GitHub ${icon('external')}</a>
+    <div class="page-actions">
+      <a class="rwds-button" data-variant="primary" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Open GitHub ${icon('external')}</a>
       <a class="rwds-button" data-variant="secondary" href="/docs/">Read the docs</a>
     </div>
   </div>

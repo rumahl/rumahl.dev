@@ -7,29 +7,21 @@ export const docsIndex = {
   active: 'overview',
   canonical: '/docs/',
   bodyClass: 'docs',
-  content: `<section class="content-hero docs-hero">
-  <div class="content-hero-inner docs-hero-inner">
-    <div class="docs-hero-copy">
-    <span class="content-eyebrow">${icon('book')} Documentation</span>
-    <h1>Build on <span class="gradient-text">rumahl.</span></h1>
-    <p class="lead">Everything you need to package an app, publish a store, build a custom storefront and work with the platform. Written against the current implementation, with the rough edges left visible.</p>
-    <button class="content-search" type="button" data-search-open>${icon('search')}<span>Search guides, APIs and contracts…</span><kbd>⌘K</kbd></button>
-    <div class="content-pills">
-      <a class="content-pill" href="/docs/build-an-app/">${icon('package')} Build an app</a>
-      <a class="content-pill" href="/docs/storefront/">${icon('external')} Custom storefront</a>
-      <a class="content-pill" href="/docs/api/">${icon('code')} API reference</a>
-      <a class="content-pill" href="/docs/bridge-reference/">${icon('plug')} Bridge SDK</a>
+  content: `<section class="page-header docs-page-header">
+  <div class="page-header-inner">
+    <div class="page-header-copy">
+      <span class="content-eyebrow">${icon('book')} rumahl developers</span>
+      <h1>Build on <span class="gradient-text">rumahl.</span></h1>
+      <p class="lead">Everything you need to package an app, publish a store, build a custom storefront and work with the platform. Written against the current implementation, with the rough edges left visible.</p>
+      <button class="content-search" type="button" data-search-open>${icon('search')}<span>Search guides, APIs and contracts…</span><kbd>⌘K</kbd></button>
+      <div class="page-tags">
+        <a class="rwds-tag" data-tone="accent" href="/docs/build-an-app/">Web · available</a>
+        <a class="rwds-tag" data-tone="warning" href="/docs/runtime-kinds/">Container · contract only</a>
+        <a class="rwds-tag" href="/docs/runtime-kinds/">Native · not available</a>
+      </div>
     </div>
-    <div class="runtime-strip">
-      <span class="content-eyebrow">Runtime support</span>
-      <a class="rwds-tag" data-tone="accent" href="/docs/build-an-app/">Web · available</a>
-      <a class="rwds-tag" data-tone="warning" href="/docs/runtime-kinds/">Container · contract only</a>
-      <a class="rwds-tag" href="/docs/runtime-kinds/">Native · not available</a>
-    </div>
-    </div>
-    <aside class="docs-hero-aside" aria-label="API request example">
-      <span class="docs-aside-label">The platform boundary</span>
-      ${code('bash', `$ curl --cookie session.txt \
+    <div class="page-header-code">
+      ${code('bash', `$ curl --cookie session.txt \\
   "$RUMAHL/api/v1/shell/apps"
 
 {
@@ -42,17 +34,77 @@ export const docsIndex = {
 # every launch is authorized again
 POST /api/v1/shell/apps/{id}/launch
 # → frameUrl + short-lived lease`, 'first request')}
-    </aside>
+      <div class="page-code-note"><span>The platform boundary</span><span>bridge · HTTP · leases</span></div>
+    </div>
   </div>
 </section>
 
-<section class="content-section" id="start">
+<section class="content-section" id="paths">
   <div class="content-head">
     <div>
-      <h2>Start with a <span class="gradient-text">path.</span></h2>
-      <p>Six ways into the platform. Each page ends with the next contract to read.</p>
+      <span class="content-eyebrow">Start here</span>
+      <h2>Choose a path.</h2>
+      <p>Three ways into the platform. Each area links to the guides and references you need, without a generic detour.</p>
     </div>
     <a class="rwds-link" href="/docs/quickstart/">Set up locally ${icon('arrow-right')}</a>
+  </div>
+  <div class="docs-category-tiles">
+    <article class="docs-category-tile">
+      <span class="docs-tile-icon">${icon('package')}</span>
+      <span class="content-area-label">Build</span>
+      <h3>Build and host an app</h3>
+      <p>Package a web app, sign it, connect the bridge and work with permissions, settings and storage.</p>
+      <ul>
+        <li><a href="/docs/build-an-app/">Build your first app</a></li>
+        <li><a href="/docs/app-packages/">App packages & manifest</a></li>
+        <li><a href="/docs/app-hosting/">Hosting & bridge</a></li>
+        <li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li>
+        <li><a href="/docs/permissions/">Permissions & capabilities</a></li>
+        <li><a href="/docs/runtime-kinds/">Runtime kinds</a></li>
+      </ul>
+      <a class="docs-tile-link" href="/docs/quickstart/">Start building ${icon('arrow-right')}</a>
+    </article>
+    <article class="docs-category-tile">
+      <span class="docs-tile-icon">${icon('external')}</span>
+      <span class="content-area-label">Distribute</span>
+      <h3>Publish and distribute</h3>
+      <p>Build a store source, add a custom storefront and publish signed packages that users can install.</p>
+      <ul>
+        <li><a href="/docs/store/">Build a store</a></li>
+        <li><a href="/docs/storefront/">Build a custom storefront</a></li>
+        <li><a href="/docs/store-guidelines/">Store guidelines</a></li>
+        <li><a href="/docs/store-example/">Complete store example</a></li>
+        <li><a href="/docs/publish/">Publish an app</a></li>
+        <li><a href="/docs/review/">Review & release</a></li>
+      </ul>
+      <a class="docs-tile-link" href="/docs/store/">Explore distribution ${icon('arrow-right')}</a>
+    </article>
+    <article class="docs-category-tile">
+      <span class="docs-tile-icon">${icon('code')}</span>
+      <span class="content-area-label">Reference</span>
+      <h3>Use the platform</h3>
+      <p>Every route, bridge method and versioned contract, plus the guides that explain the boundaries.</p>
+      <ul>
+        <li><a href="/docs/api/">HTTP API reference</a></li>
+        <li><a href="/docs/api-guide/">HTTP API guide</a></li>
+        <li><a href="/docs/bridge-reference/">Bridge SDK reference</a></li>
+        <li><a href="/docs/sdks/">SDKs & tools</a></li>
+        <li><a href="/docs/versioning/">Versions & compatibility</a></li>
+        <li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+      </ul>
+      <a class="docs-tile-link" href="/docs/api/">Open the reference ${icon('arrow-right')}</a>
+    </article>
+  </div>
+</section>
+
+<section class="content-section" id="featured">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">Featured</span>
+      <h2>Start with a guide.</h2>
+      <p>The six pages that answer the most common questions first.</p>
+    </div>
+    <a class="rwds-link" href="/docs/build-an-app/">Start the tutorial ${icon('arrow-right')}</a>
   </div>
   <div class="content-grid docs-start-grid">
     <a class="rwds-card content-card docs-start-card" href="/docs/build-an-app/">
@@ -83,12 +135,12 @@ POST /api/v1/shell/apps/{id}/launch
       <p>Scopes, grants, consent and app-to-app communication through the platform.</p>
       <b>Read the model ${icon('arrow-right')}</b>
     </a>
-    <a class="rwds-card content-card docs-start-card" href="/docs/api/">
-      <span class="docs-card-icon">${icon('code')}</span>
+    <a class="rwds-card content-card docs-start-card" href="/docs/bridge-reference/">
+      <span class="docs-card-icon">${icon('plug')}</span>
       <span class="content-area-label">Reference</span>
-      <h3>API reference</h3>
-      <p>Every documented route, the bridge and the authorization boundary.</p>
-      <b>Open the reference ${icon('arrow-right')}</b>
+      <h3>Bridge SDK</h3>
+      <p>Handshake, methods, settings, network requests and capability providers.</p>
+      <b>Open the SDK reference ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card docs-start-card" href="/docs/runtime-kinds/">
       <span class="docs-card-icon">${icon('layer')}</span>
@@ -100,59 +152,81 @@ POST /api/v1/shell/apps/{id}/launch
   </div>
 </section>
 
-<section class="content-section" id="browse">
+<section class="content-section" id="reference">
   <div class="content-head">
     <div>
-      <h2>Browse the <span class="gradient-text">library.</span></h2>
-      <p>30 pages across build, distribution, platform and reference. The counts are real; nothing here is a placeholder.</p>
+      <span class="content-eyebrow">Reference</span>
+      <h2>Find the exact contract.</h2>
+      <p>Routes, protocol versions, error paths and the policies behind them.</p>
     </div>
   </div>
-  <div class="docs-category-grid">
-    <div class="docs-category">
-      <h3>Build</h3>
+  <div class="content-grid home-reference-grid">
+    <a class="rwds-card content-card home-reference" href="/docs/api/">${icon('code')}<span><strong>HTTP API</strong><small>All 72 routes in the current checkout</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/api-guide/">${icon('terminal')}<span><strong>API guide</strong><small>Sessions, limits, examples and status codes</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/app-packages/">${icon('package')}<span><strong>Package manifest</strong><small>Runtime kinds, settings, permissions and limits</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/versioning/">${icon('layer')}<span><strong>Versions</strong><small>Package, store, bridge and API compatibility</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/store-guidelines/">${icon('shield')}<span><strong>Store guidelines</strong><small>Rules for every source and custom storefront</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/troubleshooting/">${icon('info')}<span><strong>Troubleshooting</strong><small>Import, launch, bridge, store and consent failures</small></span>${icon('arrow-right')}</a>
+  </div>
+</section>
+
+<section class="content-section" id="all">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">All documentation</span>
+      <h2>Every page in the library.</h2>
+      <p>30 pages across setup, build, distribution, platform and reference.</p>
+    </div>
+  </div>
+  <div class="docs-all-grid">
+    <div class="docs-all-group">
+      <h3>Get started</h3>
       <ul>
-        <li><a href="/docs/quickstart/"><strong>Set up locally</strong><span>Run the Rust platform, local accounts and the shell.</span></a></li>
-        <li><a href="/docs/architecture/"><strong>Architecture</strong><span>Shell, SSR, gateway, Rust service and storage.</span></a></li>
-        <li><a href="/docs/app-packages/"><strong>App packages</strong><span>Manifest fields, limits, signing and verification.</span></a></li>
-        <li><a href="/docs/app-hosting/"><strong>Hosting & bridge</strong><span>Catalog, leases, iframe isolation and delivery.</span></a></li>
-        <li><a href="/docs/app-lifecycle/"><strong>Lifecycle & data</strong><span>Install, update, uninstall and retained data.</span></a></li>
-        <li><a href="/docs/integrations/"><strong>Connect a service</strong><span>Connectors, OIDC, settings and brokered network.</span></a></li>
-        <li><a href="/docs/runtime-kinds/"><strong>Runtime kinds</strong><span>Web, container and native support today.</span></a></li>
+        <li><a href="/docs/">Documentation</a></li>
+        <li><a href="/docs/quickstart/">Local setup</a></li>
+        <li><a href="/docs/architecture/">Architecture</a></li>
+        <li><a href="/docs/build-an-app/">Build your first app</a></li>
       </ul>
     </div>
-    <div class="docs-category">
+    <div class="docs-all-group">
+      <h3>Build & platform</h3>
+      <ul>
+        <li><a href="/docs/app-packages/">App packages</a></li>
+        <li><a href="/docs/app-hosting/">Hosting & bridge</a></li>
+        <li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li>
+        <li><a href="/docs/runtime-kinds/">Runtime kinds</a></li>
+        <li><a href="/docs/integrations/">Connect a service</a></li>
+        <li><a href="/docs/permissions/">Permissions & capabilities</a></li>
+        <li><a href="/docs/identity/">Identity & OIDC</a></li>
+        <li><a href="/docs/themes/">Themes</a></li>
+        <li><a href="/docs/secrets/">Secrets & storage</a></li>
+        <li><a href="/docs/storage-updates/">Storage & updates</a></li>
+        <li><a href="/docs/shell-ui/">Shell & UI</a></li>
+        <li><a href="/docs/testing/">Testing & release</a></li>
+      </ul>
+    </div>
+    <div class="docs-all-group">
       <h3>Distribute</h3>
       <ul>
-        <li><a href="/docs/store/"><strong>Build a store</strong><span>API-only, custom storefront and GitHub sources.</span></a></li>
-        <li><a href="/docs/storefront/"><strong>Custom storefront</strong><span>An external website on the same signed packages.</span></a></li>
-        <li><a href="/docs/store-guidelines/"><strong>Store guidelines</strong><span>One OS frontend, truthful metadata and support.</span></a></li>
-        <li><a href="/docs/store-example/"><strong>Complete store example</strong><span>Signed packages, index, storefront and deployment.</span></a></li>
-        <li><a href="/docs/publish/"><strong>Publish an app</strong><span>Package document, catalogue entry and updates.</span></a></li>
-        <li><a href="/docs/review/"><strong>Review & release</strong><span>A publisher preflight, not a certification.</span></a></li>
-        <li><a href="/docs/certification/"><strong>Certification & trust</strong><span>What signatures and source trust actually prove.</span></a></li>
+        <li><a href="/docs/store/">Build a store</a></li>
+        <li><a href="/docs/storefront/">Custom storefront</a></li>
+        <li><a href="/docs/store-guidelines/">Store guidelines</a></li>
+        <li><a href="/docs/store-example/">Complete store example</a></li>
+        <li><a href="/docs/publish/">Publish an app</a></li>
+        <li><a href="/docs/review/">Review & release</a></li>
+        <li><a href="/docs/certification/">Certification & trust</a></li>
       </ul>
     </div>
-    <div class="docs-category">
-      <h3>Platform</h3>
-      <ul>
-        <li><a href="/docs/permissions/"><strong>Permissions & capabilities</strong><span>Scopes, grants and app-to-app calls.</span></a></li>
-        <li><a href="/docs/identity/"><strong>Identity & OIDC</strong><span>Local accounts, sessions and the provider.</span></a></li>
-        <li><a href="/docs/themes/"><strong>Themes</strong><span>Tokens, modes and portable theme packages.</span></a></li>
-        <li><a href="/docs/secrets/"><strong>Secrets & storage</strong><span>Write-only settings, databases and files.</span></a></li>
-        <li><a href="/docs/storage-updates/"><strong>Storage & updates</strong><span>State layout, upgrades and retention.</span></a></li>
-        <li><a href="/docs/shell-ui/"><strong>Shell & UI</strong><span>Surfaces, windows and the front page.</span></a></li>
-        <li><a href="/docs/testing/"><strong>Testing & release</strong><span>Unit, bridge, browser and image checks.</span></a></li>
-      </ul>
-    </div>
-    <div class="docs-category">
+    <div class="docs-all-group">
       <h3>Reference</h3>
       <ul>
-        <li><a href="/docs/api/"><strong>API reference</strong><span>All 72 routes in the current checkout.</span></a></li>
-        <li><a href="/docs/api-guide/"><strong>HTTP API guide</strong><span>Sessions, limits, examples and status codes.</span></a></li>
-        <li><a href="/docs/bridge-reference/"><strong>Bridge SDK</strong><span>Methods, types, events, settings and errors.</span></a></li>
-        <li><a href="/docs/sdks/"><strong>SDKs & tools</strong><span>Workspace packages, contracts and CLI.</span></a></li>
-        <li><a href="/docs/troubleshooting/"><strong>Troubleshooting</strong><span>Import, launch, bridge, store and consent failures.</span></a></li>
-        <li><a href="/docs/contributing/"><strong>Contributing</strong><span>Repository, tests and review expectations.</span></a></li>
+        <li><a href="/docs/api/">HTTP API</a></li>
+        <li><a href="/docs/api-guide/">HTTP API guide</a></li>
+        <li><a href="/docs/bridge-reference/">Bridge SDK</a></li>
+        <li><a href="/docs/sdks/">SDKs & tools</a></li>
+        <li><a href="/docs/versioning/">Versions & compatibility</a></li>
+        <li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/docs/contributing/">Contributing</a></li>
       </ul>
     </div>
   </div>
