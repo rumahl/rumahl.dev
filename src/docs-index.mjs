@@ -33,6 +33,7 @@ export const docsIndex = {
   <a class="ref-card" href="/docs/app-packages/"><span class="ref-icon">${icon('package')}</span><span><strong>Manifest fields</strong><span>Package contract and limits</span></span>${icon('arrow-right')}</a>
   <a class="ref-card" href="/docs/app-hosting/"><span class="ref-icon">${icon('plug')}</span><span><strong>Bridge methods</strong><span>Info, theme, settings and windows</span></span>${icon('arrow-right')}</a>
   <a class="ref-card" href="/docs/quickstart/"><span class="ref-icon">${icon('terminal')}</span><span><strong>Local setup</strong><span>Run the real platform</span></span>${icon('arrow-right')}</a>
-</div>`,
+</div>
+<p class="doc-meta" style="margin-top:34px">For AI agents: <a href="/docs/ai.md">/docs/ai.md</a> · <a href="/llms.txt">/llms.txt</a></p>`,
   tocContent: '',
 };
