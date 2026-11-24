@@ -14,6 +14,8 @@
   <link rel="canonical" href="https://rumahl.dev/docs/app-hosting/" />
   <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css" />
+  <link rel="stylesheet" href="/assets/rwds.css" />
   <link rel="stylesheet" href="/assets/site.css" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
@@ -45,13 +47,16 @@
       <div class="sidebar-search"><button type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button></div>
       <div class="nav-group">
             <p class="nav-label">Get started</p>
-            <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/quickstart/">Local setup</a></li><li><a href="/docs/build-an-app/">Build your first app</a></li></ul>
+            <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/quickstart/">Local setup</a></li><li><a href="/docs/architecture/">Architecture</a></li><li><a href="/docs/build-an-app/">Build your first app</a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Build</p>
-            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/" class="active" aria-current="page">Hosting & bridge<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
+            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/" class="active" aria-current="page">Hosting & bridge<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Platform</p>
+            <ul><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Reference</p>
-            <ul><li><a href="/docs/api/">API reference</a></li></ul>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
           </div>
       <div class="sidebar-foot">
         <p>rumahl OS is in development.</p>
@@ -68,7 +73,7 @@
 <div class="doc-body">
 <h2 id="catalog">Catalog and launch authority</h2>
 <p>The catalog is bounded and session-filtered. A launch is authorized again for the live account, installation and grants; an installation that was removed cannot authorize a replacement.</p>
-<div class="table-wrap"><table><thead><tr><th>Route</th><th>Purpose</th></tr></thead><tbody><tr><td><code>GET /api/v1/shell/apps</code></td><td>Bounded, session-filtered app catalog</td></tr><tr><td><code>POST /api/v1/shell/apps/{id}/launch</code></td><td>Authorize launch and return a frame URL plus short-lived lease</td></tr><tr><td><code>GET/POST /api/v1/shell/apps/{id}/runtime</code></td><td>Read runtime state or send a runtime action</td></tr><tr><td><code>POST /api/v1/shell/apps/import</code></td><td>Import a verified package</td></tr><tr><td><code>POST /api/v1/shell/capabilities/invoke</code></td><td>Invoke a declared capability through the platform</td></tr></tbody></table></div>
+<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Route</th><th>Purpose</th></tr></thead><tbody><tr><td><code>GET /api/v1/shell/apps</code></td><td>Bounded, session-filtered app catalog</td></tr><tr><td><code>POST /api/v1/shell/apps/{id}/launch</code></td><td>Authorize launch and return a frame URL plus short-lived lease</td></tr><tr><td><code>GET/POST /api/v1/shell/apps/{id}/runtime</code></td><td>Read runtime state or send a runtime action</td></tr><tr><td><code>POST /api/v1/shell/apps/import</code></td><td>Import a verified package</td></tr><tr><td><code>POST /api/v1/shell/capabilities/invoke</code></td><td>Invoke a declared capability through the platform</td></tr></tbody></table></div>
 <p>A launch response carries a frame URL, a lease and a renewal interval. The shell refreshes the catalog on snapshot revisions and at a regular interval, failing closed on errors.</p>
 
 <h2 id="isolation">Isolation</h2>
@@ -80,11 +85,11 @@
   <li>App hosts never route to shell APIs and strip cookies and <code>Authorization</code>.</li>
   <li>Apps receive no shell session token or broad platform bearer credential.</li>
 </ul>
-<aside class="callout" data-tone="warning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg><div><strong>A lease is not a platform token</strong><p>It authorizes asset transport for one frame, one session and one installation. It cannot be reused as a shell credential or a file path.</p></div></aside>
+<aside class="rwds-callout callout" data-tone="warning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg><div><strong>A lease is not a platform token</strong><p>It authorizes asset transport for one frame, one session and one installation. It cannot be reused as a shell credential or a file path.</p></div></aside>
 
 <h2 id="bridge">The bridge protocol</h2>
 <p>Installed apps reach the shell only through <code>window.postMessage</code> using <code>rumahl.bridge.v1</code>. The channel is bound to the frame’s <code>contentWindow</code>; <code>event.origin</code> is <code>"null"</code> for a sandboxed app.</p>
-<div class="table-wrap"><table><thead><tr><th>Method</th><th>Purpose</th></tr></thead><tbody><tr><td><code>os.info</code></td><td>Bounded shell and app information</td></tr><tr><td><code>os.theme.get / os.theme.changed</code></td><td>Read and follow the semantic OS palette</td></tr><tr><td><code>os.settings.get / os.settings.set</code></td><td>Read or write the app’s own manifest settings</td></tr><tr><td><code>os.notification</code></td><td>Send a user notification</td></tr><tr><td><code>os.window.*</code></td><td>Close, minimize or focus the app window</td></tr><tr><td><code>os.capabilities.invoke</code></td><td>Invoke another installed app’s declared capability</td></tr></tbody></table></div>
+<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Method</th><th>Purpose</th></tr></thead><tbody><tr><td><code>os.info</code></td><td>Bounded shell and app information</td></tr><tr><td><code>os.theme.get / os.theme.changed</code></td><td>Read and follow the semantic OS palette</td></tr><tr><td><code>os.settings.get / os.settings.set</code></td><td>Read or write the app’s own manifest settings</td></tr><tr><td><code>os.notification</code></td><td>Send a user notification</td></tr><tr><td><code>os.window.*</code></td><td>Close, minimize or focus the app window</td></tr><tr><td><code>os.capabilities.invoke</code></td><td>Invoke another installed app’s declared capability</td></tr></tbody></table></div>
 <figure class="code" data-code>
     <figcaption><span>hosted app</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
     <pre><code data-lang="js">// Providers register one handler per declared capability.
@@ -115,11 +120,11 @@ rumahl.provide('com.example.notes.search', async (request) =&gt; {
   <li>Brokered request: <code>POST /apps/{id}/network/request</code>.</li>
   <li>The broker allows HTTP(S) only, follows no redirects, refuses link-local targets and never sends cookies.</li>
 </ul>
-<aside class="callout" data-tone="important"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>The app never gets the secret</strong><p>A secret setting is decrypted server-side for an approved request. The app receives the response, not the cookie jar, the socket or the plaintext credential.</p></div></aside>
+<aside class="rwds-callout callout" data-tone="important"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>The app never gets the secret</strong><p>A secret setting is decrypted server-side for an approved request. The app receives the response, not the cookie jar, the socket or the plaintext credential.</p></div></aside>
 
 <h2 id="boundary">Publication boundary</h2>
 <p>Only web runtimes with a main web-asset entrypoint are launchable in this slice. Assets must be published under <code>$RUMAHL_STATE_DIR/app-assets/&lt;installation-uuid&gt;/&lt;manifest-path&gt;</code> and must contain public assets only.</p>
-<aside class="callout" data-tone="warning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg><div><strong>Not every runtime is ready</strong><p>Container web proxies, OIDC app login, native app backends and a general action bridge still need separate authorization contracts. The generic web-app network broker is limited to the declared capability, explicit origin consent and documented transport rules.</p></div></aside>
+<aside class="rwds-callout callout" data-tone="warning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg><div><strong>Not every runtime is ready</strong><p>Container web proxies, OIDC app login, native app backends and a general action bridge still need separate authorization contracts. The generic web-app network broker is limited to the declared capability, explicit origin consent and documented transport rules.</p></div></aside>
 
 <h2 id="next">Next</h2>
 <ul>
@@ -142,7 +147,7 @@ rumahl.provide('com.example.notes.search', async (request) =&gt; {
       <div class="footer-cols">
         <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a></div>
         <div><p>Reference</p><a href="/docs/api/">API</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://github.com/rumahl/rumahl/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design/rwds">RWDS design system</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 rumahl</span><span>Apache-2.0 · Status: in development</span><span>rumahl.dev</span></div>

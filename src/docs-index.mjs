@@ -15,17 +15,17 @@ export const docsIndex = {
   <button class="search-trigger" type="button" data-search-open>${icon('search')}<span>Search guides, APIs and contracts…</span><kbd>⌘K</kbd></button>
 </div>
 <div class="docs-paths">
-  <a class="docs-path" href="/docs/build-an-app/">${icon('package')}<strong>Build an app</strong><span>A complete walkthrough from an empty folder to a signed, launchable web app.</span></a>
-  <a class="docs-path" href="/docs/quickstart/">${icon('terminal')}<strong>Set up locally</strong><span>Run the Rust platform, local accounts and the shell on Linux or WSL2.</span></a>
-  <a class="docs-path" href="/docs/integrations/">${icon('plug')}<strong>Connect a service</strong><span>Bring a NAS, private cloud or smart home alongside rumahl.</span></a>
-  <a class="docs-path" href="/docs/api/">${icon('code')}<strong>API reference</strong><span>Every documented route, the bridge and the authorization boundary.</span></a>
+  <a class="rwds-card docs-path" href="/docs/build-an-app/">${icon('package')}<strong>Build an app</strong><span>A complete walkthrough from an empty folder to a signed, launchable web app.</span></a>
+  <a class="rwds-card docs-path" href="/docs/quickstart/">${icon('terminal')}<strong>Set up locally</strong><span>Run the Rust platform, local accounts and the shell on Linux or WSL2.</span></a>
+  <a class="rwds-card docs-path" href="/docs/integrations/">${icon('plug')}<strong>Connect a service</strong><span>Bring a NAS, private cloud or smart home alongside rumahl.</span></a>
+  <a class="rwds-card docs-path" href="/docs/api/">${icon('code')}<strong>API reference</strong><span>Every documented route, the bridge and the authorization boundary.</span></a>
 </div>
 <h2>Featured guides</h2>
 <div class="docs-featured">
-  <a class="docs-feature" href="/docs/build-an-app/"><small>Start here</small><strong>Build your first app</strong><span>Manifest, bridge, capabilities, signing, import and a test checklist.</span></a>
-  <a class="docs-feature" href="/docs/app-packages/"><small>Reference</small><strong>App packages & manifest</strong><span>Runtime kinds, requested permissions, settings and package limits.</span></a>
-  <a class="docs-feature" href="/docs/app-hosting/"><small>Runtime</small><strong>Hosting, leases and the bridge</strong><span>Catalog, launch authority, iframe isolation and capability delivery.</span></a>
-  <a class="docs-feature" href="/docs/integrations/"><small>Integrations</small><strong>Connectors and identity</strong><span>Explicit consent, brokered network access and OpenID Connect.</span></a>
+  <a class="rwds-card docs-feature" href="/docs/build-an-app/"><small>Start here</small><strong>Build your first app</strong><span>Manifest, bridge, capabilities, signing, import and a test checklist.</span></a>
+  <a class="rwds-card docs-feature" href="/docs/app-packages/"><small>Reference</small><strong>App packages & manifest</strong><span>Runtime kinds, requested permissions, settings and package limits.</span></a>
+  <a class="rwds-card docs-feature" href="/docs/app-hosting/"><small>Runtime</small><strong>Hosting, leases and the bridge</strong><span>Catalog, launch authority, iframe isolation and capability delivery.</span></a>
+  <a class="rwds-card docs-feature" href="/docs/integrations/"><small>Integrations</small><strong>Connectors and identity</strong><span>Explicit consent, brokered network access and OpenID Connect.</span></a>
 </div>
 <h2>Reference</h2>
 <div class="ref-grid">

@@ -6,6 +6,7 @@ export const navGroups = [
     links: [
       {href: '/docs/', label: 'Documentation', slug: 'overview'},
       {href: '/docs/quickstart/', label: 'Local setup', slug: 'quickstart'},
+      {href: '/docs/architecture/', label: 'Architecture', slug: 'architecture'},
       {href: '/docs/build-an-app/', label: 'Build your first app', slug: 'build-an-app'},
     ],
   },
@@ -14,13 +15,25 @@ export const navGroups = [
     links: [
       {href: '/docs/app-packages/', label: 'App packages', slug: 'app-packages'},
       {href: '/docs/app-hosting/', label: 'Hosting & bridge', slug: 'app-hosting'},
+      {href: '/docs/app-lifecycle/', label: 'Lifecycle & data', slug: 'app-lifecycle'},
       {href: '/docs/integrations/', label: 'Connect a service', slug: 'integrations'},
+    ],
+  },
+  {
+    label: 'Platform',
+    links: [
+      {href: '/docs/identity/', label: 'Identity & OIDC', slug: 'identity'},
+      {href: '/docs/secrets/', label: 'Secrets & storage', slug: 'secrets'},
+      {href: '/docs/storage-updates/', label: 'Storage & updates', slug: 'storage-updates'},
+      {href: '/docs/shell-ui/', label: 'Shell & UI', slug: 'shell-ui'},
+      {href: '/docs/testing/', label: 'Testing & release', slug: 'testing'},
     ],
   },
   {
     label: 'Reference',
     links: [
       {href: '/docs/api/', label: 'API reference', slug: 'api'},
+      {href: '/docs/contributing/', label: 'Contributing', slug: 'contributing'},
     ],
   },
 ];
@@ -95,7 +108,7 @@ function footer() {
       <div class="footer-cols">
         <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a></div>
         <div><p>Reference</p><a href="/docs/api/">API</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source ${icon('external')}</a><a href="https://github.com/rumahl/rumahl/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing ${icon('external')}</a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design/rwds">RWDS design system</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© ${new Date().getFullYear()} rumahl</span><span>Apache-2.0 · Status: in development</span><span>rumahl.dev</span></div>
@@ -130,6 +143,8 @@ export function page({title, description, active = '', content, tocContent = con
   <link rel="canonical" href="https://rumahl.dev${canonical}" />
   <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css" />
+  <link rel="stylesheet" href="/assets/rwds.css" />
   <link rel="stylesheet" href="/assets/site.css" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>

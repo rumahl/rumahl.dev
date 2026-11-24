@@ -13,8 +13,8 @@ export const home = {
       <h1>Build software that lives <em>at home.</em></h1>
       <p class="hero-lead">Apps, integrations and APIs for rumahl OS — a local platform for the services people already run. Signed packages, explicit permissions and a bridge built for real apps.</p>
       <div class="hero-actions">
-        <a class="button" href="/docs/build-an-app/">Start building ${icon('arrow-right')}</a>
-        <a class="button secondary" href="/docs/api/">Read the API</a>
+        <a class="rwds-button" data-variant="inverse" href="/docs/build-an-app/">Start building ${icon('arrow-right')}</a>
+        <a class="rwds-button" data-variant="secondary" href="/docs/api/">Read the API</a>
       </div>
       <div class="hero-meta">
         <span><i class="status-dot"></i> rumahl OS 0.8 · in development</span>
@@ -50,25 +50,25 @@ POST /api/v1/shell/apps/import
     <p>Four entry points into the same platform. Each path links to the contracts and examples you need, without a generic quickstart detour.</p>
   </div>
   <div class="path-grid">
-    <a class="path-card" href="/docs/build-an-app/">
+    <a class="rwds-card path-card" href="/docs/build-an-app/">
       <span class="card-index">01 / Apps</span>
       <h3>Build your first app</h3>
       <p>Package a web app, sign it, import it and connect it to the shell through the bridge.</p>
       <span class="text-link">Open the tutorial ${icon('arrow-right')}</span>
     </a>
-    <a class="path-card" href="/docs/integrations/">
+    <a class="rwds-card path-card" href="/docs/integrations/">
       <span class="card-index">02 / Integrations</span>
       <h3>Connect a local service</h3>
       <p>Bring a NAS, private cloud or smart-home system alongside rumahl without replacing it.</p>
       <span class="text-link">Read the integration model ${icon('arrow-right')}</span>
     </a>
-    <a class="path-card" href="/docs/api/">
+    <a class="rwds-card path-card" href="/docs/api/">
       <span class="card-index">03 / APIs</span>
       <h3>Work with the platform API</h3>
       <p>Shell state, app launch, capabilities, streams, settings, consent and the OIDC surface.</p>
       <span class="text-link">Open the reference ${icon('arrow-right')}</span>
     </a>
-    <a class="path-card" href="/docs/app-hosting/">
+    <a class="rwds-card path-card" href="/docs/app-hosting/">
       <span class="card-index">04 / Runtime</span>
       <h3>Understand hosting and the bridge</h3>
       <p>Isolated app origins, short-lived launch leases, theme events and capability calls.</p>
@@ -160,8 +160,8 @@ POST /api/v1/shell/apps/{id}/launch
       <p>rumahl is developed in public. Architecture, tests, package tooling and this documentation live in the repository.</p>
     </div>
     <div class="home-cta-actions">
-      <a class="button" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Open GitHub ${icon('external')}</a>
-      <a class="button secondary" href="/docs/">Read the docs</a>
+      <a class="rwds-button" data-variant="inverse" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Open GitHub ${icon('external')}</a>
+      <a class="rwds-button" data-variant="secondary" href="/docs/">Read the docs</a>
     </div>
   </div>
 </section>`,

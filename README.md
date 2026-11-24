@@ -18,7 +18,9 @@ Open <http://localhost:4300>. Re-run `node build.mjs` after editing content.
 - `build.mjs` — writes the HTML, search index, sitemap and robots file
 - `src/layout.mjs` — header, sidebar, footer, search dialog and page shell
 - `src/home.mjs`, `src/*.mjs` — page content
-- `assets/site.css` — the complete visual system
+- `assets/rwds-tokens.css`, `assets/rwds.css` — the RWDS design system, synced from rumahl.com
+- `assets/site.css` — the developer-site layout layer, built on RWDS tokens
+- `scripts/sync-rwds.sh` — refresh RWDS from the rumahl.com checkout
 - `assets/site.js` — theme, search, copy, tabs, mobile navigation and scrollspy
 - `assets/inter.woff2`, `assets/jetbrains.woff2` — self-hosted type
 - `docs/` — generated pages

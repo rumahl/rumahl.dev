@@ -3,9 +3,17 @@
   <url><loc>https://rumahl.dev/</loc></url>
   <url><loc>https://rumahl.dev/docs/</loc></url>
   <url><loc>https://rumahl.dev/docs/quickstart/</loc></url>
+  <url><loc>https://rumahl.dev/docs/architecture/</loc></url>
   <url><loc>https://rumahl.dev/docs/build-an-app/</loc></url>
   <url><loc>https://rumahl.dev/docs/app-packages/</loc></url>
   <url><loc>https://rumahl.dev/docs/app-hosting/</loc></url>
+  <url><loc>https://rumahl.dev/docs/app-lifecycle/</loc></url>
   <url><loc>https://rumahl.dev/docs/integrations/</loc></url>
+  <url><loc>https://rumahl.dev/docs/identity/</loc></url>
+  <url><loc>https://rumahl.dev/docs/secrets/</loc></url>
+  <url><loc>https://rumahl.dev/docs/storage-updates/</loc></url>
+  <url><loc>https://rumahl.dev/docs/shell-ui/</loc></url>
+  <url><loc>https://rumahl.dev/docs/testing/</loc></url>
   <url><loc>https://rumahl.dev/docs/api/</loc></url>
+  <url><loc>https://rumahl.dev/docs/contributing/</loc></url>
 </urlset>

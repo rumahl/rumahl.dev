@@ -9,10 +9,18 @@ import {appPackages} from './src/app-packages.mjs';
 import {appHosting} from './src/app-hosting.mjs';
 import {integrations} from './src/integrations.mjs';
 import {api} from './src/api.mjs';
+import {architecture} from './src/architecture.mjs';
+import {appLifecycle} from './src/app-lifecycle.mjs';
+import {identity} from './src/identity.mjs';
+import {secrets} from './src/secrets.mjs';
+import {storageUpdates} from './src/storage-updates.mjs';
+import {shellUi} from './src/shell-ui.mjs';
+import {testing} from './src/testing.mjs';
+import {contributing} from './src/contributing.mjs';
 import {notFound} from './src/not-found.mjs';
 
 const out = new URL('.', import.meta.url).pathname;
-const docs = [docsIndex, quickstart, buildApp, appPackages, appHosting, integrations, api];
+const docs = [docsIndex, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, identity, secrets, storageUpdates, shellUi, testing, api, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);

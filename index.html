@@ -14,6 +14,8 @@
   <link rel="canonical" href="https://rumahl.dev/" />
   <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css" />
+  <link rel="stylesheet" href="/assets/rwds.css" />
   <link rel="stylesheet" href="/assets/site.css" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
@@ -46,8 +48,8 @@
       <h1>Build software that lives <em>at home.</em></h1>
       <p class="hero-lead">Apps, integrations and APIs for rumahl OS — a local platform for the services people already run. Signed packages, explicit permissions and a bridge built for real apps.</p>
       <div class="hero-actions">
-        <a class="button" href="/docs/build-an-app/">Start building <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-        <a class="button secondary" href="/docs/api/">Read the API</a>
+        <a class="rwds-button" data-variant="inverse" href="/docs/build-an-app/">Start building <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="rwds-button" data-variant="secondary" href="/docs/api/">Read the API</a>
       </div>
       <div class="hero-meta">
         <span><i class="status-dot"></i> rumahl OS 0.8 · in development</span>
@@ -85,25 +87,25 @@ POST /api/v1/shell/apps/import
     <p>Four entry points into the same platform. Each path links to the contracts and examples you need, without a generic quickstart detour.</p>
   </div>
   <div class="path-grid">
-    <a class="path-card" href="/docs/build-an-app/">
+    <a class="rwds-card path-card" href="/docs/build-an-app/">
       <span class="card-index">01 / Apps</span>
       <h3>Build your first app</h3>
       <p>Package a web app, sign it, import it and connect it to the shell through the bridge.</p>
       <span class="text-link">Open the tutorial <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
     </a>
-    <a class="path-card" href="/docs/integrations/">
+    <a class="rwds-card path-card" href="/docs/integrations/">
       <span class="card-index">02 / Integrations</span>
       <h3>Connect a local service</h3>
       <p>Bring a NAS, private cloud or smart-home system alongside rumahl without replacing it.</p>
       <span class="text-link">Read the integration model <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
     </a>
-    <a class="path-card" href="/docs/api/">
+    <a class="rwds-card path-card" href="/docs/api/">
       <span class="card-index">03 / APIs</span>
       <h3>Work with the platform API</h3>
       <p>Shell state, app launch, capabilities, streams, settings, consent and the OIDC surface.</p>
       <span class="text-link">Open the reference <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
     </a>
-    <a class="path-card" href="/docs/app-hosting/">
+    <a class="rwds-card path-card" href="/docs/app-hosting/">
       <span class="card-index">04 / Runtime</span>
       <h3>Understand hosting and the bridge</h3>
       <p>Isolated app origins, short-lived launch leases, theme events and capability calls.</p>
@@ -204,8 +206,8 @@ POST /api/v1/shell/apps/{id}/launch
       <p>rumahl is developed in public. Architecture, tests, package tooling and this documentation live in the repository.</p>
     </div>
     <div class="home-cta-actions">
-      <a class="button" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Open GitHub <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
-      <a class="button secondary" href="/docs/">Read the docs</a>
+      <a class="rwds-button" data-variant="inverse" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Open GitHub <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      <a class="rwds-button" data-variant="secondary" href="/docs/">Read the docs</a>
     </div>
   </div>
 </section></main>
@@ -218,7 +220,7 @@ POST /api/v1/shell/apps/{id}/launch
       <div class="footer-cols">
         <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a></div>
         <div><p>Reference</p><a href="/docs/api/">API</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://github.com/rumahl/rumahl/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design/rwds">RWDS design system</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 rumahl</span><span>Apache-2.0 · Status: in development</span><span>rumahl.dev</span></div>

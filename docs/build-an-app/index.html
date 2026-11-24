@@ -14,6 +14,8 @@
   <link rel="canonical" href="https://rumahl.dev/docs/build-an-app/" />
   <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css" />
+  <link rel="stylesheet" href="/assets/rwds.css" />
   <link rel="stylesheet" href="/assets/site.css" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
@@ -45,13 +47,16 @@
       <div class="sidebar-search"><button type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button></div>
       <div class="nav-group">
             <p class="nav-label">Get started</p>
-            <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/quickstart/">Local setup</a></li><li><a href="/docs/build-an-app/" class="active" aria-current="page">Build your first app<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li></ul>
+            <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/quickstart/">Local setup</a></li><li><a href="/docs/architecture/">Architecture</a></li><li><a href="/docs/build-an-app/" class="active" aria-current="page">Build your first app<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Build</p>
-            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
+            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Platform</p>
+            <ul><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Reference</p>
-            <ul><li><a href="/docs/api/">API reference</a></li></ul>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
           </div>
       <div class="sidebar-foot">
         <p>rumahl OS is in development.</p>
@@ -68,8 +73,8 @@
 <div class="doc-body">
 <h2 id="what-you-will-build">What you will build</h2>
 <p>A web app called <strong>Notes</strong> with one screen. It runs in a sandboxed iframe, provides a search capability to other apps and requests only the window permission it needs. The app is packaged, signed and imported through the platform API.</p>
-<div class="table-wrap"><table><thead><tr><th>Piece</th><th>Value in this tutorial</th></tr></thead><tbody><tr><td>App ID</td><td><code>com.example.notes</code></td></tr><tr><td>Runtime</td><td><code>web</code> with a <code>web-asset</code> entrypoint</td></tr><tr><td>Lifecycle</td><td><code>on-demand</code></td></tr><tr><td>Permission</td><td><code>com.rumahl.os.window</code>, scope <code>user-own</code></td></tr><tr><td>Capability</td><td><code>com.example.notes.search</code></td></tr><tr><td>Hosting</td><td>Assets published under the installation asset root</td></tr></tbody></table></div>
-<aside class="callout" data-tone="important"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>A working app is more than a page</strong><p>The platform does not trust a manifest path or a host directory. The package must be signed, every payload file must be authenticated, and the live account, installation and grants are checked again at launch.</p></div></aside>
+<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Piece</th><th>Value in this tutorial</th></tr></thead><tbody><tr><td>App ID</td><td><code>com.example.notes</code></td></tr><tr><td>Runtime</td><td><code>web</code> with a <code>web-asset</code> entrypoint</td></tr><tr><td>Lifecycle</td><td><code>on-demand</code></td></tr><tr><td>Permission</td><td><code>com.rumahl.os.window</code>, scope <code>user-own</code></td></tr><tr><td>Capability</td><td><code>com.example.notes.search</code></td></tr><tr><td>Hosting</td><td>Assets published under the installation asset root</td></tr></tbody></table></div>
+<aside class="rwds-callout callout" data-tone="important"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>A working app is more than a page</strong><p>The platform does not trust a manifest path or a host directory. The package must be signed, every payload file must be authenticated, and the live account, installation and grants are checked again at launch.</p></div></aside>
 
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
@@ -168,9 +173,9 @@ HTML</code></pre>
   ]
 }</code></pre>
   </figure>
-<aside class="callout" data-tone="note"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v14l-4 4H4z"/><path d="M8 9h8M8 13h5"/></svg><div><strong>The digest values are not placeholders in a real package</strong><p>The signing and verification CLI computes and checks the exact bytes. Generate the final manifest from your build rather than hand-editing digests.</p></div></aside>
+<aside class="rwds-callout callout" data-tone="note"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v14l-4 4H4z"/><path d="M8 9h8M8 13h5"/></svg><div><strong>The digest values are not placeholders in a real package</strong><p>The signing and verification CLI computes and checks the exact bytes. Generate the final manifest from your build rather than hand-editing digests.</p></div></aside>
 <h3>What each field means</h3>
-<div class="table-wrap"><table><thead><tr><th>Field</th><th>Why it exists</th></tr></thead><tbody><tr><td><code>formatVersion</code></td><td>Allows the package format to evolve without ambiguity.</td></tr><tr><td><code>publisherId</code></td><td>Stable publisher identity used by the trust store.</td></tr><tr><td><code>appId</code></td><td>Stable app identity. A new installation ID does not silently inherit old data.</td></tr><tr><td><code>runtime.kind</code></td><td>Selects the hosting and isolation model. This tutorial uses <code>web</code>.</td></tr><tr><td><code>entrypoints</code></td><td>Declares which paths the host may publish and serve.</td></tr><tr><td><code>permissions</code></td><td>Requests a capability; it does not grant it.</td></tr><tr><td><code>providedCapabilities</code></td><td>Names the operations this app can serve to other apps.</td></tr></tbody></table></div>
+<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Why it exists</th></tr></thead><tbody><tr><td><code>formatVersion</code></td><td>Allows the package format to evolve without ambiguity.</td></tr><tr><td><code>publisherId</code></td><td>Stable publisher identity used by the trust store.</td></tr><tr><td><code>appId</code></td><td>Stable app identity. A new installation ID does not silently inherit old data.</td></tr><tr><td><code>runtime.kind</code></td><td>Selects the hosting and isolation model. This tutorial uses <code>web</code>.</td></tr><tr><td><code>entrypoints</code></td><td>Declares which paths the host may publish and serve.</td></tr><tr><td><code>permissions</code></td><td>Requests a capability; it does not grant it.</td></tr><tr><td><code>providedCapabilities</code></td><td>Names the operations this app can serve to other apps.</td></tr></tbody></table></div>
 
 <h2 id="settings">3. Add the app logic</h2>
 <p>The app must not fetch the shell API with a session cookie it does not have. It talks through the bridge, and the platform decides what the app is allowed to do.</p>
@@ -227,7 +232,7 @@ Content-Type: application/octet-stream
 Body:   verified signed package</code></pre>
   </figure>
 <p>The successful response contains the installation identity. Keep that value: launch, settings and data routes are scoped to the installation, not just the app ID.</p>
-<aside class="callout" data-tone="warning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg><div><strong>Import is not installation consent</strong><p>The importer verifies the package. It does not grant network origins, file access or every capability the app declares. Those are separate consent decisions.</p></div></aside>
+<aside class="rwds-callout callout" data-tone="warning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg><div><strong>Import is not installation consent</strong><p>The importer verifies the package. It does not grant network origins, file access or every capability the app declares. Those are separate consent decisions.</p></div></aside>
 
 <h2 id="launch">6. Launch and connect</h2>
 <p>The shell obtains the session-filtered catalog and asks the platform to launch one installation.</p>
@@ -276,7 +281,7 @@ POST /api/v1/shell/apps/{id}/network/request
 # a denied request returns 403 with a reason
 { &quot;reason&quot;: &quot;approval-required&quot;, &quot;origin&quot;: &quot;http://homeassistant.local:8123&quot; }</code></pre>
   </figure>
-<aside class="callout" data-tone="important"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>Consent is per installation, user and origin</strong><p>A durable grant can expire and can be revoked. A session grant is cleared when the browser session ends. Revocation takes effect on the next request.</p></div></aside>
+<aside class="rwds-callout callout" data-tone="important"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>Consent is per installation, user and origin</strong><p>A durable grant can expire and can be revoked. A session grant is cleared when the browser session ends. Revocation takes effect on the next request.</p></div></aside>
 
 <h2 id="capabilities">8. Expose and invoke a capability</h2>
 <p>A capability is an operation, not a permission. First-party and third-party apps use the same contract.</p>
@@ -294,8 +299,8 @@ rumahl.provide('com.example.notes.search', async (request) =&gt; {
 
 <h2 id="test">9. Test the boundaries</h2>
 <p>Test the app in the same order the platform checks it. A successful page load is the weakest possible signal.</p>
-<div class="table-wrap"><table><thead><tr><th>Check</th><th>Expected result</th></tr></thead><tbody><tr><td>Launch without permission</td><td>Denied, not a rendered app with a hidden button</td></tr><tr><td>Wrong or expired lease</td><td>Frame rejected; renewal or retry required</td></tr><tr><td>Unknown bridge method</td><td>Refused, never silently executed</td></tr><tr><td>Settings secret read</td><td>Never returned as plaintext</td></tr><tr><td>Network request without consent</td><td>403 with <code>approval-required</code></td></tr><tr><td>Uninstall</td><td>Grants and consents are revoked; data follows the retention policy</td></tr><tr><td>A second account</td><td>Sees only its own catalog, grants and settings</td></tr></tbody></table></div>
-<aside class="callout" data-tone="note"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v14l-4 4H4z"/><path d="M8 9h8M8 13h5"/></svg><div><strong>Test denial</strong><p>A review that only demonstrates the happy path has not tested the platform boundary. Add at least one denial case for every permission you request.</p></div></aside>
+<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Check</th><th>Expected result</th></tr></thead><tbody><tr><td>Launch without permission</td><td>Denied, not a rendered app with a hidden button</td></tr><tr><td>Wrong or expired lease</td><td>Frame rejected; renewal or retry required</td></tr><tr><td>Unknown bridge method</td><td>Refused, never silently executed</td></tr><tr><td>Settings secret read</td><td>Never returned as plaintext</td></tr><tr><td>Network request without consent</td><td>403 with <code>approval-required</code></td></tr><tr><td>Uninstall</td><td>Grants and consents are revoked; data follows the retention policy</td></tr><tr><td>A second account</td><td>Sees only its own catalog, grants and settings</td></tr></tbody></table></div>
+<aside class="rwds-callout callout" data-tone="note"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v14l-4 4H4z"/><path d="M8 9h8M8 13h5"/></svg><div><strong>Test denial</strong><p>A review that only demonstrates the happy path has not tested the platform boundary. Add at least one denial case for every permission you request.</p></div></aside>
 
 <h2 id="publish">10. Publish checklist</h2>
 <ul>
@@ -308,7 +313,7 @@ rumahl.provide('com.example.notes.search', async (request) =&gt; {
   <li>At least one denial path is tested for each permission.</li>
   <li>The current status is honest: a public app catalog and general self-service install are not released.</li>
 </ul>
-<aside class="callout" data-tone="warning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg><div><strong>The catalog is still in development</strong><p>Signed packages and the capability/bridge foundations exist for development. A polished public catalog, universal self-service installation and update execution are not released. Do not promise a consumer install flow from this guide.</p></div></aside>
+<aside class="rwds-callout callout" data-tone="warning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg><div><strong>The catalog is still in development</strong><p>Signed packages and the capability/bridge foundations exist for development. A polished public catalog, universal self-service installation and update execution are not released. Do not promise a consumer install flow from this guide.</p></div></aside>
 
 <h2 id="next">Where to go next</h2>
 <ul>
@@ -332,7 +337,7 @@ rumahl.provide('com.example.notes.search', async (request) =&gt; {
       <div class="footer-cols">
         <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a></div>
         <div><p>Reference</p><a href="/docs/api/">API</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://github.com/rumahl/rumahl/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design/rwds">RWDS design system</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 rumahl</span><span>Apache-2.0 · Status: in development</span><span>rumahl.dev</span></div>
