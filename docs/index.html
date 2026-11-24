@@ -44,7 +44,8 @@
   </header>
   <div class="mobile-scrim" data-menu-close></div>
   <main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections"><a href="/docs/" aria-current="page">Docs</a><a href="/docs/api/">API</a><a href="/docs/store/">Stores</a><a href="/docs/sdks/">SDKs</a><a href="/docs/permissions/">Permissions</a></nav><section class="content-hero docs-hero">
-  <div class="content-hero-inner">
+  <div class="content-hero-inner docs-hero-inner">
+    <div class="docs-hero-copy">
     <span class="content-eyebrow"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M8 7h8M8 11h6"/></svg> Documentation</span>
     <h1>Build on <span class="gradient-text">rumahl.</span></h1>
     <p class="lead">Everything you need to package an app, publish a store, build a custom storefront and work with the platform. Written against the current implementation, with the rough edges left visible.</p>
@@ -61,6 +62,25 @@
       <a class="rwds-tag" data-tone="warning" href="/docs/runtime-kinds/">Container · contract only</a>
       <a class="rwds-tag" href="/docs/runtime-kinds/">Native · not available</a>
     </div>
+    </div>
+    <aside class="docs-hero-aside" aria-label="API request example">
+      <span class="docs-aside-label">The platform boundary</span>
+      <figure class="code" data-code>
+    <figcaption><span>first request</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">$ curl --cookie session.txt   &quot;$RUMAHL/api/v1/shell/apps&quot;
+
+{
+  &quot;catalogVersion&quot;: 1,
+  &quot;apps&quot;: [
+    { &quot;id&quot;: &quot;com.example.notes&quot;, &quot;launchable&quot;: true }
+  ]
+}
+
+# every launch is authorized again
+POST /api/v1/shell/apps/{id}/launch
+# → frameUrl + short-lived lease</code></pre>
+  </figure>
+    </aside>
   </div>
 </section>
 

@@ -1,4 +1,4 @@
-import {icon} from './ui.mjs';
+import {code, icon} from './ui.mjs';
 
 export const docsIndex = {
   title: 'Documentation — rumahl.dev',
@@ -8,7 +8,8 @@ export const docsIndex = {
   canonical: '/docs/',
   bodyClass: 'docs',
   content: `<section class="content-hero docs-hero">
-  <div class="content-hero-inner">
+  <div class="content-hero-inner docs-hero-inner">
+    <div class="docs-hero-copy">
     <span class="content-eyebrow">${icon('book')} Documentation</span>
     <h1>Build on <span class="gradient-text">rumahl.</span></h1>
     <p class="lead">Everything you need to package an app, publish a store, build a custom storefront and work with the platform. Written against the current implementation, with the rough edges left visible.</p>
@@ -25,6 +26,23 @@ export const docsIndex = {
       <a class="rwds-tag" data-tone="warning" href="/docs/runtime-kinds/">Container · contract only</a>
       <a class="rwds-tag" href="/docs/runtime-kinds/">Native · not available</a>
     </div>
+    </div>
+    <aside class="docs-hero-aside" aria-label="API request example">
+      <span class="docs-aside-label">The platform boundary</span>
+      ${code('bash', `$ curl --cookie session.txt \
+  "$RUMAHL/api/v1/shell/apps"
+
+{
+  "catalogVersion": 1,
+  "apps": [
+    { "id": "com.example.notes", "launchable": true }
+  ]
+}
+
+# every launch is authorized again
+POST /api/v1/shell/apps/{id}/launch
+# → frameUrl + short-lived lease`, 'first request')}
+    </aside>
   </div>
 </section>
 

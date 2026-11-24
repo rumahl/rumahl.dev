@@ -218,6 +218,13 @@ p{text-wrap:pretty}
 
 /* ── Docs home ──────────────────────────────────────────────────────────── */
 .docs-home-main{padding-bottom:20px}
+.docs-hero-inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
+.docs-hero-copy{min-width:0}
+.docs-hero-aside{padding-top:30px;min-width:0}
+.docs-aside-label{display:block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--foreground-muted);margin-bottom:10px}
+.docs-hero-aside .code{margin:0;box-shadow:0 24px 70px -34px color-mix(in srgb,var(--navy) 75%,transparent)}
+.docs-hero-aside .code pre{font-size:11.5px;padding:16px}
+@media(max-width:1100px){.docs-hero-inner{grid-template-columns:1fr}.docs-hero-aside{display:none}}
 .docs-hero h1{max-width:12ch}
 .docs-start-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .docs-start-card{min-height:224px}
