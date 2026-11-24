@@ -1,0 +1,32 @@
+# rumahl.dev
+
+Developer documentation and API reference for rumahl OS. This is a static,
+self-contained site: no framework runtime, no package build step and no
+request-time server.
+
+## Run locally
+
+```sh
+node build.mjs
+python3 -m http.server 4300 --directory .
+```
+
+Open <http://localhost:4300>. Re-run `node build.mjs` after editing content.
+
+## Structure
+
+- `build.mjs` — writes the HTML, search index, sitemap and robots file
+- `src/layout.mjs` — header, sidebar, footer, search dialog and page shell
+- `src/home.mjs`, `src/*.mjs` — page content
+- `assets/site.css` — the complete visual system
+- `assets/site.js` — theme, search, copy, tabs, mobile navigation and scrollspy
+- `assets/inter.woff2`, `assets/jetbrains.woff2` — self-hosted type
+- `docs/` — generated pages
+
+## Deployment
+
+The output is plain HTML, CSS, JS and fonts. Upload the repository root to any
+static host; `docs/<slug>/index.html` resolves to `/docs/<slug>/`. Generate the
+search index and sitemap with `node build.mjs` before publishing.
+
+Discourse and live request-time APIs are intentionally not part of this site.

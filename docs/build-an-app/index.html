@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Build your first app — rumahl.dev</title>
+  <meta name="description" content="A complete guide to packaging, signing, importing and launching a web app on rumahl OS." />
+  <meta name="theme-color" content="#123528" />
+  <link rel="canonical" href="https://rumahl.dev/docs/build-an-app/" />
+  <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-wordmark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="/docs/">Docs</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/quickstart/">Guides</a>
+        <a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </nav>
+      <div class="top-actions">
+        <button class="search-trigger" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+        <a class="icon-link" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
+        <button class="icon-link" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="icon-link menu-button" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell">
+          <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-search"><button type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button></div>
+      <div class="nav-group">
+            <p class="nav-label">Get started</p>
+            <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/quickstart/">Local setup</a></li><li><a href="/docs/build-an-app/" class="active" aria-current="page">Build your first app<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Build</p>
+            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Reference</p>
+            <ul><li><a href="/docs/api/">API reference</a></li></ul>
+          </div>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </div>
+    </div>
+  </aside>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Build an app</span></div>
+<p class="eyebrow">Tutorial</p>
+<h1>Build your first app.</h1>
+<p class="doc-lead">You will build a small notes app as a signed web package, connect it to the shell, expose one capability and test the boundaries that matter: launch, permissions, denial and uninstall.</p>
+<div class="doc-meta"><span>25 min</span><span>Updated 24 November 2026</span><span>Web runtime</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<h2 id="what-you-will-build">What you will build</h2>
+<p>A web app called <strong>Notes</strong> with one screen. It runs in a sandboxed iframe, provides a search capability to other apps and requests only the window permission it needs. The app is packaged, signed and imported through the platform API.</p>
+<div class="table-wrap"><table><thead><tr><th>Piece</th><th>Value in this tutorial</th></tr></thead><tbody><tr><td>App ID</td><td><code>com.example.notes</code></td></tr><tr><td>Runtime</td><td><code>web</code> with a <code>web-asset</code> entrypoint</td></tr><tr><td>Lifecycle</td><td><code>on-demand</code></td></tr><tr><td>Permission</td><td><code>com.rumahl.os.window</code>, scope <code>user-own</code></td></tr><tr><td>Capability</td><td><code>com.example.notes.search</code></td></tr><tr><td>Hosting</td><td>Assets published under the installation asset root</td></tr></tbody></table></div>
+<aside class="callout" data-tone="important"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>A working app is more than a page</strong><p>The platform does not trust a manifest path or a host directory. The package must be signed, every payload file must be authenticated, and the live account, installation and grants are checked again at launch.</p></div></aside>
+
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+  <li>A running developer server, as described in <a href="/docs/quickstart/">local setup</a>.</li>
+  <li>The rumahl source checkout with the package CLI available.</li>
+  <li>A terminal and a browser profile that trusts the development certificate.</li>
+  <li>No published npm package is required; the CLI runs from the repository.</li>
+</ul>
+
+<h2 id="boundaries">Understand the three boundaries</h2>
+<h3>The package boundary</h3>
+<p>An app is a signed directory. <code>package.json</code> is the manifest. The signature covers the exact manifest bytes, and every payload file is listed with a SHA-256 digest. The importer rejects unknown manifest fields rather than silently ignoring them.</p>
+<h3>The runtime boundary</h3>
+<p>A web app is served from an isolated app origin and launched inside <code>&lt;iframe sandbox="allow-scripts"&gt;</code> without <code>allow-same-origin</code>. It has an opaque origin, no shell session token and no broad platform bearer credential.</p>
+<h3>The authority boundary</h3>
+<p>The shell asks the platform to launch the app. Rust re-reads the live account, session, installation and grants. A lease is short-lived, bound to one session and installation, and cannot authorize a shell API call or an arbitrary file.</p>
+<div class="diagram">
+  <div class="diagram-track">
+    <div class="diagram-node"><strong>Signed package</strong><span>manifest + SHA-256 payload</span></div>
+    <span class="diagram-arrow">→</span>
+    <div class="diagram-node"><strong>Import</strong><span>verify, publish, install</span></div>
+    <span class="diagram-arrow">→</span>
+    <div class="diagram-node primary"><strong>Launch</strong><span>account + grants + lease</span></div>
+    <span class="diagram-arrow">→</span>
+    <div class="diagram-node"><strong>Bridge</strong><span>declared methods only</span></div>
+  </div>
+</div>
+
+<h2 id="scaffold">1. Create the package</h2>
+<p>Start with a clean directory outside the shell source. The name of the folder is not the app identity; the manifest decides that.</p>
+<figure class="code" data-code>
+    <figcaption><span>shell</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">mkdir -p notes-app/dist
+cd notes-app
+cat &gt; dist/index.html &lt;&lt;'HTML'
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+    &lt;title&gt;Notes&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;./style.css&quot; /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main class=&quot;notes&quot;&gt;
+      &lt;header&gt;&lt;h1&gt;Notes&lt;/h1&gt;&lt;p&gt;Local notes, one window.&lt;/p&gt;&lt;/header&gt;
+      &lt;ul id=&quot;notes&quot;&gt;&lt;/ul&gt;
+    &lt;/main&gt;
+    &lt;script type=&quot;module&quot; src=&quot;./main.js&quot;&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+HTML</code></pre>
+  </figure>
+<p>Keep every URL relative. The app is served under a lease path, not at the host root, and navigation must not assume a fixed mount point.</p>
+
+<h2 id="manifest">2. Write the manifest</h2>
+<p>The manifest is the contract. It declares the app identity, runtime, entrypoint, lifecycle, requested permissions and the settings the app can persist.</p>
+<figure class="code" data-code>
+    <figcaption><span>dist/notes/package.json</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;formatVersion&quot;: 1,
+  &quot;publisherId&quot;: &quot;com.example&quot;,
+  &quot;app&quot;: {
+    &quot;appId&quot;: &quot;com.example.notes&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;displayName&quot;: &quot;Notes&quot;,
+    &quot;runtime&quot;: {
+      &quot;kind&quot;: &quot;web&quot;,
+      &quot;entrypoints&quot;: [
+        { &quot;id&quot;: &quot;main&quot;, &quot;kind&quot;: &quot;web-asset&quot;, &quot;path&quot;: &quot;index.html&quot; }
+      ]
+    },
+    &quot;lifecycle&quot;: &quot;on-demand&quot;,
+    &quot;permissions&quot;: [
+      {
+        &quot;id&quot;: &quot;com.rumahl.os.window&quot;,
+        &quot;scope&quot;: &quot;user-own&quot;,
+        &quot;required&quot;: true,
+        &quot;reason&quot;: &quot;Control its own window&quot;
+      }
+    ],
+    &quot;providedCapabilities&quot;: [&quot;com.example.notes.search&quot;],
+    &quot;settings&quot;: [
+      {
+        &quot;key&quot;: &quot;notes.title&quot;,
+        &quot;title&quot;: &quot;Window title&quot;,
+        &quot;type&quot;: &quot;text&quot;,
+        &quot;required&quot;: false
+      }
+    ]
+  },
+  &quot;files&quot;: [
+    { &quot;path&quot;: &quot;index.html&quot;, &quot;size&quot;: 512, &quot;sha256&quot;: &quot;&lt;hex digest&gt;&quot; },
+    { &quot;path&quot;: &quot;style.css&quot;, &quot;size&quot;: 420, &quot;sha256&quot;: &quot;&lt;hex digest&gt;&quot; },
+    { &quot;path&quot;: &quot;main.js&quot;, &quot;size&quot;: 1300, &quot;sha256&quot;: &quot;&lt;hex digest&gt;&quot; }
+  ]
+}</code></pre>
+  </figure>
+<aside class="callout" data-tone="note"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v14l-4 4H4z"/><path d="M8 9h8M8 13h5"/></svg><div><strong>The digest values are not placeholders in a real package</strong><p>The signing and verification CLI computes and checks the exact bytes. Generate the final manifest from your build rather than hand-editing digests.</p></div></aside>
+<h3>What each field means</h3>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Why it exists</th></tr></thead><tbody><tr><td><code>formatVersion</code></td><td>Allows the package format to evolve without ambiguity.</td></tr><tr><td><code>publisherId</code></td><td>Stable publisher identity used by the trust store.</td></tr><tr><td><code>appId</code></td><td>Stable app identity. A new installation ID does not silently inherit old data.</td></tr><tr><td><code>runtime.kind</code></td><td>Selects the hosting and isolation model. This tutorial uses <code>web</code>.</td></tr><tr><td><code>entrypoints</code></td><td>Declares which paths the host may publish and serve.</td></tr><tr><td><code>permissions</code></td><td>Requests a capability; it does not grant it.</td></tr><tr><td><code>providedCapabilities</code></td><td>Names the operations this app can serve to other apps.</td></tr></tbody></table></div>
+
+<h2 id="settings">3. Add the app logic</h2>
+<p>The app must not fetch the shell API with a session cookie it does not have. It talks through the bridge, and the platform decides what the app is allowed to do.</p>
+<figure class="code" data-code>
+    <figcaption><span>dist/notes/main.js</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="js">const notes = [
+  { id: '1', title: 'Buy oats', body: 'The good ones, not the dust.' },
+  { id: '2', title: 'Water the monstera', body: 'Every second Tuesday.' }
+];
+
+const list = document.querySelector('#notes');
+list.innerHTML = notes
+  .map((note) =&gt; `&lt;li&gt;&lt;strong&gt;${note.title}&lt;/strong&gt;&lt;p&gt;${note.body}&lt;/p&gt;&lt;/li&gt;`)
+  .join('');
+
+// Publish a capability. The platform decides whether a caller may invoke it.
+rumahl.provide('com.example.notes.search', async (request) =&gt; {
+  const query = String(request?.query ?? '').toLowerCase();
+  return notes
+    .filter((note) =&gt; `${note.title} ${note.body}`.toLowerCase().includes(query))
+    .map((note) =&gt; ({ id: note.id, title: note.title }));
+});</code></pre>
+  </figure>
+<p>Keep the return shape of a capability stable and document it with the app. A caller receives the result through the platform, not through a direct app-to-app channel.</p>
+
+<h2 id="sign">4. Sign and verify</h2>
+<p>Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets.</p>
+<figure class="code" data-code>
+    <figcaption><span>shell</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \
+  --key-id example-1 \
+  --publisher com.example \
+  --keystore keys/example.json
+
+cargo run -p rumahl-app-packages --bin rumahl-package -- sign \
+  --package dist/notes \
+  --manifest dist/notes/package.json \
+  --keystore keys/example.json
+
+cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
+  --package dist/notes \
+  --trust-store trust.json</code></pre>
+  </figure>
+<p>A successful verify proves the manifest bytes and every listed payload file are intact. It does not prove the app is safe, useful or compatible with the current OS build.</p>
+
+<h2 id="import">5. Import the package</h2>
+<p>Use a live shell session and the exact shell origin. The import endpoint is a mutating request and requires the same-origin check.</p>
+<figure class="code" data-code>
+    <figcaption><span>HTTP</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="text">POST /api/v1/shell/apps/import
+Cookie: __Host-rumahl_session=&lt;session&gt;
+Origin: https://localhost:8443
+Content-Type: application/octet-stream
+Body:   verified signed package</code></pre>
+  </figure>
+<p>The successful response contains the installation identity. Keep that value: launch, settings and data routes are scoped to the installation, not just the app ID.</p>
+<aside class="callout" data-tone="warning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg><div><strong>Import is not installation consent</strong><p>The importer verifies the package. It does not grant network origins, file access or every capability the app declares. Those are separate consent decisions.</p></div></aside>
+
+<h2 id="launch">6. Launch and connect</h2>
+<p>The shell obtains the session-filtered catalog and asks the platform to launch one installation.</p>
+<figure class="code" data-code>
+    <figcaption><span>HTTP</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">GET  /api/v1/shell/apps
+POST /api/v1/shell/apps/{id}/launch
+
+{
+  &quot;installationId&quot;: &quot;6f18…a2&quot;
+}</code></pre>
+  </figure>
+<p>The response includes a frame URL, a lease and a renewal interval. The lease expires quickly and is renewed while the window remains open. Losing renewal should close the frame and offer Retry, not reuse a stale URL.</p>
+<figure class="code" data-code>
+    <figcaption><span>bridge</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="js">// Inside the hosted app, the bridge is the only route to the shell.
+// Methods are declared and capability-gated.
+rumahl.provide('com.example.notes.search', async (request) =&gt; {
+  return searchNotes(request);
+});</code></pre>
+  </figure>
+
+<h2 id="settings-network">7. Settings and local network access</h2>
+<p>Two resources make an app genuinely useful without giving it a socket: own settings and a brokered HTTP(S) request.</p>
+<h3>Settings</h3>
+<p>Declare <code>com.rumahl.os.settings</code> and a settings schema in the manifest. The platform stores values per installation. A <code>secret</code> value is write-only and encrypted at rest; the app never receives it back.</p>
+<figure class="code" data-code>
+    <figcaption><span>manifest excerpt</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">&quot;permissions&quot;: [
+  { &quot;id&quot;: &quot;com.rumahl.os.settings&quot;, &quot;scope&quot;: &quot;app-private&quot;, &quot;required&quot;: true },
+  { &quot;id&quot;: &quot;com.rumahl.os.network&quot;, &quot;scope&quot;: &quot;user-selected&quot;, &quot;required&quot;: true }
+],
+&quot;settings&quot;: [
+  { &quot;key&quot;: &quot;ha.url&quot;, &quot;title&quot;: &quot;Home Assistant address&quot;, &quot;type&quot;: &quot;text&quot;, &quot;required&quot;: true },
+  { &quot;key&quot;: &quot;ha.token&quot;, &quot;title&quot;: &quot;Access token&quot;, &quot;type&quot;: &quot;secret&quot;, &quot;required&quot;: true }
+]</code></pre>
+  </figure>
+<h3>Network consent</h3>
+<p>The app never receives a cookie jar or a secret in plaintext. It asks the platform to make the request after the user approves the exact origin for that installation.</p>
+<figure class="code" data-code>
+    <figcaption><span>HTTP</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">GET  /api/v1/shell/apps/{id}/network/consent
+PUT  /api/v1/shell/apps/{id}/network/consent
+POST /api/v1/shell/apps/{id}/network/request
+
+# a denied request returns 403 with a reason
+{ &quot;reason&quot;: &quot;approval-required&quot;, &quot;origin&quot;: &quot;http://homeassistant.local:8123&quot; }</code></pre>
+  </figure>
+<aside class="callout" data-tone="important"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>Consent is per installation, user and origin</strong><p>A durable grant can expire and can be revoked. A session grant is cleared when the browser session ends. Revocation takes effect on the next request.</p></div></aside>
+
+<h2 id="capabilities">8. Expose and invoke a capability</h2>
+<p>A capability is an operation, not a permission. First-party and third-party apps use the same contract.</p>
+<figure class="code" data-code>
+    <figcaption><span>bridge</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="js">// Provider: register a handler inside the hosted app.
+rumahl.provide('com.example.notes.search', async (request) =&gt; {
+  return notes
+    .filter((note) =&gt; note.title.includes(request.query))
+    .map((note) =&gt; ({ id: note.id, title: note.title }));
+});</code></pre>
+  </figure>
+<p>Callers use the declared bridge method <code>os.capabilities.invoke</code>. The shell delivers the request to the provider through the platform; apps never open a direct channel to each other.</p>
+<p>The exact authorization is repeated by Rust. A caller that saw a button in the UI still needs a live account, installation and grant. A disabled UI state is not an authorization decision.</p>
+
+<h2 id="test">9. Test the boundaries</h2>
+<p>Test the app in the same order the platform checks it. A successful page load is the weakest possible signal.</p>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Expected result</th></tr></thead><tbody><tr><td>Launch without permission</td><td>Denied, not a rendered app with a hidden button</td></tr><tr><td>Wrong or expired lease</td><td>Frame rejected; renewal or retry required</td></tr><tr><td>Unknown bridge method</td><td>Refused, never silently executed</td></tr><tr><td>Settings secret read</td><td>Never returned as plaintext</td></tr><tr><td>Network request without consent</td><td>403 with <code>approval-required</code></td></tr><tr><td>Uninstall</td><td>Grants and consents are revoked; data follows the retention policy</td></tr><tr><td>A second account</td><td>Sees only its own catalog, grants and settings</td></tr></tbody></table></div>
+<aside class="callout" data-tone="note"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v14l-4 4H4z"/><path d="M8 9h8M8 13h5"/></svg><div><strong>Test denial</strong><p>A review that only demonstrates the happy path has not tested the platform boundary. Add at least one denial case for every permission you request.</p></div></aside>
+
+<h2 id="publish">10. Publish checklist</h2>
+<ul>
+  <li>The manifest contains no unknown fields and no secrets.</li>
+  <li>The signature verifies against the intended publisher trust store.</li>
+  <li>Every asset is public-only; no keystore, source map with secrets or local database is inside the payload.</li>
+  <li>The entrypoint works under a lease path and uses relative URLs.</li>
+  <li>Settings are validated against the manifest; required values are handled.</li>
+  <li>Network origins are narrow, explicit and revocable.</li>
+  <li>At least one denial path is tested for each permission.</li>
+  <li>The current status is honest: a public app catalog and general self-service install are not released.</li>
+</ul>
+<aside class="callout" data-tone="warning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg><div><strong>The catalog is still in development</strong><p>Signed packages and the capability/bridge foundations exist for development. A polished public catalog, universal self-service installation and update execution are not released. Do not promise a consumer install flow from this guide.</p></div></aside>
+
+<h2 id="next">Where to go next</h2>
+<ul>
+  <li><a href="/docs/app-packages/">App packages and manifest</a> — every field, limit and runtime kind.</li>
+  <li><a href="/docs/app-hosting/">Hosting and bridge</a> — leases, isolation and the complete method surface.</li>
+  <li><a href="/docs/integrations/">Connectors and identity</a> — external services and OIDC.</li>
+  <li><a href="/docs/api/">API reference</a> — every documented route and method.</li>
+</ul>
+</div></article><aside class="toc" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <nav><a href="#what-you-will-build" data-toc-link="what-you-will-build" class="toc-level-2">What you will build</a><a href="#prerequisites" data-toc-link="prerequisites" class="toc-level-2">Prerequisites</a><a href="#boundaries" data-toc-link="boundaries" class="toc-level-2">Understand the three boundaries</a><a href="#scaffold" data-toc-link="scaffold" class="toc-level-2">1. Create the package</a><a href="#manifest" data-toc-link="manifest" class="toc-level-2">2. Write the manifest</a><a href="#settings" data-toc-link="settings" class="toc-level-2">3. Add the app logic</a><a href="#sign" data-toc-link="sign" class="toc-level-2">4. Sign and verify</a><a href="#import" data-toc-link="import" class="toc-level-2">5. Import the package</a><a href="#launch" data-toc-link="launch" class="toc-level-2">6. Launch and connect</a><a href="#settings-network" data-toc-link="settings-network" class="toc-level-2">7. Settings and local network access</a><a href="#capabilities" data-toc-link="capabilities" class="toc-level-2">8. Expose and invoke a capability</a><a href="#test" data-toc-link="test" class="toc-level-2">9. Test the boundaries</a><a href="#publish" data-toc-link="publish" class="toc-level-2">10. Publish checklist</a><a href="#next" data-toc-link="next" class="toc-level-2">Where to go next</a></nav>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit this page</a></div>
+  </aside></div></main>
+        </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/rumahl-wordmark.svg" alt="rumahl" width="126" height="30" />
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a></div>
+        <div><p>Reference</p><a href="/docs/api/">API</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://github.com/rumahl/rumahl/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>Apache-2.0 · Status: in development</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://rumahl.dev/</loc></url>
+  <url><loc>https://rumahl.dev/docs/</loc></url>
+  <url><loc>https://rumahl.dev/docs/quickstart/</loc></url>
+  <url><loc>https://rumahl.dev/docs/build-an-app/</loc></url>
+  <url><loc>https://rumahl.dev/docs/app-packages/</loc></url>
+  <url><loc>https://rumahl.dev/docs/app-hosting/</loc></url>
+  <url><loc>https://rumahl.dev/docs/integrations/</loc></url>
+  <url><loc>https://rumahl.dev/docs/api/</loc></url>
+</urlset>

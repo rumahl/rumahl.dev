@@ -1,0 +1,262 @@
+import {callout, code, step, table} from './ui.mjs';
+
+export const buildApp = {
+  title: 'Build your first app — rumahl.dev',
+  description: 'A complete guide to packaging, signing, importing and launching a web app on rumahl OS.',
+  slug: 'build-an-app',
+  active: 'build-an-app',
+  canonical: '/docs/build-an-app/',
+  bodyClass: 'docs',
+  content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Build an app</span></div>
+<p class="eyebrow">Tutorial</p>
+<h1>Build your first app.</h1>
+<p class="doc-lead">You will build a small notes app as a signed web package, connect it to the shell, expose one capability and test the boundaries that matter: launch, permissions, denial and uninstall.</p>
+<div class="doc-meta"><span>25 min</span><span>Updated 24 November 2026</span><span>Web runtime</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<h2 id="what-you-will-build">What you will build</h2>
+<p>A web app called <strong>Notes</strong> with one screen. It runs in a sandboxed iframe, provides a search capability to other apps and requests only the window permission it needs. The app is packaged, signed and imported through the platform API.</p>
+${table(['Piece', 'Value in this tutorial'], [
+  ['App ID', '<code>com.example.notes</code>'],
+  ['Runtime', '<code>web</code> with a <code>web-asset</code> entrypoint'],
+  ['Lifecycle', '<code>on-demand</code>'],
+  ['Permission', '<code>com.rumahl.os.window</code>, scope <code>user-own</code>'],
+  ['Capability', '<code>com.example.notes.search</code>'],
+  ['Hosting', 'Assets published under the installation asset root'],
+])}
+${callout('important', 'A working app is more than a page', 'The platform does not trust a manifest path or a host directory. The package must be signed, every payload file must be authenticated, and the live account, installation and grants are checked again at launch.')}
+
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+  <li>A running developer server, as described in <a href="/docs/quickstart/">local setup</a>.</li>
+  <li>The rumahl source checkout with the package CLI available.</li>
+  <li>A terminal and a browser profile that trusts the development certificate.</li>
+  <li>No published npm package is required; the CLI runs from the repository.</li>
+</ul>
+
+<h2 id="boundaries">Understand the three boundaries</h2>
+<h3>The package boundary</h3>
+<p>An app is a signed directory. <code>package.json</code> is the manifest. The signature covers the exact manifest bytes, and every payload file is listed with a SHA-256 digest. The importer rejects unknown manifest fields rather than silently ignoring them.</p>
+<h3>The runtime boundary</h3>
+<p>A web app is served from an isolated app origin and launched inside <code>&lt;iframe sandbox="allow-scripts"&gt;</code> without <code>allow-same-origin</code>. It has an opaque origin, no shell session token and no broad platform bearer credential.</p>
+<h3>The authority boundary</h3>
+<p>The shell asks the platform to launch the app. Rust re-reads the live account, session, installation and grants. A lease is short-lived, bound to one session and installation, and cannot authorize a shell API call or an arbitrary file.</p>
+<div class="diagram">
+  <div class="diagram-track">
+    <div class="diagram-node"><strong>Signed package</strong><span>manifest + SHA-256 payload</span></div>
+    <span class="diagram-arrow">→</span>
+    <div class="diagram-node"><strong>Import</strong><span>verify, publish, install</span></div>
+    <span class="diagram-arrow">→</span>
+    <div class="diagram-node primary"><strong>Launch</strong><span>account + grants + lease</span></div>
+    <span class="diagram-arrow">→</span>
+    <div class="diagram-node"><strong>Bridge</strong><span>declared methods only</span></div>
+  </div>
+</div>
+
+<h2 id="scaffold">1. Create the package</h2>
+<p>Start with a clean directory outside the shell source. The name of the folder is not the app identity; the manifest decides that.</p>
+${code('bash', `mkdir -p notes-app/dist
+cd notes-app
+cat > dist/index.html <<'HTML'
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notes</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="notes">
+      <header><h1>Notes</h1><p>Local notes, one window.</p></header>
+      <ul id="notes"></ul>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
+HTML`, 'shell')}
+<p>Keep every URL relative. The app is served under a lease path, not at the host root, and navigation must not assume a fixed mount point.</p>
+
+<h2 id="manifest">2. Write the manifest</h2>
+<p>The manifest is the contract. It declares the app identity, runtime, entrypoint, lifecycle, requested permissions and the settings the app can persist.</p>
+${code('json', `{
+  "formatVersion": 1,
+  "publisherId": "com.example",
+  "app": {
+    "appId": "com.example.notes",
+    "version": "0.1.0",
+    "displayName": "Notes",
+    "runtime": {
+      "kind": "web",
+      "entrypoints": [
+        { "id": "main", "kind": "web-asset", "path": "index.html" }
+      ]
+    },
+    "lifecycle": "on-demand",
+    "permissions": [
+      {
+        "id": "com.rumahl.os.window",
+        "scope": "user-own",
+        "required": true,
+        "reason": "Control its own window"
+      }
+    ],
+    "providedCapabilities": ["com.example.notes.search"],
+    "settings": [
+      {
+        "key": "notes.title",
+        "title": "Window title",
+        "type": "text",
+        "required": false
+      }
+    ]
+  },
+  "files": [
+    { "path": "index.html", "size": 512, "sha256": "<hex digest>" },
+    { "path": "style.css", "size": 420, "sha256": "<hex digest>" },
+    { "path": "main.js", "size": 1300, "sha256": "<hex digest>" }
+  ]
+}`, 'dist/notes/package.json')}
+${callout('note', 'The digest values are not placeholders in a real package', 'The signing and verification CLI computes and checks the exact bytes. Generate the final manifest from your build rather than hand-editing digests.')}
+<h3>What each field means</h3>
+${table(['Field', 'Why it exists'], [
+  ['<code>formatVersion</code>', 'Allows the package format to evolve without ambiguity.'],
+  ['<code>publisherId</code>', 'Stable publisher identity used by the trust store.'],
+  ['<code>appId</code>', 'Stable app identity. A new installation ID does not silently inherit old data.'],
+  ['<code>runtime.kind</code>', 'Selects the hosting and isolation model. This tutorial uses <code>web</code>.'],
+  ['<code>entrypoints</code>', 'Declares which paths the host may publish and serve.'],
+  ['<code>permissions</code>', 'Requests a capability; it does not grant it.'],
+  ['<code>providedCapabilities</code>', 'Names the operations this app can serve to other apps.'],
+])}
+
+<h2 id="settings">3. Add the app logic</h2>
+<p>The app must not fetch the shell API with a session cookie it does not have. It talks through the bridge, and the platform decides what the app is allowed to do.</p>
+${code('js', `const notes = [
+  { id: '1', title: 'Buy oats', body: 'The good ones, not the dust.' },
+  { id: '2', title: 'Water the monstera', body: 'Every second Tuesday.' }
+];
+
+const list = document.querySelector('#notes');
+list.innerHTML = notes
+  .map((note) => \`<li><strong>\${note.title}</strong><p>\${note.body}</p></li>\`)
+  .join('');
+
+// Publish a capability. The platform decides whether a caller may invoke it.
+rumahl.provide('com.example.notes.search', async (request) => {
+  const query = String(request?.query ?? '').toLowerCase();
+  return notes
+    .filter((note) => \`\${note.title} \${note.body}\`.toLowerCase().includes(query))
+    .map((note) => ({ id: note.id, title: note.title }));
+});`, 'dist/notes/main.js')}
+<p>Keep the return shape of a capability stable and document it with the app. A caller receives the result through the platform, not through a direct app-to-app channel.</p>
+
+<h2 id="sign">4. Sign and verify</h2>
+<p>Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets.</p>
+${code('bash', `cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \\
+  --key-id example-1 \\
+  --publisher com.example \\
+  --keystore keys/example.json
+
+cargo run -p rumahl-app-packages --bin rumahl-package -- sign \\
+  --package dist/notes \\
+  --manifest dist/notes/package.json \\
+  --keystore keys/example.json
+
+cargo run -p rumahl-app-packages --bin rumahl-package -- verify \\
+  --package dist/notes \\
+  --trust-store trust.json`, 'shell')}
+<p>A successful verify proves the manifest bytes and every listed payload file are intact. It does not prove the app is safe, useful or compatible with the current OS build.</p>
+
+<h2 id="import">5. Import the package</h2>
+<p>Use a live shell session and the exact shell origin. The import endpoint is a mutating request and requires the same-origin check.</p>
+${code('text', `POST /api/v1/shell/apps/import
+Cookie: __Host-rumahl_session=<session>
+Origin: https://localhost:8443
+Content-Type: application/octet-stream
+Body:   verified signed package`, 'HTTP')}
+<p>The successful response contains the installation identity. Keep that value: launch, settings and data routes are scoped to the installation, not just the app ID.</p>
+${callout('warning', 'Import is not installation consent', 'The importer verifies the package. It does not grant network origins, file access or every capability the app declares. Those are separate consent decisions.')}
+
+<h2 id="launch">6. Launch and connect</h2>
+<p>The shell obtains the session-filtered catalog and asks the platform to launch one installation.</p>
+${code('bash', `GET  /api/v1/shell/apps
+POST /api/v1/shell/apps/{id}/launch
+
+{
+  "installationId": "6f18…a2"
+}`, 'HTTP')}
+<p>The response includes a frame URL, a lease and a renewal interval. The lease expires quickly and is renewed while the window remains open. Losing renewal should close the frame and offer Retry, not reuse a stale URL.</p>
+${code('js', `// Inside the hosted app, the bridge is the only route to the shell.
+// Methods are declared and capability-gated.
+rumahl.provide('com.example.notes.search', async (request) => {
+  return searchNotes(request);
+});`, 'bridge')}
+
+<h2 id="settings-network">7. Settings and local network access</h2>
+<p>Two resources make an app genuinely useful without giving it a socket: own settings and a brokered HTTP(S) request.</p>
+<h3>Settings</h3>
+<p>Declare <code>com.rumahl.os.settings</code> and a settings schema in the manifest. The platform stores values per installation. A <code>secret</code> value is write-only and encrypted at rest; the app never receives it back.</p>
+${code('json', `"permissions": [
+  { "id": "com.rumahl.os.settings", "scope": "app-private", "required": true },
+  { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true }
+],
+"settings": [
+  { "key": "ha.url", "title": "Home Assistant address", "type": "text", "required": true },
+  { "key": "ha.token", "title": "Access token", "type": "secret", "required": true }
+]`, 'manifest excerpt')}
+<h3>Network consent</h3>
+<p>The app never receives a cookie jar or a secret in plaintext. It asks the platform to make the request after the user approves the exact origin for that installation.</p>
+${code('bash', `GET  /api/v1/shell/apps/{id}/network/consent
+PUT  /api/v1/shell/apps/{id}/network/consent
+POST /api/v1/shell/apps/{id}/network/request
+
+# a denied request returns 403 with a reason
+{ "reason": "approval-required", "origin": "http://homeassistant.local:8123" }`, 'HTTP')}
+${callout('important', 'Consent is per installation, user and origin', 'A durable grant can expire and can be revoked. A session grant is cleared when the browser session ends. Revocation takes effect on the next request.')}
+
+<h2 id="capabilities">8. Expose and invoke a capability</h2>
+<p>A capability is an operation, not a permission. First-party and third-party apps use the same contract.</p>
+${code('js', `// Provider: register a handler inside the hosted app.
+rumahl.provide('com.example.notes.search', async (request) => {
+  return notes
+    .filter((note) => note.title.includes(request.query))
+    .map((note) => ({ id: note.id, title: note.title }));
+});`, 'bridge')}
+<p>Callers use the declared bridge method <code>os.capabilities.invoke</code>. The shell delivers the request to the provider through the platform; apps never open a direct channel to each other.</p>
+<p>The exact authorization is repeated by Rust. A caller that saw a button in the UI still needs a live account, installation and grant. A disabled UI state is not an authorization decision.</p>
+
+<h2 id="test">9. Test the boundaries</h2>
+<p>Test the app in the same order the platform checks it. A successful page load is the weakest possible signal.</p>
+${table(['Check', 'Expected result'], [
+  ['Launch without permission', 'Denied, not a rendered app with a hidden button'],
+  ['Wrong or expired lease', 'Frame rejected; renewal or retry required'],
+  ['Unknown bridge method', 'Refused, never silently executed'],
+  ['Settings secret read', 'Never returned as plaintext'],
+  ['Network request without consent', '403 with <code>approval-required</code>'],
+  ['Uninstall', 'Grants and consents are revoked; data follows the retention policy'],
+  ['A second account', 'Sees only its own catalog, grants and settings'],
+])}
+${callout('note', 'Test denial', 'A review that only demonstrates the happy path has not tested the platform boundary. Add at least one denial case for every permission you request.')}
+
+<h2 id="publish">10. Publish checklist</h2>
+<ul>
+  <li>The manifest contains no unknown fields and no secrets.</li>
+  <li>The signature verifies against the intended publisher trust store.</li>
+  <li>Every asset is public-only; no keystore, source map with secrets or local database is inside the payload.</li>
+  <li>The entrypoint works under a lease path and uses relative URLs.</li>
+  <li>Settings are validated against the manifest; required values are handled.</li>
+  <li>Network origins are narrow, explicit and revocable.</li>
+  <li>At least one denial path is tested for each permission.</li>
+  <li>The current status is honest: a public app catalog and general self-service install are not released.</li>
+</ul>
+${callout('warning', 'The catalog is still in development', 'Signed packages and the capability/bridge foundations exist for development. A polished public catalog, universal self-service installation and update execution are not released. Do not promise a consumer install flow from this guide.')}
+
+<h2 id="next">Where to go next</h2>
+<ul>
+  <li><a href="/docs/app-packages/">App packages and manifest</a> — every field, limit and runtime kind.</li>
+  <li><a href="/docs/app-hosting/">Hosting and bridge</a> — leases, isolation and the complete method surface.</li>
+  <li><a href="/docs/integrations/">Connectors and identity</a> — external services and OIDC.</li>
+  <li><a href="/docs/api/">API reference</a> — every documented route and method.</li>
+</ul>
+</div>`,
+};

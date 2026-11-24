@@ -1,0 +1,148 @@
+import {icon} from './ui.mjs';
+
+export const navGroups = [
+  {
+    label: 'Get started',
+    links: [
+      {href: '/docs/', label: 'Documentation', slug: 'overview'},
+      {href: '/docs/quickstart/', label: 'Local setup', slug: 'quickstart'},
+      {href: '/docs/build-an-app/', label: 'Build your first app', slug: 'build-an-app'},
+    ],
+  },
+  {
+    label: 'Build',
+    links: [
+      {href: '/docs/app-packages/', label: 'App packages', slug: 'app-packages'},
+      {href: '/docs/app-hosting/', label: 'Hosting & bridge', slug: 'app-hosting'},
+      {href: '/docs/integrations/', label: 'Connect a service', slug: 'integrations'},
+    ],
+  },
+  {
+    label: 'Reference',
+    links: [
+      {href: '/docs/api/', label: 'API reference', slug: 'api'},
+    ],
+  },
+];
+
+function sidebar(active) {
+  return `<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-search"><button type="button" data-search-open>${icon('search')}<span>Search docs</span><kbd>⌘K</kbd></button></div>
+      ${navGroups
+        .map(
+          (group) => `<div class="nav-group">
+            <p class="nav-label">${group.label}</p>
+            <ul>${group.links
+              .map(
+                (link) => `<li><a href="${link.href}"${link.slug === active ? ' class="active" aria-current="page"' : ''}>${link.label}${link.slug === active ? icon('arrow-right') : ''}</a></li>`
+              )
+              .join('')}</ul>
+          </div>`
+        )
+        .join('')}
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub ${icon('external')}</a>
+      </div>
+    </div>
+  </aside>`;
+}
+
+function toc(content) {
+  const headings = [...content.matchAll(/<h([23]) id="([^"]+)"[^>]*>(.*?)<\/h\1>/g)].map((m) => ({
+    level: Number(m[1]),
+    id: m[2],
+    text: m[3].replace(/<[^>]+>/g, ''),
+  }));
+  if (!headings.length) return '';
+  return `<aside class="toc" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <nav>${headings.map((h) => `<a href="#${h.id}" data-toc-link="${h.id}" class="toc-level-${h.level}">${h.text}</a>`).join('')}</nav>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">${icon('pencil')} Edit this page</a></div>
+  </aside>`;
+}
+
+function header() {
+  return `<header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-wordmark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="/docs/"${''}>Docs</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/quickstart/">Guides</a>
+        <a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a>
+      </nav>
+      <div class="top-actions">
+        <button class="search-trigger" type="button" data-search-open>${icon('search')}<span>Search</span><kbd>⌘K</kbd></button>
+        <a class="icon-link" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository">${icon('github')}</a>
+        <button class="icon-link" type="button" data-theme-toggle aria-label="Switch color theme">${icon('sun')}${icon('moon')}</button>
+        <button class="icon-link menu-button" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false">${icon('menu')}</button>
+      </div>
+    </div>
+  </header>`;
+}
+
+function footer() {
+  return `<footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/rumahl-wordmark.svg" alt="rumahl" width="126" height="30" />
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a></div>
+        <div><p>Reference</p><a href="/docs/api/">API</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source ${icon('external')}</a><a href="https://github.com/rumahl/rumahl/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing ${icon('external')}</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© ${new Date().getFullYear()} rumahl</span><span>Apache-2.0 · Status: in development</span><span>rumahl.dev</span></div>
+  </footer>`;
+}
+
+function search() {
+  return `<div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head">${icon('search')}<input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>`;
+}
+
+export function page({title, description, active = '', content, tocContent = content, bodyClass = '', canonical = '/'}) {
+  const isHome = bodyClass.includes('home');
+  return `<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${title}</title>
+  <meta name="description" content="${description}" />
+  <meta name="theme-color" content="#123528" />
+  <link rel="canonical" href="https://rumahl.dev${canonical}" />
+  <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="${bodyClass}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  ${header()}
+  <div class="mobile-scrim" data-menu-close></div>
+  ${
+    isHome
+      ? `<main id="main">${content}</main>`
+      : `<div class="docs-shell">
+          ${sidebar(active)}
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc">${content}</article>${toc(tocContent)}</div></main>
+        </div>`
+  }
+  ${footer()}
+  ${search()}
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>`;
+}

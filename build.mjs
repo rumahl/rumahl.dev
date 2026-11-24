@@ -1,0 +1,49 @@
+import {mkdir, writeFile} from 'node:fs/promises';
+import {dirname, join} from 'node:path';
+import {page} from './src/layout.mjs';
+import {home} from './src/home.mjs';
+import {docsIndex} from './src/docs-index.mjs';
+import {quickstart} from './src/quickstart.mjs';
+import {buildApp} from './src/build-app.mjs';
+import {appPackages} from './src/app-packages.mjs';
+import {appHosting} from './src/app-hosting.mjs';
+import {integrations} from './src/integrations.mjs';
+import {api} from './src/api.mjs';
+import {notFound} from './src/not-found.mjs';
+
+const out = new URL('.', import.meta.url).pathname;
+const docs = [docsIndex, quickstart, buildApp, appPackages, appHosting, integrations, api];
+
+async function write(relative, body) {
+  const file = join(out, relative);
+  await mkdir(dirname(file), {recursive: true});
+  await writeFile(file, body, 'utf8');
+  console.log('write', relative);
+}
+
+await write('index.html', page(home));
+await write('404.html', page(notFound));
+for (const doc of docs) {
+  const relative = doc.slug === 'overview' ? 'docs/index.html' : `docs/${doc.slug}/index.html`;
+  await write(relative, page(doc));
+}
+
+const strip = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const search = [
+  {title: 'Developer home', description: 'Build apps, connect services and use the rumahl OS platform APIs.', href: '/', group: 'Overview', keywords: 'start home platform apps integrations api'},
+  ...docs.map((doc) => ({
+    title: doc.title.replace(' — rumahl.dev', ''),
+    description: doc.description,
+    href: doc.slug === 'overview' ? '/docs/' : `/docs/${doc.slug}/`,
+    group: doc.slug === 'overview' ? 'Docs' : doc.slug === 'api' ? 'Reference' : doc.slug === 'build-an-app' ? 'Tutorial' : 'Guide',
+    keywords: strip(doc.content).slice(0, 1600),
+  })),
+];
+await write('assets/search-index.json', JSON.stringify(search, null, 2));
+
+const urls = ['/', '/docs/', ...docs.filter((doc) => doc.slug !== 'overview').map((doc) => `/docs/${doc.slug}/`)];
+await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((url) => `  <url><loc>https://rumahl.dev${url}</loc></url>`).join('\n')}
+</urlset>\n`);
+await write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: https://rumahl.dev/sitemap.xml\n');

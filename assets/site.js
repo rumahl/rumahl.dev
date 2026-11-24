@@ -1,0 +1,154 @@
+(() => {
+  const root = document.documentElement;
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const setTheme = (theme) => {
+    root.dataset.theme = theme;
+    try { localStorage.setItem('rumahl-dev-theme', theme); } catch {}
+    if (themeToggle) themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+    themeToggle.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+
+  const menu = document.querySelector('[data-menu-toggle]');
+  const closeMenu = () => {
+    document.body.classList.remove('menu-open');
+    if (menu) menu.setAttribute('aria-expanded', 'false');
+  };
+  document.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', closeMenu));
+  if (menu) {
+    menu.addEventListener('click', () => {
+      const open = document.body.classList.toggle('menu-open');
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? 'Close documentation navigation' : 'Open documentation navigation');
+    });
+    document.querySelectorAll('#sidebar a').forEach((a) => a.addEventListener('click', closeMenu));
+  }
+
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const figure = button.closest('[data-code]');
+      const text = figure?.querySelector('pre code')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        button.innerHTML = '<svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg><span>Copied</span>';
+        setTimeout(() => {
+          button.innerHTML = '<svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span>';
+        }, 1600);
+      } catch {}
+    });
+  });
+
+  document.querySelectorAll('[data-tabs]').forEach((tabs) => {
+    const buttons = [...tabs.querySelectorAll('[role=tab]')];
+    const panels = [...tabs.querySelectorAll('[data-panel]')];
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((b, i) => { b.setAttribute('aria-selected', String(i === index)); });
+        panels.forEach((p, i) => { p.hidden = i !== index; });
+      });
+    });
+  });
+
+  const tocLinks = [...document.querySelectorAll('[data-toc-link]')];
+  if (tocLinks.length) {
+    const targets = tocLinks.map((link) => document.getElementById(link.dataset.tocLink)).filter(Boolean);
+    const setActive = (id) => {
+      tocLinks.forEach((link) => link.classList.toggle('active', link.dataset.tocLink === id));
+    };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      }, {rootMargin: '-80px 0px -68% 0px', threshold: [0, 1]});
+      targets.forEach((target) => observer.observe(target));
+    }
+  }
+
+  const overlay = document.querySelector('[data-search-overlay]');
+  const input = document.querySelector('[data-search-input]');
+  const resultsBox = document.querySelector('[data-search-results]');
+  let index = null;
+  let active = 0;
+  let matches = [];
+
+  async function loadIndex() {
+    if (index) return index;
+    try {
+      const response = await fetch('/assets/search-index.json');
+      index = await response.json();
+    } catch {
+      index = [];
+    }
+    return index;
+  }
+
+  function renderResults(query) {
+    if (!resultsBox) return;
+    if (!query.trim()) {
+      resultsBox.innerHTML = '<p class="search-hint">Start typing to search the documentation.</p>';
+      matches = [];
+      return;
+    }
+    const q = query.toLowerCase();
+    matches = (index || []).filter((entry) => `${entry.title} ${entry.description} ${entry.group} ${entry.keywords}`.toLowerCase().includes(q)).slice(0, 9);
+    if (!matches.length) {
+      resultsBox.innerHTML = '<p class="search-hint">No results. Try “manifest”, “capability” or “OIDC”.</p>';
+      return;
+    }
+    active = 0;
+    resultsBox.innerHTML = matches.map((entry, i) => `<a class="search-result${i === 0 ? ' active' : ''}" href="${entry.href}" data-result="${i}"><strong>${entry.title}</strong><span>${entry.description}</span><small>${entry.group}</small></a>`).join('');
+    resultsBox.querySelectorAll('[data-result]').forEach((link) => link.addEventListener('mouseenter', () => {
+      active = Number(link.dataset.result);
+      resultsBox.querySelectorAll('.search-result').forEach((el, i) => el.classList.toggle('active', i === active));
+    }));
+  }
+
+  async function openSearch() {
+    if (!overlay || !input) return;
+    closeMenu();
+    await loadIndex();
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    input.value = '';
+    renderResults('');
+    setTimeout(() => input.focus(), 20);
+  }
+  function closeSearch() {
+    if (!overlay) return;
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-search-open]').forEach((button) => button.addEventListener('click', openSearch));
+  if (overlay) {
+    overlay.addEventListener('click', (event) => { if (event.target === overlay) closeSearch(); });
+    overlay.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeSearch));
+  }
+  if (input) {
+    input.addEventListener('input', () => renderResults(input.value));
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') return closeSearch();
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!matches.length) return;
+        active = (active + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length;
+        resultsBox.querySelectorAll('.search-result').forEach((el, i) => el.classList.toggle('active', i === active));
+        resultsBox.querySelector(`[data-result="${active}"]`)?.scrollIntoView({block: 'nearest'});
+      }
+      if (event.key === 'Enter' && matches[active]) window.location.href = matches[active].href;
+    });
+  }
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      openSearch();
+    } else if (event.key === 'Escape') {
+      closeSearch();
+      closeMenu();
+    } else if (event.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) {
+      event.preventDefault();
+      openSearch();
+    }
+  });
+})();
