@@ -9,6 +9,7 @@
   <url><loc>https://rumahl.dev/docs/app-hosting/</loc></url>
   <url><loc>https://rumahl.dev/docs/app-lifecycle/</loc></url>
   <url><loc>https://rumahl.dev/docs/integrations/</loc></url>
+  <url><loc>https://rumahl.dev/docs/permissions/</loc></url>
   <url><loc>https://rumahl.dev/docs/identity/</loc></url>
   <url><loc>https://rumahl.dev/docs/themes/</loc></url>
   <url><loc>https://rumahl.dev/docs/secrets/</loc></url>
@@ -16,6 +17,10 @@
   <url><loc>https://rumahl.dev/docs/runtime-kinds/</loc></url>
   <url><loc>https://rumahl.dev/docs/shell-ui/</loc></url>
   <url><loc>https://rumahl.dev/docs/testing/</loc></url>
+  <url><loc>https://rumahl.dev/docs/store/</loc></url>
+  <url><loc>https://rumahl.dev/docs/publish/</loc></url>
+  <url><loc>https://rumahl.dev/docs/certification/</loc></url>
   <url><loc>https://rumahl.dev/docs/api/</loc></url>
+  <url><loc>https://rumahl.dev/docs/sdks/</loc></url>
   <url><loc>https://rumahl.dev/docs/contributing/</loc></url>
 </urlset>

@@ -33,6 +33,16 @@ ${table(['Route area', 'Owner'], [
   <li>Live events update the snapshot; a reconnect must re-establish authorization.</li>
 </ul>
 
+<h2 id="front-page">Custom front page in the browser</h2>
+<p>The shell front page is owned by the shell. It is not a user-supplied HTML slot. Customize it through the supported presentation settings: desktop or launcher mode, launcher/shell layout variants, the active RUI theme, wallpaper and account/device preferences. A web app can be a useful front-page experience, but it opens in an app window; it cannot replace the shell or inject arbitrary chrome.</p>
+<ul>
+  <li>Use <a href="/docs/themes/">a theme package</a> for visual identity.</li>
+  <li>Use shell and launcher variants for structure, not for embedding arbitrary markup.</li>
+  <li>Use a storefront source for a custom catalogue front page; see <a href="/docs/store/">Build a store</a>.</li>
+  <li>There is no documented browser new-tab or shell-homepage plugin API. Do not assume one.</li>
+</ul>
+${callout('note', 'Storefront front page is metadata-driven', 'A store source controls featured apps, categories, ratings, downloads, icons and screenshots. It cannot inject JavaScript, CSS or a custom layout into the Store.')}
+
 <h2 id="bridge">App surfaces</h2>
 <p>An installed app runs in an isolated iframe. The shell owns the frame host, the launch lease and the bridge channel. The app owns only its own document and uses declared bridge methods for information, theme, settings, notifications, windows and capabilities.</p>
 ${code('text', `shell frame host

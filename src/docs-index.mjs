@@ -41,6 +41,10 @@ export const docsIndex = {
   <a class="ref-card" href="/docs/app-packages/"><span class="ref-icon">${icon('package')}</span><span><strong>Manifest fields</strong><span>Package contract and limits</span></span>${icon('arrow-right')}</a>
   <a class="ref-card" href="/docs/app-hosting/"><span class="ref-icon">${icon('plug')}</span><span><strong>Bridge methods</strong><span>Info, theme, settings and windows</span></span>${icon('arrow-right')}</a>
   <a class="ref-card" href="/docs/quickstart/"><span class="ref-icon">${icon('terminal')}</span><span><strong>Local setup</strong><span>Run the real platform</span></span>${icon('arrow-right')}</a>
+  <a class="ref-card" href="/docs/permissions/"><span class="ref-icon">${icon('shield')}</span><span><strong>Permissions & capabilities</strong><span>Grants and app-to-app calls</span></span>${icon('arrow-right')}</a>
+  <a class="ref-card" href="/docs/sdks/"><span class="ref-icon">${icon('code')}</span><span><strong>SDKs & tools</strong><span>Bridge client, contracts and CLI</span></span>${icon('arrow-right')}</a>
+  <a class="ref-card" href="/docs/store/"><span class="ref-icon">${icon('package')}</span><span><strong>Build a store</strong><span>Sources, metadata and front page</span></span>${icon('arrow-right')}</a>
+  <a class="ref-card" href="/docs/publish/"><span class="ref-icon">${icon('external')}</span><span><strong>Publish an app</strong><span>Package document and catalogue entry</span></span>${icon('arrow-right')}</a>
 </div>
 <p class="doc-meta" style="margin-top:34px">For AI agents: <a href="/docs/ai.md">/docs/ai.md</a> · <a href="/llms.txt">/llms.txt</a></p>`,
   tocContent: '',

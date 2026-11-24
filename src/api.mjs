@@ -167,11 +167,15 @@ ${group('Standards endpoints', 'rumahl OS is its own OpenID Provider for install
 <h2 id="bridge">Bridge methods</h2>
 ${table(['Method', 'Purpose'], [
   ['<code>os.info</code>', 'Bounded shell and app information'],
-  ['<code>os.theme.get / os.theme.changed</code>', 'Read and follow the semantic OS palette'],
-  ['<code>os.settings.get / os.settings.set</code>', 'Read or write the app’s own settings'],
+  ['<code>os.theme.get</code> / <code>os.theme.changed</code>', 'Read and follow the semantic OS palette'],
   ['<code>os.notification</code>', 'Send a user notification'],
-  ['<code>os.window.*</code>', 'Close, minimize or focus the app window'],
+  ['<code>os.window.close</code> / <code>minimize</code> / <code>focus</code>', 'Control the app’s own window'],
   ['<code>os.capabilities.invoke</code>', 'Invoke another installed app’s declared capability'],
+  ['<code>os.warnings.register</code> / <code>publish</code> / <code>test</code> / <code>clear</code>', 'OS-owned weather-warning source'],
+  ['<code>os.files.request</code> / <code>read</code> / <code>write</code>', 'Consented personal-file access'],
+  ['<code>os.settings.get</code> / <code>os.settings.set</code>', 'Read or write the app’s own settings'],
+  ['<code>os.net.request</code>', 'Brokered HTTP(S) request to a consented origin'],
+  ['<code>pets.state</code> / <code>interact</code> / <code>action.register</code> / <code>action.unregister</code>', 'Optional pet interaction surface'],
 ])}
 <p>The bridge uses <code>window.postMessage</code> with protocol <code>rumahl.bridge.v1</code>. The channel is bound to the frame’s <code>contentWindow</code>; a sandboxed app has origin <code>"null"</code>.</p>
 

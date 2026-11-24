@@ -131,15 +131,15 @@ ${table(['Field', 'Why it exists'], [
 
 <h2 id="settings">3. Add the app logic</h2>
 <p>The app must not fetch the shell API with a session cookie it does not have. It talks through the bridge, and the platform decides what the app is allowed to do.</p>
-${code('js', `const notes = [
+${code('js', `import { connectRumahlBridge } from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+await rumahl.ready();
+
+const notes = [
   { id: '1', title: 'Buy oats', body: 'The good ones, not the dust.' },
   { id: '2', title: 'Water the monstera', body: 'Every second Tuesday.' }
 ];
-
-const list = document.querySelector('#notes');
-list.innerHTML = notes
-  .map((note) => \`<li><strong>\${note.title}</strong><p>\${note.body}</p></li>\`)
-  .join('');
 
 // Publish a capability. The platform decides whether a caller may invoke it.
 rumahl.provide('com.example.notes.search', async (request) => {
@@ -148,6 +148,7 @@ rumahl.provide('com.example.notes.search', async (request) => {
     .filter((note) => \`\${note.title} \${note.body}\`.toLowerCase().includes(query))
     .map((note) => ({ id: note.id, title: note.title }));
 });`, 'dist/notes/main.js')}
+<p>The client is framework-agnostic and safe outside rumahl OS: when there is no parent shell, <code>available</code> is <code>false</code> and calls reject. It performs the <code>hello</code>/<code>welcome</code> handshake before exposing typed helpers.</p>
 <p>Keep the return shape of a capability stable and document it with the app. A caller receives the result through the platform, not through a direct app-to-app channel.</p>
 
 <h2 id="sign">4. Sign and verify</h2>
@@ -216,13 +217,21 @@ ${callout('important', 'Consent is per installation, user and origin', 'A durabl
 
 <h2 id="capabilities">8. Expose and invoke a capability</h2>
 <p>A capability is an operation, not a permission. First-party and third-party apps use the same contract.</p>
-${code('js', `// Provider: register a handler inside the hosted app.
-rumahl.provide('com.example.notes.search', async (request) => {
-  return notes
-    .filter((note) => note.title.includes(request.query))
-    .map((note) => ({ id: note.id, title: note.title }));
+${code('js', `const rumahl = connectRumahlBridge();
+await rumahl.ready();
+
+// Provider: register a handler inside the hosted app.
+rumahl.provide('com.example.notes.search', async (invocation) => {
+  return searchNotes(invocation);
+});
+
+// Caller: the shell authorizes and delivers it through the platform.
+const result = await rumahl.invokeCapability('com.example.notes.search', {
+  namespace: 'com.example.notes',
+  kind: 'query',
+  key: 'monstera'
 });`, 'bridge')}
-<p>Callers use the declared bridge method <code>os.capabilities.invoke</code>. The shell delivers the request to the provider through the platform; apps never open a direct channel to each other.</p>
+<p>Callers use the declared bridge method <code>os.capabilities.invoke</code> through <code>invokeCapability</code>. The shell delivers the request to the provider through the platform; apps never open a direct channel to each other.</p>
 <p>The exact authorization is repeated by Rust. A caller that saw a button in the UI still needs a live account, installation and grant. A disabled UI state is not an authorization decision.</p>
 
 <h2 id="test">9. Test the boundaries</h2>

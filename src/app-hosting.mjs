@@ -45,15 +45,25 @@ ${table(['Method', 'Purpose'], [
   ['<code>os.notification</code>', 'Send a user notification'],
   ['<code>os.window.*</code>', 'Close, minimize or focus the app window'],
   ['<code>os.capabilities.invoke</code>', 'Invoke another installed app’s declared capability'],
+  ['<code>os.warnings.*</code>', 'Register, publish, test or clear OS weather warnings'],
+  ['<code>os.files.request</code> / <code>read</code> / <code>write</code>', 'Consented personal-file access'],
+  ['<code>os.settings.get</code> / <code>os.settings.set</code>', 'Read or write the app’s own settings'],
+  ['<code>os.net.request</code>', 'Brokered HTTP(S) request to a consented origin'],
+  ['<code>pets.*</code>', 'Optional pet interaction surface'],
 ])}
-${code('js', `// Providers register one handler per declared capability.
+${code('js', `import { connectRumahlBridge } from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+await rumahl.ready();
+
+// Providers register one handler per declared capability.
 rumahl.provide('com.example.notes.search', async (request) => {
   const query = String(request?.query ?? '').toLowerCase();
   return notes
     .filter((note) => note.title.toLowerCase().includes(query))
     .map((note) => ({ id: note.id, title: note.title }));
 });`, 'hosted app')}
-<p>The app-side bridge client ships with the shell contracts. It binds messages to the current frame and refuses methods the app did not declare.</p>
+<p>The app-side bridge client ships with the shell contracts. It binds messages to the current frame and refuses methods the app did not declare. The same client exposes settings, network, theme and window helpers.</p>
 
 <h2 id="channels">Capabilities and channels</h2>
 <p>The capability registry is derived from installed apps. The platform grants each capability to existing accounts at install, but a grant still needs a live session and installation when it is used.</p>

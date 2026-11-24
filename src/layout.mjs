@@ -21,8 +21,17 @@ export const navGroups = [
     ],
   },
   {
+    label: 'Distribute',
+    links: [
+      {href: '/docs/store/', label: 'Build a store', slug: 'store'},
+      {href: '/docs/publish/', label: 'Publish an app', slug: 'publish'},
+      {href: '/docs/certification/', label: 'Certification & trust', slug: 'certification'},
+    ],
+  },
+  {
     label: 'Platform',
     links: [
+      {href: '/docs/permissions/', label: 'Permissions & capabilities', slug: 'permissions'},
       {href: '/docs/identity/', label: 'Identity & OIDC', slug: 'identity'},
       {href: '/docs/themes/', label: 'Themes', slug: 'themes'},
       {href: '/docs/secrets/', label: 'Secrets & storage', slug: 'secrets'},
@@ -35,6 +44,7 @@ export const navGroups = [
     label: 'Reference',
     links: [
       {href: '/docs/api/', label: 'API reference', slug: 'api'},
+      {href: '/docs/sdks/', label: 'SDKs & tools', slug: 'sdks'},
       {href: '/docs/contributing/', label: 'Contributing', slug: 'contributing'},
     ],
   },

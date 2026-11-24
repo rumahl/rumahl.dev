@@ -1,0 +1,100 @@
+import {callout, code, table} from './ui.mjs';
+
+export const publish = {
+  title: 'Publish an app — rumahl.dev',
+  description: 'Prepare a signed package, create the store package document and publish app metadata for a rumahl store source.',
+  slug: 'publish',
+  active: 'publish',
+  canonical: '/docs/publish/',
+  bodyClass: 'docs',
+  content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Publish an app</span></div>
+<p class="eyebrow">Distribution</p>
+<h1>Publish an app.</h1>
+<p class="doc-lead">A store publishes two things: a signed package document and a catalogue entry. The package carries the trust; the index carries the discovery and front-page metadata.</p>
+<div class="doc-meta"><span>10 min read</span><span>Updated 24 November 2026</span><span>Store package + index</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<h2 id="prepare">1. Prepare the signed package</h2>
+<p>Start with a verified package directory containing <code>package.json</code>, <code>package.sig.json</code> and the payload files. The signing and verification steps are in <a href="/docs/build-an-app/">Build your first app</a>.</p>
+<ol>
+  <li>Set a stable <code>publisherId</code> and <code>appId</code>.</li>
+  <li>Declare only the permissions and capabilities the app uses.</li>
+  <li>Sign the exact manifest bytes; every payload file is covered by SHA-256.</li>
+  <li>Verify against the development trust store before publishing.</li>
+  <li>Test install and launch from a local source, not only from a directory import.</li>
+</ol>
+${callout('important', 'Publisher identity is not a certification', 'A matching publisher ID proves which key signed the package. It does not prove the app is safe, reviewed or certified. Do not label a package “verified” beyond what the signature actually states.')}
+
+<h2 id="package-document">2. Build the store package document</h2>
+<p>A source package URL returns a JSON envelope with base64 file contents. The shell validates the envelope, then sends the files through the authenticated import endpoint. The Rust importer verifies the signature and every digest.</p>
+${code('json', `{
+  "packageVersion": 1,
+  "files": [
+    { "path": "package.json", "content": "<base64>" },
+    { "path": "package.sig.json", "content": "<base64>" },
+    { "path": "frontend/index.html", "content": "<base64>" },
+    { "path": "frontend/main.js", "content": "<base64>" }
+  ]
+}`, 'notes.package.json')}
+<p>Keep the paths exactly as they appear in the package manifest. The package document is transport, not a second manifest; do not rename or rewrite files during packaging.</p>
+
+<h2 id="index">3. Add the catalogue entry</h2>
+<p>The source index points at the package document and supplies display metadata. Required fields fail the index when missing; optional metadata is ignored when invalid.</p>
+${code('json', `{
+  "id": "com.example.notes",
+  "title": "Notes",
+  "version": "1.0.0",
+  "summary": "A local-first notes app.",
+  "publisher": "Example",
+  "packageUrl": "https://store.example/packages/notes.package.json",
+  "category": "Productivity",
+  "rating": 4.8,
+  "downloads": 18400,
+  "featured": true,
+  "permissions": ["Read personal files", "Show notifications"],
+  "iconUrl": "https://store.example/media/notes-icon.png",
+  "screenshots": ["https://store.example/media/notes-screen.png"]
+}`, 'index entry')}
+${table(['Field', 'Rule'], [
+  ['<code>id</code>', 'Valid rumahl app ID and the same ID as the manifest'],
+  ['<code>title</code>', 'Display title, no claim beyond the package'],
+  ['<code>version</code>', 'The package version; updates require a newer version and same publisher'],
+  ['<code>packageUrl</code>', 'HTTPS, relative to the index or absolute'],
+  ['<code>category</code> / <code>categories</code>', 'Up to six categories'],
+  ['<code>rating</code> / <code>downloads</code>', 'Optional numbers; never invent them'],
+  ['<code>permissions</code>', 'Human-readable source metadata; the manifest is authoritative'],
+  ['<code>iconUrl</code> / <code>screenshots</code>', 'Same origin as the index, supported image types, 8 MiB max'],
+])}
+
+<h2 id="front-page">4. Appear on the storefront</h2>
+<p>The front page is assembled from source metadata, not custom source HTML. Set <code>featured: true</code> to be preferred for the cover and The Edit; add categories, a real rating and a screenshot-led presentation. The chart and registry remain download/rating-driven.</p>
+${callout('note', 'No arbitrary storefront code', 'A source cannot inject JavaScript, CSS or layout. It supplies bounded metadata; the Store owns the presentation. This is what keeps a source from becoming a second shell.')}
+
+<h2 id="update">5. Updates and removal</h2>
+<ul>
+  <li>An update needs a newer version and the same publisher identity.</li>
+  <li>A package with a changed publisher is not an update of the old app.</li>
+  <li>Uninstall revokes grants and consents; retained data is not silently inherited by a new installation.</li>
+  <li>Removing an app from the index does not uninstall it from a device.</li>
+  <li>Removing a source makes its catalogue unreachable; it does not revoke already installed packages.</li>
+</ul>
+
+<h2 id="review">6. Publish checklist</h2>
+<ul>
+  <li>Package verifies against the intended trust store.</li>
+  <li>Manifest and index use the same app ID and version.</li>
+  <li>No secret, keystore or private source map is inside the payload.</li>
+  <li>Every permission is used and explained; optional permissions are handled when denied.</li>
+  <li>Icon and screenshots are real, same-origin and show the actual app.</li>
+  <li>A local install, launch, denial path and uninstall are tested.</li>
+  <li>The listing does not imply review, certification or availability the platform does not provide.</li>
+</ul>
+
+<h2 id="next">Next</h2>
+<ul>
+  <li><a href="/docs/store/">Build a store source</a> — index, front page and trust.</li>
+  <li><a href="/docs/certification/">Certification and trust</a> — what is actually verified.</li>
+  <li><a href="/docs/permissions/">Permissions and capabilities</a> — consent and inter-app calls.</li>
+</ul>
+</div>`,
+};

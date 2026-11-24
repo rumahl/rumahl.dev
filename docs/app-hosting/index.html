@@ -52,11 +52,14 @@
             <p class="nav-label">Build</p>
             <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/" class="active" aria-current="page">Hosting & bridge<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
           </div><div class="nav-group">
+            <p class="nav-label">Distribute</p>
+            <ul><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/certification/">Certification & trust</a></li></ul>
+          </div><div class="nav-group">
             <p class="nav-label">Platform</p>
-            <ul><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li></ul>
+            <ul><li><a href="/docs/permissions/">Permissions & capabilities</a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Reference</p>
-            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
           </div>
       <div class="sidebar-foot">
         <p>rumahl OS is in development.</p>
@@ -89,10 +92,15 @@
 
 <h2 id="bridge">The bridge protocol</h2>
 <p>Installed apps reach the shell only through <code>window.postMessage</code> using <code>rumahl.bridge.v1</code>. The channel is bound to the frame’s <code>contentWindow</code>; <code>event.origin</code> is <code>"null"</code> for a sandboxed app.</p>
-<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Method</th><th>Purpose</th></tr></thead><tbody><tr><td><code>os.info</code></td><td>Bounded shell and app information</td></tr><tr><td><code>os.theme.get / os.theme.changed</code></td><td>Read and follow the semantic OS palette</td></tr><tr><td><code>os.settings.get / os.settings.set</code></td><td>Read or write the app’s own manifest settings</td></tr><tr><td><code>os.notification</code></td><td>Send a user notification</td></tr><tr><td><code>os.window.*</code></td><td>Close, minimize or focus the app window</td></tr><tr><td><code>os.capabilities.invoke</code></td><td>Invoke another installed app’s declared capability</td></tr></tbody></table></div>
+<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Method</th><th>Purpose</th></tr></thead><tbody><tr><td><code>os.info</code></td><td>Bounded shell and app information</td></tr><tr><td><code>os.theme.get / os.theme.changed</code></td><td>Read and follow the semantic OS palette</td></tr><tr><td><code>os.settings.get / os.settings.set</code></td><td>Read or write the app’s own manifest settings</td></tr><tr><td><code>os.notification</code></td><td>Send a user notification</td></tr><tr><td><code>os.window.*</code></td><td>Close, minimize or focus the app window</td></tr><tr><td><code>os.capabilities.invoke</code></td><td>Invoke another installed app’s declared capability</td></tr><tr><td><code>os.warnings.*</code></td><td>Register, publish, test or clear OS weather warnings</td></tr><tr><td><code>os.files.request</code> / <code>read</code> / <code>write</code></td><td>Consented personal-file access</td></tr><tr><td><code>os.settings.get</code> / <code>os.settings.set</code></td><td>Read or write the app’s own settings</td></tr><tr><td><code>os.net.request</code></td><td>Brokered HTTP(S) request to a consented origin</td></tr><tr><td><code>pets.*</code></td><td>Optional pet interaction surface</td></tr></tbody></table></div>
 <figure class="code" data-code>
     <figcaption><span>hosted app</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
-    <pre><code data-lang="js">// Providers register one handler per declared capability.
+    <pre><code data-lang="js">import { connectRumahlBridge } from &quot;@rumahl/bridge-client&quot;;
+
+const rumahl = connectRumahlBridge();
+await rumahl.ready();
+
+// Providers register one handler per declared capability.
 rumahl.provide('com.example.notes.search', async (request) =&gt; {
   const query = String(request?.query ?? '').toLowerCase();
   return notes
@@ -100,7 +108,7 @@ rumahl.provide('com.example.notes.search', async (request) =&gt; {
     .map((note) =&gt; ({ id: note.id, title: note.title }));
 });</code></pre>
   </figure>
-<p>The app-side bridge client ships with the shell contracts. It binds messages to the current frame and refuses methods the app did not declare.</p>
+<p>The app-side bridge client ships with the shell contracts. It binds messages to the current frame and refuses methods the app did not declare. The same client exposes settings, network, theme and window helpers.</p>
 
 <h2 id="channels">Capabilities and channels</h2>
 <p>The capability registry is derived from installed apps. The platform grants each capability to existing accounts at install, but a grant still needs a live session and installation when it is used.</p>

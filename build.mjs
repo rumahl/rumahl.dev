@@ -19,10 +19,15 @@ import {runtimeKinds} from './src/runtime-kinds.mjs';
 import {shellUi} from './src/shell-ui.mjs';
 import {testing} from './src/testing.mjs';
 import {contributing} from './src/contributing.mjs';
+import {permissions} from './src/permissions.mjs';
+import {store} from './src/store.mjs';
+import {publish} from './src/publish.mjs';
+import {certification} from './src/certification.mjs';
+import {sdks} from './src/sdks.mjs';
 import {notFound} from './src/not-found.mjs';
 
 const out = new URL('.', import.meta.url).pathname;
-const docs = [docsIndex, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, identity, themes, secrets, storageUpdates, runtimeKinds, shellUi, testing, api, contributing];
+const docs = [docsIndex, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themes, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, publish, certification, api, sdks, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);
