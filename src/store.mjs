@@ -1,8 +1,8 @@
-import {callout, code, table} from './ui.mjs';
+import {callout, code, table, tabs} from './ui.mjs';
 
 export const store = {
   title: 'Build your own store — rumahl.dev',
-  description: 'Create an HTTPS app-store source, design its front page with source-owned metadata, and test installation through the signed-package path.',
+  description: 'Understand the three store types, publish an index from HTTPS or GitHub, design the common storefront metadata and add a custom frontend within the store guidelines.',
   slug: 'store',
   active: 'store',
   canonical: '/docs/store/',
@@ -10,7 +10,7 @@ export const store = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Build a store</span></div>
 <p class="eyebrow">Distribution</p>
 <h1>Build your own store.</h1>
-<p class="doc-lead">The rumahl Store is source-agnostic. A store is an HTTPS JSON index plus signed package URLs. You control its catalogue and front-page metadata; the platform owns verification, installation and device trust.</p>
+<p class="doc-lead">The rumahl Store is source-agnostic. Stores come as API-only sources, sources with their own storefront, or GitHub repositories. Inside rumahl OS, every source uses the same Store frontend; the platform owns verification, installation and device trust.</p>
 <div class="doc-meta"><span>12 min read</span><span>Updated 24 November 2026</span><span>Store source · storeVersion 1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
@@ -26,8 +26,26 @@ ${table(['Piece', 'Owner'], [
 ])}
 ${callout('important', 'The store cannot bypass signatures', 'A source controls metadata and where a package lives. It cannot make an invalid signature valid, skip the install journal or grant a permission.')}
 
-<h2 id="source">1. Publish an HTTPS index</h2>
-<p>Serve JSON from an HTTPS origin. The shell fetches it through <code>GET /api/v1/shell/store/fetch?url=…</code>; the connection allows HTTPS only, rejects credentials and fragments, follows no redirects, has a 15 second timeout and limits the document to 32 MiB.</p>
+<h2 id="types">1. Choose a store type</h2>
+${table(['Store type', 'What it provides', 'Status'], [
+  ['API-only', 'An HTTPS JSON index and signed package URLs. No custom storefront.', 'Implemented'],
+  ['API + custom storefront', 'The same index plus an external website for discovery. The OS Store remains the shared frontend.', 'Allowed; storefront is external'],
+  ['Git repository', 'A GitHub repository with <code>store.json</code>; the shell resolves the raw file and package URLs.', 'Implemented for GitHub'],
+])}
+<p><strong>The most important rule:</strong> inside rumahl OS, all stores render through the one Store app. A custom storefront is an additional discovery surface outside the shell. It must not replace the OS Store, hide the source, or bypass signed-package installation. See <a href="/docs/store-guidelines/">Store guidelines</a>.</p>
+
+<h2 id="source">2. Publish the common index</h2>
+<p>The shell fetches the index through <code>GET /api/v1/shell/store/fetch?url=…</code>. It allows HTTPS only, rejects credentials and fragments, follows no redirects, has a 15 second timeout and limits the document to 32 MiB.</p>
+${tabs([
+  {label: 'HTTPS source', language: 'text', filename: 'Settings → Store sources', code: `https://store.example/index.json`},
+  {label: 'GitHub source', language: 'text', filename: 'repository spec', code: `github:owner/repo
+github:owner/repo@main/catalog
+https://github.com/owner/repo/tree/main/catalog
+
+# each resolves to:
+https://raw.githubusercontent.com/owner/repo/main/catalog/store.json`},
+])}
+<p>A GitHub source resolves the repository, ref and optional directory to a raw <code>store.json</code>. Only GitHub is recognized today; other Git hosts are not accepted by the source parser.</p>
 ${code('json', `{
   "storeVersion": 1,
   "name": "Example Store",
@@ -52,8 +70,8 @@ ${code('json', `{
 }`, 'index.json')}
 <p>A relative <code>packageUrl</code> resolves against the index URL. It must still resolve to HTTPS. App IDs must be valid rumahl app IDs.</p>
 
-<h2 id="front-page">2. Design the storefront front page</h2>
-<p>The Store’s front page is metadata-driven, not custom HTML. A source cannot inject JavaScript, CSS or arbitrary layout. It shapes the editorial composition through optional fields:</p>
+<h2 id="front-page">3. Design the common front page</h2>
+<p>Inside rumahl OS, the Store’s front page is metadata-driven. Every source uses the same frontend. A source shapes the editorial composition through optional fields, not injected HTML, CSS or JavaScript:</p>
 ${table(['Field', 'Effect'], [
   ['<code>featured: true</code>', 'Preferred for the cover banner and The Edit selection'],
   ['<code>category</code> / <code>categories</code>', 'Category filter and card tags; up to six values'],
@@ -64,7 +82,18 @@ ${table(['Field', 'Effect'], [
 ])}
 ${callout('note', 'Optional can be omitted', 'Missing icons and screenshots fall back to generated monogram artwork. Missing featured flags fall back to the download-ranked catalogue. The Store does not invent ratings, downloads or a verified-publisher badge.')}
 
-<h2 id="images">3. Images and media</h2>
+<h2 id="custom-frontend">Custom storefronts</h2>
+<p>A store may have its own website for discovery, editorial content, developer pages or account features. It is a normal website hosted by the store. It is not injected into the OS Store and there is no API that replaces the shell frontend.</p>
+<ul>
+  <li>The custom frontend must follow the <a href="/docs/store-guidelines/">Store guidelines</a>.</li>
+  <li>It must present the same signed packages and must not offer an unsigned install path.</li>
+  <li>It must not imply that it is an official rumahl Store or that rumahl reviewed the app.</li>
+  <li>It must state its publisher/source identity and provide a way to report a problem.</li>
+  <li>Inside rumahl OS, the source is still browsed and installed through the common Store frontend.</li>
+</ul>
+${callout('important', 'One frontend in the OS', 'A custom storefront is an additional website, not a second Store inside rumahl OS. All configured sources share the same Store UI, search, app detail page and signed install flow.')}
+
+<h2 id="images">4. Images and media</h2>
 <p>The shell CSP only permits same-origin images. Source artwork is fetched through <code>GET /api/v1/shell/store/image?url=…</code>. PNG, JPEG, WebP, GIF and AVIF are accepted; invalid optional metadata is ignored, while required fields fail the index.</p>
 <ul>
   <li>Use the same HTTPS origin as the index for icons and screenshots.</li>
@@ -73,12 +102,12 @@ ${callout('note', 'Optional can be omitted', 'Missing icons and screenshots fall
   <li>Use a square icon and a wide first screenshot for the detail hero.</li>
 </ul>
 
-<h2 id="trust">4. Certificate trust</h2>
+<h2 id="trust">5. Certificate trust</h2>
 <p>The source bridge uses normal web PKI. If a source presents an untrusted certificate, the Store performs a short TLS probe and returns <code>428 Precondition Required</code> with the host and SHA-256 leaf fingerprint. The user can trust or cancel.</p>
 <p>A confirmed certificate is pinned per OS account and host in <code>$RUMAHL_STATE_DIR/app-store-trust.json</code>. Package URLs on the same host use the same decision. If the certificate changes, the next fetch asks again. System-trusted certificates never trigger the prompt.</p>
 ${callout('warning', 'Do not ask users to skip TLS', 'A self-signed local store is a development tool, not a reason to disable verification. The trust prompt is the supported path.')}
 
-<h2 id="test">5. Test the store locally</h2>
+<h2 id="test">6. Test the store locally</h2>
 <p>The repository includes a development example store:</p>
 ${code('bash', `scripts/dev-example-store.sh
 # builds and signs example apps, then starts a local HTTPS store`, 'shell')}
@@ -94,7 +123,8 @@ ${code('bash', `scripts/dev-example-store.sh
 <h2 id="checklist">Store source checklist</h2>
 <ul>
   <li><code>storeVersion: 1</code> and valid app IDs.</li>
-  <li>Every <code>packageUrl</code> is HTTPS and serves a signed package.</li>
+  <li>Every <code>packageUrl</code> is HTTPS and serves a signed package, including GitHub raw URLs.</li>
+  <li>A custom storefront links to the same signed packages and never replaces the OS Store.</li>
   <li>Icons and screenshots use the same origin and a supported image type.</li>
   <li>Featured entries are real; do not invent ratings or downloads.</li>
   <li>Permissions metadata matches the signed manifest or is omitted.</li>
@@ -104,6 +134,7 @@ ${code('bash', `scripts/dev-example-store.sh
 
 <h2 id="next">Next</h2>
 <ul>
+  <li><a href="/docs/store-guidelines/">Store guidelines</a> — rules for custom frontends and metadata.</li>
   <li><a href="/docs/publish/">Publish an app</a> — package, metadata and review.</li>
   <li><a href="/docs/certification/">Certification and trust</a> — what is verified today.</li>
   <li><a href="/docs/app-packages/">App packages</a> — the signed manifest.</li>
