@@ -1,0 +1,10 @@
+{
+  "name": "rumahl.dev",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Developer documentation and API reference for rumahl OS.",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && python3 -m http.server 4300 --directory ."
+  }
+}

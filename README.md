@@ -7,8 +7,8 @@ request-time server.
 ## Run locally
 
 ```sh
-node build.mjs
-python3 -m http.server 4300 --directory .
+pnpm build       # or: node build.mjs
+pnpm preview     # or: python3 -m http.server 4300 --directory .
 ```
 
 Open <http://localhost:4300>. Re-run `node build.mjs` after editing content.
