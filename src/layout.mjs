@@ -122,6 +122,11 @@ export function page({title, description, active = '', content, tocContent = con
   <title>${title}</title>
   <meta name="description" content="${description}" />
   <meta name="theme-color" content="#123528" />
+  <meta property="og:title" content="${title}" />
+  <meta property="og:description" content="${description}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev${canonical}" />
+  <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://rumahl.dev${canonical}" />
   <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
