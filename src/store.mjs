@@ -31,7 +31,7 @@ ${callout('important', 'The store cannot bypass signatures', 'A source controls 
 ${table(['Store type', 'What it provides', 'Status'], [
   ['API-only', 'An HTTPS JSON index and signed package URLs. No custom storefront.', 'Implemented'],
   ['API + custom storefront', 'The same index plus an external website for discovery. The OS Store remains the shared frontend.', 'Allowed; storefront is external'],
-  ['Git repository', 'A GitHub repository with <code>store.json</code>; the shell resolves the raw file and package URLs.', 'Implemented for GitHub'],
+  ['Git repository', 'A GitHub repository with <code>store.json</code>, or a single-app repo with <code>manifest.json</code> and <code>store-package.json</code>.', 'Implemented for GitHub'],
 ])}
 <p><strong>The most important rule:</strong> inside rumahl OS, all stores render through the one Store app. A custom storefront is an additional discovery surface outside the shell. It must not replace the OS Store, hide the source, or bypass signed-package installation. See <a href="/docs/store-guidelines/">Store guidelines</a>.</p>
 
@@ -47,6 +47,7 @@ https://github.com/owner/repo/tree/main/catalog
 https://raw.githubusercontent.com/owner/repo/main/catalog/store.json`},
 ])}
 <p>A GitHub source resolves the repository, ref and optional directory to a raw <code>store.json</code>. Only GitHub is recognized today; other Git hosts are not accepted by the source parser.</p>
+<p>A GitHub repository without <code>store.json</code> can still be a single-app source. The shell reads <code>manifest.json</code> for identity and <code>store-package.json</code> for the signed package, which is useful for a repository that ships exactly one app. For a catalogue, publish <code>store.json</code>.</p>
 ${code('json', `{
   "storeVersion": 1,
   "name": "Example Store",
@@ -84,11 +85,13 @@ ${table(['Required field', 'Rule'], [
 <h2 id="front-page">3. Design the common front page</h2>
 <p>This section describes the front page <strong>inside rumahl OS</strong>. It is metadata-driven and shared by every source. A source shapes the editorial composition through optional fields, not injected HTML, CSS or JavaScript:</p>
 ${table(['Field', 'Effect'], [
+  ['<code>description</code> / <code>releaseNotes</code>', 'Longer source copy for detail pages; bounded by the index parser'],
   ['<code>featured: true</code>', 'Preferred for the cover banner and The Edit selection'],
   ['<code>category</code> / <code>categories</code>', 'Category filter and card tags; up to six values'],
   ['<code>rating</code>', 'A number from 0 to 5; chart ordering and metadata'],
   ['<code>downloads</code>', 'A non-negative integer; chart ordering'],
   ['<code>permissions</code>', 'Human-readable source metadata; the signed manifest stays authoritative'],
+  ['<code>fullAccess: true</code>', 'Marks an app as full system access and shows a risk warning before install. Use only when true; it is not a grant'],
   ['<code>iconUrl</code> / <code>screenshots</code>', 'Same-origin metadata artwork; up to 8 MiB each'],
 ])}
 ${callout('note', 'Optional can be omitted', 'Missing icons and screenshots fall back to generated monogram artwork. Missing featured flags fall back to the download-ranked catalogue. The Store does not invent ratings, downloads or a verified-publisher badge.')}
