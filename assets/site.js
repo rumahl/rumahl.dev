@@ -11,6 +11,47 @@
     themeToggle.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   }
 
+  const navFilter = document.querySelector('[data-nav-filter]');
+  if (navFilter) {
+    const groups = [...document.querySelectorAll('#sidebar .nav-group')];
+    navFilter.addEventListener('input', () => {
+      const query = navFilter.value.trim().toLowerCase();
+      groups.forEach((group) => {
+        let visible = 0;
+        group.querySelectorAll('li').forEach((item) => {
+          const match = !query || item.textContent.toLowerCase().includes(query);
+          item.hidden = !match;
+          if (match) visible += 1;
+        });
+        group.hidden = visible === 0;
+        if (query) group.open = true;
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-copy-link]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        const label = button.querySelector('span');
+        if (label) {
+          const previous = label.textContent;
+          label.textContent = 'Link copied';
+          setTimeout(() => { label.textContent = previous; }, 1500);
+        }
+      } catch {}
+    });
+  });
+
+  document.querySelectorAll('[data-feedback]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-feedback]').forEach((item) => item.setAttribute('aria-pressed', 'false'));
+      button.setAttribute('aria-pressed', 'true');
+      const note = document.querySelector('[data-feedback-note]');
+      if (note) note.hidden = false;
+    });
+  });
+
   const menu = document.querySelector('[data-menu-toggle]');
   const closeMenu = () => {
     document.body.classList.remove('menu-open');

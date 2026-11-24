@@ -8,6 +8,7 @@ const paths = {
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   external: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   'arrow-right': '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+  chevron: '<path d="m9 18 6-6-6-6"/>',
   copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   check: '<path d="m20 6-11 11-5-5"/>',
   info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/>',

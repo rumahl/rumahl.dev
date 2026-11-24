@@ -175,7 +175,7 @@ POST /api/v1/shell/apps/{id}/launch
     <div>
       <span class="content-eyebrow">All documentation</span>
       <h2>Every page in the library.</h2>
-      <p>30 pages across setup, build, distribution, platform and reference.</p>
+      <p>31 pages across setup, build, distribution, platform and reference.</p>
     </div>
   </div>
   <div class="docs-all-grid">
@@ -226,6 +226,7 @@ POST /api/v1/shell/apps/{id}/launch
         <li><a href="/docs/sdks/">SDKs & tools</a></li>
         <li><a href="/docs/versioning/">Versions & compatibility</a></li>
         <li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/docs/changelog/">Changelog</a></li>
         <li><a href="/docs/contributing/">Contributing</a></li>
       </ul>
     </div>

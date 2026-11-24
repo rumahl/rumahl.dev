@@ -53,6 +53,7 @@ export const navGroups = [
       {href: '/docs/bridge-reference/', label: 'Bridge reference', slug: 'bridge-reference'},
       {href: '/docs/sdks/', label: 'SDKs & tools', slug: 'sdks'},
       {href: '/docs/versioning/', label: 'Versions & compatibility', slug: 'versioning'},
+      {href: '/docs/changelog/', label: 'Changelog', slug: 'changelog'},
       {href: '/docs/contributing/', label: 'Contributing', slug: 'contributing'},
     ],
   },
@@ -61,19 +62,21 @@ export const navGroups = [
 function sidebar(active) {
   return `<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
     <div class="sidebar-inner">
-      <div class="sidebar-search"><button type="button" data-search-open>${icon('search')}<span>Search docs</span><kbd>⌘K</kbd></button></div>
+      <label class="sidebar-filter">${icon('search')}<input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
+      <nav class="docs-nav" aria-label="Documentation sections">
       ${navGroups
         .map(
-          (group) => `<div class="nav-group">
-            <p class="nav-label">${group.label}</p>
+          (group) => `<details class="nav-group" open>
+            <summary class="nav-label"><span>${group.label}</span>${icon('chevron')}</summary>
             <ul>${group.links
               .map(
-                (link) => `<li><a href="${link.href}"${link.slug === active ? ' class="active" aria-current="page"' : ''}>${link.label}${link.slug === active ? icon('arrow-right') : ''}</a></li>`
+                (link) => `<li><a href="${link.href}"${link.slug === active ? ' class="active" aria-current="page"' : ''}>${link.label}</a></li>`
               )
               .join('')}</ul>
-          </div>`
+          </details>`
         )
         .join('')}
+      </nav>
       <div class="sidebar-foot">
         <p>rumahl OS is in development.</p>
         <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub ${icon('external')}</a>
@@ -92,8 +95,32 @@ function toc(content) {
   return `<aside class="toc" aria-label="On this page">
     <p class="toc-label">On this page</p>
     <nav>${headings.map((h) => `<a href="#${h.id}" data-toc-link="${h.id}" class="toc-level-${h.level}">${h.text}</a>`).join('')}</nav>
-    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">${icon('pencil')} Edit this page</a></div>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">${icon('pencil')} Edit this page</a><button type="button" data-copy-link>${icon('link')} <span>Copy link</span></button></div>
   </aside>`;
+}
+
+
+function pageNav(active) {
+  const links = navGroups.flatMap((group) => group.links);
+  const index = links.findIndex((link) => link.slug === active);
+  if (index < 0) return '';
+  const previous = index > 0 ? links[index - 1] : null;
+  const next = index < links.length - 1 ? links[index + 1] : null;
+  if (!previous && !next) return '';
+  const prevLink = previous ? `<a class="doc-page-link previous" href="${previous.href}"><span>Previous</span><strong>${icon('arrow-right')} ${previous.label}</strong></a>` : '<span></span>';
+  const nextLink = next ? `<a class="doc-page-link next" href="${next.href}"><span>Next</span><strong>${next.label} ${icon('arrow-right')}</strong></a>` : '';
+  return `<nav class="doc-pagination" aria-label="Documentation pages">${prevLink}${nextLink}</nav>`;
+}
+
+function feedback() {
+  return `<div class="doc-feedback">
+    <p>Was this page helpful?</p>
+    <div class="doc-feedback-actions">
+      <button type="button" data-feedback="yes" aria-pressed="false">Yes</button>
+      <button type="button" data-feedback="no" aria-pressed="false">No</button>
+    </div>
+    <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
+  </div>`;
 }
 
 function header(active = '') {
@@ -103,11 +130,11 @@ function header(active = '') {
         <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/docs/"${active ? ' aria-current="page"' : ''}>Docs</a>
+        <a href="/docs/"${active && active !== 'changelog' ? ' aria-current="page"' : ''}>Docs</a>
         <a href="/docs/api/">API</a>
         <a href="/docs/store/">Stores</a>
         <a href="/docs/sdks/">SDKs</a>
-        <a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a>
+        <a href="/docs/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a>
       </nav>
       <div class="site-actions">
         <button class="site-search" type="button" data-search-open>${icon('search')}<span>Search docs</span><kbd>⌘K</kbd></button>
@@ -129,7 +156,7 @@ function footer() {
       <div class="footer-cols">
         <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a><a href="/docs/permissions/">Permissions</a></div>
         <div><p>Distribute</p><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/store-guidelines/">Store guidelines</a><a href="/docs/publish/">Publish an app</a></div>
-        <div><p>Reference</p><a href="/docs/api/">HTTP API</a><a href="/docs/bridge-reference/">Bridge SDK</a><a href="/docs/versioning/">Versions</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source ${icon('external')}</a></div>
+        <div><p>Reference</p><a href="/docs/api/">HTTP API</a><a href="/docs/bridge-reference/">Bridge SDK</a><a href="/docs/versioning/">Versions</a><a href="/docs/changelog/">Changelog</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source ${icon('external')}</a></div>
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
@@ -179,10 +206,10 @@ export function page({title, description, active = '', content, tocContent = con
     isHome
       ? `<main id="main" class="site-main">${content}</main>`
       : isDocsHome
-        ? `<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections"><a href="/docs/" aria-current="page">Docs</a><a href="/docs/api/">API</a><a href="/docs/store/">Stores</a><a href="/docs/sdks/">SDKs</a><a href="/docs/permissions/">Permissions</a></nav>${content}</main>`
+        ? `<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections"><a href="/docs/" aria-current="page">Docs</a><a href="/docs/api/">API</a><a href="/docs/store/">Stores</a><a href="/docs/sdks/">SDKs</a><a href="/docs/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a></nav>${content}</main>`
         : `<div class="docs-shell">
           ${sidebar(active)}
-          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc">${content}</article>${toc(tocContent)}</div></main>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc">${content}${active ? feedback() + pageNav(active) : ''}</article>${toc(tocContent)}</div></main>
         </div>`
   }
   ${footer()}

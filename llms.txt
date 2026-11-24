@@ -35,6 +35,7 @@ API reference: https://rumahl.dev/docs/api/
 - [SDKs and tools](https://rumahl.dev/docs/sdks/): The RUI component package, bridge client, contracts, shell workspace and package CLI available to rumahl developers.
 - [Troubleshooting](https://rumahl.dev/docs/troubleshooting/): Diagnose package import, app launch, bridge, store source, certificate, network consent and settings failures in rumahl OS.
 - [Versions and compatibility](https://rumahl.dev/docs/versioning/): The versioned contracts in rumahl OS: package format, bridge protocol, store index, API response versions, app identity and the current compatibility policy.
+- [Documentation changelog](https://rumahl.dev/docs/changelog/): Recent changes to the rumahl developer documentation, the store guides, the API reference and the site itself.
 - [Contributing](https://rumahl.dev/docs/contributing/): How to prepare a focused change, run the checks, sign off commits and review documentation against the implementation.
 
 The project is in active development. No public signed hardware installer, general app catalog or stable update channel is available yet. API routes and authorization are described in the API reference.

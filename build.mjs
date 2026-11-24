@@ -32,10 +32,11 @@ import {bridgeReference} from './src/bridge-reference.mjs';
 import {apiExamples} from './src/api-guide.mjs';
 import {troubleshooting} from './src/troubleshooting.mjs';
 import {versioning} from './src/versioning.mjs';
+import {changelog} from './src/changelog.mjs';
 import {notFound} from './src/not-found.mjs';
 
 const out = new URL('.', import.meta.url).pathname;
-const docs = [docsIndex, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themes, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, contributing];
+const docs = [docsIndex, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themes, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);
