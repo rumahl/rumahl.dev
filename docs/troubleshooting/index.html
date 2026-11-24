@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Troubleshooting — rumahl.dev</title>
+  <meta name="description" content="Diagnose package import, app launch, bridge, store source, certificate, network consent and settings failures in rumahl OS." />
+  <meta name="theme-color" content="#123528" />
+  <meta property="og:title" content="Troubleshooting — rumahl.dev" />
+  <meta property="og:description" content="Diagnose package import, app launch, bridge, store source, certificate, network consent and settings failures in rumahl OS." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/docs/troubleshooting/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/docs/troubleshooting/" />
+  <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css" />
+  <link rel="stylesheet" href="/assets/rwds.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261124" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+        <span class="site-brand-label">Developer documentation</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/store/">Stores</a>
+        <a href="/docs/sdks/">SDKs</a>
+        <a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell">
+          <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-search"><button type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button></div>
+      <div class="nav-group">
+            <p class="nav-label">Get started</p>
+            <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/quickstart/">Local setup</a></li><li><a href="/docs/architecture/">Architecture</a></li><li><a href="/docs/build-an-app/">Build your first app</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Build</p>
+            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Distribute</p>
+            <ul><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/storefront/">Custom storefront</a></li><li><a href="/docs/store-guidelines/">Store guidelines</a></li><li><a href="/docs/store-example/">Complete store example</a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/review/">Review & release</a></li><li><a href="/docs/certification/">Certification & trust</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Platform</p>
+            <ul><li><a href="/docs/permissions/">Permissions & capabilities</a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li><li><a href="/docs/troubleshooting/" class="active" aria-current="page">Troubleshooting<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Reference</p>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge reference</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
+          </div>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </div>
+    </div>
+  </aside>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Troubleshooting</span></div>
+<p class="eyebrow">Reference · diagnostics</p>
+<h1>Troubleshooting.</h1>
+<p class="doc-lead">Most failures are one of five boundaries: package verification, launch authorization, asset publishing, the bridge channel or user consent. Find the boundary before changing code.</p>
+<div class="doc-meta"><span>10 min read</span><span>Updated 24 November 2026</span><span>Import · launch · bridge · store</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<h2 id="first">First checks</h2>
+<ol>
+  <li>Is the package signed and unchanged since signing?</li>
+  <li>Does the catalog list the app as <code>launchable: true</code>?</li>
+  <li>Does the error happen at import, at launch, or after the frame loads?</li>
+  <li>Is the app calling the bridge, or is it calling the shell API directly?</li>
+  <li>Which grant, origin or certificate is missing?</li>
+</ol>
+<aside class="rwds-callout"><strong>Read the boundary</strong><p>A rendered error in the app is not proof that the platform denied the call. Check the network/console boundary first, then the UI.</p></aside>
+
+<h2 id="import">Package import fails</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody><tr><td>Signature does not verify</td><td>Manifest changed after signing; wrong key or trust store</td><td>Sign the exact manifest bytes and verify with the intended trust store</td></tr><tr><td>Unknown field</td><td>Manifest schema mismatch or a typo</td><td>Remove the field; unknown fields are rejected</td></tr><tr><td>File digest mismatch</td><td>A payload file changed after the manifest was written</td><td>Regenerate the manifest and sign again</td></tr><tr><td>Package too large</td><td>Over 2,048 files, 64 MiB per file or 256 MiB total</td><td>Reduce the payload</td></tr><tr><td>Manifest too large</td><td>Over 1 MiB</td><td>Move data out of the manifest</td></tr><tr><td>Native runtime rejected</td><td><code>NativeRuntimeUnsupported</code>; no native trust policy</td><td>Ship a web app today; native is not installable</td></tr><tr><td>Container app staged but not launchable</td><td>No complete shell launch path or proxy contract</td><td>Treat container as a contract preview, not an end-to-end runtime</td></tr><tr><td>Publisher update rejected</td><td>Publisher identity changed</td><td>Use the same publisher key for an update</td></tr></tbody></table></div>
+<figure class="code" data-code>
+    <figcaption><span>shell</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash"># Verify exactly what the platform will verify.
+rumahl-package verify \
+  --package dist/notes \
+  --trust-store trust.json
+
+# Inspect the signed manifest bytes.
+sha256sum dist/notes/package.json
+cat dist/notes/package.sig.json</code></pre>
+  </figure>
+<p>Do not edit <code>package.json</code> after signing. Re-signing changes the signature envelope and requires the private key; never put the key in the package.</p>
+
+<h2 id="launch">App will not launch</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Response</th><th>Meaning</th><th>Fix</th></tr></thead><tbody><tr><td><code>404</code></td><td>Unknown app, wrong account or missing launch grant</td><td>Check the catalog and the live installation</td></tr><tr><td><code>423</code></td><td>Safe mode is active</td><td>Open recovery and leave safe mode</td></tr><tr><td><code>503</code></td><td>Storage, asset publication or runtime unavailable</td><td>Check the platform service and published assets</td></tr><tr><td>Blank frame</td><td>Entrypoint missing, assets unpublished or wrong path</td><td>Confirm the entrypoint directory and relative asset URLs</td></tr><tr><td>Frame disappears after 90 seconds</td><td>Lease renewal stopped</td><td>Keep the window open and renew every 30 seconds</td></tr><tr><td>Works in preview, fails in the shell</td><td>Absolute URLs or an unsupported browser API</td><td>Use relative asset URLs and the bridge</td></tr></tbody></table></div>
+<p>The shell only launches <code>RuntimeKind::Web</code> with a web-asset entrypoint. Assets must be published under the installation root. An unpublished app appears in the catalog as not launchable.</p>
+<figure class="code" data-code>
+    <figcaption><span>expected launch response</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;launchVersion&quot;: 1,
+  &quot;id&quot;: &quot;com.example.notes&quot;,
+  &quot;installationId&quot;: &quot;0199…&quot;,
+  &quot;lease&quot;: &quot;…&quot;,
+  &quot;frameUrl&quot;: &quot;https://0199….apps.localhost/launch/…/index.html&quot;,
+  &quot;renewAfterSeconds&quot;: 30
+}</code></pre>
+  </figure>
+
+<h2 id="bridge">Bridge calls fail</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Code</th><th>Meaning</th><th>Fix</th></tr></thead><tbody><tr><td><code>not-embedded</code></td><td>The page is not inside a shell frame</td><td>Use the standalone path or launch from the Store</td></tr><tr><td><code>timeout</code></td><td>No response within 5 seconds</td><td>Check the handshake, parent frame and shell logs</td></tr><tr><td><code>denied</code></td><td>Missing permission, grant or consent</td><td>Declare the capability and request consent</td></tr><tr><td><code>no-provider</code></td><td>No handler registered for the capability</td><td>Open the provider app and register the handler</td></tr><tr><td><code>unknown-method</code></td><td>Method not in the v1 surface</td><td>Check <code>@rumahl/contracts/bridge</code></td></tr><tr><td><code>provider.invoke</code> never arrives</td><td>Provider not running or not handshaken</td><td>Start the provider; delivery waits for its handshake</td></tr></tbody></table></div>
+<figure class="code" data-code>
+    <figcaption><span>debug handshake</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">const rumahl = connectRumahlBridge();
+if (!rumahl.available) {
+  // This is a standalone preview.
+}
+const welcome = await rumahl.ready();
+console.log(welcome.appId, welcome.methods);</code></pre>
+  </figure>
+<p>A method is refused if the signed manifest did not declare its capability. The shell does not fall back to a broad baseline for a modern manifest.</p>
+<aside class="rwds-callout" data-tone="warning"><strong>Do not call the shell API from an app</strong><p>An installed app has an opaque origin and no shell session token. Use the bridge; the shell performs the authorized request.</p></aside>
+
+<h2 id="store">Store source fails</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>428</code> with a fingerprint</td><td>Untrusted source certificate</td><td>Compare the fingerprint, then trust or cancel</td></tr><tr><td>Index rejected</td><td>HTTP URL, credentials, fragment, redirect or invalid JSON</td><td>Serve stable HTTPS JSON without redirects</td></tr><tr><td>Index works, app is missing</td><td>Required field invalid</td><td>Check the required index fields and app IDs</td></tr><tr><td>Icons or screenshots missing</td><td>Cross-origin or unsupported image</td><td>Use the same origin; PNG, JPEG, WebP, GIF or AVIF under 8 MiB</td></tr><tr><td>GitHub source is empty</td><td>Wrong owner, repository, ref or directory</td><td>Resolve the raw <code>store.json</code> URL and open it directly</td></tr><tr><td>Package URL rejected</td><td>HTTP or a different certificate decision</td><td>Use HTTPS; trust the host once</td></tr><tr><td>App installs but the custom storefront shows different data</td><td>The website is reading a stale copy</td><td>Fetch the live index and show fetch errors</td></tr></tbody></table></div>
+<figure class="code" data-code>
+    <figcaption><span>source resolution</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="text">GitHub source
+  github:owner/repo
+  github:owner/repo@main/catalog
+  https://github.com/owner/repo/tree/main/catalog
+
+Resolves to
+  https://raw.githubusercontent.com/owner/repo/main/catalog/store.json</code></pre>
+  </figure>
+<p>Only GitHub is recognized by the current source parser. Another Git host is not a supported GitHub source; use an HTTPS index instead.</p>
+
+<h2 id="network">Network consent fails</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Response</th><th>Meaning</th><th>Fix</th></tr></thead><tbody><tr><td><code>403 {"reason":"approval-required"}</code></td><td>The exact origin is not approved</td><td>Show the consent dialog for the origin</td></tr><tr><td><code>403 {"reason":"private-approval-required"}</code></td><td>A private or loopback target needs explicit consent</td><td>Explain the LAN target and request consent</td></tr><tr><td><code>403 {"reason":"blocked-target"}</code></td><td>Forbidden destination</td><td>Do not retry; the platform will keep refusing</td></tr><tr><td><code>403 {"reason":"not-permitted"}</code></td><td>The app did not declare network access</td><td>Declare <code>com.rumahl.os.network</code></td></tr><tr><td><code>401</code> from the upstream service</td><td>The service rejected its own auth</td><td>Check the secret setting and the upstream account</td></tr><tr><td>3xx from the upstream service</td><td>Redirects are not followed</td><td>Call the final URL directly</td></tr></tbody></table></div>
+<p>The origin is <code>scheme://host[:port]</code> only. A path, query or fragment is not part of consent. Revocation applies to the next request; a cached private response is not reused.</p>
+
+<h2 id="settings">Settings and secrets</h2>
+<ul>
+  <li>A required value must be present after the write, or the write is denied.</li>
+  <li>A secret is write-only. A read returns the key in <code>secrets</code>, never the plaintext.</li>
+  <li><code>null</code> clears an optional value. An empty secret clears the stored secret.</li>
+  <li>Settings belong to one installation. A reinstall does not inherit the old installation.</li>
+  <li>Limits: 64 settings, 64 KiB per plain value, 16 KiB per secret.</li>
+</ul>
+
+<h2 id="artifacts">What to include in a bug report</h2>
+<ul>
+  <li>The step: import, launch, bridge call, store fetch or network request.</li>
+  <li>The exact status code and response body, with secrets removed.</li>
+  <li>The manifest excerpt, app ID and version.</li>
+  <li>The source URL and whether its certificate was trusted.</li>
+  <li>The bridge method and whether <code>ready()</code> resolved.</li>
+  <li>The runtime: development server, installed shell or recovery environment.</li>
+  <li>Whether the failure is reproducible after a fresh login and a relaunch.</li>
+</ul>
+<aside class="rwds-callout" data-tone="warning"><strong>Never paste secrets</strong><p>Remove session cookies, private keys, access tokens, lease URLs and personal file paths before sharing logs.</p></aside>
+
+<h2 id="next">Next</h2>
+<ul>
+  <li><a href="/docs/api-guide/">HTTP API guide</a> — request shapes and status codes.</li>
+  <li><a href="/docs/bridge-reference/">Bridge SDK reference</a> — methods and error codes.</li>
+  <li><a href="/docs/runtime-kinds/">Runtime status</a> — what is actually launchable.</li>
+  <li><a href="/docs/testing/">Testing and release</a> — a repeatable verification path.</li>
+</ul>
+</div></article><aside class="toc" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <nav><a href="#first" data-toc-link="first" class="toc-level-2">First checks</a><a href="#import" data-toc-link="import" class="toc-level-2">Package import fails</a><a href="#launch" data-toc-link="launch" class="toc-level-2">App will not launch</a><a href="#bridge" data-toc-link="bridge" class="toc-level-2">Bridge calls fail</a><a href="#store" data-toc-link="store" class="toc-level-2">Store source fails</a><a href="#network" data-toc-link="network" class="toc-level-2">Network consent fails</a><a href="#settings" data-toc-link="settings" class="toc-level-2">Settings and secrets</a><a href="#artifacts" data-toc-link="artifacts" class="toc-level-2">What to include in a bug report</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit this page</a></div>
+  </aside></div></main>
+        </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/rumahl-wordmark.svg" alt="rumahl" width="126" height="30" />
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a></div>
+        <div><p>Reference</p><a href="/docs/api/">API</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://github.com/rumahl/rumahl/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design/rwds">RWDS design system</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>Apache-2.0 code · Status: in development</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=20261124" defer></script>
+</body>
+</html>

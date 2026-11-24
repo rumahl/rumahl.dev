@@ -93,6 +93,7 @@ ${callout('note', 'No arbitrary storefront code', 'A source cannot inject JavaSc
 <h2 id="next">Next</h2>
 <ul>
   <li><a href="/docs/store/">Build a store source</a> — index, front page and trust.</li>
+  <li><a href="/docs/review/">Review and release</a> — a repeatable publisher preflight.</li>
   <li><a href="/docs/certification/">Certification and trust</a> — what is actually verified.</li>
   <li><a href="/docs/permissions/">Permissions and capabilities</a> — consent and inter-app calls.</li>
 </ul>

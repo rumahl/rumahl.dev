@@ -55,9 +55,9 @@ ${callout('important', 'A working app is more than a page', 'The platform does n
 
 <h2 id="scaffold">1. Create the package</h2>
 <p>Start with a clean directory outside the shell source. The name of the folder is not the app identity; the manifest decides that.</p>
-${code('bash', `mkdir -p notes-app/dist
+${code('bash', `mkdir -p notes-app/dist/notes
 cd notes-app
-cat > dist/index.html <<'HTML'
+cat > dist/notes/index.html <<'HTML'
 <!doctype html>
 <html lang="en">
   <head>
@@ -74,8 +74,19 @@ cat > dist/index.html <<'HTML'
     <script type="module" src="./main.js"></script>
   </body>
 </html>
-HTML`, 'shell')}
-<p>Keep every URL relative. The app is served under a lease path, not at the host root, and navigation must not assume a fixed mount point.</p>
+HTML
+
+cat > dist/notes/style.css <<'CSS'
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui, sans-serif;
+  background: #f6f8f5;
+  color: #18201c;
+}
+.notes { max-width: 38rem; margin: 3rem auto; padding: 0 1.25rem; }
+.notes ul { padding-left: 1.1rem; }
+CSS`, 'shell')}
+<p>Keep every URL relative. The app is served under a lease path, not at the host root, and navigation must not assume a fixed mount point. The tutorial keeps the package at <code>dist/notes/</code> so the signing command and the manifest refer to the same root.</p>
 
 <h2 id="manifest">2. Write the manifest</h2>
 <p>The manifest is the contract. It declares the app identity, runtime, entrypoint, lifecycle, requested permissions and the settings the app can persist.</p>
@@ -142,8 +153,8 @@ const notes = [
 ];
 
 // Publish a capability. The platform decides whether a caller may invoke it.
-rumahl.provide('com.example.notes.search', async (request) => {
-  const query = String(request?.query ?? '').toLowerCase();
+rumahl.provide('com.example.notes.search', async (invocation) => {
+  const query = String(invocation.resource?.key ?? '').toLowerCase();
   return notes
     .filter((note) => \`\${note.title} \${note.body}\`.toLowerCase().includes(query))
     .map((note) => ({ id: note.id, title: note.title }));
@@ -170,11 +181,18 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- verify \\
 
 <h2 id="import">5. Import the package</h2>
 <p>Use a live shell session and the exact shell origin. The import endpoint is a mutating request and requires the same-origin check.</p>
-${code('text', `POST /api/v1/shell/apps/import
-Cookie: __Host-rumahl_session=<session>
-Origin: https://localhost:8443
-Content-Type: application/octet-stream
-Body:   verified signed package`, 'HTTP')}
+${code('json', `{
+  "importVersion": 1,
+  "files": [
+    { "path": "package.json", "content": "<base64>" },
+    { "path": "package.sig.json", "content": "<base64>" },
+    { "path": "index.html", "content": "<base64>" },
+    { "path": "main.js", "content": "<base64>" }
+  ],
+  "device": "<device-id>",
+  "installOrigin": "store"
+}`, 'POST /api/v1/shell/apps/import')}
+<p>The import endpoint accepts a JSON envelope, not a raw archive. The shell sends the same verified files it received from a package document; the Rust importer checks the signature and every digest again. The request body is capped at 32 MiB.</p>
 <p>The successful response contains the installation identity. Keep that value: launch, settings and data routes are scoped to the installation, not just the app ID.</p>
 ${callout('warning', 'Import is not installation consent', 'The importer verifies the package. It does not grant network origins, file access or every capability the app declares. Those are separate consent decisions.')}
 
@@ -189,8 +207,8 @@ POST /api/v1/shell/apps/{id}/launch
 <p>The response includes a frame URL, a lease and a renewal interval. The lease expires quickly and is renewed while the window remains open. Losing renewal should close the frame and offer Retry, not reuse a stale URL.</p>
 ${code('js', `// Inside the hosted app, the bridge is the only route to the shell.
 // Methods are declared and capability-gated.
-rumahl.provide('com.example.notes.search', async (request) => {
-  return searchNotes(request);
+rumahl.provide('com.example.notes.search', async (invocation) => {
+  return searchNotes(invocation);
 });`, 'bridge')}
 
 <h2 id="settings-network">7. Settings and local network access</h2>

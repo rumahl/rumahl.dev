@@ -95,6 +95,7 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- verify \\
 
 <h2 id="next">Next</h2>
 <ul>
+  <li><a href="/docs/bridge-reference/">Bridge SDK reference</a> — the complete app-side contract.</li>
   <li><a href="/docs/permissions/">Permissions and capabilities</a> — app-to-app calls.</li>
   <li><a href="/docs/publish/">Publish an app</a> — package and store metadata.</li>
   <li><a href="/docs/themes/">Create a theme</a> — RUI tokens and packages.</li>

@@ -57,8 +57,8 @@ const rumahl = connectRumahlBridge();
 await rumahl.ready();
 
 // Providers register one handler per declared capability.
-rumahl.provide('com.example.notes.search', async (request) => {
-  const query = String(request?.query ?? '').toLowerCase();
+rumahl.provide('com.example.notes.search', async (invocation) => {
+  const query = String(invocation.resource?.key ?? '').toLowerCase();
   return notes
     .filter((note) => note.title.toLowerCase().includes(query))
     .map((note) => ({ id: note.id, title: note.title }));

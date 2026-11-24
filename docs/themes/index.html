@@ -16,27 +16,29 @@
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/rwds-tokens.css" />
   <link rel="stylesheet" href="/assets/rwds.css" />
-  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261124" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="/" aria-label="rumahl.dev home">
-        <span class="brand-mark" aria-hidden="true"></span><i class="brand-divider" aria-hidden="true"></i><span class="brand-dev">dev</span>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+        <span class="site-brand-label">Developer documentation</span>
       </a>
-      <nav class="topnav" aria-label="Main">
-        <a href="/docs/">Docs</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/" aria-current="page">Docs</a>
         <a href="/docs/api/">API</a>
-        <a href="/docs/quickstart/">Guides</a>
+        <a href="/docs/store/">Stores</a>
+        <a href="/docs/sdks/">SDKs</a>
         <a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
       </nav>
-      <div class="top-actions">
-        <button class="search-trigger" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>⌘K</kbd></button>
-        <a class="icon-link" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
-        <button class="icon-link" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
-        <button class="icon-link menu-button" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
   </header>
@@ -53,13 +55,13 @@
             <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Distribute</p>
-            <ul><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/certification/">Certification & trust</a></li></ul>
+            <ul><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/storefront/">Custom storefront</a></li><li><a href="/docs/store-guidelines/">Store guidelines</a></li><li><a href="/docs/store-example/">Complete store example</a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/review/">Review & release</a></li><li><a href="/docs/certification/">Certification & trust</a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Platform</p>
-            <ul><li><a href="/docs/permissions/">Permissions & capabilities</a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/" class="active" aria-current="page">Themes<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li></ul>
+            <ul><li><a href="/docs/permissions/">Permissions & capabilities</a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/" class="active" aria-current="page">Themes<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Reference</p>
-            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge reference</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
           </div>
       <div class="sidebar-foot">
         <p>rumahl OS is in development.</p>
@@ -76,8 +78,8 @@
 <div class="doc-body">
 <h2 id="what-is-a-theme">What a theme is</h2>
 <p>RUI is the operating-system design system. A theme is a resolved set of token values, a variant selection and optional metadata. The shell projects it onto the document root as <code>--rumahl-ui-*</code> custom properties. An app never needs to know which theme is active.</p>
-<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Part</th><th>Purpose</th></tr></thead><tbody><tr><td><code>id</code> / <code>name</code></td><td>Stable identity and the label shown in Settings</td></tr><tr><td><code>tokens</code></td><td>Semantic values for color, material, shape, motion, typography and layout</td></tr><tr><td><code>modes</code></td><td>Which appearance modes the theme supports: <code>light</code>, <code>dark</code> or both</td></tr><tr><td><code>variants</code></td><td>Shell layout, launcher layout and window chrome</td></tr><tr><td><code>parameters</code></td><td>Optional user-facing controls that tune a token</td></tr><tr><td><code>css</code></td><td>Optional presentation-only stylesheet</td></tr><tr><td><code>code</code></td><td>Optional theme module; sandboxed by default, full access only with explicit trust</td></tr><tr><td><code>preview</code></td><td>Optional real preview image in a package</td></tr></tbody></table></div>
-<aside class="rwds-callout callout" data-tone="important"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>RUI, not RWDS</strong><p>This page is for the rumahl OS shell and installed apps. Websites, docs and editorial surfaces use RWDS. Do not ship an RUI theme as a website theme.</p></div></aside>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Part</th><th>Purpose</th></tr></thead><tbody><tr><td><code>id</code> / <code>name</code></td><td>Stable identity and the label shown in Settings</td></tr><tr><td><code>tokens</code></td><td>Semantic values for color, material, shape, motion, typography and layout</td></tr><tr><td><code>modes</code></td><td>Which appearance modes the theme supports: <code>light</code>, <code>dark</code> or both</td></tr><tr><td><code>variants</code></td><td>Shell layout, launcher layout and window chrome</td></tr><tr><td><code>parameters</code></td><td>Optional user-facing controls that tune a token</td></tr><tr><td><code>css</code></td><td>Optional presentation-only stylesheet</td></tr><tr><td><code>code</code></td><td>Optional theme module; sandboxed by default, full access only with explicit trust</td></tr><tr><td><code>preview</code></td><td>Optional real preview image in a package</td></tr></tbody></table></div>
+<aside class="rwds-callout" data-tone="important"><strong>RUI, not RWDS</strong><p>This page is for the rumahl OS shell and installed apps. Websites, docs and editorial surfaces use RWDS. Do not ship an RUI theme as a website theme.</p></aside>
 
 <h2 id="author">1. Author the theme</h2>
 <p>Use the public SDK when the theme lives in the RUI workspace. Omitted tokens fall back to the default base, so a theme is always complete.</p>
@@ -108,7 +110,7 @@ export const ocean = registerTheme(defineTheme({
 <p>Use <code>base: "ground"</code> only when the theme owns its presentation and should not inherit Iris chrome. For most themes, start with Iris and change tokens.</p>
 
 <h2 id="tokens">2. Choose tokens, not pixels</h2>
-<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Group</th><th>Typical roles</th></tr></thead><tbody><tr><td><code>color.*</code></td><td>accent, accent.strong, on.accent, canvas, panel, surface, text.primary, text.muted, outline, shadow</td></tr><tr><td><code>material.*</code></td><td>blur, saturation, opacity, morphism</td></tr><tr><td><code>shape.*</code></td><td>window, dock, icon and control radii</td></tr><tr><td><code>motion.*</code></td><td>duration and easing roles</td></tr><tr><td><code>typography.*</code></td><td>UI and display families and the type scale</td></tr><tr><td><code>layout.*</code></td><td>layout primitives for shell and app surfaces</td></tr><tr><td><code>texture.wallpaper</code></td><td>wallpaper-aware surface treatment</td></tr><tr><td><code>icon.gradient</code></td><td>system icon artwork</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Group</th><th>Typical roles</th></tr></thead><tbody><tr><td><code>color.*</code></td><td>accent, accent.strong, on.accent, canvas, panel, surface, text.primary, text.muted, outline, shadow</td></tr><tr><td><code>material.*</code></td><td>blur, saturation, opacity, morphism</td></tr><tr><td><code>shape.*</code></td><td>window, dock, icon and control radii</td></tr><tr><td><code>motion.*</code></td><td>duration and easing roles</td></tr><tr><td><code>typography.*</code></td><td>UI and display families and the type scale</td></tr><tr><td><code>layout.*</code></td><td>layout primitives for shell and app surfaces</td></tr><tr><td><code>texture.wallpaper</code></td><td>wallpaper-aware surface treatment</td></tr><tr><td><code>icon.gradient</code></td><td>system icon artwork</td></tr></tbody></table></div>
 <p>Do not hard-code a component color or radius. If a value is missing, add a semantic role to the theme contract rather than reaching into component CSS.</p>
 
 <h2 id="package">3. Make a portable package</h2>
@@ -146,7 +148,7 @@ export const ocean = registerTheme(defineTheme({
   &quot;css&quot;: &quot;styles.css&quot;
 }</code></pre>
   </figure>
-<aside class="rwds-callout callout" data-tone="note"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v14l-4 4H4z"/><path d="M8 9h8M8 13h5"/></svg><div><strong>CSS is presentation only</strong><p>The installed stylesheet is applied CSP-safely. It cannot replace a component contract or grant a capability. Theme code is a separate, explicit trust decision.</p></div></aside>
+<aside class="rwds-callout"><strong>CSS is presentation only</strong><p>The installed stylesheet is applied CSP-safely. It cannot replace a component contract or grant a capability. Theme code is a separate, explicit trust decision.</p></aside>
 
 <h2 id="parameters">4. Add tunable parameters</h2>
 <p>A parameter points at one token and asks the shell to render a control. Ranges are clamped; choices are discrete; colours can seed derived roles.</p>
@@ -185,7 +187,7 @@ export const ocean = registerTheme(defineTheme({
   <li>Check a narrow window, long app titles, reduced motion and a high-contrast display.</li>
   <li>Uninstall or reset to verify the shell returns to a built-in theme cleanly.</li>
 </ol>
-<aside class="rwds-callout callout" data-tone="warning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg><div><strong>No code injection from a data theme</strong><p>A JSON theme cannot run JavaScript. If a package contains <code>code.js</code>, review what it does before granting full shell access. Sandboxed code cannot read the shell DOM, cookies or platform APIs.</p></div></aside>
+<aside class="rwds-callout" data-tone="warning"><strong>No code injection from a data theme</strong><p>A JSON theme cannot run JavaScript. If a package contains <code>code.js</code>, review what it does before granting full shell access. Sandboxed code cannot read the shell DOM, cookies or platform APIs.</p></aside>
 
 <h2 id="checks">Theme quality checks</h2>
 <ul>
@@ -234,6 +236,6 @@ export const ocean = registerTheme(defineTheme({
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=20261124" defer></script>
 </body>
 </html>

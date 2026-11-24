@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Versions and compatibility — rumahl.dev</title>
+  <meta name="description" content="The versioned contracts in rumahl OS: package format, bridge protocol, store index, API response versions, app identity and the current compatibility policy." />
+  <meta name="theme-color" content="#123528" />
+  <meta property="og:title" content="Versions and compatibility — rumahl.dev" />
+  <meta property="og:description" content="The versioned contracts in rumahl OS: package format, bridge protocol, store index, API response versions, app identity and the current compatibility policy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/docs/versioning/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/docs/versioning/" />
+  <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css" />
+  <link rel="stylesheet" href="/assets/rwds.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261124" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+        <span class="site-brand-label">Developer documentation</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/store/">Stores</a>
+        <a href="/docs/sdks/">SDKs</a>
+        <a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell">
+          <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-search"><button type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button></div>
+      <div class="nav-group">
+            <p class="nav-label">Get started</p>
+            <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/quickstart/">Local setup</a></li><li><a href="/docs/architecture/">Architecture</a></li><li><a href="/docs/build-an-app/">Build your first app</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Build</p>
+            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Distribute</p>
+            <ul><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/storefront/">Custom storefront</a></li><li><a href="/docs/store-guidelines/">Store guidelines</a></li><li><a href="/docs/store-example/">Complete store example</a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/review/">Review & release</a></li><li><a href="/docs/certification/">Certification & trust</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Platform</p>
+            <ul><li><a href="/docs/permissions/">Permissions & capabilities</a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Reference</p>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge reference</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/versioning/" class="active" aria-current="page">Versions & compatibility<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
+          </div>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </div>
+    </div>
+  </aside>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Versions & compatibility</span></div>
+<p class="eyebrow">Reference · compatibility</p>
+<h1>Versions and compatibility.</h1>
+<p class="doc-lead">rumahl versions its contracts independently of the operating system release. A package format, a store index and a bridge protocol are separate promises; do not infer one from another.</p>
+<div class="doc-meta"><span>6 min read</span><span>Updated 24 November 2026</span><span>Current contract versions</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<h2 id="surfaces">Versioned surfaces</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Contract</th><th>Current version</th><th>Where it appears</th></tr></thead><tbody><tr><td>Package format</td><td><code>formatVersion: 1</code></td><td><code>package.json</code></td></tr><tr><td>Package document envelope</td><td><code>packageVersion: 1</code></td><td>Store package URL</td></tr><tr><td>Store index</td><td><code>storeVersion: 1</code></td><td><code>store.json</code></td></tr><tr><td>Bridge protocol</td><td><code>rumahl.bridge.v1</code></td><td><code>hello</code>, <code>welcome</code>, requests and events</td></tr><tr><td>App catalog response</td><td><code>catalogVersion: 1</code></td><td><code>GET /api/v1/shell/apps</code></td></tr><tr><td>Launch response</td><td><code>launchVersion: 1</code></td><td><code>POST /api/v1/shell/apps/{id}/launch</code></td></tr><tr><td>Import response</td><td><code>importVersion: 1</code></td><td><code>POST /api/v1/shell/apps/import</code></td></tr><tr><td>Settings response</td><td><code>settingsVersion: 1</code></td><td><code>/apps/{id}/settings</code></td></tr><tr><td>Network response</td><td><code>networkVersion: 1</code></td><td><code>/apps/{id}/network/request</code></td></tr><tr><td>Capability response</td><td><code>capabilityVersion: 1</code></td><td><code>/api/v1/shell/capabilities/invoke</code></td></tr><tr><td>Theme package</td><td>Package-defined</td><td>ZIP with <code>theme.json</code></td></tr><tr><td>Shell preferences</td><td><code>settingsVersion: 1</code></td><td><code>/api/v1/shell/preferences</code></td></tr></tbody></table></div>
+<p>The operating system version is not a protocol version. A new OS release can add methods; it does not silently change the meaning of <code>formatVersion: 1</code>.</p>
+
+<h2 id="rules">Compatibility rules</h2>
+<ul>
+  <li>An unknown required version is unsupported. Do not guess a shape.</li>
+  <li>New optional response fields may be added within a version; ignore fields you do not know.</li>
+  <li>New bridge methods are additive. A caller must still check the app’s declared methods and handle refusal.</li>
+  <li>Removing a method, changing a field type or changing a permission requirement is a new version.</li>
+  <li>An app update keeps its app ID but may raise the app version; the publisher identity must remain stable.</li>
+  <li>A changed publisher is a different trust identity, not an update of the old app.</li>
+</ul>
+<aside class="rwds-callout" data-tone="warning"><strong>No stable support window yet</strong><p>The project is in active development. There is no long-term support promise, no published deprecation calendar and no stable update channel. Pin to the versions you tested and verify again against the checkout you deploy.</p></aside>
+
+<h2 id="detect">Feature detection</h2>
+<p>Do not infer bridge support from the OS version. Use the welcome message and the declared permissions.</p>
+<figure class="code" data-code>
+    <figcaption><span>app/feature-detect.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">const welcome = await rumahl.ready();
+
+if (!welcome.methods.includes(&quot;os.net.request&quot;)) {
+  // This installation or shell does not expose brokered network access.
+  showUnsupported(&quot;Network access is not available in this shell.&quot;);
+}
+
+const capabilities = new Set(welcome.methods);</code></pre>
+  </figure>
+<p>For HTTP responses, check the version field before reading the rest of the document:</p>
+<figure class="code" data-code>
+    <figcaption><span>catalog-check.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">const response = await fetch(&quot;/api/v1/shell/apps&quot;);
+const catalog = await response.json();
+
+if (catalog.catalogVersion !== 1) {
+  throw new Error(`Unsupported catalog version: ${catalog.catalogVersion}`);
+}</code></pre>
+  </figure>
+
+<h2 id="identity">App identity and versions</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Changes when</th></tr></thead><tbody><tr><td><code>publisherId</code></td><td>The publisher identity changes; treat it as a new trust relationship</td></tr><tr><td><code>appId</code></td><td>The app is a different product; do not reuse an ID for a fork</td></tr><tr><td><code>app.version</code></td><td>The app payload changes</td></tr><tr><td><code>formatVersion</code></td><td>The package contract changes</td></tr><tr><td><code>package.sig.json.keyId</code></td><td>The signing key changes; the trust store decides whether to accept it</td></tr></tbody></table></div>
+<p>An update is identified by the installation and the publisher. A package with the same app ID but a different publisher does not inherit the old grants, consents or data.</p>
+
+<h2 id="store">Store and package compatibility</h2>
+<ul>
+  <li>A source can serve apps for multiple OS versions, but each package declares its own runtime and requirements.</li>
+  <li>An index entry must use the same app ID and version as the signed manifest.</li>
+  <li>The package document is transport; it does not add a second manifest version.</li>
+  <li>A source that cannot parse an index must fail visibly rather than silently dropping apps.</li>
+</ul>
+
+<h2 id="deprecation">Deprecation checklist for a future contract</h2>
+<ul>
+  <li>Publish the replacement and the migration path before removing the old form.</li>
+  <li>Keep the old version readable for at least one announced window.</li>
+  <li>Surface a clear error for an unsupported version, not a generic failure.</li>
+  <li>Document the exact fields that changed and the security consequences.</li>
+  <li>Provide a test fixture for both versions during the transition.</li>
+</ul>
+
+<h2 id="next">Next</h2>
+<ul>
+  <li><a href="/docs/app-packages/">App packages</a> — the manifest contract.</li>
+  <li><a href="/docs/bridge-reference/">Bridge SDK reference</a> — the v1 method surface.</li>
+  <li><a href="/docs/store/">Build a store</a> — the index contract.</li>
+  <li><a href="/docs/review/">Review and release</a> — preflight and rollback.</li>
+</ul>
+</div></article><aside class="toc" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <nav><a href="#surfaces" data-toc-link="surfaces" class="toc-level-2">Versioned surfaces</a><a href="#rules" data-toc-link="rules" class="toc-level-2">Compatibility rules</a><a href="#detect" data-toc-link="detect" class="toc-level-2">Feature detection</a><a href="#identity" data-toc-link="identity" class="toc-level-2">App identity and versions</a><a href="#store" data-toc-link="store" class="toc-level-2">Store and package compatibility</a><a href="#deprecation" data-toc-link="deprecation" class="toc-level-2">Deprecation checklist for a future contract</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit this page</a></div>
+  </aside></div></main>
+        </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/rumahl-wordmark.svg" alt="rumahl" width="126" height="30" />
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a></div>
+        <div><p>Reference</p><a href="/docs/api/">API</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://github.com/rumahl/rumahl/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design/rwds">RWDS design system</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>Apache-2.0 code · Status: in development</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=20261124" defer></script>
+</body>
+</html>

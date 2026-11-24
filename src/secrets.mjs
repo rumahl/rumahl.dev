@@ -11,7 +11,7 @@ export const secrets = {
 <p class="eyebrow">Identity & security</p>
 <h1>Secrets stay on the platform side.</h1>
 <p class="doc-lead">A secret is not a string in a manifest. It is a write-only value sealed at rest, resolved server-side for one authorized operation and never returned to the app or the frontend bundle.</p>
-<div class="doc-meta"><span>6 min read</span><span>Updated 24 November 2026</span><span>Encrypted at rest</span></div>
+<div class="doc-meta"><span>10 min read</span><span>Updated 24 November 2026</span><span>Encrypted at rest</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="boundary">The boundary</h2>
@@ -42,7 +42,46 @@ ${code('json', `"settings": [
   { "key": "ha.token", "title": "Access token", "type": "secret", "required": true }
 ]`, 'manifest excerpt')}
 <p>A secret must not declare <code>options</code>. An empty secret clears the stored value. A required value must be present after a write, otherwise the request is denied.</p>
+${table(['Limit', 'Value'], [
+  ['Settings per manifest', '64'],
+  ['Plain value size', '64 KiB'],
+  ['Secret value size', '16 KiB'],
+  ['Settings per write', '64'],
+  ['Required values', 'Must be present after the write'],
+])}
+${code('http', `GET /api/v1/shell/apps/com.example.notes/settings?installationId=0199…
+Cookie: __Host-rumahl_session=…
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "settingsVersion": 1,
+  "id": "com.example.notes",
+  "installationId": "0199…",
+  "manifest": [
+    { "key": "ha.url", "title": "Home Assistant address", "type": "text", "required": false },
+    { "key": "ha.token", "title": "Access token", "type": "secret", "required": true }
+  ],
+  "values": { "ha.url": "http://homeassistant.local:8123" },
+  "secrets": ["ha.token"]
+}`, 'read settings')}
+${code('http', `PUT /api/v1/shell/apps/com.example.notes/settings?installationId=0199…
+Origin: https://localhost:8443
+Content-Type: application/json
+
+{ "values": { "ha.token": "new-token" } }`, 'replace a secret')}
 ${callout('important', 'Write-only means write-only', 'Do not design an app screen that reads a stored token back. Show “configured” and provide a replace action. The API returns configuration state, not the secret.')}
+
+<h2 id="rotation">Rotation and removal</h2>
+<ul>
+  <li>Replace a secret by writing a new value; the old ciphertext is overwritten.</li>
+  <li>Clear an optional secret by writing an empty value; a required secret cannot be cleared without replacing it.</li>
+  <li>Uninstall removes every setting value for that installation.</li>
+  <li>An update keeps settings because the installation identity is stable.</li>
+  <li>A reinstall is a new installation and does not inherit the old secrets.</li>
+  <li>Rotate the publisher key separately from app secrets; a signing key is not a runtime setting.</li>
+</ul>
 
 <h2 id="delivery">Runtime delivery</h2>
 <p>The platform delivers a secret only to an operation that passes the live account, installation and grant checks. For a brokered network request, the platform attaches the configured secret server-side; the app receives the response, not the credential.</p>

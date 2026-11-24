@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bridge SDK reference — rumahl.dev</title>
+  <meta name="description" content="The complete rumahl.bridge.v1 app-side contract: handshake, methods, types, settings, network requests, capability providers and error handling." />
+  <meta name="theme-color" content="#123528" />
+  <meta property="og:title" content="Bridge SDK reference — rumahl.dev" />
+  <meta property="og:description" content="The complete rumahl.bridge.v1 app-side contract: handshake, methods, types, settings, network requests, capability providers and error handling." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/docs/bridge-reference/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/docs/bridge-reference/" />
+  <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css" />
+  <link rel="stylesheet" href="/assets/rwds.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261124" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+        <span class="site-brand-label">Developer documentation</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/store/">Stores</a>
+        <a href="/docs/sdks/">SDKs</a>
+        <a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell">
+          <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-search"><button type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button></div>
+      <div class="nav-group">
+            <p class="nav-label">Get started</p>
+            <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/quickstart/">Local setup</a></li><li><a href="/docs/architecture/">Architecture</a></li><li><a href="/docs/build-an-app/">Build your first app</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Build</p>
+            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Distribute</p>
+            <ul><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/storefront/">Custom storefront</a></li><li><a href="/docs/store-guidelines/">Store guidelines</a></li><li><a href="/docs/store-example/">Complete store example</a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/review/">Review & release</a></li><li><a href="/docs/certification/">Certification & trust</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Platform</p>
+            <ul><li><a href="/docs/permissions/">Permissions & capabilities</a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Reference</p>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/" class="active" aria-current="page">Bridge reference<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
+          </div>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </div>
+    </div>
+  </aside>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/sdks/">SDKs</a><span>/</span><span>Bridge reference</span></div>
+<p class="eyebrow">Reference · bridge v1</p>
+<h1>Bridge SDK reference.</h1>
+<p class="doc-lead">The typed client for an app running inside rumahl OS. It performs the handshake, binds messages to the parent frame and exposes the complete v1 method surface.</p>
+<div class="doc-meta"><span>18 min read</span><span>Updated 24 November 2026</span><span>rumahl.bridge.v1</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<h2 id="install">Import the client</h2>
+<p><code>@rumahl/bridge-client</code> is a workspace package in the rumahl repository. It is not published to npm today. Inside the frontend workspace, import it directly. A standalone app should vendor the client or copy the protocol from <code>@rumahl/contracts/bridge</code>.</p>
+<figure class="code" data-code>
+    <figcaption><span>app/bridge.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">import {
+  connectRumahlBridge,
+  applyRumahlTheme,
+  RumahlBridgeError
+} from &quot;@rumahl/bridge-client&quot;;
+
+import type {
+  BridgeAppInfo,
+  BridgeTheme,
+  BridgeSettings,
+  BridgeNetworkRequest,
+  BridgeCapabilityResult
+} from &quot;@rumahl/bridge-client&quot;;</code></pre>
+  </figure>
+<aside class="rwds-callout"><strong>Safe outside the shell</strong><p>When the page is opened in a normal browser, <code>available</code> is <code>false</code> and every call rejects with <code>not-embedded</code>. Use that to provide a standalone preview without branching your whole app.</p></aside>
+
+<h2 id="connect">Connect and dispose</h2>
+<figure class="code" data-code>
+    <figcaption><span>app/connect.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">const rumahl = connectRumahlBridge({
+  timeoutMs: 5000,
+  handshakeRetryMs: 600
+});
+
+// The shell must acknowledge the handshake before app identity is known.
+const welcome = await rumahl.ready();
+// { appId: &quot;com.example.notes&quot;, methods: [&quot;os.info&quot;, &quot;os.theme.get&quot;, ...] }
+
+if (!rumahl.available) {
+  // Standalone browser preview.
+}
+
+rumahl.appId; // string | null
+
+// Remove listeners and reject every pending call.
+window.addEventListener(&quot;pagehide&quot;, () =&gt; rumahl.dispose(), {once: true});</code></pre>
+  </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Member</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>available</code></td><td><code>boolean</code></td><td>True when a parent shell frame exists</td></tr><tr><td><code>appId</code></td><td><code>string | null</code></td><td>The app ID from the shell welcome message</td></tr><tr><td><code>ready()</code></td><td><code>Promise&lt;{appId, methods}&gt;</code></td><td>Resolves after the handshake</td></tr><tr><td><code>call(method, params?)</code></td><td><code>Promise&lt;T&gt;</code></td><td>Raw method call; prefer typed helpers</td></tr><tr><td><code>dispose()</code></td><td><code>void</code></td><td>Removes the listener and rejects pending calls</td></tr></tbody></table></div>
+
+<h2 id="protocol">Wire protocol</h2>
+<p>The client speaks <code>rumahl.bridge.v1</code> over <code>postMessage</code>. The app is an opaque-origin iframe, so the shell binds the channel to the concrete parent window rather than trusting an origin string.</p>
+<figure class="code" data-code>
+    <figcaption><span>wire messages</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">// app → shell
+{ &quot;bridge&quot;: &quot;rumahl.bridge.v1&quot;, &quot;kind&quot;: &quot;hello&quot; }
+
+// shell → app
+{
+  &quot;bridge&quot;: &quot;rumahl.bridge.v1&quot;,
+  &quot;kind&quot;: &quot;welcome&quot;,
+  &quot;version&quot;: 1,
+  &quot;appId&quot;: &quot;com.example.notes&quot;,
+  &quot;methods&quot;: [&quot;os.info&quot;, &quot;os.theme.get&quot;, &quot;os.notification&quot;]
+}
+
+// app → shell
+{
+  &quot;bridge&quot;: &quot;rumahl.bridge.v1&quot;,
+  &quot;kind&quot;: &quot;request&quot;,
+  &quot;id&quot;: &quot;m3k2-1&quot;,
+  &quot;method&quot;: &quot;os.theme.get&quot;
+}
+
+// shell → app
+{
+  &quot;bridge&quot;: &quot;rumahl.bridge.v1&quot;,
+  &quot;kind&quot;: &quot;response&quot;,
+  &quot;id&quot;: &quot;m3k2-1&quot;,
+  &quot;ok&quot;: true,
+  &quot;result&quot;: { &quot;scheme&quot;: &quot;dark&quot;, &quot;accent&quot;: &quot;#6cc79b&quot;, &quot;reducedMotion&quot;: false, &quot;palette&quot;: { } }
+}</code></pre>
+  </figure>
+<p>Requests time out after 5 seconds by default. A response with <code>ok: false</code> carries <code>{code, message}</code> and is converted to a <code>RumahlBridgeError</code>.</p>
+
+<h2 id="methods">Methods and required capabilities</h2>
+<p>A method is refused unless the signed manifest declares the corresponding capability. The welcome message lists the methods the shell will accept for this installation.</p>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Method</th><th>Capability</th><th>Purpose</th></tr></thead><tbody><tr><td><code>os.info</code></td><td><code>com.rumahl.os.info</code></td><td>App, account and presentation mode</td></tr><tr><td><code>os.theme.get</code></td><td><code>com.rumahl.os.theme</code></td><td>Current semantic palette</td></tr><tr><td><code>os.notification</code></td><td><code>com.rumahl.os.notification</code></td><td>Show a toast or notification</td></tr><tr><td><code>os.window.close</code> / <code>minimize</code> / <code>focus</code></td><td><code>com.rumahl.os.window</code></td><td>Control the app window</td></tr><tr><td><code>os.capabilities.invoke</code></td><td><code>com.rumahl.os.capabilities</code></td><td>Call another app’s capability</td></tr><tr><td><code>os.settings.get</code> / <code>set</code></td><td><code>com.rumahl.os.settings</code></td><td>Own manifest settings and secrets</td></tr><tr><td><code>os.net.request</code></td><td><code>com.rumahl.os.network</code></td><td>Brokered HTTP(S) request</td></tr><tr><td><code>os.files.request</code> / <code>read</code> / <code>write</code></td><td><code>rumahl.files.read</code> / <code>write</code></td><td>User-selected file access</td></tr><tr><td><code>os.warnings.register</code> / <code>publish</code> / <code>test</code> / <code>clear</code></td><td><code>com.rumahl.os.warnings</code></td><td>OS weather-warning source</td></tr><tr><td><code>pets.state</code> / <code>interact</code> / <code>action.register</code> / <code>action.unregister</code></td><td><code>com.rumahl.pets.interact</code></td><td>Optional pet surface</td></tr></tbody></table></div>
+<p>An app can also subscribe to events such as <code>os.theme.changed</code> and <code>os.notification.action</code> through <code>on(topic, listener)</code>.</p>
+
+<h2 id="info">App and account information</h2>
+<figure class="code" data-code>
+    <figcaption><span>app/info.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">const info = await rumahl.info();</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>BridgeAppInfo</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;app&quot;: { &quot;id&quot;: &quot;com.example.notes&quot;, &quot;title&quot;: &quot;Notes&quot;, &quot;version&quot;: &quot;1.4.0&quot; },
+  &quot;account&quot;: { &quot;displayName&quot;: &quot;Ada&quot; },
+  &quot;mode&quot;: &quot;desktop&quot;
+}</code></pre>
+  </figure>
+<p><code>mode</code> is <code>desktop</code>, <code>launcher</code> or <code>mobile</code>. Do not use it as an authorization signal; it only describes the current presentation.</p>
+
+<h2 id="theme">Theme</h2>
+<figure class="code" data-code>
+    <figcaption><span>app/theme.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">const theme = await rumahl.theme();
+
+const stop = rumahl.watchTheme((next) =&gt; {
+  applyRumahlTheme(next);
+});</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>BridgeTheme</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;scheme&quot;: &quot;dark&quot;,
+  &quot;accent&quot;: &quot;#6cc79b&quot;,
+  &quot;reducedMotion&quot;: false,
+  &quot;palette&quot;: {
+    &quot;background&quot;: &quot;#0f1512&quot;,
+    &quot;surface&quot;: &quot;#161f1a&quot;,
+    &quot;text&quot;: &quot;#eef4f0&quot;,
+    &quot;textMuted&quot;: &quot;#a9bab0&quot;,
+    &quot;border&quot;: &quot;#30443a&quot;,
+    &quot;accent&quot;: &quot;#6cc79b&quot;,
+    &quot;onAccent&quot;: &quot;#0f1512&quot;
+  }
+}</code></pre>
+  </figure>
+<p><code>applyRumahlTheme(theme, root)</code> sets <code>--rumahl-background</code>, <code>--rumahl-surface</code>, <code>--rumahl-text</code>, <code>--rumahl-text-muted</code>, <code>--rumahl-border</code>, <code>--rumahl-accent</code> and <code>--rumahl-on-accent</code>. It also sets <code>color-scheme</code>, <code>data-rumahl-theme</code> and <code>data-rumahl-reduced-motion</code>.</p>
+<figure class="code" data-code>
+    <figcaption><span>app/theme.css</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="css">.panel {
+  background: var(--rumahl-surface);
+  color: var(--rumahl-text);
+  border: 1px solid var(--rumahl-border);
+}
+
+.primary {
+  background: var(--rumahl-accent);
+  color: var(--rumahl-on-accent);
+}</code></pre>
+  </figure>
+
+<h2 id="notification">Notifications</h2>
+<figure class="code" data-code>
+    <figcaption><span>app/notify.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">await rumahl.notify({
+  title: &quot;Backup complete&quot;,
+  message: &quot;42 files copied to the NAS.&quot;,
+  description: &quot;Last run took 18 seconds.&quot;,
+  variant: &quot;success&quot;,
+  progress: 1,
+  duration: 5000,
+  buttons: [
+    { id: &quot;open&quot;, label: &quot;Open folder&quot; },
+    { id: &quot;dismiss&quot;, label: &quot;Dismiss&quot; }
+  ]
+});</code></pre>
+  </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>message</code></td><td><code>string</code></td><td>Required</td></tr><tr><td><code>title</code></td><td><code>string</code></td><td>Optional heading</td></tr><tr><td><code>variant</code></td><td><code>success | warning | info | error | loading</code></td><td>Visual tone</td></tr><tr><td><code>progress</code></td><td><code>number</code></td><td>0..1 progress bar</td></tr><tr><td><code>duration</code></td><td><code>number | null</code></td><td>Milliseconds; <code>null</code> keeps it persistent</td></tr><tr><td><code>buttons</code></td><td><code>{id,label}[]</code></td><td>Actions arrive as <code>os.notification.action</code> events</td></tr><tr><td><code>emergency</code></td><td><code>boolean</code></td><td>Requires <code>com.rumahl.os.emergency</code></td></tr></tbody></table></div>
+<figure class="code" data-code>
+    <figcaption><span>app/notification-events.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">rumahl.on(&quot;os.notification.action&quot;, (payload) =&gt; {
+  const action = payload as { notificationId: string; actionId: string };
+  if (action.actionId === &quot;open&quot;) openBackupFolder();
+});</code></pre>
+  </figure>
+
+<h2 id="settings">Settings and secrets</h2>
+<p>An app reads and writes only its own manifest-declared settings. Secret values are write-only: the read shape tells you which keys are configured, never their plaintext.</p>
+<figure class="code" data-code>
+    <figcaption><span>manifest excerpt</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">&quot;settings&quot;: [
+  { &quot;key&quot;: &quot;server.url&quot;, &quot;title&quot;: &quot;Server address&quot;, &quot;type&quot;: &quot;text&quot;, &quot;required&quot;: true },
+  { &quot;key&quot;: &quot;server.token&quot;, &quot;title&quot;: &quot;Access token&quot;, &quot;type&quot;: &quot;secret&quot;, &quot;required&quot;: true },
+  { &quot;key&quot;: &quot;sync.interval&quot;, &quot;title&quot;: &quot;Sync interval&quot;, &quot;type&quot;: &quot;number&quot; }
+]</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>app/settings.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">const current = await rumahl.settings();
+// { values: { &quot;server.url&quot;: &quot;https://nas.local&quot; }, secrets: [&quot;server.token&quot;] }
+
+await rumahl.setSettings({
+  values: {
+    &quot;server.url&quot;: &quot;https://nas.local&quot;,
+    &quot;server.token&quot;: &quot;new-token&quot;, // sealed by the platform
+    &quot;sync.interval&quot;: 300
+  }
+});
+
+// null clears an optional value.
+await rumahl.setSettings({values: {&quot;sync.interval&quot;: null}});</code></pre>
+  </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Limit</th><th>Value</th></tr></thead><tbody><tr><td>Settings per manifest</td><td>64</td></tr><tr><td>Plain value size</td><td>64 KiB</td></tr><tr><td>Secret value size</td><td>16 KiB</td></tr><tr><td>Settings per write</td><td>64</td></tr><tr><td>Required values</td><td>Must be present after the write</td></tr></tbody></table></div>
+
+<h2 id="network">Brokered network requests</h2>
+<p>The app never receives a socket or a cookie jar. The OS sends the request to an origin the user approved for this installation, attaches an optional secret server-side and returns a bounded response.</p>
+<figure class="code" data-code>
+    <figcaption><span>app/network.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">const response = await rumahl.requestNetwork({
+  url: &quot;https://homeassistant.local:8123/api/states&quot;,
+  method: &quot;GET&quot;,
+  headers: {Accept: &quot;application/json&quot;},
+  secret: &quot;server.token&quot;, // attached as Authorization: Bearer …
+  maxBytes: 512 * 1024
+});
+
+if (response.status === 401) {
+  await showTokenPrompt();
+}
+
+const states = JSON.parse(response.body);</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>BridgeNetworkResponse</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;status&quot;: 200,
+  &quot;headers&quot;: { &quot;content-type&quot;: &quot;application/json&quot; },
+  &quot;body&quot;: &quot;[…]&quot;,
+  &quot;truncated&quot;: false
+}</code></pre>
+  </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Rule</th><th>Value</th></tr></thead><tbody><tr><td>Schemes</td><td>HTTP and HTTPS only</td></tr><tr><td>Methods</td><td><code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>, <code>HEAD</code></td></tr><tr><td>Redirects</td><td>Not followed; a 3xx is returned as-is</td></tr><tr><td>Request body</td><td>256 KiB maximum</td></tr><tr><td>Response body</td><td>2 MiB maximum, clamped by <code>maxBytes</code></td></tr><tr><td>Timeout</td><td>20 seconds total, 10 seconds connect</td></tr><tr><td>Headers</td><td>16 maximum; only an allowlist is accepted</td></tr><tr><td>Forbidden headers</td><td><code>Authorization</code>, <code>Cookie</code>, <code>Host</code>, <code>Origin</code></td></tr><tr><td>Cookies</td><td>Never sent; <code>Set-Cookie</code> is never exposed</td></tr><tr><td>WebSocket / SSE</td><td>Not available through the bridge yet</td></tr></tbody></table></div>
+<aside class="rwds-callout" data-tone="warning"><strong>Consent is per origin</strong><p>The dialog shows the exact <code>scheme://host[:port]</code>. A session grant ends with the browser session; a durable grant can expire after at most one year. Revocation applies to the next request.</p></aside>
+
+<h2 id="capabilities">Capabilities</h2>
+<h3 id="provider">Provide a capability</h3>
+<figure class="code" data-code>
+    <figcaption><span>app/provider.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">const unregister = rumahl.provide(
+  &quot;com.example.notes.search&quot;,
+  async (invocation) =&gt; {
+    const key = invocation.resource?.key ?? &quot;&quot;;
+    return notes
+      .filter((note) =&gt; note.title.toLowerCase().includes(key.toLowerCase()))
+      .map((note) =&gt; ({id: note.id, title: note.title}));
+  }
+);
+
+// Later:
+unregister();</code></pre>
+  </figure>
+<h3 id="caller">Invoke another app</h3>
+<figure class="code" data-code>
+    <figcaption><span>app/caller.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">const outcome = await rumahl.invokeCapability(
+  &quot;com.example.notes.search&quot;,
+  {namespace: &quot;com.example.notes&quot;, kind: &quot;query&quot;, key: &quot;monstera&quot;}
+);
+
+if (outcome.outcome === &quot;invoked&quot;) {
+  console.log(outcome.result);
+}</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>BridgeCapabilityResult</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;capability&quot;: &quot;com.example.notes.search&quot;,
+  &quot;outcome&quot;: &quot;invoked&quot;,
+  &quot;result&quot;: [{ &quot;id&quot;: &quot;2&quot;, &quot;title&quot;: &quot;Water the monstera&quot; }]
+}</code></pre>
+  </figure>
+<p>The HTTP route behind <code>os.capabilities.invoke</code> returns <code>capabilityVersion</code>, <code>outcome</code>, <code>result</code> and, for a running web provider, a <code>browser</code> delivery instruction. The shell then delivers <code>provider.invoke</code> to the provider frame. Apps never open a direct channel to each other.</p>
+
+<h2 id="errors">Errors</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Code</th><th>Meaning</th><th>What to do</th></tr></thead><tbody><tr><td><code>not-embedded</code></td><td>No parent shell frame</td><td>Use the standalone preview path</td></tr><tr><td><code>timeout</code></td><td>No response within the timeout</td><td>Retry or show a reconnect state</td></tr><tr><td><code>denied</code></td><td>The platform denied the operation</td><td>Explain the missing grant or consent</td></tr><tr><td><code>no-provider</code></td><td>The capability handler is not registered</td><td>Open the provider app and retry</td></tr><tr><td><code>unknown-method</code></td><td>Method not in the v1 surface</td><td>Check contracts and manifest declarations</td></tr><tr><td><code>invalid-params</code></td><td>Malformed request</td><td>Fix the payload shape</td></tr><tr><td><code>failed</code></td><td>The provider or platform operation failed</td><td>Surface the message and retry safely</td></tr><tr><td><code>disposed</code></td><td>The client was disposed</td><td>Create a new bridge after remounting</td></tr></tbody></table></div>
+<figure class="code" data-code>
+    <figcaption><span>app/errors.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">import {RumahlBridgeError} from &quot;@rumahl/bridge-client&quot;;
+
+try {
+  await rumahl.requestNetwork({url: &quot;https://nas.local/api&quot;});
+} catch (error) {
+  if (error instanceof RumahlBridgeError &amp;&amp; error.code === &quot;denied&quot;) {
+    // The origin is not approved for this installation.
+    showConsentHelp();
+  } else {
+    throw error;
+  }
+}</code></pre>
+  </figure>
+<aside class="rwds-callout" data-tone="important"><strong>Do not fake authorization</strong><p>A disabled button, a hidden menu item or a query parameter is not a permission check. The platform rechecks the live installation, account and grants on every call.</p></aside>
+
+<h2 id="testing">Testing the bridge</h2>
+<p>Run the app as a normal page for UI tests, then use a parent-frame harness to exercise the protocol. A harness can answer <code>hello</code> with <code>welcome</code>, record requests and return deterministic responses.</p>
+<figure class="code" data-code>
+    <figcaption><span>test/harness.ts</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">// A minimal parent-frame harness for unit tests.
+window.addEventListener(&quot;message&quot;, (event) =&gt; {
+  const message = event.data;
+  if (message?.kind === &quot;hello&quot;) {
+    event.source?.postMessage({
+      bridge: &quot;rumahl.bridge.v1&quot;,
+      kind: &quot;welcome&quot;,
+      version: 1,
+      appId: &quot;com.example.test&quot;,
+      methods: [&quot;os.info&quot;, &quot;os.theme.get&quot;, &quot;os.settings.get&quot;]
+    }, &quot;*&quot;);
+  }
+  if (message?.kind === &quot;request&quot; &amp;&amp; message.method === &quot;os.info&quot;) {
+    event.source?.postMessage({
+      bridge: &quot;rumahl.bridge.v1&quot;,
+      kind: &quot;response&quot;,
+      id: message.id,
+      ok: true,
+      result: {
+        app: {id: &quot;com.example.test&quot;, title: &quot;Test&quot;, version: &quot;1.0.0&quot;},
+        account: {displayName: &quot;Test&quot;},
+        mode: &quot;desktop&quot;
+      }
+    }, &quot;*&quot;);
+  }
+});</code></pre>
+  </figure>
+<p>Also test the non-embedded case, a denied request, a timeout, a provider that throws and disposal during a pending call.</p>
+
+<h2 id="next">Next</h2>
+<ul>
+  <li><a href="/docs/permissions/">Permissions and capabilities</a> — grants and app-to-app calls.</li>
+  <li><a href="/docs/app-hosting/">Hosting and bridge</a> — leases, isolation and delivery.</li>
+  <li><a href="/docs/sdks/">SDKs and tools</a> — packages, contracts and CLI.</li>
+  <li><a href="/docs/api/">API reference</a> — the HTTP surface.</li>
+</ul>
+</div></article><aside class="toc" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <nav><a href="#install" data-toc-link="install" class="toc-level-2">Import the client</a><a href="#connect" data-toc-link="connect" class="toc-level-2">Connect and dispose</a><a href="#protocol" data-toc-link="protocol" class="toc-level-2">Wire protocol</a><a href="#methods" data-toc-link="methods" class="toc-level-2">Methods and required capabilities</a><a href="#info" data-toc-link="info" class="toc-level-2">App and account information</a><a href="#theme" data-toc-link="theme" class="toc-level-2">Theme</a><a href="#notification" data-toc-link="notification" class="toc-level-2">Notifications</a><a href="#settings" data-toc-link="settings" class="toc-level-2">Settings and secrets</a><a href="#network" data-toc-link="network" class="toc-level-2">Brokered network requests</a><a href="#capabilities" data-toc-link="capabilities" class="toc-level-2">Capabilities</a><a href="#provider" data-toc-link="provider" class="toc-level-3">Provide a capability</a><a href="#caller" data-toc-link="caller" class="toc-level-3">Invoke another app</a><a href="#errors" data-toc-link="errors" class="toc-level-2">Errors</a><a href="#testing" data-toc-link="testing" class="toc-level-2">Testing the bridge</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit this page</a></div>
+  </aside></div></main>
+        </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/rumahl-wordmark.svg" alt="rumahl" width="126" height="30" />
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a></div>
+        <div><p>Reference</p><a href="/docs/api/">API</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://github.com/rumahl/rumahl/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design/rwds">RWDS design system</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>Apache-2.0 code · Status: in development</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=20261124" defer></script>
+</body>
+</html>

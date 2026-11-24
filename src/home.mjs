@@ -2,131 +2,142 @@ import {code, icon} from './ui.mjs';
 
 export const home = {
   title: 'rumahl.dev — Build apps for the home',
-  description: 'Developer documentation for rumahl OS: build signed apps, connect local services, use the bridge and work with the platform APIs.',
+  description: 'Developer documentation for rumahl OS: build signed apps, publish a store, build a custom storefront, connect services and use the bridge and platform APIs.',
   slug: 'home',
   bodyClass: 'home',
   canonical: '/',
-  content: `<section class="home-hero">
-  <div class="hero-panel">
-    <div class="hero-copy">
-      <p class="eyebrow">${icon('terminal')} rumahl.dev · developer platform</p>
-      <h1>Build software that lives <em>at home.</em></h1>
-      <p class="hero-lead">Apps, integrations and APIs for rumahl OS — a local platform for the services people already run. Signed packages, explicit permissions and a bridge built for real apps.</p>
-      <div class="hero-actions">
-        <a class="rwds-button" data-variant="inverse" href="/docs/build-an-app/">Start building ${icon('arrow-right')}</a>
+  content: `<section class="content-hero home-hero">
+  <div class="content-hero-inner home-hero-inner">
+    <div class="home-hero-copy">
+      <span class="content-eyebrow">${icon('terminal')} rumahl.dev · developer platform</span>
+      <h1>Build software that lives <span class="gradient-text">at home.</span></h1>
+      <p class="lead">Apps, stores and APIs for rumahl OS — a local-first platform for the services people already run. Signed packages, explicit permissions and one shared Store frontend.</p>
+      <div class="home-actions">
+        <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Start building ${icon('arrow-right')}</a>
         <a class="rwds-button" data-variant="secondary" href="/docs/api/">Read the API</a>
       </div>
-      <div class="hero-meta">
-        <span><i class="status-dot"></i> rumahl OS 0.8 · in development</span>
-        <span>Apache-2.0 code</span>
-        <span>${icon('shield')} local-first by design</span>
+      <div class="content-pills">
+        <a class="content-pill" href="/docs/store/">${icon('package')} Build a store</a>
+        <a class="content-pill" href="/docs/storefront/">${icon('external')} Custom storefront</a>
+        <a class="content-pill" href="/docs/bridge-reference/">${icon('plug')} Bridge reference</a>
+        <a class="content-pill" href="/docs/permissions/">${icon('shield')} Permissions</a>
       </div>
+      <p class="home-status"><span><i class="status-dot"></i> rumahl OS 0.8 · in development</span><span>Apache-2.0 code</span><span>Local-first by design</span></p>
     </div>
-    <div class="hero-visual">
+    <div class="home-hero-code">
       ${code('bash', `$ rumahl-package verify --package dist/notes
-✓ manifest signature  ed25519:9f2c…41ad
-✓ 14 payload files       sha256 verified
-✓ limits                 within package policy
-✓ trust store            publisher com.example
+✓ manifest signature   ed25519:9f2c…41ad
+✓ 14 payload files      sha256 verified
+✓ limits                within package policy
+✓ trust store           publisher com.example
 
 $ rumahl-package sign --package dist/notes
 → dist/notes/package.sig
 
 # import through the shell API
 POST /api/v1/shell/apps/import
-201 Created · installation 6f18…a2`, 'terminal / package')
-    }
-      <div class="hero-note"><span>One package. One installation.</span><span>POST /apps/import</span></div>
+201 Created · installation 6f18…a2`, 'terminal / package')}
+      <div class="home-code-note"><span>One package. One installation.</span><span>POST /apps/import</span></div>
     </div>
   </div>
 </section>
 
-<section class="home-section">
-  <div class="section-head">
+<section class="content-section" id="paths">
+  <div class="content-head">
     <div>
-      <p class="eyebrow">Choose your path</p>
-      <h2>Start with the thing you want to build.</h2>
+      <span class="content-eyebrow">Choose your path</span>
+      <h2>Start with the thing you want to <span class="gradient-text">build.</span></h2>
+      <p>Four entry points into the same platform. Each one links to the contract and the examples you need, without a generic detour.</p>
     </div>
-    <p>Four entry points into the same platform. Each path links to the contracts and examples you need, without a generic quickstart detour.</p>
+    <a class="rwds-link" href="/docs/">Browse all documentation ${icon('arrow-right')}</a>
   </div>
-  <div class="path-grid">
-    <a class="rwds-card path-card" href="/docs/build-an-app/">
-      <span class="card-index">01 / Apps</span>
+  <div class="content-grid home-path-grid">
+    <a class="rwds-card content-card home-path" href="/docs/build-an-app/">
+      <span class="home-card-icon">${icon('package')}</span>
+      <span class="content-area-label">01 / Apps</span>
       <h3>Build your first app</h3>
       <p>Package a web app, sign it, import it and connect it to the shell through the bridge.</p>
-      <span class="text-link">Open the tutorial ${icon('arrow-right')}</span>
+      <b>Open the tutorial ${icon('arrow-right')}</b>
     </a>
-    <a class="rwds-card path-card" href="/docs/integrations/">
-      <span class="card-index">02 / Integrations</span>
-      <h3>Connect a local service</h3>
-      <p>Bring a NAS, private cloud or smart-home system alongside rumahl without replacing it.</p>
-      <span class="text-link">Read the integration model ${icon('arrow-right')}</span>
+    <a class="rwds-card content-card home-path" href="/docs/storefront/">
+      <span class="home-card-icon">${icon('external')}</span>
+      <span class="content-area-label">02 / Stores</span>
+      <h3>Build a custom storefront</h3>
+      <p>Read the public index, present signed packages on your own site and send users to the common OS Store.</p>
+      <b>Read the storefront guide ${icon('arrow-right')}</b>
     </a>
-    <a class="rwds-card path-card" href="/docs/api/">
-      <span class="card-index">03 / APIs</span>
+    <a class="rwds-card content-card home-path" href="/docs/api/">
+      <span class="home-card-icon">${icon('code')}</span>
+      <span class="content-area-label">03 / APIs</span>
       <h3>Work with the platform API</h3>
-      <p>Shell state, app launch, capabilities, streams, settings, consent and the OIDC surface.</p>
-      <span class="text-link">Open the reference ${icon('arrow-right')}</span>
+      <p>Shell state, app launch, capabilities, settings, streams, consent and the OIDC surface.</p>
+      <b>Open the reference ${icon('arrow-right')}</b>
     </a>
-    <a class="rwds-card path-card" href="/docs/app-hosting/">
-      <span class="card-index">04 / Runtime</span>
-      <h3>Understand hosting and the bridge</h3>
-      <p>Isolated app origins, short-lived launch leases, theme events and capability calls.</p>
-      <span class="text-link">Read the runtime contract ${icon('arrow-right')}</span>
+    <a class="rwds-card content-card home-path" href="/docs/runtime-kinds/">
+      <span class="home-card-icon">${icon('layer')}</span>
+      <span class="content-area-label">04 / Runtime</span>
+      <h3>Understand what runs today</h3>
+      <p>Web apps are available. Container apps are a contract. Native apps are not installable yet.</p>
+      <b>Read the runtime status ${icon('arrow-right')}</b>
     </a>
   </div>
 </section>
 
-<section class="home-section">
-  <div class="section-head">
+<section class="content-section home-platform" id="platform">
+  <div class="content-head">
     <div>
-      <p class="eyebrow">The shape of the platform</p>
-      <h2>An app is a guest. The platform is the host.</h2>
+      <span class="content-eyebrow">The shape of the platform</span>
+      <h2>An app is a guest. The platform is the <span class="gradient-text">host.</span></h2>
+      <p>Apps never talk to each other directly. They ask the platform; the platform checks the live installation, account and grants, and only then does the operation run.</p>
     </div>
-    <p>Apps never talk to each other directly. They ask the platform, the platform checks the live installation, account and grants, and only then does the operation run.</p>
   </div>
-  <div class="diagram">
-    <div class="diagram-track">
-      <div class="diagram-node"><strong>Your app</strong><span>Sandboxed iframe, opaque origin</span></div>
-      <span class="diagram-arrow">→</span>
-      <div class="diagram-node primary"><strong>rumahl OS</strong><span>Bridge · permissions · capabilities · leases</span></div>
-      <span class="diagram-arrow">→</span>
-      <div class="diagram-node"><strong>Platform service</strong><span>Rust domain, accounts and persistence</span></div>
-      <span class="diagram-arrow">→</span>
-      <div class="diagram-node"><strong>Your services</strong><span>NAS, cloud, smart home — independent</span></div>
-    </div>
+  <div class="platform-diagram">
+    <div class="platform-node"><span class="platform-node-icon">${icon('code')}</span><strong>Your app</strong><span>Sandboxed iframe, opaque origin</span></div>
+    <span class="platform-arrow">${icon('arrow-right')}</span>
+    <div class="platform-node platform-node-primary"><span class="platform-node-icon">${icon('shield')}</span><strong>rumahl OS</strong><span>Bridge · permissions · capabilities · leases</span></div>
+    <span class="platform-arrow">${icon('arrow-right')}</span>
+    <div class="platform-node"><span class="platform-node-icon">${icon('terminal')}</span><strong>Platform service</strong><span>Rust domain, accounts and persistence</span></div>
+    <span class="platform-arrow">${icon('arrow-right')}</span>
+    <div class="platform-node"><span class="platform-node-icon">${icon('link')}</span><strong>Your services</strong><span>NAS, cloud, smart home — independent</span></div>
   </div>
 </section>
 
-<section class="home-section">
-  <div class="section-head">
+<section class="content-section" id="launch">
+  <div class="content-head">
     <div>
-      <p class="eyebrow">From zero to launch</p>
-      <h2>The short version.</h2>
+      <span class="content-eyebrow">From zero to launch</span>
+      <h2>The short <span class="gradient-text">version.</span></h2>
+      <p>The full walkthrough is detailed. These are the three boundaries every app crosses.</p>
     </div>
-    <p>The full walkthrough is detailed. These are the three boundaries every app crosses.</p>
   </div>
-  <div class="steps-list">
-    <div class="step-card">
-      <h3>Package</h3>
-      <p>Describe the runtime, entrypoint and requested permissions in a signed manifest.</p>
+  <div class="home-steps">
+    <div class="home-step">
+      <span class="content-area-label">01 / Package</span>
+      <h3>Describe the app</h3>
+      <p>The signed manifest names the runtime, entrypoint, permissions, settings and capabilities.</p>
       ${code('json', `{
+  "formatVersion": 1,
+  "publisherId": "com.example",
   "app": {
     "appId": "com.example.notes",
-    "runtime": { "kind": "web" }
+    "version": "1.0.0",
+    "runtime": { "kind": "web", "entrypoints": [] },
+    "permissions": []
   }
 }`)}
     </div>
-    <div class="step-card">
-      <h3>Sign</h3>
-      <p>The manifest is covered by Ed25519; every payload file is authenticated by SHA-256.</p>
+    <div class="home-step">
+      <span class="content-area-label">02 / Sign</span>
+      <h3>Authenticate the bytes</h3>
+      <p>Ed25519 covers the exact manifest bytes; every payload file is authenticated by SHA-256.</p>
       ${code('bash', `rumahl-package sign \\
   --package dist/notes \\
   --manifest dist/notes/package.json \\
   --keystore keys/example.json`)}
     </div>
-    <div class="step-card">
-      <h3>Launch</h3>
+    <div class="home-step">
+      <span class="content-area-label">03 / Launch</span>
+      <h3>Ask the platform</h3>
       <p>The platform imports, authorizes a launch and hands the app a short-lived lease.</p>
       ${code('bash', `POST /api/v1/shell/apps/import
 POST /api/v1/shell/apps/{id}/launch
@@ -136,30 +147,33 @@ POST /api/v1/shell/apps/{id}/launch
   </div>
 </section>
 
-<section class="home-section">
-  <div class="section-head">
+<section class="content-section" id="reference">
+  <div class="content-head">
     <div>
-      <p class="eyebrow">Reference, not guesswork</p>
-      <h2>Every contract in one place.</h2>
+      <span class="content-eyebrow">Reference, not guesswork</span>
+      <h2>Every contract in <span class="gradient-text">one place.</span></h2>
+      <p>Written against the current checkout. The API reference lists all 72 routes, including the ones that are easy to miss.</p>
     </div>
-    <p>The API reference is generated from the current checkout, including the routes that are easy to miss.</p>
+    <a class="rwds-link" href="/docs/api/">Open the API reference ${icon('arrow-right')}</a>
   </div>
-  <div class="ref-grid">
-    <a class="ref-card" href="/docs/api/"><span class="ref-icon">${icon('code')}</span><span><strong>HTTP API</strong><span>Shell, apps, files, streams, admin and recovery</span></span>${icon('arrow-right')}</a>
-    <a class="ref-card" href="/docs/app-hosting/"><span class="ref-icon">${icon('plug')}</span><span><strong>Bridge protocol</strong><span>rumahl.bridge.v1 methods and channels</span></span>${icon('arrow-right')}</a>
-    <a class="ref-card" href="/docs/app-packages/"><span class="ref-icon">${icon('package')}</span><span><strong>Package manifest</strong><span>Runtime kinds, settings, permissions and limits</span></span>${icon('arrow-right')}</a>
-    <a class="ref-card" href="/docs/integrations/"><span class="ref-icon">${icon('link')}</span><span><strong>Connectors & OIDC</strong><span>External services and local identity</span></span>${icon('arrow-right')}</a>
+  <div class="content-grid home-reference-grid">
+    <a class="rwds-card content-card home-reference" href="/docs/api/">${icon('code')}<span><strong>HTTP API</strong><small>Shell, apps, files, streams, admin and recovery</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/bridge-reference/">${icon('plug')}<span><strong>Bridge SDK</strong><small>rumahl.bridge.v1 methods, events and errors</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/app-packages/">${icon('package')}<span><strong>Package manifest</strong><small>Runtime kinds, settings, permissions and limits</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/store/">${icon('package')}<span><strong>Store sources</strong><small>API-only, custom storefront and GitHub repositories</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/permissions/">${icon('shield')}<span><strong>Permissions</strong><small>Grants, consent and app-to-app capabilities</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/troubleshooting/">${icon('info')}<span><strong>Troubleshooting</strong><small>Import, launch, bridge, store and consent failures</small></span>${icon('arrow-right')}</a>
   </div>
 </section>
 
-<section class="home-cta">
-  <div class="home-cta-inner">
+<section class="home-cta-section">
+  <div class="home-cta-panel">
     <div>
-      <p class="eyebrow">Read the source</p>
+      <span class="content-eyebrow">Read the source</span>
       <h2>Build the missing piece.</h2>
       <p>rumahl is developed in public. Architecture, tests, package tooling and this documentation live in the repository.</p>
     </div>
-    <div class="home-cta-actions">
+    <div class="home-actions">
       <a class="rwds-button" data-variant="inverse" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Open GitHub ${icon('external')}</a>
       <a class="rwds-button" data-variant="secondary" href="/docs/">Read the docs</a>
     </div>

@@ -11,7 +11,7 @@ export const identity = {
 <p class="eyebrow">Identity & security</p>
 <h1>Local accounts. Standards-based identity.</h1>
 <p class="doc-lead">rumahl OS owns local accounts and acts as its own OpenID Provider. Installed applications can authenticate through a live local session without turning rumahl into a cloud account provider.</p>
-<div class="doc-meta"><span>7 min read</span><span>Updated 24 November 2026</span><span>OAuth 2.0 · OpenID Connect</span></div>
+<div class="doc-meta"><span>12 min read</span><span>Updated 24 November 2026</span><span>OAuth 2.0 · OpenID Connect</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="accounts">Local accounts</h2>
@@ -30,16 +30,91 @@ ${table(['Endpoint', 'Purpose'], [
   ['<code>GET /oauth2/jwks</code>', 'Public signing keys'],
   ['<code>GET /oauth2/authorize</code>', 'Authorization request'],
   ['<code>POST /oauth2/authorize/approve</code>', 'Explicit consent'],
-  ['<code>POST /oauth2/token</code>', 'Code exchange or refresh'],
+  ['<code>POST /oauth2/token</code>', 'Authorization-code exchange'],
   ['<code>GET /oauth2/userinfo</code>', 'User information for authorized clients'],
 ])}
+<p>The discovery document advertises Authorization Code only, PKCE <code>S256</code>, pairwise subjects, EdDSA ID tokens and the <code>openid</code>, <code>profile</code> and <code>email</code> scopes. There is no implicit flow, password grant or refresh-token grant in the current provider.</p>
+${code('json', `{
+  "issuer": "https://localhost:8443",
+  "authorization_endpoint": "https://localhost:8443/oauth2/authorize",
+  "token_endpoint": "https://localhost:8443/oauth2/token",
+  "userinfo_endpoint": "https://localhost:8443/oauth2/userinfo",
+  "jwks_uri": "https://localhost:8443/oauth2/jwks",
+  "response_types_supported": ["code"],
+  "grant_types_supported": ["authorization_code"],
+  "subject_types_supported": ["pairwise"],
+  "id_token_signing_alg_values_supported": ["EdDSA"],
+  "code_challenge_methods_supported": ["S256"],
+  "token_endpoint_auth_methods_supported": ["client_secret_basic", "none"],
+  "scopes_supported": ["openid", "profile", "email"]
+}`, 'discovery (shape)')}
 
-<h2 id="flow">Flow rules</h2>
+<h2 id="flow">Authorization Code + PKCE</h2>
+<p>Generate a high-entropy verifier, send its SHA-256 challenge, then present the verifier at the token endpoint. Never put a client secret or a token in a URL.</p>
+${code('http', `GET /oauth2/authorize?
+  response_type=code&
+  client_id=com.example.notes&
+  redirect_uri=https%3A%2F%2Fnotes.example%2Fcallback&
+  scope=openid%20profile&
+  state=<random-state>&
+  nonce=<random-nonce>&
+  code_challenge=<BASE64URL(SHA256(verifier))>&
+  code_challenge_method=S256 HTTP/1.1
+Host: localhost:8443`, 'authorization request')}
+<p>The provider shows a local consent page. The user approves or denies the requested scopes for the live local account and session. Approval is a same-origin form post, not a JSON API.</p>
+${code('http', `POST /oauth2/token HTTP/1.1
+Host: localhost:8443
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=authorization_code&
+code=<authorization-code>&
+redirect_uri=https%3A%2F%2Fnotes.example%2Fcallback&
+client_id=com.example.notes&
+code_verifier=<original-verifier>`, 'token exchange')}
+${code('json', `{
+  "access_token": "…",
+  "id_token": "…",
+  "token_type": "Bearer",
+  "expires_in": 900,
+  "scope": "openid profile"
+}`, 'token response')}
+<p>Access tokens and ID tokens expire after 15 minutes. The current provider does not issue refresh tokens; re-run the authorization flow when a token expires. The <code>id_token</code> is signed with EdDSA and uses a pairwise subject per client.</p>
+
+<h2 id="userinfo">UserInfo and claims</h2>
+${code('http', `GET /oauth2/userinfo HTTP/1.1
+Host: localhost:8443
+Authorization: Bearer <access-token>`, 'userinfo request')}
+${code('json', `{
+  "sub": "<pairwise-subject>",
+  "name": "Ada",
+  "email": "ada@example.invalid",
+  "email_verified": true
+}`, 'userinfo response (shape)')}
+${table(['Claim', 'Scope', 'Notes'], [
+  ['<code>sub</code>', '<code>openid</code>', 'Pairwise subject; stable for this client, not global across clients'],
+  ['<code>name</code>', '<code>profile</code>', 'Display name when available'],
+  ['<code>email</code>', '<code>email</code>', 'Email when available'],
+  ['<code>email_verified</code>', '<code>email</code>', 'Whether the account marked the address verified'],
+  ['<code>auth_time</code>', '<code>openid</code>', 'ID token claim for the authentication time'],
+  ['<code>nonce</code>', '<code>openid</code>', 'Echoed into the ID token for replay protection'],
+])}
+
+<h2 id="errors">Protocol errors</h2>
+${table(['Error', 'Meaning'], [
+  ['<code>invalid_request</code>', 'Missing or malformed parameter'],
+  ['<code>invalid_client</code>', 'Unknown client or failed client authentication'],
+  ['<code>invalid_grant</code>', 'Bad, expired or already-used authorization code; wrong redirect or verifier'],
+  ['<code>unsupported_response_type</code>', 'Only <code>code</code> is supported'],
+  ['<code>invalid_scope</code>', 'A scope the client is not allowed to request'],
+  ['<code>access_denied</code>', 'The user denied consent'],
+])}
+
+<h2 id="rules">Flow rules</h2>
 <ul>
   <li>Use Authorization Code with PKCE for installed applications.</li>
-  <li>No resource-owner password grant is exposed.</li>
+  <li>No resource-owner password grant, implicit flow or refresh-token grant is exposed.</li>
   <li>Consent is explicit and revocable. A new scope is a new decision.</li>
-  <li>Uninstalling an app revokes its authorization codes, consents, refresh-token family and client registration.</li>
+  <li>Uninstalling an app revokes its authorization codes, consents, access tokens and client registration.</li>
   <li>Local accounts and OIDC sessions are separate from the website account or GitHub account.</li>
 </ul>
 ${callout('important', 'OIDC is optional', 'An app can use local settings, capabilities and data without OIDC. A web app that does not need an external identity should not ask for it.')}

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTTP API guide — rumahl.dev</title>
+  <meta name="description" content="How to call the rumahl OS HTTP API: sessions, origin checks, request bodies, response shapes, limits, errors and complete examples for apps, settings, capabilities and the store." />
+  <meta name="theme-color" content="#123528" />
+  <meta property="og:title" content="HTTP API guide — rumahl.dev" />
+  <meta property="og:description" content="How to call the rumahl OS HTTP API: sessions, origin checks, request bodies, response shapes, limits, errors and complete examples for apps, settings, capabilities and the store." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/docs/api-guide/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/docs/api-guide/" />
+  <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css" />
+  <link rel="stylesheet" href="/assets/rwds.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261124" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+        <span class="site-brand-label">Developer documentation</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/store/">Stores</a>
+        <a href="/docs/sdks/">SDKs</a>
+        <a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell">
+          <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-search"><button type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button></div>
+      <div class="nav-group">
+            <p class="nav-label">Get started</p>
+            <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/quickstart/">Local setup</a></li><li><a href="/docs/architecture/">Architecture</a></li><li><a href="/docs/build-an-app/">Build your first app</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Build</p>
+            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Distribute</p>
+            <ul><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/storefront/">Custom storefront</a></li><li><a href="/docs/store-guidelines/">Store guidelines</a></li><li><a href="/docs/store-example/">Complete store example</a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/review/">Review & release</a></li><li><a href="/docs/certification/">Certification & trust</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Platform</p>
+            <ul><li><a href="/docs/permissions/">Permissions & capabilities</a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Reference</p>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/" class="active" aria-current="page">HTTP API guide<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="/docs/bridge-reference/">Bridge reference</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
+          </div>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </div>
+    </div>
+  </aside>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/api/">API reference</a><span>/</span><span>HTTP guide</span></div>
+<p class="eyebrow">Reference · HTTP</p>
+<h1>HTTP API guide.</h1>
+<p class="doc-lead">The conventions behind every route: how a request is authenticated, which checks run before the handler, the limits on each body and the shapes returned by the app, settings, capability and store endpoints.</p>
+<div class="doc-meta"><span>14 min read</span><span>Updated 24 November 2026</span><span>72 routes · 5 detailed examples</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<h2 id="base">Base URL and versions</h2>
+<p>Routes are relative to the running instance. Development uses <code>https://localhost:8443</code>; production uses the device’s HTTPS hostname. There is no public shared API host.</p>
+<figure class="code" data-code>
+    <figcaption><span>shell</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash"># development
+export RUMAHL=https://localhost:8443
+
+# inspect the current shell session
+curl --cookie session.txt &quot;$RUMAHL/api/v1/shell/snapshot&quot;</code></pre>
+  </figure>
+<p>Response documents carry a version field where the shape is public: <code>catalogVersion</code>, <code>launchVersion</code>, <code>importVersion</code>, <code>settingsVersion</code>, <code>networkVersion</code> and <code>capabilityVersion</code>. Treat an unknown version as unsupported.</p>
+
+<h2 id="session">Session and origin checks</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Check</th><th>Rule</th></tr></thead><tbody><tr><td>Session</td><td>A live <code>__Host-</code> session cookie, issued by a local password login</td></tr><tr><td>Lifetime</td><td>12 hours; a new login issues a fresh cookie</td></tr><tr><td>Origin</td><td>Mutating <code>/api/v1/</code> requests require the exact shell origin</td></tr><tr><td>Host</td><td>Foreign Host headers are rejected by the gateway</td></tr><tr><td>CSRF</td><td>Cross-site form posts and missing CSRF protection are rejected</td></tr><tr><td>Cache</td><td>Private responses are <code>no-store</code> and are not cached by the offline worker</td></tr><tr><td>App windows</td><td>Never receive the shell session token or a broad bearer credential</td></tr></tbody></table></div>
+<aside class="rwds-callout" data-tone="important"><strong>Browser and app are different callers</strong><p>A shell page calls the API with the session cookie. An installed app calls the bridge; the shell performs the HTTP request on its behalf. An app iframe cannot call the shell API directly.</p></aside>
+
+<h2 id="headers">Request headers</h2>
+<figure class="code" data-code>
+    <figcaption><span>request shape</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="http">GET /api/v1/shell/apps HTTP/1.1
+Host: localhost:8443
+Cookie: __Host-rumahl_session=…
+Accept: application/json
+
+POST /api/v1/shell/apps/com.example.notes/launch HTTP/1.1
+Host: localhost:8443
+Origin: https://localhost:8443
+Cookie: __Host-rumahl_session=…
+Content-Type: application/json
+
+{&quot;installationId&quot;:&quot;0199…&quot;}</code></pre>
+  </figure>
+<p>Mutating routes expect <code>Content-Type: application/json</code> unless documented otherwise. The launch route returns <code>415</code> for a missing or wrong content type, <code>403</code> for a wrong origin and <code>400</code> for an unexpected body key.</p>
+
+<h2 id="catalog">Example: read the app catalog</h2>
+<figure class="code" data-code>
+    <figcaption><span>shell</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">curl --cookie session.txt \
+  &quot;$RUMAHL/api/v1/shell/apps&quot;</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>catalog response</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;catalogVersion&quot;: 1,
+  &quot;apps&quot;: [
+    {
+      &quot;id&quot;: &quot;com.example.notes&quot;,
+      &quot;installationId&quot;: &quot;0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f&quot;,
+      &quot;title&quot;: &quot;Notes&quot;,
+      &quot;version&quot;: &quot;1.4.0&quot;,
+      &quot;launchable&quot;: true,
+      &quot;capabilities&quot;: [
+        &quot;com.rumahl.os.info&quot;,
+        &quot;com.rumahl.os.theme&quot;,
+        &quot;com.rumahl.os.settings&quot;
+      ],
+      &quot;runtime&quot;: &quot;web&quot;,
+      &quot;lifecycle&quot;: &quot;on-demand&quot;,
+      &quot;connectors&quot;: []
+    }
+  ]
+}</code></pre>
+  </figure>
+<p>The catalog is filtered by the live account. Installation alone does not mean launchable: <code>launchable</code> also depends on published assets and the runtime.</p>
+
+<h2 id="launch">Example: launch an app</h2>
+<figure class="code" data-code>
+    <figcaption><span>shell</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">curl --cookie session.txt \
+  -H &quot;Origin: $RUMAHL&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;installationId&quot;:&quot;0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f&quot;}' \
+  &quot;$RUMAHL/api/v1/shell/apps/com.example.notes/launch&quot;</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>launch response</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;launchVersion&quot;: 1,
+  &quot;id&quot;: &quot;com.example.notes&quot;,
+  &quot;installationId&quot;: &quot;0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f&quot;,
+  &quot;lease&quot;: &quot;6f6a1c2d3e4f…&quot;,
+  &quot;frameUrl&quot;: &quot;https://0199….apps.localhost/launch/…/index.html&quot;,
+  &quot;renewAfterSeconds&quot;: 30
+}</code></pre>
+  </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>lease</code></td><td>A narrow bearer capability bound to one session and installation</td></tr><tr><td><code>frameUrl</code></td><td>The sandboxed app URL; assets are served only under the lease</td></tr><tr><td><code>renewAfterSeconds</code></td><td>Renew before 90 seconds elapse or the frame is removed</td></tr></tbody></table></div>
+<p>Renew by sending the same body with the existing <code>lease</code>. A missing or unauthorized app returns <code>404</code>; unavailable storage or configuration returns <code>503</code>. In safe mode the route returns <code>423</code> with <code>{"launchError":"safe-mode"}</code>.</p>
+<aside class="rwds-callout" data-tone="warning"><strong>The lease is not a platform token</strong><p>It authorizes one app’s assets for one session. It cannot call shell APIs, read arbitrary files or be reused by another installation.</p></aside>
+
+<h2 id="import">Example: import a signed package</h2>
+<figure class="code" data-code>
+    <figcaption><span>import request (shape)</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;importVersion&quot;: 1,
+  &quot;files&quot;: [
+    { &quot;path&quot;: &quot;package.json&quot;, &quot;content&quot;: &quot;&lt;base64&gt;&quot; },
+    { &quot;path&quot;: &quot;package.sig.json&quot;, &quot;content&quot;: &quot;&lt;base64&gt;&quot; },
+    { &quot;path&quot;: &quot;frontend/index.html&quot;, &quot;content&quot;: &quot;&lt;base64&gt;&quot; }
+  ],
+  &quot;device&quot;: &quot;0199…&quot;,
+  &quot;installOrigin&quot;: &quot;store&quot;
+}</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>import response</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;importVersion&quot;: 1,
+  &quot;id&quot;: &quot;com.example.notes&quot;,
+  &quot;installationId&quot;: &quot;0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f&quot;,
+  &quot;title&quot;: &quot;Notes&quot;,
+  &quot;version&quot;: &quot;1.4.0&quot;
+}</code></pre>
+  </figure>
+<p>The importer verifies the detached Ed25519 signature and every SHA-256 digest before publishing assets. A package that fails verification is rejected; a policy denial returns <code>403 {"error":"denied"}</code>. The request body is capped at 32 MiB.</p>
+
+<h2 id="settings">Example: read and write app settings</h2>
+<figure class="code" data-code>
+    <figcaption><span>shell</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">curl --cookie session.txt \
+  &quot;$RUMAHL/api/v1/shell/apps/com.example.notes/settings?installationId=0199…&quot;
+
+curl --cookie session.txt -X PUT \
+  -H &quot;Origin: $RUMAHL&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;values&quot;:{&quot;server.url&quot;:&quot;https://nas.local&quot;,&quot;server.token&quot;:&quot;secret&quot;}}' \
+  &quot;$RUMAHL/api/v1/shell/apps/com.example.notes/settings?installationId=0199…&quot;</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>settings response</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;settingsVersion&quot;: 1,
+  &quot;id&quot;: &quot;com.example.notes&quot;,
+  &quot;installationId&quot;: &quot;0199…&quot;,
+  &quot;manifest&quot;: [
+    {
+      &quot;key&quot;: &quot;server.url&quot;,
+      &quot;title&quot;: &quot;Server address&quot;,
+      &quot;description&quot;: null,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;required&quot;: true,
+      &quot;options&quot;: []
+    },
+    {
+      &quot;key&quot;: &quot;server.token&quot;,
+      &quot;title&quot;: &quot;Access token&quot;,
+      &quot;description&quot;: null,
+      &quot;type&quot;: &quot;secret&quot;,
+      &quot;required&quot;: true,
+      &quot;options&quot;: []
+    }
+  ],
+  &quot;values&quot;: { &quot;server.url&quot;: &quot;https://nas.local&quot; },
+  &quot;secrets&quot;: [&quot;server.token&quot;],
+  &quot;extended&quot;: null
+}</code></pre>
+  </figure>
+<p>Secret plaintext is never returned. A write is validated against the manifest kind, a secret is sealed with the platform field cipher and a required value must be present after the write.</p>
+
+<h2 id="capability">Example: invoke a capability</h2>
+<figure class="code" data-code>
+    <figcaption><span>shell</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">curl --cookie session.txt -X POST \
+  -H &quot;Origin: $RUMAHL&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;capability&quot;:&quot;com.example.notes.search&quot;,&quot;resource&quot;:{&quot;namespace&quot;:&quot;com.example.notes&quot;,&quot;kind&quot;:&quot;query&quot;,&quot;key&quot;:&quot;monstera&quot;}}' \
+  &quot;$RUMAHL/api/v1/shell/capabilities/invoke&quot;</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>invoke response</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;capabilityVersion&quot;: 1,
+  &quot;outcome&quot;: &quot;invoked&quot;,
+  &quot;result&quot;: [{ &quot;id&quot;: &quot;2&quot;, &quot;title&quot;: &quot;Water the monstera&quot; }],
+  &quot;browser&quot;: {
+    &quot;appId&quot;: &quot;com.example.notes&quot;,
+    &quot;installationId&quot;: &quot;0199…&quot;
+  }
+}</code></pre>
+  </figure>
+<p>For a running web provider, <code>browser</code> tells the shell which frame receives the <code>provider.invoke</code> request. A denied call returns an outcome of <code>denied</code>; a missing permission or unknown capability is a denial, not an empty result.</p>
+
+<h2 id="store">Example: fetch a store index</h2>
+<figure class="code" data-code>
+    <figcaption><span>shell</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">curl --cookie session.txt \
+  &quot;$RUMAHL/api/v1/shell/store/fetch?url=https%3A%2F%2Fstore.example%2Findex.json&quot;</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>index response (shape)</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;storeVersion&quot;: 1,
+  &quot;name&quot;: &quot;Example Store&quot;,
+  &quot;apps&quot;: [
+    {
+      &quot;id&quot;: &quot;com.example.notes&quot;,
+      &quot;title&quot;: &quot;Notes&quot;,
+      &quot;version&quot;: &quot;1.4.0&quot;,
+      &quot;packageUrl&quot;: &quot;https://store.example/packages/notes.package.json&quot;
+    }
+  ]
+}</code></pre>
+  </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Condition</th><th>Result</th></tr></thead><tbody><tr><td>HTTP URL, credentials or fragment</td><td>Rejected</td></tr><tr><td>Redirect</td><td>Not followed</td></tr><tr><td>Timeout</td><td>15 seconds</td></tr><tr><td>Document too large</td><td>Rejected above 32 MiB</td></tr><tr><td>Untrusted certificate</td><td><code>428</code> with host and leaf SHA-256 fingerprint</td></tr><tr><td>Successful fetch</td><td>The source JSON, proxied through the authenticated bridge</td></tr></tbody></table></div>
+
+<h2 id="errors">Status codes and error handling</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Status</th><th>Meaning</th><th>Action</th></tr></thead><tbody><tr><td><code>400</code></td><td>Malformed body, query or content type</td><td>Fix the request; do not retry unchanged</td></tr><tr><td><code>401</code></td><td>No live session</td><td>Log in again</td></tr><tr><td><code>403</code></td><td>Wrong origin, CSRF, missing grant or policy denial</td><td>Do not retry; show the consent or sign-in path</td></tr><tr><td><code>404</code></td><td>Unknown or unauthorized app/resource</td><td>Treat as not found; do not infer existence</td></tr><tr><td><code>413</code></td><td>Body above the route limit</td><td>Reduce the payload</td></tr><tr><td><code>415</code></td><td>Unsupported content type</td><td>Send <code>application/json</code></td></tr><tr><td><code>423</code></td><td>Safe mode or locked state</td><td>Open recovery; do not loop</td></tr><tr><td><code>428</code></td><td>Certificate trust required</td><td>Show the fingerprint and ask the user</td></tr><tr><td><code>500</code></td><td>Unexpected server error</td><td>Retry once, then show diagnostics</td></tr><tr><td><code>503</code></td><td>Storage or runtime unavailable</td><td>Retry later; fail closed</td></tr></tbody></table></div>
+<aside class="rwds-callout"><strong>Private responses are not cached</strong><p>Do not store shell or app responses in a service worker, localStorage or a shared proxy. The platform sends <code>no-store</code> for a reason.</p></aside>
+
+<h2 id="limits">Request limits</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Route</th><th>Body limit</th></tr></thead><tbody><tr><td><code>POST /api/v1/shell/apps/{id}/launch</code></td><td>1 KiB</td></tr><tr><td><code>POST /api/v1/shell/capabilities/invoke</code></td><td>4 KiB</td></tr><tr><td><code>POST /api/v1/shell/report</code></td><td>4 KiB</td></tr><tr><td><code>DELETE /api/v1/shell/apps/{id}</code></td><td>2 KiB</td></tr><tr><td><code>GET/PUT /api/v1/shell/apps/{id}/settings</code></td><td>256 KiB</td></tr><tr><td><code>POST /api/v1/shell/apps/import</code></td><td>32 MiB</td></tr></tbody></table></div>
+
+<h2 id="routes">Route catalog</h2>
+<div class="endpoint-group"><div class="endpoint-head"><strong>Apps</strong><span>8 routes</span></div><div class="endpoint"><span class="method" data-method="GET">GET</span><code>/api/v1/shell/apps</code><span>Bounded, session-filtered app catalog</span></div><div class="endpoint"><span class="method" data-method="POST">POST</span><code>/api/v1/shell/apps/{id}/launch</code><span>Authorize launch and return a frame URL plus lease</span></div><div class="endpoint"><span class="method" data-method="GET/PUT">GET/PUT</span><code>/api/v1/shell/apps/{id}/settings</code><span>Read or write manifest settings</span></div><div class="endpoint"><span class="method" data-method="GET">GET</span><code>/api/v1/shell/apps/{id}/data</code><span>Scoped app data</span></div><div class="endpoint"><span class="method" data-method="GET/POST">GET/POST</span><code>/api/v1/shell/apps/{id}/runtime</code><span>Read runtime state or send an action</span></div><div class="endpoint"><span class="method" data-method="POST">POST</span><code>/api/v1/shell/apps/import</code><span>Import a verified package</span></div><div class="endpoint"><span class="method" data-method="DELETE">DELETE</span><code>/api/v1/shell/apps/{id}</code><span>Uninstall an app</span></div><div class="endpoint"><span class="method" data-method="POST">POST</span><code>/api/v1/shell/capabilities/invoke</code><span>Invoke a declared capability</span></div><p class="endpoint-note">The catalog is session-filtered. Launch and renewal re-authorize the live account, installation and grants.</p></div>
+<div class="endpoint-group"><div class="endpoint-head"><strong>Consent and network</strong><span>5 routes</span></div><div class="endpoint"><span class="method" data-method="GET/PUT">GET/PUT</span><code>/api/v1/shell/apps/{id}/grants</code><span>Read or issue explicit consent</span></div><div class="endpoint"><span class="method" data-method="DELETE">DELETE</span><code>/api/v1/shell/apps/{id}/grants/{grant}</code><span>Revoke one grant</span></div><div class="endpoint"><span class="method" data-method="GET/PUT">GET/PUT</span><code>/api/v1/shell/apps/{id}/files/content</code><span>Read or write consented app files</span></div><div class="endpoint"><span class="method" data-method="GET/PUT/DELETE">GET/PUT/DELETE</span><code>/api/v1/shell/apps/{id}/network/consent</code><span>List, approve or revoke an origin</span></div><div class="endpoint"><span class="method" data-method="POST">POST</span><code>/api/v1/shell/apps/{id}/network/request</code><span>Brokered HTTP(S) request</span></div><p class="endpoint-note">Installation grants nothing. Each request is checked against the live installation, account, session and explicit consent.</p></div>
+<div class="endpoint-group"><div class="endpoint-head"><strong>Store</strong><span>3 routes</span></div><div class="endpoint"><span class="method" data-method="GET">GET</span><code>/api/v1/shell/store/fetch</code><span>Fetch a store index or package document</span></div><div class="endpoint"><span class="method" data-method="GET">GET</span><code>/api/v1/shell/store/image</code><span>Proxy and validate source artwork</span></div><div class="endpoint"><span class="method" data-method="POST">POST</span><code>/api/v1/shell/store/trust</code><span>Write the source certificate trust file</span></div><p class="endpoint-note">Sources are untrusted catalogue providers. The shell fetches through the authenticated bridge and verifies packages on import.</p></div>
+
+<h2 id="next">Next</h2>
+<ul>
+  <li><a href="/docs/api/">API reference</a> — every route in the current checkout.</li>
+  <li><a href="/docs/bridge-reference/">Bridge SDK reference</a> — the app-side contract.</li>
+  <li><a href="/docs/permissions/">Permissions</a> — grants, scopes and consent.</li>
+  <li><a href="/docs/troubleshooting/">Troubleshooting</a> — status codes and diagnostics.</li>
+</ul>
+</div></article><aside class="toc" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <nav><a href="#base" data-toc-link="base" class="toc-level-2">Base URL and versions</a><a href="#session" data-toc-link="session" class="toc-level-2">Session and origin checks</a><a href="#headers" data-toc-link="headers" class="toc-level-2">Request headers</a><a href="#catalog" data-toc-link="catalog" class="toc-level-2">Example: read the app catalog</a><a href="#launch" data-toc-link="launch" class="toc-level-2">Example: launch an app</a><a href="#import" data-toc-link="import" class="toc-level-2">Example: import a signed package</a><a href="#settings" data-toc-link="settings" class="toc-level-2">Example: read and write app settings</a><a href="#capability" data-toc-link="capability" class="toc-level-2">Example: invoke a capability</a><a href="#store" data-toc-link="store" class="toc-level-2">Example: fetch a store index</a><a href="#errors" data-toc-link="errors" class="toc-level-2">Status codes and error handling</a><a href="#limits" data-toc-link="limits" class="toc-level-2">Request limits</a><a href="#routes" data-toc-link="routes" class="toc-level-2">Route catalog</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit this page</a></div>
+  </aside></div></main>
+        </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/rumahl-wordmark.svg" alt="rumahl" width="126" height="30" />
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a></div>
+        <div><p>Reference</p><a href="/docs/api/">API</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://github.com/rumahl/rumahl/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design/rwds">RWDS design system</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>Apache-2.0 code · Status: in development</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=20261124" defer></script>
+</body>
+</html>

@@ -21,13 +21,21 @@ import {testing} from './src/testing.mjs';
 import {contributing} from './src/contributing.mjs';
 import {permissions} from './src/permissions.mjs';
 import {store} from './src/store.mjs';
+import {storefront} from './src/storefront.mjs';
+import {storeGuidelines} from './src/store-guidelines.mjs';
+import {storeExample} from './src/store-example.mjs';
 import {publish} from './src/publish.mjs';
+import {review} from './src/review.mjs';
 import {certification} from './src/certification.mjs';
 import {sdks} from './src/sdks.mjs';
+import {bridgeReference} from './src/bridge-reference.mjs';
+import {apiExamples} from './src/api-guide.mjs';
+import {troubleshooting} from './src/troubleshooting.mjs';
+import {versioning} from './src/versioning.mjs';
 import {notFound} from './src/not-found.mjs';
 
 const out = new URL('.', import.meta.url).pathname;
-const docs = [docsIndex, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themes, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, publish, certification, api, sdks, contributing];
+const docs = [docsIndex, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themes, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);

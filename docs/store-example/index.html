@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A complete store source — rumahl.dev</title>
+  <meta name="description" content="An end-to-end example of a rumahl store repository: signed packages, store.json, package documents, a static storefront and a GitHub Pages deployment." />
+  <meta name="theme-color" content="#123528" />
+  <meta property="og:title" content="A complete store source — rumahl.dev" />
+  <meta property="og:description" content="An end-to-end example of a rumahl store repository: signed packages, store.json, package documents, a static storefront and a GitHub Pages deployment." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/docs/store-example/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/docs/store-example/" />
+  <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css" />
+  <link rel="stylesheet" href="/assets/rwds.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261124" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+        <span class="site-brand-label">Developer documentation</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/store/">Stores</a>
+        <a href="/docs/sdks/">SDKs</a>
+        <a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell">
+          <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-search"><button type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button></div>
+      <div class="nav-group">
+            <p class="nav-label">Get started</p>
+            <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/quickstart/">Local setup</a></li><li><a href="/docs/architecture/">Architecture</a></li><li><a href="/docs/build-an-app/">Build your first app</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Build</p>
+            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Distribute</p>
+            <ul><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/storefront/">Custom storefront</a></li><li><a href="/docs/store-guidelines/">Store guidelines</a></li><li><a href="/docs/store-example/" class="active" aria-current="page">Complete store example<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/review/">Review & release</a></li><li><a href="/docs/certification/">Certification & trust</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Platform</p>
+            <ul><li><a href="/docs/permissions/">Permissions & capabilities</a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Reference</p>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge reference</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
+          </div>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </div>
+    </div>
+  </aside>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/store/">Build a store</a><span>/</span><span>Complete example</span></div>
+<p class="eyebrow">Distribution · tutorial</p>
+<h1>A complete store source.</h1>
+<p class="doc-lead">One repository that produces signed packages, a valid <code>store.json</code>, a custom storefront and a GitHub source. This is the smallest end-to-end shape that works in rumahl OS.</p>
+<div class="doc-meta"><span>12 min read</span><span>Updated 24 November 2026</span><span>Static hosting · GitHub</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<h2 id="target">What you will build</h2>
+<figure class="code" data-code>
+    <figcaption><span>repository</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="text">my-store/
+├── apps/
+│   └── notes/
+│       ├── manifest.json
+│       └── frontend/
+│           ├── index.html
+│           └── main.js
+├── keys/                  # never commit the private keystore
+├── scripts/
+│   ├── package.mjs        # signed directory -&gt; package document
+│   └── index.mjs          # catalogue entry generation
+├── site/
+│   ├── index.html         # your custom storefront (optional)
+│   ├── app.js
+│   ├── store.json
+│   ├── packages/
+│   │   └── notes.package.json
+│   └── media/
+│       ├── notes-icon.png
+│       └── notes-screen.png
+└── trust.json             # development verification only</code></pre>
+  </figure>
+<p>The same <code>site/</code> directory is both an HTTPS source and a custom storefront. Inside rumahl OS, only <code>store.json</code> and the signed packages matter; the website is an additional discovery surface.</p>
+
+<h2 id="manifest">1. The app manifest</h2>
+<figure class="code" data-code>
+    <figcaption><span>apps/notes/manifest.json</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;formatVersion&quot;: 1,
+  &quot;publisherId&quot;: &quot;com.example&quot;,
+  &quot;app&quot;: {
+    &quot;appId&quot;: &quot;com.example.notes&quot;,
+    &quot;version&quot;: &quot;1.0.0&quot;,
+    &quot;displayName&quot;: &quot;Notes&quot;,
+    &quot;runtime&quot;: {
+      &quot;kind&quot;: &quot;web&quot;,
+      &quot;entrypoints&quot;: [
+        { &quot;id&quot;: &quot;main&quot;, &quot;kind&quot;: &quot;web-asset&quot;, &quot;path&quot;: &quot;frontend/index.html&quot; }
+      ]
+    },
+    &quot;lifecycle&quot;: &quot;on-demand&quot;,
+    &quot;permissions&quot;: [
+      { &quot;id&quot;: &quot;com.rumahl.os.window&quot;, &quot;scope&quot;: &quot;user-own&quot;, &quot;required&quot;: true },
+      { &quot;id&quot;: &quot;com.rumahl.os.theme&quot;, &quot;scope&quot;: &quot;user-own&quot;, &quot;required&quot;: true }
+    ],
+    &quot;settings&quot;: []
+  }
+}</code></pre>
+  </figure>
+<p>The exact bytes of this file are what the signature covers. The importer validates the schema, entrypoints, permissions and every payload digest.</p>
+
+<h2 id="sign">2. Sign the package</h2>
+<figure class="code" data-code>
+    <figcaption><span>shell</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \
+  --key-id example-1 --publisher com.example \
+  --keystore keys/example.json --trust-store trust.json
+
+cargo run -p rumahl-app-packages --bin rumahl-package -- sign \
+  --package build/notes \
+  --manifest apps/notes/manifest.json \
+  --keystore keys/example.json
+
+cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
+  --package build/notes --trust-store trust.json</code></pre>
+  </figure>
+<p>The signed directory now contains <code>package.json</code>, <code>package.sig.json</code> and the payload. Keep <code>keys/example.json</code> out of the repository and out of CI logs.</p>
+
+<h2 id="document">3. Build the package document</h2>
+<p>A package URL returns a JSON envelope with base64 file contents. The shell sends the same files through the authenticated import endpoint; the Rust importer still verifies the signature.</p>
+<figure class="code" data-code>
+    <figcaption><span>scripts/package.mjs</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="js">import {readdir, readFile, writeFile, mkdir} from &quot;node:fs/promises&quot;;
+import {join, relative} from &quot;node:path&quot;;
+
+async function filesUnder(root, current = root) {
+  const entries = await readdir(current, {withFileTypes: true});
+  const files = [];
+  for (const entry of entries) {
+    const path = join(current, entry.name);
+    if (entry.isDirectory()) files.push(...await filesUnder(root, path));
+    else files.push(path);
+  }
+  return files;
+}
+
+export async function packageDocument(packageDir, output) {
+  const files = [];
+  for (const path of (await filesUnder(packageDir)).sort()) {
+    files.push({
+      path: relative(packageDir, path).split(&quot;\\&quot;).join(&quot;/&quot;),
+      content: (await readFile(path)).toString(&quot;base64&quot;)
+    });
+  }
+  await mkdir(join(output, &quot;packages&quot;), {recursive: true});
+  await writeFile(
+    join(output, &quot;packages&quot;, &quot;notes.package.json&quot;),
+    JSON.stringify({packageVersion: 1, files})
+  );
+}</code></pre>
+  </figure>
+<aside class="rwds-callout" data-tone="warning"><strong>Paths are part of the package</strong><p>Keep every path exactly as it appears in the signed manifest. Do not rename, rewrite or normalise files while building the package document.</p></aside>
+
+<h2 id="index">4. Generate the index</h2>
+<figure class="code" data-code>
+    <figcaption><span>scripts/index.mjs</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="js">import {writeFile} from &quot;node:fs/promises&quot;;
+
+const store = {
+  storeVersion: 1,
+  name: &quot;Example Store&quot;,
+  description: &quot;Small local-first apps for the home.&quot;,
+  apps: [
+    {
+      id: &quot;com.example.notes&quot;,
+      title: &quot;Notes&quot;,
+      version: &quot;1.0.0&quot;,
+      summary: &quot;A local-first notes app.&quot;,
+      publisher: &quot;Example&quot;,
+      packageUrl: &quot;packages/notes.package.json&quot;,
+      category: &quot;Productivity&quot;,
+      iconUrl: &quot;media/notes-icon.png&quot;,
+      screenshots: [&quot;media/notes-screen.png&quot;],
+      permissions: [&quot;Control its own window&quot;, &quot;Follow the OS theme&quot;]
+    }
+  ]
+};
+
+await writeFile(&quot;site/store.json&quot;, JSON.stringify(store, null, 2) + &quot;\n&quot;);</code></pre>
+  </figure>
+<p><code>packageUrl</code> is relative to the index URL, so the same index works on HTTPS and on a GitHub raw URL. Optional fields are omitted when you do not have real values.</p>
+<aside class="rwds-callout"><strong>Do not invent ratings</strong><p>There is no need for <code>rating</code>, <code>downloads</code> or <code>featured</code>. The Store falls back to the catalogue and does not invent a verified badge.</p></aside>
+
+<h2 id="host">5. Host the source</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Option</th><th>Index URL</th><th>Notes</th></tr></thead><tbody><tr><td>Static HTTPS host</td><td><code>https://store.example/store.json</code></td><td>Serve the whole <code>site/</code> directory</td></tr><tr><td>GitHub repository</td><td><code>github:example/store</code></td><td>The shell resolves <code>raw.githubusercontent.com/example/store/main/store.json</code></td></tr><tr><td>GitHub directory</td><td><code>github:example/store@main/catalog</code></td><td>The index is <code>catalog/store.json</code></td></tr><tr><td>GitHub tree URL</td><td><code>https://github.com/example/store/tree/main/catalog</code></td><td>Equivalent to the directory form</td></tr></tbody></table></div>
+<p>For a GitHub source, relative package URLs resolve against the raw index URL. Keep the <code>packages/</code> and <code>media/</code> directories next to <code>store.json</code>.</p>
+<figure class="code" data-code>
+    <figcaption><span>github-pages.yml</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="yaml">name: Publish store
+
+on:
+  push:
+    tags: [&quot;v*&quot;]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Restore signing key
+        run: |
+          mkdir -p keys
+          echo &quot;$RUMAHL_KEYSTORE&quot; | base64 -d &gt; keys/example.json
+          chmod 600 keys/example.json
+        env:
+          RUMAHL_KEYSTORE: ${{ secrets.RUMAHL_KEYSTORE }}
+      - name: Build package CLI
+        run: cargo build --locked -p rumahl-app-packages --bin rumahl-package
+      - name: Sign and package
+        run: |
+          mkdir -p build/notes
+          cp -R apps/notes/frontend build/notes/frontend
+          target/debug/rumahl-package sign \
+            --package build/notes \
+            --manifest apps/notes/manifest.json \
+            --keystore keys/example.json
+          node scripts/package.mjs
+          node scripts/index.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4</code></pre>
+  </figure>
+<p>Store the keystore as an encrypted repository secret. A leaked signing key lets an attacker publish as your publisher identity; rotate the key and treat the old identity as compromised.</p>
+
+<h2 id="test">6. Test end to end</h2>
+<ol>
+  <li>Run the repository’s example store: <code>scripts/dev-example-store.sh</code>.</li>
+  <li>Add the local HTTPS URL in <strong>Settings → Store sources</strong>.</li>
+  <li>Confirm the certificate once.</li>
+  <li>Install the app and verify the signed package and install journal.</li>
+  <li>Open the custom storefront and follow the same source URL instructions.</li>
+  <li>Disable the source and confirm the catalogue disappears from the Store navigation.</li>
+</ol>
+<figure class="code" data-code>
+    <figcaption><span>shell</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">scripts/dev-example-store.sh
+# builds and signs example apps, serves the site, and mirrors a GitHub source tree</code></pre>
+  </figure>
+
+<h2 id="custom">7. Add the custom storefront</h2>
+<p>The optional <code>site/index.html</code> reads the same <code>store.json</code>. It must follow the <a href="/docs/store-guidelines/">Store guidelines</a>: identify the publisher, never offer an unsigned install path, tell users to add the source in Settings, and keep the metadata truthful.</p>
+<p>The complete external website contract is in <a href="/docs/storefront/">Build a custom storefront</a>.</p>
+
+<h2 id="checklist">Publish checklist</h2>
+<ul>
+  <li>The source is HTTPS, stable and does not redirect.</li>
+  <li>Each package verifies against the intended trust store.</li>
+  <li><code>store.json</code> has <code>storeVersion: 1</code> and valid app IDs.</li>
+  <li>Index and manifest agree on ID, version and publisher.</li>
+  <li>Package and image URLs resolve on the same host or GitHub raw host.</li>
+  <li>No private key, token or database is in the repository or <code>site/</code>.</li>
+  <li>The OS Store and the custom storefront show the same catalogue.</li>
+  <li>No review, certification or verified badge is claimed.</li>
+</ul>
+
+<h2 id="next">Next</h2>
+<ul>
+  <li><a href="/docs/publish/">Publish an app</a> — the package document in detail.</li>
+  <li><a href="/docs/storefront/">Build a custom storefront</a> — the external website contract.</li>
+  <li><a href="/docs/store-guidelines/">Store guidelines</a> — the rules for every source.</li>
+  <li><a href="/docs/review/">Review & release</a> — preflight and rollback.</li>
+</ul>
+</div></article><aside class="toc" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <nav><a href="#target" data-toc-link="target" class="toc-level-2">What you will build</a><a href="#manifest" data-toc-link="manifest" class="toc-level-2">1. The app manifest</a><a href="#sign" data-toc-link="sign" class="toc-level-2">2. Sign the package</a><a href="#document" data-toc-link="document" class="toc-level-2">3. Build the package document</a><a href="#index" data-toc-link="index" class="toc-level-2">4. Generate the index</a><a href="#host" data-toc-link="host" class="toc-level-2">5. Host the source</a><a href="#test" data-toc-link="test" class="toc-level-2">6. Test end to end</a><a href="#custom" data-toc-link="custom" class="toc-level-2">7. Add the custom storefront</a><a href="#checklist" data-toc-link="checklist" class="toc-level-2">Publish checklist</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit this page</a></div>
+  </aside></div></main>
+        </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/rumahl-wordmark.svg" alt="rumahl" width="126" height="30" />
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a></div>
+        <div><p>Reference</p><a href="/docs/api/">API</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://github.com/rumahl/rumahl/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design/rwds">RWDS design system</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>Apache-2.0 code · Status: in development</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=20261124" defer></script>
+</body>
+</html>

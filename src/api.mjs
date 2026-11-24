@@ -3,7 +3,7 @@ import {callout, code, endpoint, table} from './ui.mjs';
 function group(title, note, rows) {
   return `<div class="endpoint-group"><div class="endpoint-head"><strong>${title}</strong><span>${rows.length} routes</span></div>${rows
     .map(([method, path, description]) => endpoint(method, path, description))
-    .join('')}${note ? `<p style="padding:12px 14px;margin:0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)">${note}</p>` : ''}</div>`;
+    .join('')}${note ? `<p class="endpoint-note">${note}</p>` : ''}</div>`;
 }
 
 export const api = {
@@ -32,6 +32,7 @@ Rust: account, session, installation, grants
         ↓
 domain operation or denial`, 'request flow')}
 <p>A rendered control is never proof of permission. Hiding a button is not authorization.</p>
+<p>For request shapes, limits and complete examples, read the <a href="/docs/api-guide/">HTTP API guide</a>. For the app-side method surface, read the <a href="/docs/bridge-reference/">Bridge SDK reference</a>.</p>
 
 <h2 id="request-rules">Base URL and request rules</h2>
 <ul>

@@ -24,7 +24,11 @@ export const navGroups = [
     label: 'Distribute',
     links: [
       {href: '/docs/store/', label: 'Build a store', slug: 'store'},
+      {href: '/docs/storefront/', label: 'Custom storefront', slug: 'storefront'},
+      {href: '/docs/store-guidelines/', label: 'Store guidelines', slug: 'store-guidelines'},
+      {href: '/docs/store-example/', label: 'Complete store example', slug: 'store-example'},
       {href: '/docs/publish/', label: 'Publish an app', slug: 'publish'},
+      {href: '/docs/review/', label: 'Review & release', slug: 'review'},
       {href: '/docs/certification/', label: 'Certification & trust', slug: 'certification'},
     ],
   },
@@ -38,13 +42,17 @@ export const navGroups = [
       {href: '/docs/storage-updates/', label: 'Storage & updates', slug: 'storage-updates'},
       {href: '/docs/shell-ui/', label: 'Shell & UI', slug: 'shell-ui'},
       {href: '/docs/testing/', label: 'Testing & release', slug: 'testing'},
+      {href: '/docs/troubleshooting/', label: 'Troubleshooting', slug: 'troubleshooting'},
     ],
   },
   {
     label: 'Reference',
     links: [
       {href: '/docs/api/', label: 'API reference', slug: 'api'},
+      {href: '/docs/api-guide/', label: 'HTTP API guide', slug: 'api-guide'},
+      {href: '/docs/bridge-reference/', label: 'Bridge reference', slug: 'bridge-reference'},
       {href: '/docs/sdks/', label: 'SDKs & tools', slug: 'sdks'},
+      {href: '/docs/versioning/', label: 'Versions & compatibility', slug: 'versioning'},
       {href: '/docs/contributing/', label: 'Contributing', slug: 'contributing'},
     ],
   },
@@ -88,23 +96,25 @@ function toc(content) {
   </aside>`;
 }
 
-function header() {
-  return `<header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="/" aria-label="rumahl.dev home">
-        <span class="brand-mark" aria-hidden="true"></span><i class="brand-divider" aria-hidden="true"></i><span class="brand-dev">dev</span>
+function header(active = '') {
+  return `<header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+        <span class="site-brand-label">Developer documentation</span>
       </a>
-      <nav class="topnav" aria-label="Main">
-        <a href="/docs/"${''}>Docs</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/"${active ? ' aria-current="page"' : ''}>Docs</a>
         <a href="/docs/api/">API</a>
-        <a href="/docs/quickstart/">Guides</a>
+        <a href="/docs/store/">Stores</a>
+        <a href="/docs/sdks/">SDKs</a>
         <a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a>
       </nav>
-      <div class="top-actions">
-        <button class="search-trigger" type="button" data-search-open>${icon('search')}<span>Search</span><kbd>⌘K</kbd></button>
-        <a class="icon-link" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository">${icon('github')}</a>
-        <button class="icon-link" type="button" data-theme-toggle aria-label="Switch color theme">${icon('sun')}${icon('moon')}</button>
-        <button class="icon-link menu-button" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false">${icon('menu')}</button>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open>${icon('search')}<span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository">${icon('github')}</a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme">${icon('sun')}${icon('moon')}</button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false">${icon('menu')}</button>
       </div>
     </div>
   </header>`;
@@ -139,6 +149,7 @@ function search() {
 
 export function page({title, description, active = '', content, tocContent = content, bodyClass = '', canonical = '/'}) {
   const isHome = bodyClass.includes('home');
+  const isDocsHome = active === 'overview';
   return `<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -157,24 +168,26 @@ export function page({title, description, active = '', content, tocContent = con
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/rwds-tokens.css" />
   <link rel="stylesheet" href="/assets/rwds.css" />
-  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261124" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
-<body class="${bodyClass}">
+<body class="${bodyClass}${isDocsHome ? ' docs-home-page' : ''}">
   <a class="skip-link" href="#main">Skip to content</a>
-  ${header()}
+  ${header(active)}
   <div class="mobile-scrim" data-menu-close></div>
   ${
     isHome
-      ? `<main id="main">${content}</main>`
-      : `<div class="docs-shell">
+      ? `<main id="main" class="site-main">${content}</main>`
+      : isDocsHome
+        ? `<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections"><a href="/docs/" aria-current="page">Docs</a><a href="/docs/api/">API</a><a href="/docs/store/">Stores</a><a href="/docs/sdks/">SDKs</a><a href="/docs/permissions/">Permissions</a></nav>${content}</main>`
+        : `<div class="docs-shell">
           ${sidebar(active)}
           <main id="main" class="docs-main"><div class="docs-grid"><article class="doc">${content}</article>${toc(tocContent)}</div></main>
         </div>`
   }
   ${footer()}
   ${search()}
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=20261124" defer></script>
 </body>
 </html>`;
 }

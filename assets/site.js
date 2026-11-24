@@ -92,7 +92,19 @@
       return;
     }
     const q = query.toLowerCase();
-    matches = (index || []).filter((entry) => `${entry.title} ${entry.description} ${entry.group} ${entry.keywords}`.toLowerCase().includes(q)).slice(0, 9);
+    const scored = (index || [])
+      .map((entry) => {
+        const title = entry.title.toLowerCase();
+        const description = entry.description.toLowerCase();
+        const href = entry.href.toLowerCase();
+        const haystack = `${entry.title} ${entry.description} ${entry.group} ${entry.keywords}`.toLowerCase();
+        if (!haystack.includes(q)) return null;
+        const score = title.includes(q) ? 0 : description.includes(q) ? 1 : href.includes(q) ? 2 : 3;
+        return {entry, score};
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.score - b.score || a.entry.title.localeCompare(b.entry.title));
+    matches = scored.slice(0, 9).map((item) => item.entry);
     if (!matches.length) {
       resultsBox.innerHTML = '<p class="search-hint">No results. Try “manifest”, “capability” or “OIDC”.</p>';
       return;

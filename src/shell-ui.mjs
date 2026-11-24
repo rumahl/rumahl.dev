@@ -38,7 +38,7 @@ ${table(['Route area', 'Owner'], [
 <ul>
   <li>Use <a href="/docs/themes/">a theme package</a> for visual identity.</li>
   <li>Use shell and launcher variants for structure, not for embedding arbitrary markup.</li>
-  <li>Use a storefront source for a custom catalogue front page; see <a href="/docs/store/">Build a store</a>.</li>
+  <li>Use a storefront source for a custom catalogue front page; see <a href="/docs/store/">Build a store</a> and <a href="/docs/storefront/">Build a custom storefront</a>.</li>
   <li>There is no documented browser new-tab or shell-homepage plugin API. Do not assume one.</li>
 </ul>
 ${callout('note', 'Storefront front page is metadata-driven', 'A store source controls featured apps, categories, ratings, downloads, icons and screenshots. It cannot inject JavaScript, CSS or a custom layout into the Store.')}

@@ -72,6 +72,7 @@ ${table(['Label', 'Meaning', 'Available?'], [
 
 <h2 id="next">Next</h2>
 <ul>
+  <li><a href="/docs/review/">Review and release</a> — a publisher preflight that is not a certification.</li>
   <li><a href="/docs/publish/">Publish an app</a> — package document and index metadata.</li>
   <li><a href="/docs/store/">Build a store</a> — source trust and front page.</li>
   <li><a href="/docs/permissions/">Permissions</a> — what the user actually grants.</li>

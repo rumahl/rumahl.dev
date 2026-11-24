@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Store guidelines — rumahl.dev</title>
+  <meta name="description" content="The rules every rumahl store source and every custom storefront must follow: one OS frontend, signed packages, truthful metadata, clear identity, accessibility, privacy and support." />
+  <meta name="theme-color" content="#123528" />
+  <meta property="og:title" content="Store guidelines — rumahl.dev" />
+  <meta property="og:description" content="The rules every rumahl store source and every custom storefront must follow: one OS frontend, signed packages, truthful metadata, clear identity, accessibility, privacy and support." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/docs/store-guidelines/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/docs/store-guidelines/" />
+  <link rel="icon" href="/assets/rumahl-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css" />
+  <link rel="stylesheet" href="/assets/rwds.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261124" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+        <span class="site-brand-label">Developer documentation</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/store/">Stores</a>
+        <a href="/docs/sdks/">SDKs</a>
+        <a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell">
+          <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-search"><button type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button></div>
+      <div class="nav-group">
+            <p class="nav-label">Get started</p>
+            <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/quickstart/">Local setup</a></li><li><a href="/docs/architecture/">Architecture</a></li><li><a href="/docs/build-an-app/">Build your first app</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Build</p>
+            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Distribute</p>
+            <ul><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/storefront/">Custom storefront</a></li><li><a href="/docs/store-guidelines/" class="active" aria-current="page">Store guidelines<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="/docs/store-example/">Complete store example</a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/review/">Review & release</a></li><li><a href="/docs/certification/">Certification & trust</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Platform</p>
+            <ul><li><a href="/docs/permissions/">Permissions & capabilities</a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+          </div><div class="nav-group">
+            <p class="nav-label">Reference</p>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge reference</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
+          </div>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </div>
+    </div>
+  </aside>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/store/">Build a store</a><span>/</span><span>Store guidelines</span></div>
+<p class="eyebrow">Distribution · policy</p>
+<h1>Store guidelines.</h1>
+<p class="doc-lead">A store is a source of signed packages and descriptive metadata. These rules apply to every source and to every custom storefront that presents it. They exist so a store can be independent without becoming a second platform.</p>
+<div class="doc-meta"><span>8 min read</span><span>Updated 24 November 2026</span><span>All store types</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<h2 id="scope">What these guidelines cover</h2>
+<p>These guidelines apply to:</p>
+<ul>
+  <li>An HTTPS store index and its package documents.</li>
+  <li>A GitHub repository used as a store.</li>
+  <li>A custom storefront website that presents the same catalogue.</li>
+  <li>Metadata, artwork and claims shown in any of the above.</li>
+</ul>
+<p>They do not replace package signature verification, the permission model or the rumahl OS terms. A store cannot grant itself an exception to any platform check.</p>
+
+<h2 id="one-frontend">One storefront inside rumahl OS</h2>
+<aside class="rwds-callout" data-tone="important"><strong>The OS Store is the common frontend</strong><p>Every configured source is browsed, searched and installed through the same Store app. A custom storefront is an additional website outside the shell. It is not embedded in the OS Store and it does not replace the Store UI.</p></aside>
+<p>This is a product guarantee, not a limitation you can opt out of. A source controls its catalogue and metadata. rumahl OS controls the Store frontend, the package verification, the install journal and the permission prompts.</p>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Surface</th><th>Who owns it</th><th>May be customised?</th></tr></thead><tbody><tr><td>Store window, navigation, search and app detail page</td><td>rumahl OS</td><td>No. Shared by every source.</td></tr><tr><td>Catalogue index and app metadata</td><td>The store</td><td>Yes, within this document.</td></tr><tr><td>Package contents and signature</td><td>The publisher</td><td>Yes. The signature must stay valid.</td></tr><tr><td>External storefront website</td><td>The store</td><td>Yes, within this document.</td></tr><tr><td>Install consent, journal and grants</td><td>rumahl OS</td><td>No.</td></tr></tbody></table></div>
+
+<h2 id="types">The three store types</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Type</th><th>What you publish</th><th>What users see in rumahl OS</th></tr></thead><tbody><tr><td>API-only</td><td>An HTTPS index and signed package URLs. No website of your own.</td><td>Your catalogue inside the common Store frontend.</td></tr><tr><td>API + custom storefront</td><td>The same index and packages, plus an external discovery website.</td><td>The same common Store frontend. The external website is separate.</td></tr><tr><td>Git repository</td><td>A GitHub repository containing <code>store.json</code> and package documents.</td><td>The same common Store frontend, resolved from the raw GitHub URL.</td></tr></tbody></table></div>
+<p>A custom storefront does not create a fourth store type and does not change the install path. It is an additional presentation layer for a source that already follows the index contract.</p>
+
+<h2 id="source-requirements">Requirements for every source</h2>
+<h3 id="https">HTTPS and stable URLs</h3>
+<ul>
+  <li>Serve the index over HTTPS. HTTP, embedded credentials and fragments are rejected.</li>
+  <li>Keep the index URL stable. The URL is the source identity on the device.</li>
+  <li>Do not redirect the index or package document. The fetch bridge does not follow redirects.</li>
+  <li>Use a certificate that validates normally. A self-signed certificate requires an explicit user trust decision and is a development tool, not a production shortcut.</li>
+</ul>
+<h3 id="packages">Signed packages only</h3>
+<ul>
+  <li>Every <code>packageUrl</code> must serve a package document whose files match a valid Ed25519 signature and SHA-256 digests.</li>
+  <li>Do not modify, repack or re-sign another publisher’s package. Publish your own package under your own publisher identity.</li>
+  <li>Do not present a package document as an installer that runs outside rumahl OS. The supported install path is the OS Store.</li>
+  <li>An update must use the same publisher identity and a newer version.</li>
+</ul>
+<h3 id="truth">Truthful metadata</h3>
+<ul>
+  <li>The app ID, version and publisher in the index must match the signed manifest.</li>
+  <li>Ratings and download counts must be real measurements. If you do not have them, omit them.</li>
+  <li><code>featured</code> is an editorial choice, not a paid ranking. Do not describe it as one.</li>
+  <li>Permissions shown in the index must match the signed manifest or be omitted. The manifest is authoritative.</li>
+  <li>Screenshots and icons must show the actual app. Do not show a feature the package does not contain.</li>
+  <li>Do not use “verified”, “certified”, “reviewed” or a checkmark badge unless the claim is defined and true. rumahl currently has no app certification program.</li>
+</ul>
+<aside class="rwds-callout" data-tone="warning"><strong>A signature is not an endorsement</strong><p>A valid package signature proves the publisher key and the bytes. It does not prove safety, quality or review. A store listing must not imply otherwise.</p></aside>
+
+<h2 id="storefront-requirements">Requirements for custom storefronts</h2>
+<p>A custom storefront is allowed. It must remain a storefront, not a parallel operating system or an unauthorised installer.</p>
+<h3 id="identity">Clear identity and no impersonation</h3>
+<ul>
+  <li>State the store’s name, publisher and relationship to rumahl. Do not present the site as an official rumahl property.</li>
+  <li>Do not copy the rumahl name, logo, Store interface or domain in a way that suggests endorsement.</li>
+  <li>Do not call your website “the rumahl Store”. Use a distinct store name and explain that it is a third-party source.</li>
+  <li>Link to these guidelines and to the rumahl trademark policy where appropriate.</li>
+</ul>
+<h3 id="install-path">One supported install path</h3>
+<ul>
+  <li>Explain that the source must be added in <strong>Settings → Store sources</strong> inside rumahl OS.</li>
+  <li>Provide the exact source URL in copyable form. Do not hide it behind a button that only works in one browser.</li>
+  <li>Do not offer a “direct install”, “sideload” or “download and run” path that bypasses the OS Store.</li>
+  <li>Do not link to a raw package document as if opening it installed the app.</li>
+  <li>Do not claim that a website can trigger an install today. There is no supported web-to-OS install API.</li>
+</ul>
+<h3 id="metadata">Use the same catalogue</h3>
+<ul>
+  <li>Render the same app IDs, versions and package URLs that the source index returns.</li>
+  <li>A detail page may be richer than the index, but it must not contradict the index or the signed manifest.</li>
+  <li>If the live index fails, show the failure. Do not silently substitute stale or invented data.</li>
+  <li>Do not reorder or filter the catalogue in a way that hides security-relevant facts, such as the publisher or requested permissions.</li>
+</ul>
+<h3 id="commerce">Commerce and disclosure</h3>
+<ul>
+  <li>If an app or placement is sponsored, label it clearly as sponsored.</li>
+  <li>Do not sell a ranking or a “verified” badge that does not exist.</li>
+  <li>State who receives payment and what the user gets before any purchase.</li>
+  <li>Do not make an app’s availability conditional on granting unrelated permissions or accepting marketing.</li>
+</ul>
+<h3 id="accessibility">Accessibility</h3>
+<ul>
+  <li>Target WCAG 2.2 AA for the storefront: keyboard access, visible focus, semantic headings, form labels and sufficient contrast.</li>
+  <li>Do not rely on colour alone for status, price or availability.</li>
+  <li>Respect <code>prefers-reduced-motion</code> and <code>prefers-color-scheme</code>.</li>
+  <li>Images need meaningful alt text; decorative artwork uses empty alt text.</li>
+  <li>Test at 200% zoom and at 390 px width without horizontal scrolling.</li>
+</ul>
+<h3 id="privacy">Privacy and data minimisation</h3>
+<ul>
+  <li>Do not require an account to browse a public catalogue unless there is a clear reason.</li>
+  <li>Collect only the data the storefront needs, explain why, and provide a privacy notice.</li>
+  <li>Do not fingerprint, track across sites or sell visitor data.</li>
+  <li>Do not ask for rumahl OS credentials. A storefront never needs them.</li>
+  <li>Do not place secrets or private package data in a public repository or frontend bundle.</li>
+</ul>
+<h3 id="security">Security</h3>
+<ul>
+  <li>Serve the storefront and index over HTTPS with a valid certificate.</li>
+  <li>Set a Content Security Policy and other standard security headers. Avoid inline scripts where possible.</li>
+  <li>Sanitise any catalogue text before inserting it into HTML. The index is data, not markup.</li>
+  <li>Do not proxy arbitrary URLs through your server without an allowlist.</li>
+  <li>Report a security issue with a documented contact and a response process.</li>
+</ul>
+<figure class="code" data-code>
+    <figcaption><span>baseline headers</span><button type="button" data-copy><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="text">Content-Security-Policy: default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Referrer-Policy: strict-origin-when-cross-origin
+X-Content-Type-Options: nosniff</code></pre>
+  </figure>
+
+<h2 id="artwork">Artwork and screenshots</h2>
+<ul>
+  <li>Use a square icon and at least one wide screenshot that shows the real interface.</li>
+  <li>Keep artwork on the same HTTPS origin as the index. Cross-origin artwork is rejected by the Store image bridge.</li>
+  <li>PNG, JPEG, WebP, GIF and AVIF are accepted. Keep each image under 8 MiB.</li>
+  <li>Do not use rumahl trademarks as your app icon or store logo.</li>
+  <li>Do not put essential text only inside an image.</li>
+</ul>
+
+<h2 id="support">Support, removal and changes</h2>
+<ul>
+  <li>Publish a support contact and a security contact.</li>
+  <li>State how users can report a broken app, a malicious listing or a privacy concern.</li>
+  <li>When you remove an app from the index, explain that installed copies remain on devices until uninstalled.</li>
+  <li>When you remove a source, its catalogue becomes unreachable; it does not uninstall or revoke already installed packages.</li>
+  <li>If a package is compromised, publish a security notice and a replacement version. Do not reuse the compromised version number.</li>
+</ul>
+
+<h2 id="enforcement">Enforcement and limits</h2>
+<p>rumahl does not review every source before it is added. The platform enforces the technical boundary: signatures, package limits, TLS trust, permissions and installation. A source that violates these guidelines can still be removed from a device, blocked by the user or reported to its host.</p>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Violation</th><th>Technical effect</th><th>Storefront consequence</th></tr></thead><tbody><tr><td>Invalid or missing signature</td><td>Install is rejected</td><td>Listing must not claim installability</td></tr><tr><td>HTTP package URL</td><td>Package fetch is rejected</td><td>Remove the listing or fix the URL</td></tr><tr><td>Impersonating rumahl</td><td>No platform exception</td><td>Store can be reported and removed</td></tr><tr><td>Unsigned install path</td><td>Outside the platform</td><td>Prohibited by these guidelines</td></tr><tr><td>False rating or download count</td><td>No platform verification</td><td>Listing is misleading and can be removed</td></tr><tr><td>Hidden permissions</td><td>Manifest remains authoritative</td><td>Listing violates truthful metadata rules</td></tr></tbody></table></div>
+<aside class="rwds-callout"><strong>No formal certification</strong><p>Following these guidelines does not make an app certified, reviewed or endorsed. See <a href="/docs/certification/">Certification and trust</a> for the exact vocabulary.</p></aside>
+
+<h2 id="checklist">Store review checklist</h2>
+<ul>
+  <li>The source is HTTPS, stable and does not redirect.</li>
+  <li><code>storeVersion: 1</code> and valid app IDs.</li>
+  <li>Every package verifies against the intended trust store.</li>
+  <li>Index and manifest agree on ID, version and publisher.</li>
+  <li>Ratings, downloads, screenshots and permissions are real.</li>
+  <li>No unsigned install path and no claim of certification.</li>
+  <li>The custom storefront identifies its publisher and links to these guidelines.</li>
+  <li>Keyboard, contrast, zoom and mobile checks pass.</li>
+  <li>A support and security contact is published.</li>
+  <li>The common OS Store still presents the same catalogue correctly.</li>
+</ul>
+
+<h2 id="next">Next</h2>
+<ul>
+  <li><a href="/docs/store/">Build a store</a> — the index, source types and testing.</li>
+  <li><a href="/docs/storefront/">Build a custom storefront</a> — the external website contract.</li>
+  <li><a href="/docs/publish/">Publish an app</a> — package document and catalogue entry.</li>
+  <li><a href="/docs/certification/">Certification and trust</a> — what is and is not verified.</li>
+</ul>
+</div></article><aside class="toc" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <nav><a href="#scope" data-toc-link="scope" class="toc-level-2">What these guidelines cover</a><a href="#one-frontend" data-toc-link="one-frontend" class="toc-level-2">One storefront inside rumahl OS</a><a href="#types" data-toc-link="types" class="toc-level-2">The three store types</a><a href="#source-requirements" data-toc-link="source-requirements" class="toc-level-2">Requirements for every source</a><a href="#https" data-toc-link="https" class="toc-level-3">HTTPS and stable URLs</a><a href="#packages" data-toc-link="packages" class="toc-level-3">Signed packages only</a><a href="#truth" data-toc-link="truth" class="toc-level-3">Truthful metadata</a><a href="#storefront-requirements" data-toc-link="storefront-requirements" class="toc-level-2">Requirements for custom storefronts</a><a href="#identity" data-toc-link="identity" class="toc-level-3">Clear identity and no impersonation</a><a href="#install-path" data-toc-link="install-path" class="toc-level-3">One supported install path</a><a href="#metadata" data-toc-link="metadata" class="toc-level-3">Use the same catalogue</a><a href="#commerce" data-toc-link="commerce" class="toc-level-3">Commerce and disclosure</a><a href="#accessibility" data-toc-link="accessibility" class="toc-level-3">Accessibility</a><a href="#privacy" data-toc-link="privacy" class="toc-level-3">Privacy and data minimisation</a><a href="#security" data-toc-link="security" class="toc-level-3">Security</a><a href="#artwork" data-toc-link="artwork" class="toc-level-2">Artwork and screenshots</a><a href="#support" data-toc-link="support" class="toc-level-2">Support, removal and changes</a><a href="#enforcement" data-toc-link="enforcement" class="toc-level-2">Enforcement and limits</a><a href="#checklist" data-toc-link="checklist" class="toc-level-2">Store review checklist</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit this page</a></div>
+  </aside></div></main>
+        </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/rumahl-wordmark.svg" alt="rumahl" width="126" height="30" />
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a></div>
+        <div><p>Reference</p><a href="/docs/api/">API</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://github.com/rumahl/rumahl/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design/rwds">RWDS design system</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>Apache-2.0 code · Status: in development</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=20261124" defer></script>
+</body>
+</html>

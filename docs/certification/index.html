@@ -16,27 +16,29 @@
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/rwds-tokens.css" />
   <link rel="stylesheet" href="/assets/rwds.css" />
-  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261124" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="/" aria-label="rumahl.dev home">
-        <span class="brand-mark" aria-hidden="true"></span><i class="brand-divider" aria-hidden="true"></i><span class="brand-dev">dev</span>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+        <span class="site-brand-label">Developer documentation</span>
       </a>
-      <nav class="topnav" aria-label="Main">
-        <a href="/docs/">Docs</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/" aria-current="page">Docs</a>
         <a href="/docs/api/">API</a>
-        <a href="/docs/quickstart/">Guides</a>
+        <a href="/docs/store/">Stores</a>
+        <a href="/docs/sdks/">SDKs</a>
         <a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
       </nav>
-      <div class="top-actions">
-        <button class="search-trigger" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>⌘K</kbd></button>
-        <a class="icon-link" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
-        <button class="icon-link" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
-        <button class="icon-link menu-button" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
   </header>
@@ -53,13 +55,13 @@
             <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Distribute</p>
-            <ul><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/certification/" class="active" aria-current="page">Certification & trust<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li></ul>
+            <ul><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/storefront/">Custom storefront</a></li><li><a href="/docs/store-guidelines/">Store guidelines</a></li><li><a href="/docs/store-example/">Complete store example</a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/review/">Review & release</a></li><li><a href="/docs/certification/" class="active" aria-current="page">Certification & trust<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Platform</p>
-            <ul><li><a href="/docs/permissions/">Permissions & capabilities</a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li></ul>
+            <ul><li><a href="/docs/permissions/">Permissions & capabilities</a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Reference</p>
-            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge reference</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
           </div>
       <div class="sidebar-foot">
         <p>rumahl OS is in development.</p>
@@ -75,8 +77,8 @@
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="answers">Short answers</h2>
-<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Question</th><th>Current answer</th></tr></thead><tbody><tr><td>Is every package signature verified?</td><td><strong>Yes</strong>, server-side, before install.</td></tr><tr><td>Does a signature prove the app is safe?</td><td><strong>No.</strong> It proves the bytes and publisher key.</td></tr><tr><td>Is there a verified-publisher badge?</td><td><strong>No.</strong> The Store does not invent one from metadata.</td></tr><tr><td>Is there an app certification program?</td><td><strong>No.</strong> There is no certification schema or authority today.</td></tr><tr><td>Can a store grant permissions?</td><td><strong>No.</strong> Only the platform and the user consent path can.</td></tr></tbody></table></div>
-<aside class="rwds-callout callout" data-tone="warning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg><div><strong>Do not use the word “certified” for a signed package</strong><p>A signed package is signed. A review is a review. A certification is a policy program with criteria, an authority and a revocation path. rumahl has not shipped that program.</p></div></aside>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Question</th><th>Current answer</th></tr></thead><tbody><tr><td>Is every package signature verified?</td><td><strong>Yes</strong>, server-side, before install.</td></tr><tr><td>Does a signature prove the app is safe?</td><td><strong>No.</strong> It proves the bytes and publisher key.</td></tr><tr><td>Is there a verified-publisher badge?</td><td><strong>No.</strong> The Store does not invent one from metadata.</td></tr><tr><td>Is there an app certification program?</td><td><strong>No.</strong> There is no certification schema or authority today.</td></tr><tr><td>Can a store grant permissions?</td><td><strong>No.</strong> Only the platform and the user consent path can.</td></tr></tbody></table></div>
+<aside class="rwds-callout" data-tone="warning"><strong>Do not use the word “certified” for a signed package</strong><p>A signed package is signed. A review is a review. A certification is a policy program with criteria, an authority and a revocation path. rumahl has not shipped that program.</p></aside>
 
 <h2 id="verified">What is verified today</h2>
 <ul>
@@ -105,7 +107,7 @@
   </figure>
 
 <h2 id="levels">Trust vocabulary</h2>
-<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Label</th><th>Meaning</th><th>Available?</th></tr></thead><tbody><tr><td>Signed</td><td>The manifest and payload match a publisher key</td><td>Yes</td></tr><tr><td>Trusted source</td><td>The local account pinned the source certificate</td><td>Yes</td></tr><tr><td>Reviewed</td><td>A named reviewer checked behavior and permissions</td><td>No public program</td></tr><tr><td>Certified</td><td>A formal, revocable certification against published criteria</td><td>No</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Label</th><th>Meaning</th><th>Available?</th></tr></thead><tbody><tr><td>Signed</td><td>The manifest and payload match a publisher key</td><td>Yes</td></tr><tr><td>Trusted source</td><td>The local account pinned the source certificate</td><td>Yes</td></tr><tr><td>Reviewed</td><td>A named reviewer checked behavior and permissions</td><td>No public program</td></tr><tr><td>Certified</td><td>A formal, revocable certification against published criteria</td><td>No</td></tr></tbody></table></div>
 <p>Use the exact label. A source-owned field cannot upgrade a package from signed to reviewed or certified.</p>
 
 <h2 id="review">What a certification program would need</h2>
@@ -124,6 +126,7 @@
 
 <h2 id="next">Next</h2>
 <ul>
+  <li><a href="/docs/review/">Review and release</a> — a publisher preflight that is not a certification.</li>
   <li><a href="/docs/publish/">Publish an app</a> — package document and index metadata.</li>
   <li><a href="/docs/store/">Build a store</a> — source trust and front page.</li>
   <li><a href="/docs/permissions/">Permissions</a> — what the user actually grants.</li>
@@ -155,6 +158,6 @@
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=20261124" defer></script>
 </body>
 </html>

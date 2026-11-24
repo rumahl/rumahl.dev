@@ -16,27 +16,29 @@
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/rwds-tokens.css" />
   <link rel="stylesheet" href="/assets/rwds.css" />
-  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261124" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="/" aria-label="rumahl.dev home">
-        <span class="brand-mark" aria-hidden="true"></span><i class="brand-divider" aria-hidden="true"></i><span class="brand-dev">dev</span>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+        <span class="site-brand-label">Developer documentation</span>
       </a>
-      <nav class="topnav" aria-label="Main">
-        <a href="/docs/">Docs</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/" aria-current="page">Docs</a>
         <a href="/docs/api/">API</a>
-        <a href="/docs/quickstart/">Guides</a>
+        <a href="/docs/store/">Stores</a>
+        <a href="/docs/sdks/">SDKs</a>
         <a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
       </nav>
-      <div class="top-actions">
-        <button class="search-trigger" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>⌘K</kbd></button>
-        <a class="icon-link" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
-        <button class="icon-link" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
-        <button class="icon-link menu-button" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
   </header>
@@ -53,13 +55,13 @@
             <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/integrations/">Connect a service</a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Distribute</p>
-            <ul><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/certification/">Certification & trust</a></li></ul>
+            <ul><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/storefront/">Custom storefront</a></li><li><a href="/docs/store-guidelines/">Store guidelines</a></li><li><a href="/docs/store-example/">Complete store example</a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/review/">Review & release</a></li><li><a href="/docs/certification/">Certification & trust</a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Platform</p>
-            <ul><li><a href="/docs/permissions/" class="active" aria-current="page">Permissions & capabilities<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li></ul>
+            <ul><li><a href="/docs/permissions/" class="active" aria-current="page">Permissions & capabilities<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
           </div><div class="nav-group">
             <p class="nav-label">Reference</p>
-            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge reference</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
           </div>
       <div class="sidebar-foot">
         <p>rumahl OS is in development.</p>
@@ -75,17 +77,17 @@
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="model">The model</h2>
-<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Permission</td><td>A declared need with a scope. The platform decides whether it is granted.</td></tr><tr><td>Grant</td><td>An explicit decision for a subject, permission, scope, resource and validity.</td></tr><tr><td>Capability</td><td>A named operation an installed app provides to other apps.</td></tr><tr><td>Bridge method</td><td>A versioned message such as <code>os.info</code> or <code>os.capabilities.invoke</code>.</td></tr></tbody></table></div>
-<aside class="rwds-callout callout" data-tone="important"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>Three separate decisions</strong><p>Installation does not grant permissions. A capability declaration does not grant a caller access. A rendered button is not authorization. Each is checked at the platform boundary.</p></div></aside>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Permission</td><td>A declared need with a scope. The platform decides whether it is granted.</td></tr><tr><td>Grant</td><td>An explicit decision for a subject, permission, scope, resource and validity.</td></tr><tr><td>Capability</td><td>A named operation an installed app provides to other apps.</td></tr><tr><td>Bridge method</td><td>A versioned message such as <code>os.info</code> or <code>os.capabilities.invoke</code>.</td></tr></tbody></table></div>
+<aside class="rwds-callout" data-tone="important"><strong>Three separate decisions</strong><p>Installation does not grant permissions. A capability declaration does not grant a caller access. A rendered button is not authorization. Each is checked at the platform boundary.</p></aside>
 
 <h2 id="scopes">Permission scopes</h2>
-<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Scope</th><th>Use</th></tr></thead><tbody><tr><td><code>app-private</code></td><td>Data owned by one installation only</td></tr><tr><td><code>user-own</code></td><td>Resources belonging to the current account</td></tr><tr><td><code>user-selected</code></td><td>The user picks the exact resources or origin</td></tr><tr><td><code>explicit</code></td><td>A grant names concrete resource keys</td></tr><tr><td><code>family-shared</code></td><td>A shared family/resource boundary</td></tr><tr><td><code>system</code></td><td>Platform-level policy; never inferred from a UI mode</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Scope</th><th>Use</th></tr></thead><tbody><tr><td><code>app-private</code></td><td>Data owned by one installation only</td></tr><tr><td><code>user-own</code></td><td>Resources belonging to the current account</td></tr><tr><td><code>user-selected</code></td><td>The user picks the exact resources or origin</td></tr><tr><td><code>explicit</code></td><td>A grant names concrete resource keys</td></tr><tr><td><code>family-shared</code></td><td>A shared family/resource boundary</td></tr><tr><td><code>system</code></td><td>Platform-level policy; never inferred from a UI mode</td></tr></tbody></table></div>
 <p>An <code>explicit</code> grant must contain resources. A <code>system</code> grant must not be narrowed to resources. The platform validates both.</p>
 
 <h2 id="catalog">The OS permission catalog</h2>
 <p>Permissions in the OS-owned <code>rumahl.</code> namespace are a fixed contract. Third-party apps may request their own publisher namespace, but they cannot invent a new OS-owned id.</p>
-<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Permission</th><th>Allowed scopes</th><th>Purpose</th></tr></thead><tbody><tr><td><code>rumahl.files.read</code></td><td><code>user-selected</code>, <code>explicit</code></td><td>Read personal files the user selected</td></tr><tr><td><code>rumahl.files.write</code></td><td><code>user-selected</code>, <code>explicit</code></td><td>Write personal files the user selected</td></tr></tbody></table></div>
-<aside class="rwds-callout callout" data-tone="warning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg><div><strong>Unknown OS permissions are rejected</strong><p>A manifest that requests <code>rumahl.files.delete</code> is rejected before a grant can exist. Do not assume a permission family exists because one member does.</p></div></aside>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Permission</th><th>Allowed scopes</th><th>Purpose</th></tr></thead><tbody><tr><td><code>rumahl.files.read</code></td><td><code>user-selected</code>, <code>explicit</code></td><td>Read personal files the user selected</td></tr><tr><td><code>rumahl.files.write</code></td><td><code>user-selected</code>, <code>explicit</code></td><td>Write personal files the user selected</td></tr></tbody></table></div>
+<aside class="rwds-callout" data-tone="warning"><strong>Unknown OS permissions are rejected</strong><p>A manifest that requests <code>rumahl.files.delete</code> is rejected before a grant can exist. Do not assume a permission family exists because one member does.</p></aside>
 
 <h2 id="manifest">Declare permissions</h2>
 <figure class="code" data-code>
@@ -101,12 +103,12 @@
 <p>A required permission must be resolved for installation to continue. An optional permission can remain ungranted; the app must handle the denial.</p>
 
 <h2 id="grants">Grants and consent</h2>
-<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Route</th><th>Purpose</th></tr></thead><tbody><tr><td><code>GET /api/v1/shell/apps/{id}/grants</code></td><td>Read requested grants and current decisions</td></tr><tr><td><code>PUT /api/v1/shell/apps/{id}/grants</code></td><td>Issue explicit consent</td></tr><tr><td><code>DELETE /api/v1/shell/apps/{id}/grants/{grant}</code></td><td>Revoke one grant</td></tr><tr><td><code>GET/PUT/DELETE /api/v1/shell/apps/{id}/network/consent</code></td><td>List, approve or revoke an origin consent</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Route</th><th>Purpose</th></tr></thead><tbody><tr><td><code>GET /api/v1/shell/apps/{id}/grants</code></td><td>Read requested grants and current decisions</td></tr><tr><td><code>PUT /api/v1/shell/apps/{id}/grants</code></td><td>Issue explicit consent</td></tr><tr><td><code>DELETE /api/v1/shell/apps/{id}/grants/{grant}</code></td><td>Revoke one grant</td></tr><tr><td><code>GET/PUT/DELETE /api/v1/shell/apps/{id}/network/consent</code></td><td>List, approve or revoke an origin consent</td></tr></tbody></table></div>
 <p>A grant can be durable or bound to the current browser session. Revocation takes effect on the next authorization check; do not reuse a cached private response.</p>
 
 <h2 id="bridge-capabilities">Bridge capabilities and methods</h2>
 <p>The bridge is versioned <code>rumahl.bridge.v1</code>. The shell binds the channel to the concrete <code>iframe.contentWindow</code>; an app has an opaque origin and never receives the shell session token.</p>
-<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr><th>Capability</th><th>Methods</th></tr></thead><tbody><tr><td><code>com.rumahl.os.info</code></td><td><code>os.info</code></td></tr><tr><td><code>com.rumahl.os.theme</code></td><td><code>os.theme.get</code>, theme updates via <code>os.theme.changed</code></td></tr><tr><td><code>com.rumahl.os.notification</code></td><td><code>os.notification</code></td></tr><tr><td><code>com.rumahl.os.window</code></td><td><code>os.window.close</code>, <code>minimize</code>, <code>focus</code></td></tr><tr><td><code>com.rumahl.os.capabilities</code></td><td><code>os.capabilities.invoke</code></td></tr><tr><td><code>com.rumahl.os.settings</code></td><td><code>os.settings.get</code>, <code>os.settings.set</code></td></tr><tr><td><code>com.rumahl.os.network</code></td><td><code>os.net.request</code></td></tr><tr><td><code>com.rumahl.os.warnings</code></td><td><code>os.warnings.register</code>, <code>publish</code>, <code>test</code>, <code>clear</code></td></tr><tr><td><code>rumahl.files.read</code> / <code>write</code></td><td><code>os.files.request</code>, <code>read</code>, <code>write</code></td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Capability</th><th>Methods</th></tr></thead><tbody><tr><td><code>com.rumahl.os.info</code></td><td><code>os.info</code></td></tr><tr><td><code>com.rumahl.os.theme</code></td><td><code>os.theme.get</code>, theme updates via <code>os.theme.changed</code></td></tr><tr><td><code>com.rumahl.os.notification</code></td><td><code>os.notification</code></td></tr><tr><td><code>com.rumahl.os.window</code></td><td><code>os.window.close</code>, <code>minimize</code>, <code>focus</code></td></tr><tr><td><code>com.rumahl.os.capabilities</code></td><td><code>os.capabilities.invoke</code></td></tr><tr><td><code>com.rumahl.os.settings</code></td><td><code>os.settings.get</code>, <code>os.settings.set</code></td></tr><tr><td><code>com.rumahl.os.network</code></td><td><code>os.net.request</code></td></tr><tr><td><code>com.rumahl.os.warnings</code></td><td><code>os.warnings.register</code>, <code>publish</code>, <code>test</code>, <code>clear</code></td></tr><tr><td><code>rumahl.files.read</code> / <code>write</code></td><td><code>os.files.request</code>, <code>read</code>, <code>write</code></td></tr></tbody></table></div>
 <p>A method the app did not declare is refused. The shell does not fall back to a broad baseline for a modern manifest.</p>
 
 <h2 id="app-to-app">Talking to another app</h2>
@@ -134,16 +136,10 @@ const result = await rumahl.invokeCapability(&quot;com.example.notes.search&quot
   key: &quot;monstera&quot;
 });</code></pre>
   </figure>
-<aside class="rwds-callout callout" data-tone="note"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v14l-4 4H4z"/><path d="M8 9h8M8 13h5"/></svg><div><strong>A capability can return a browser delivery</strong><p>If the authorized provider is a running web app, the platform returns a browser-delivery instruction and the shell finishes the request in that frame. The caller does not need the provider’s iframe reference.</p></div></aside>
+<aside class="rwds-callout"><strong>A capability can return a browser delivery</strong><p>If the authorized provider is a running web app, the platform returns a browser-delivery instruction and the shell finishes the request in that frame. The caller does not need the provider’s iframe reference.</p></aside>
 
 <h2 id="denial">Denial and debugging</h2>
-<table(['Symptom', 'What to check'], [
-  ['<code>403</code> on a capability call', 'Caller permission, provider declaration, live installation and session'],
-  ['Method refused', 'The app did not declare the capability for that bridge method'],
-  ['Provider not found', 'The provider is installed but not running; retry or open it'],
-  ['Network denial', 'The exact origin is not approved, or consent was revoked'],
-  ['File denial', 'The grant is missing, expired, or scoped to different resources'],
-])}
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Symptom</th><th>What to check</th></tr></thead><tbody><tr><td><code>403</code> on a capability call</td><td>Caller permission, provider declaration, live installation and session</td></tr><tr><td>Method refused</td><td>The app did not declare the capability for that bridge method</td></tr><tr><td>Provider not found</td><td>The provider is installed but not running; retry or open it</td></tr><tr><td>Network denial</td><td>The exact origin is not approved, or consent was revoked</td></tr><tr><td>File denial</td><td>The grant is missing, expired, or scoped to different resources</td></tr></tbody></table></div>
 <p>Do not infer success from a rendered control. Log the denial reason and offer the consent or retry path that matches it.</p>
 
 <h2 id="next">Next</h2>
@@ -179,6 +175,6 @@ const result = await rumahl.invokeCapability(&quot;com.example.notes.search&quot
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=20261124" defer></script>
 </body>
 </html>

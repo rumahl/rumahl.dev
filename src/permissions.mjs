@@ -101,7 +101,7 @@ const result = await rumahl.invokeCapability("com.example.notes.search", {
 ${callout('note', 'A capability can return a browser delivery', 'If the authorized provider is a running web app, the platform returns a browser-delivery instruction and the shell finishes the request in that frame. The caller does not need the provider’s iframe reference.')}
 
 <h2 id="denial">Denial and debugging</h2>
-<table(['Symptom', 'What to check'], [
+${table(['Symptom', 'What to check'], [
   ['<code>403</code> on a capability call', 'Caller permission, provider declaration, live installation and session'],
   ['Method refused', 'The app did not declare the capability for that bridge method'],
   ['Provider not found', 'The provider is installed but not running; retry or open it'],

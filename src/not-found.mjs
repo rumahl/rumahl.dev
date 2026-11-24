@@ -11,9 +11,9 @@ export const notFound = {
 <p class="eyebrow">${icon('info')} 404</p>
 <h1>This page has no home.</h1>
 <p class="doc-lead">The URL does not match a current guide or reference page. Start from the documentation index or search the surface.</p>
-<div class="docs-paths" style="max-width:720px">
-  <a class="docs-path" href="/docs/">${icon('book')}<strong>Documentation</strong><span>Guides, tutorials and API reference.</span></a>
-  <a class="docs-path" href="/docs/api/">${icon('code')}<strong>API reference</strong><span>Every documented route and bridge method.</span></a>
+<div class="content-grid not-found-grid">
+  <a class="rwds-card content-card" href="/docs/">${icon('book')}<h3>Documentation</h3><p>Guides, tutorials and API reference.</p></a>
+  <a class="rwds-card content-card" href="/docs/api/">${icon('code')}<h3>API reference</h3><p>Every documented route and bridge method.</p></a>
 </div>`,
   tocContent: '',
 };

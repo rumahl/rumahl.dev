@@ -17,7 +17,8 @@ export const store = {
 <h2 id="model">What a store is</h2>
 <p>The native Store app is a trusted first-party shell app at <code>/app/store</code>. It does not trust source metadata as executable content. It fetches a JSON index through the authenticated same-origin bridge, displays the catalogue and installs the signed package the index points to.</p>
 ${table(['Piece', 'Owner'], [
-  ['Storefront UI', 'rumahl OS shell'],
+  ['OS Store frontend', 'rumahl OS shell (the same UI for every source)'],
+  ['Custom storefront website', 'Your store, external and optional'],
   ['Catalogue index', 'Your HTTPS source'],
   ['Package URL', 'Your source, normally under the same origin'],
   ['Signature verification', 'The rumahl platform'],
@@ -69,9 +70,19 @@ ${code('json', `{
   ]
 }`, 'index.json')}
 <p>A relative <code>packageUrl</code> resolves against the index URL. It must still resolve to HTTPS. App IDs must be valid rumahl app IDs.</p>
+${table(['Required field', 'Rule'], [
+  ['<code>storeVersion</code>', 'Must be <code>1</code>'],
+  ['<code>name</code>', 'Source display name'],
+  ['<code>apps[]</code>', 'Array of app entries'],
+  ['<code>apps[].id</code>', 'Valid rumahl app ID, identical to the signed manifest'],
+  ['<code>apps[].title</code>', 'Non-empty display title'],
+  ['<code>apps[].version</code>', 'Package version'],
+  ['<code>apps[].packageUrl</code>', 'HTTPS package document, absolute or relative to the index'],
+])}
+<p>Optional fields are omitted when unknown. Invalid optional metadata is ignored; an invalid required field fails the index.</p>
 
 <h2 id="front-page">3. Design the common front page</h2>
-<p>Inside rumahl OS, the Store’s front page is metadata-driven. Every source uses the same frontend. A source shapes the editorial composition through optional fields, not injected HTML, CSS or JavaScript:</p>
+<p>This section describes the front page <strong>inside rumahl OS</strong>. It is metadata-driven and shared by every source. A source shapes the editorial composition through optional fields, not injected HTML, CSS or JavaScript:</p>
 ${table(['Field', 'Effect'], [
   ['<code>featured: true</code>', 'Preferred for the cover banner and The Edit selection'],
   ['<code>category</code> / <code>categories</code>', 'Category filter and card tags; up to six values'],
@@ -81,9 +92,10 @@ ${table(['Field', 'Effect'], [
   ['<code>iconUrl</code> / <code>screenshots</code>', 'Same-origin metadata artwork; up to 8 MiB each'],
 ])}
 ${callout('note', 'Optional can be omitted', 'Missing icons and screenshots fall back to generated monogram artwork. Missing featured flags fall back to the download-ranked catalogue. The Store does not invent ratings, downloads or a verified-publisher badge.')}
+<p>A custom storefront is not limited to this metadata layout. It is your own website; see the next section.</p>
 
 <h2 id="custom-frontend">Custom storefronts</h2>
-<p>A store may have its own website for discovery, editorial content, developer pages or account features. It is a normal website hosted by the store. It is not injected into the OS Store and there is no API that replaces the shell frontend.</p>
+<p>A store may have its own website for discovery, editorial content, developer pages or account features. It is a normal website hosted by the store. It is not injected into the OS Store and there is no API that replaces the shell frontend. This is the third store type: <strong>API + custom storefront</strong>.</p>
 <ul>
   <li>The custom frontend must follow the <a href="/docs/store-guidelines/">Store guidelines</a>.</li>
   <li>It must present the same signed packages and must not offer an unsigned install path.</li>
@@ -91,6 +103,7 @@ ${callout('note', 'Optional can be omitted', 'Missing icons and screenshots fall
   <li>It must state its publisher/source identity and provide a way to report a problem.</li>
   <li>Inside rumahl OS, the source is still browsed and installed through the common Store frontend.</li>
 </ul>
+<p>The complete requirements — identity, accessibility, privacy, support and the no-unsigned-install rule — are in the <a href="/docs/store-guidelines/">Store guidelines</a>. The implementation guide is <a href="/docs/storefront/">Build a custom storefront</a>.</p>
 ${callout('important', 'One frontend in the OS', 'A custom storefront is an additional website, not a second Store inside rumahl OS. All configured sources share the same Store UI, search, app detail page and signed install flow.')}
 
 <h2 id="images">4. Images and media</h2>
@@ -134,6 +147,8 @@ ${code('bash', `scripts/dev-example-store.sh
 
 <h2 id="next">Next</h2>
 <ul>
+  <li><a href="/docs/storefront/">Build a custom storefront</a> — the external website contract.</li>
+  <li><a href="/docs/store-example/">A complete store source</a> — signed packages, index and deployment.</li>
   <li><a href="/docs/store-guidelines/">Store guidelines</a> — rules for custom frontends and metadata.</li>
   <li><a href="/docs/publish/">Publish an app</a> — package, metadata and review.</li>
   <li><a href="/docs/certification/">Certification and trust</a> — what is verified today.</li>

@@ -49,8 +49,8 @@ export function tabs(items) {
 }
 
 export function callout(tone, title, body) {
-  const iconName = tone === 'warning' ? 'warning' : tone === 'note' ? 'note' : tone === 'important' ? 'shield' : 'info';
-  return `<aside class="rwds-callout callout" data-tone="${tone}">${icon(iconName)}<div><strong>${title}</strong><p>${body}</p></div></aside>`;
+  const mapped = tone === 'warning' ? 'warning' : tone === 'important' ? 'important' : undefined;
+  return `<aside class="rwds-callout"${mapped ? ` data-tone="${mapped}"` : ''}><strong>${title}</strong><p>${body}</p></aside>`;
 }
 
 export function endpoint(method, path, description) {
@@ -58,7 +58,7 @@ export function endpoint(method, path, description) {
 }
 
 export function table(headers, rows) {
-  return `<div class="rwds-table-wrap table-wrap"><table class="rwds-table"><thead><tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows
+  return `<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows
     .map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`)
     .join('')}</tbody></table></div>`;
 }

@@ -16,6 +16,7 @@ export const appPackages = {
 <div class="doc-body">
 <h2 id="boundary">The package boundary</h2>
 <p>The importer never trusts manifest paths or host directories. It verifies the detached Ed25519 signature, authenticates each payload file with SHA-256, rejects unknown manifest fields and only then publishes the verified assets or stages a container image reference.</p>
+<p>The complete field-by-field reference is below; the end-to-end build and signing flow is in <a href="/docs/build-an-app/">Build your first app</a>.</p>
 ${table(['Limit', 'Value'], [
   ['Manifest filename', '<code>package.json</code>'],
   ['Manifest size', '1 MiB'],
