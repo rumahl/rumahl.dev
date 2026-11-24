@@ -42,6 +42,20 @@ const search = [
 await write('assets/search-index.json', JSON.stringify(search, null, 2));
 
 const urls = ['/', '/docs/', ...docs.filter((doc) => doc.slug !== 'overview').map((doc) => `/docs/${doc.slug}/`)];
+const agentIndex = `# rumahl.dev
+
+> Developer documentation and API reference for rumahl OS, a local-first open-source platform for home apps and services.
+
+Canonical site: https://rumahl.dev/
+Documentation: https://rumahl.dev/docs/
+API reference: https://rumahl.dev/docs/api/
+
+${docs.map((doc) => `- [${doc.title.replace(' — rumahl.dev', '')}](https://rumahl.dev${doc.slug === 'overview' ? '/docs/' : '/docs/' + doc.slug + '/'}): ${doc.description}`).join('\n')}
+
+The project is in active development. No public signed hardware installer, general app catalog or stable update channel is available yet. API routes and authorization are described in the API reference.
+`;
+await write('llms.txt', agentIndex);
+await write('docs/ai.md', agentIndex);
 await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((url) => `  <url><loc>https://rumahl.dev${url}</loc></url>`).join('\n')}
