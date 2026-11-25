@@ -325,7 +325,7 @@ window.addEventListener("message", (event) => {
 <ul>
   <li><a href="/docs/permissions/">Permissions and capabilities</a> — grants and app-to-app calls.</li>
   <li><a href="/docs/app-hosting/">Hosting and bridge</a> — leases, isolation and delivery.</li>
-  <li><a href="/docs/sdks/">SDKs and tools</a> — packages, contracts and CLI.</li>
+  <li><a href="/docs/sdks/">SDKs and npm</a> — packages, contracts and CLI.</li>
   <li><a href="/docs/api/">API reference</a> — the HTTP surface.</li>
 </ul>
 </div>`,

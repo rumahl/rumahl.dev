@@ -1,5 +1,5 @@
 import {rulesSection} from './rules.mjs';
-import {icon, pixelIcon} from './ui.mjs';
+import {icon, pixelIcon, pixelScene} from './ui.mjs';
 
 function card(href, iconName, label, title, body, action) {
   return `<a class="rwds-card content-card docs-start-card" href="${href}">
@@ -43,7 +43,7 @@ export const stores = {
   <div class="section-hero-copy">
     <span class="content-eyebrow">${icon('package')} Stores</span>
     <h1>Publish and <span class="gradient-text">distribute.</span></h1>
-    <p class="lead">API-only sources, API sources with their own storefront, and Git repositories. Inside rumahl OS, every source uses the same Store frontend.</p>
+    <p class="lead">Publish signed apps from an API source or a Git repository. You can also give an API source its own public storefront for discovery. Users browse, install and update apps through the shared Store inside rumahl OS.</p>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="/docs/store/">Build a store ${icon('arrow-right')}</a>
       <a class="rwds-button" data-variant="secondary" href="/docs/store-guidelines/">Store guidelines</a>
@@ -54,13 +54,7 @@ export const stores = {
       <span class="rwds-tag">Signed packages</span>
     </div>
   </div>
-  <div class="pixel-panel">
-    <span class="pixel-panel-grid"></span>
-    <span class="pixel-panel-label">store / signed packages</span>
-    ${pixelIcon('store', 152, 'pixel-hero')}
-    <span class="pixel-spark spark-one">${pixelIcon('sparkle', 20)}</span>
-    <span class="pixel-spark spark-two">${pixelIcon('sparkle', 14)}</span>
-  </div>
+  <div class="entry-art">${pixelScene('catalog', 576)}</div>
 </section>
 
 <section class="docs-section-body">
@@ -79,7 +73,7 @@ export const stores = {
     <div>
       <span class="content-eyebrow">Sources</span>
       <h2>Choose the store type.</h2>
-      <p>All three publish the same signed packages. The difference is where the catalogue lives and whether you add a website.</p>
+      <p>Start with an HTTPS <code>store.json</code> index if you want to host a catalogue yourself. Add a public storefront if you need app detail pages or curated collections. For a repository-backed source, rumahl OS can read a catalogue or single-app metadata from GitHub.</p>
     </div>
   </div>
   <div class="content-grid docs-start-grid">
@@ -95,7 +89,7 @@ export const stores = {
     <div>
       <span class="content-eyebrow">Publish and trust</span>
       <h2>Make the listing honest.</h2>
-      <p>The package carries the signature. The index carries discovery. Neither one is a certification.</p>
+      <p>Put the app version, compatibility and support details in the catalogue entry. Sign each release and run the publisher preflight before updating the index. A valid signature identifies the package signer and attests to the integrity of the package. Certification is a separate claim.</p>
     </div>
   </div>
   <div class="content-grid docs-start-grid">

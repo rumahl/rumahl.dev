@@ -1,5 +1,5 @@
 import {rulesSection} from './rules.mjs';
-import {icon, pixelIcon} from './ui.mjs';
+import {icon, pixelIcon, pixelScene} from './ui.mjs';
 
 function card(href, iconName, label, title, body, action) {
   return `<a class="rwds-card content-card docs-start-card" href="${href}">
@@ -43,7 +43,7 @@ export const platform = {
   <div class="section-hero-copy">
     <span class="content-eyebrow">${icon('shield')} Platform</span>
     <h1>The platform behind the <span class="gradient-text">shell.</span></h1>
-    <p class="lead">Architecture, local identity, appearance, data and the contracts that keep the OS boundary intact. Every operation has an identity; resources are logical references.</p>
+    <p class="lead">Follow a request from the shell through the HTTP gateway to the platform core. Learn how the platform identifies the caller, authorizes access to resources and handles storage, secrets and updates.</p>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="/docs/architecture/">Read the architecture ${icon('arrow-right')}</a>
       <a class="rwds-button" data-variant="secondary" href="/docs/identity/">Identity & OIDC</a>
@@ -54,13 +54,7 @@ export const platform = {
       <span class="rwds-tag">Encrypted at rest</span>
     </div>
   </div>
-  <div class="pixel-panel">
-    <span class="pixel-panel-grid"></span>
-    <span class="pixel-panel-label">platform / contracts</span>
-    ${pixelIcon('platform', 152, 'pixel-hero')}
-    <span class="pixel-spark spark-one">${pixelIcon('sparkle', 20)}</span>
-    <span class="pixel-spark spark-two">${pixelIcon('sparkle', 14)}</span>
-  </div>
+  <div class="entry-art">${pixelScene('requestPath', 576)}</div>
 </section>
 
 <section class="docs-section-body">
@@ -68,7 +62,7 @@ export const platform = {
     <div>
       <span class="content-eyebrow">Core contracts</span>
       <h2>How the system fits together.</h2>
-      <p>The shell is a client of the platform, not a privileged shortcut. These pages define the boundaries between them.</p>
+      <p>Start with the request path to see where a platform decision is made. Read the identity contract if your integration needs a session or OIDC, or open the shell contract if you’re working on navigation and visible state.</p>
     </div>
   </div>
   <div class="content-grid docs-start-grid">
@@ -84,7 +78,7 @@ export const platform = {
     <div>
       <span class="content-eyebrow">Data and operations</span>
       <h2>Keep data and updates inside the boundary.</h2>
-      <p>Secrets are write-only, storage is addressed through resources and updates must agree with the runtime and the journal.</p>
+      <p>Callers address storage through logical resources that the platform resolves. Use the secrets guide to see how write-only values reach the runtime, and the storage and updates guide to understand where persistent data belongs.</p>
     </div>
   </div>
   <div class="content-grid docs-start-grid">

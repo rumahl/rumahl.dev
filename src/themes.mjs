@@ -47,7 +47,7 @@ export const themes = {
   <div class="section-hero-copy">
     <span class="content-eyebrow">${icon('theme')} Themes</span>
     <h1>Themes for rumahl <span class="gradient-text">OS.</span></h1>
-    <p class="lead">A theme is data, not a fork of the shell. It supplies semantic tokens, appearance modes and optional presentation; components read the tokens, so one package can restyle the whole OS.</p>
+    <p class="lead">Define the colours, shapes and typography of rumahl OS with RUI tokens. Build light and dark modes, expose settings such as accent colour and package everything the shell needs to render the theme offline.</p>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="/docs/themes/authoring/">Create a theme ${icon('arrow-right')}</a>
       <a class="rwds-button" data-variant="secondary" href="/docs/themes/tokens/">Tokens & parameters</a>
@@ -59,13 +59,7 @@ export const themes = {
       <span class="rwds-tag">No remote assets</span>
     </div>
   </div>
-  <div class="pixel-panel">
-    <span class="pixel-panel-grid"></span>
-    <span class="pixel-panel-label">themes / appearance</span>
-    ${pixelIcon('theme', 152, 'pixel-hero')}
-    <span class="pixel-spark spark-one">${pixelIcon('sparkle', 20)}</span>
-    <span class="pixel-spark spark-two">${pixelIcon('sparkle', 14)}</span>
-  </div>
+  <div class="entry-art">${pixelScene('appearance', 576)}</div>
 </section>
 
 <section class="docs-section-body">
@@ -73,7 +67,7 @@ export const themes = {
     <div>
       <span class="content-eyebrow">The contract</span>
       <h2>One theme, every surface.</h2>
-      <p>RUI themes change colour, material, shape, motion and typography by writing semantic token values. Components never need to know which theme is active.</p>
+      <p>Start with a base theme and set semantic roles such as surface, text and accent. Define values for both appearance modes if you support them, then use parameters with safe defaults for choices users can adjust in Settings.</p>
     </div>
   </div>
   <div class="content-grid docs-start-grid">
@@ -115,8 +109,8 @@ export const themes = {
   <div class="callout-next">
     <div>
       <span class="content-eyebrow">Before you start</span>
-      <h2>Themes are RUI, not RWDS.</h2>
-      <p>RUI is the operating-system design system. Websites, docs and editorial surfaces use RWDS. Do not ship an RUI theme as a website theme, and do not mix the two token families.</p>
+      <h2>Use RUI tokens for the shell</h2>
+      <p>Use the RUI token reference when you choose values for the shell, launcher and windows. The RWDS token set belongs to websites and documentation.</p>
     </div>
     <a class="rwds-button" data-variant="primary" href="/docs/themes/authoring/">Create a theme ${icon('arrow-right')}</a>
   </div>

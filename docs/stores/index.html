@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/stores/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/site.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/site.css?v=b79dc4df8f26" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -28,6 +28,7 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="/docs/apps/">Apps</a><a href="/docs/stores/" aria-current="page">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
+        <a href="/changelog/">Changelog</a>
       </nav>
       <div class="site-actions">
         <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd>⌘K</kbd></button>
@@ -63,7 +64,7 @@
   <div class="section-hero-copy">
     <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="24" height="4"/><rect x="6" y="12" width="4" height="16"/><rect x="22" y="12" width="4" height="16"/><rect x="6" y="26" width="20" height="4"/><rect x="14" y="8" width="4" height="22"/></g></svg> Stores</span>
     <h1>Publish and <span class="gradient-text">distribute.</span></h1>
-    <p class="lead">API-only sources, API sources with their own storefront, and Git repositories. Inside rumahl OS, every source uses the same Store frontend.</p>
+    <p class="lead">Publish signed apps from an API source or a Git repository. You can also give an API source its own public storefront for discovery. Users browse, install and update apps through the shared Store inside rumahl OS.</p>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="/docs/store/">Build a store <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
       <a class="rwds-button" data-variant="secondary" href="/docs/store-guidelines/">Store guidelines</a>
@@ -74,13 +75,7 @@
       <span class="rwds-tag">Signed packages</span>
     </div>
   </div>
-  <div class="pixel-panel">
-    <span class="pixel-panel-grid"></span>
-    <span class="pixel-panel-label">store / signed packages</span>
-    <svg class="pixel-icon pixel-hero" width="152" height="152" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="3" y="4" width="26" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="7" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="15" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="4" width="4" height="7"/><rect class="p-f" fill="var(--foreground)" x="5" y="11" width="22" height="17"/><rect class="p-s" fill="var(--surface)" x="7" y="13" width="18" height="13"/><rect class="p-a" fill="var(--accent)" x="8" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="18" width="6" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="19" width="4" height="2"/></svg>
-    <span class="pixel-spark spark-one"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="14" y="3" width="4" height="26"/><rect class="p-a" fill="var(--accent)" x="3" y="14" width="26" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="11" width="10" height="10"/><rect class="p-s" fill="var(--surface)" x="14" y="14" width="4" height="4"/></svg></span>
-    <span class="pixel-spark spark-two"><svg class="pixel-icon" width="14" height="14" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="14" y="3" width="4" height="26"/><rect class="p-a" fill="var(--accent)" x="3" y="14" width="26" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="11" width="10" height="10"/><rect class="p-s" fill="var(--surface)" x="14" y="14" width="4" height="4"/></svg></span>
-  </div>
+  <div class="entry-art"><svg class="pixel-scene" width="576" height="432" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v2h-46zM3 5h6v1h-6zM12 5h41v1h-41zM3 6h5v1h-5zM13 6h40v1h-40zM3 7h4v4h-4zM14 7h39v4h-39zM7 10h1v1h-1zM13 10h1v1h-1zM3 11h3v2h-3zM18 11h2v20h-2zM32 11h2v20h-2zM46 11h7v8h-7zM3 13h2v1h-2zM3 14h1v22h-1zM5 14h1v17h-1zM4 15h1v16h-1zM46 19h6v1h-6zM46 20h2v1h-2zM50 20h3v1h-3zM46 21h1v2h-1zM48 21h2v2h-2zM51 21h2v2h-2zM52 23h1v13h-1zM4 33h1v3h-1zM51 33h1v2h-1zM5 36h46v2h-46z"/><path class="p-a" d="M9 5h3v2h-3zM8 6h1v2h-1zM12 6h1v5h-1zM7 7h1v3h-1zM9 7h2v1h-2zM13 7h1v3h-1zM9 8h1v1h-1zM11 8h1v4h-1zM8 9h1v2h-1zM10 9h1v3h-1zM9 10h1v2h-1zM8 14h3v3h-3zM22 14h3v3h-3zM36 14h3v3h-3zM8 26h4v2h-4zM22 26h4v2h-4zM36 26h4v2h-4z"/><path class="p-s" d="M11 7h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM9 9h1v1h-1zM7 19h10v1h-10zM21 19h10v1h-10zM35 19h10v1h-10zM7 20h1v10h-1zM16 20h1v10h-1zM21 20h1v10h-1zM30 20h1v10h-1zM35 20h1v10h-1zM44 20h1v10h-1zM8 21h8v1h-8zM22 21h8v1h-8zM36 21h8v1h-8zM14 22h2v8h-2zM28 22h2v8h-2zM42 22h2v8h-2zM8 23h6v3h-6zM22 23h6v3h-6zM36 23h6v3h-6zM12 26h2v4h-2zM26 26h2v4h-2zM40 26h2v4h-2zM48 26h2v2h-2zM8 28h4v2h-4zM22 28h4v2h-4zM36 28h4v2h-4z"/><path class="p-f" d="M6 11h3v1h-3zM12 11h6v1h-6zM20 11h12v1h-12zM34 11h12v1h-12zM6 12h1v2h-1zM17 12h1v19h-1zM20 12h1v19h-1zM31 12h1v19h-1zM34 12h1v19h-1zM45 12h1v19h-1zM6 15h1v16h-1zM8 20h8v1h-8zM22 20h8v1h-8zM36 20h8v1h-8zM46 23h6v1h-6zM46 24h1v7h-1zM51 24h1v7h-1zM7 30h10v1h-10zM21 30h10v1h-10zM35 30h10v1h-10zM47 30h4v1h-4z"/><path class="p-l" d="M7 12h10v1h-10zM21 12h10v1h-10zM35 12h10v1h-10zM7 13h5v1h-5zM15 13h2v6h-2zM21 13h5v1h-5zM29 13h2v6h-2zM35 13h5v1h-5zM43 13h2v6h-2zM7 14h1v5h-1zM11 14h1v5h-1zM21 14h1v5h-1zM25 14h1v5h-1zM35 14h1v5h-1zM39 14h1v5h-1zM8 17h3v2h-3zM12 17h3v2h-3zM22 17h3v2h-3zM26 17h3v2h-3zM36 17h3v2h-3zM40 17h3v2h-3zM5 33h46v3h-46z"/><path class="p-b" d="M5 13h1v1h-1zM12 13h3v4h-3zM26 13h3v4h-3zM40 13h3v4h-3zM4 14h1v1h-1zM6 14h1v1h-1zM53 18h1v1h-1zM52 19h1v1h-1zM4 31h48v1h-48zM51 35h1v1h-1z"/><path class="p-w" d="M48 20h2v1h-2zM47 21h1v2h-1zM50 21h1v2h-1zM47 24h4v2h-4zM47 26h1v4h-1zM50 26h1v4h-1zM48 28h2v2h-2z"/><path class="p-g" d="M8 22h6v1h-6zM22 22h6v1h-6zM36 22h6v1h-6z"/><path class="p-d" d="M4 32h48v1h-48z"/></svg></div>
 </section>
 
 <section class="docs-section-body">
@@ -99,7 +94,7 @@
     <div>
       <span class="content-eyebrow">Sources</span>
       <h2>Choose the store type.</h2>
-      <p>All three publish the same signed packages. The difference is where the catalogue lives and whether you add a website.</p>
+      <p>Start with an HTTPS <code>store.json</code> index if you want to host a catalogue yourself. Add a public storefront if you need app detail pages or curated collections. For a repository-backed source, rumahl OS can read a catalogue or single-app metadata from GitHub.</p>
     </div>
   </div>
   <div class="content-grid docs-start-grid">
@@ -139,7 +134,7 @@
     <div>
       <span class="content-eyebrow">Publish and trust</span>
       <h2>Make the listing honest.</h2>
-      <p>The package carries the signature. The index carries discovery. Neither one is a certification.</p>
+      <p>Put the app version, compatibility and support details in the catalogue entry. Sign each release and run the publisher preflight before updating the index. A valid signature identifies the package signer and attests to the integrity of the package. Certification is a separate claim.</p>
     </div>
   </div>
   <div class="content-grid docs-start-grid">
@@ -258,6 +253,6 @@
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=56991dcd2ff6" defer></script>
+  <script src="/assets/site.js?v=b79dc4df8f26" defer></script>
 </body>
 </html>

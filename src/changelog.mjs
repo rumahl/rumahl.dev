@@ -1,4 +1,4 @@
-import {icon} from './ui.mjs';
+import {icon, pixelScene} from './ui.mjs';
 
 export const changelog = {
   title: 'Changelog — rumahl.dev',
@@ -10,32 +10,46 @@ export const changelog = {
   layout: 'changelog',
   tocContent: '',
   content: `<section class="changelog-hero">
-  <div class="changelog-hero-inner">
-    <span class="content-eyebrow">${icon('terminal')} Changelog</span>
-    <h1>What’s new on <span class="gradient-text">rumahl.dev.</span></h1>
-    <p class="lead">Product, documentation and site changes. This page tracks the developer site and the docs — not rumahl OS releases.</p>
-    <div class="page-tags">
-      <span class="rwds-tag" data-tone="accent">Developer platform</span>
-      <span class="rwds-tag">Newest first</span>
+  <div class="changelog-hero-grid">
+    <div class="changelog-hero-inner">
+      <span class="content-eyebrow">${icon('terminal')} Changelog</span>
+      <h1>What’s new on <span class="gradient-text">rumahl.dev.</span></h1>
+      <p class="lead">Product, documentation and site changes. This page tracks the developer site, the docs and the published npm packages — not rumahl OS releases.</p>
+      <div class="page-tags">
+        <span class="rwds-tag" data-tone="accent">Developer platform</span>
+        <span class="rwds-tag">Newest first</span>
+        <span class="rwds-tag">npm · 0.1.0</span>
+      </div>
     </div>
+    <div class="changelog-hero-scene">${pixelScene('changelog', 420)}</div>
   </div>
 </section>
 
 <section class="changelog-body">
-  <div class="changelog-toolbar" role="group" aria-label="Filter changelog entries">
-    <button type="button" data-changelog-filter="all" data-active="true">All</button>
-    <button type="button" data-changelog-filter="site">Site</button>
-    <button type="button" data-changelog-filter="docs">Docs</button>
-    <button type="button" data-changelog-filter="apps">Apps</button>
-    <button type="button" data-changelog-filter="stores">Stores</button>
-    <button type="button" data-changelog-filter="themes">Themes</button>
-    <button type="button" data-changelog-filter="platform">Platform</button>
-    <span class="changelog-count" data-changelog-count>8 entries</span>
+  <div class="changelog-summary">
+    <span class="changelog-count" data-changelog-count>9 entries</span>
+    <span class="changelog-summary-note">Filter in the sidebar</span>
   </div>
 
   <div class="changelog-list">
-    <article class="changelog-item" id="2026-11-25-rules-per-area" data-categories="docs apps stores themes platform">
+    <article class="changelog-item" id="2026-11-25-npm-and-sidenav" data-categories="site docs apps themes platform">
       <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Site</span><span>Docs</span><span>Apps</span><span>Themes</span><span>Platform</span></div>
+        <h2>npm packages, a changelog sidebar and more pixel illustrations</h2>
+        <p>The documentation now covers the published npm packages, the changelog has its own navigation, and the main entry pages use new pixel scenes and clearer copy.</p>
+        <ul>
+          <li>The SDK page documents <code>@rumahl/ui@0.1.0</code>, <code>@rumahl/bridge-client@0.1.0</code> and <code>@rumahl/contracts@0.1.0</code>, plus the workspace-only shell and SSR packages.</li>
+          <li>Home, the docs overview and versioning explain what is published, how to install it and why the registry can differ from the local checkout.</li>
+          <li>Changelog is in the main navigation and has a sidebar with category filters and docs links.</li>
+          <li>New pixel scenes cover the workbench, notes, setup, request path, catalog, appearance, library, packages and changelog.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/sdks/">Open SDKs & npm ${icon('arrow-right')}</a><a href="/docs/versioning/#npm-packages">Package versions ${icon('arrow-right')}</a><a href="/changelog/">Changelog ${icon('arrow-right')}</a></div>
+      </div>
+    </article>
+
+    <article class="changelog-item" id="2026-11-25-rules-per-area" data-categories="docs apps stores themes platform">
+      <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Docs</span><span>Apps</span><span>Stores</span><span>Themes</span><span>Platform</span></div>
         <h2>Dos and don’ts moved into each area</h2>

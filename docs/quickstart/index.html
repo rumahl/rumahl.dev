@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/quickstart/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/site.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/site.css?v=b79dc4df8f26" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -28,6 +28,7 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="/docs/apps/" aria-current="page">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
+        <a href="/changelog/">Changelog</a>
       </nav>
       <div class="site-actions">
         <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd>⌘K</kbd></button>
@@ -58,7 +59,7 @@
             <ul><li><a href="/docs/integrations/">Connect a service</a></li><li><a href="/docs/permissions/">Permissions & capabilities</a></li></ul>
           </details><details class="nav-group">
             <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="2" y="5" width="28" height="22"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="5" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="4" y="9" width="24" height="16"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="13" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="9" y="15" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="17" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="13" y="19" width="6" height="2"/></svg><span>API & SDK</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
-            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge SDK</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li></ul>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge SDK</a></li><li><a href="/docs/sdks/">SDKs & npm</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li></ul>
           </details>
       </nav>
       <div class="sidebar-foot">
@@ -70,10 +71,12 @@
           <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Local setup</span></div>
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>Get started</p>
 <h1>Run rumahl locally.</h1>
-<p class="doc-lead">This guide runs the real rumahl OS platform on your computer with the developer server. You do not need a device image or a production server. By the end you will have a local shell, a local account and a browser session.</p>
+<p class="doc-lead">Run the rumahl OS developer server on Linux or WSL2. You’ll trust the local HTTPS certificate, open the shell in your browser and create a test account you can use to import your first app.</p>
 <div class="doc-meta"><span>8 min read</span><span>Updated 25 November 2026</span><span>Linux / WSL2</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
+<p>Once you can sign in to the local shell, you’re ready to <a href="/docs/build-an-app/">build and import the Notes app</a>.</p>
+<div class="guide-art"><svg class="pixel-scene" width="576" height="432" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v4h-46zM3 5h2v3h-2zM51 5h2v7h-2zM6 7h45v1h-45zM3 8h1v28h-1zM5 8h1v23h-1zM7 8h44v1h-44zM4 9h1v27h-1zM6 9h1v22h-1zM40 9h11v1h-11zM40 10h2v2h-2zM50 10h1v2h-1zM42 12h8v3h-8zM52 12h1v7h-1zM40 15h1v13h-1zM42 15h4v1h-4zM47 15h3v3h-3zM51 15h1v13h-1zM42 16h1v2h-1zM44 16h1v1h-1zM46 16h1v4h-1zM43 17h1v1h-1zM45 17h1v3h-1zM44 18h1v2h-1zM47 18h1v2h-1zM41 20h2v8h-2zM49 20h2v8h-2zM52 20h1v16h-1zM43 23h2v5h-2zM47 23h2v5h-2zM45 25h2v3h-2zM5 36h35v2h-35zM40 37h11v1h-11z"/><path class="p-b" d="M5 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 10h31v2h-31zM53 18h1v1h-1zM34 19h1v1h-1zM36 19h1v1h-1zM38 19h1v1h-1zM52 19h1v1h-1zM10 25h2v1h-2zM49 30h1v1h-1zM5 31h35v1h-35zM49 32h1v1h-1zM51 34h1v1h-1z"/><path class="p-f" d="M7 9h33v1h-33zM7 10h1v21h-1zM39 10h1v21h-1zM8 12h1v19h-1zM38 12h1v7h-1zM38 20h1v11h-1zM40 28h12v1h-12zM9 29h29v2h-29zM40 29h1v8h-1zM51 29h1v5h-1zM51 35h1v2h-1zM41 36h10v1h-10z"/><path class="p-a" d="M42 10h8v2h-8zM40 12h2v3h-2zM50 12h2v3h-2zM10 14h2v2h-2zM41 15h1v5h-1zM46 15h1v1h-1zM50 15h1v5h-1zM43 16h1v1h-1zM45 16h1v1h-1zM44 17h1v1h-1zM42 18h2v2h-2zM48 18h2v2h-2zM10 19h2v1h-2zM43 20h6v3h-6zM10 22h2v1h-2zM45 23h2v2h-2zM42 30h6v1h-6z"/><path class="p-d" d="M9 12h29v2h-29zM9 14h1v15h-1zM12 14h1v15h-1zM22 14h16v5h-16zM13 15h9v1h-9zM10 16h2v3h-2zM18 16h4v3h-4zM13 17h5v2h-5zM21 19h13v3h-13zM35 19h1v10h-1zM37 19h1v10h-1zM10 20h2v2h-2zM13 20h8v2h-8zM34 20h1v9h-1zM36 20h1v9h-1zM24 22h10v7h-10zM10 23h2v2h-2zM13 23h11v2h-11zM19 25h5v4h-5zM10 26h2v3h-2zM13 26h6v3h-6z"/><path class="p-s" d="M13 14h9v1h-9zM41 29h10v1h-10zM41 30h1v6h-1zM48 30h1v6h-1zM50 30h1v6h-1zM42 31h6v1h-6zM49 31h1v1h-1zM46 32h2v4h-2zM42 33h4v3h-4zM49 33h1v3h-1z"/><path class="p-g" d="M13 16h5v1h-5zM13 19h8v1h-8zM13 22h11v1h-11zM13 25h6v1h-6zM42 32h4v1h-4z"/><path class="p-l" d="M5 32h35v4h-35z"/></svg></div>
 <h2 id="what-you-get">What you will get</h2>
 <ul>
   <li>A local HTTPS shell at <code>https://localhost:8443</code>.</li>
@@ -191,6 +194,6 @@ openssl version</code></pre>
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=56991dcd2ff6" defer></script>
+  <script src="/assets/site.js?v=b79dc4df8f26" defer></script>
 </body>
 </html>

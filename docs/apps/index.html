@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/apps/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/site.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/site.css?v=b79dc4df8f26" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -28,6 +28,7 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="/docs/apps/" aria-current="page">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
+        <a href="/changelog/">Changelog</a>
       </nav>
       <div class="site-actions">
         <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd>⌘K</kbd></button>
@@ -57,7 +58,7 @@
             <ul><li><a href="/docs/integrations/">Connect a service</a></li><li><a href="/docs/permissions/">Permissions & capabilities</a></li></ul>
           </details><details class="nav-group">
             <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="2" y="5" width="28" height="22"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="5" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="4" y="9" width="24" height="16"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="13" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="9" y="15" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="17" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="13" y="19" width="6" height="2"/></svg><span>API & SDK</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
-            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge SDK</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li></ul>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge SDK</a></li><li><a href="/docs/sdks/">SDKs & npm</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li></ul>
           </details>
       </nav>
       <div class="sidebar-foot">
@@ -69,7 +70,7 @@
   <div class="section-hero-copy">
     <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="24" height="4"/><rect x="6" y="12" width="4" height="16"/><rect x="22" y="12" width="4" height="16"/><rect x="6" y="26" width="20" height="4"/><rect x="14" y="8" width="4" height="22"/></g></svg> Apps</span>
     <h1>Build apps for <span class="gradient-text">rumahl.</span></h1>
-    <p class="lead">Package a web app, sign it, connect the bridge and use explicit permissions, APIs and SDKs. Apps run as isolated guests; the platform stays the host.</p>
+    <p class="lead">Bundle your web app, sign its manifest and launch it in the rumahl shell. Use the bridge to request platform features, from opening a window to calling a capability exposed by another app.</p>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Start building <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
       <a class="rwds-button" data-variant="secondary" href="/docs/app-packages/">App packages</a>
@@ -81,13 +82,7 @@
       <span class="rwds-tag">Local assets first</span>
     </div>
   </div>
-  <div class="pixel-panel">
-    <span class="pixel-panel-grid"></span>
-    <span class="pixel-panel-label">apps / web runtime</span>
-    <svg class="pixel-icon pixel-hero" width="152" height="152" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg>
-    <span class="pixel-spark spark-one"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="14" y="3" width="4" height="26"/><rect class="p-a" fill="var(--accent)" x="3" y="14" width="26" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="11" width="10" height="10"/><rect class="p-s" fill="var(--surface)" x="14" y="14" width="4" height="4"/></svg></span>
-    <span class="pixel-spark spark-two"><svg class="pixel-icon" width="14" height="14" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="14" y="3" width="4" height="26"/><rect class="p-a" fill="var(--accent)" x="3" y="14" width="26" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="11" width="10" height="10"/><rect class="p-s" fill="var(--surface)" x="14" y="14" width="4" height="4"/></svg></span>
-  </div>
+  <div class="entry-art"><svg class="pixel-scene" width="576" height="432" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v5h-46zM3 5h2v11h-2zM51 5h2v5h-2zM5 8h1v7h-1zM37 8h14v4h-14zM51 10h1v21h-1zM52 11h1v25h-1zM37 12h4v2h-4zM44 12h7v14h-7zM9 14h7v2h-7zM37 14h3v2h-3zM42 15h2v11h-2zM3 16h1v20h-1zM5 16h1v15h-1zM9 16h1v15h-1zM15 16h1v15h-1zM37 16h2v1h-2zM41 16h1v10h-1zM4 17h1v19h-1zM10 17h5v2h-5zM37 17h1v1h-1zM40 17h1v9h-1zM39 18h1v8h-1zM14 19h1v3h-1zM38 19h1v12h-1zM10 20h4v2h-4zM37 20h1v11h-1zM10 23h5v2h-5zM13 25h2v3h-2zM10 26h3v2h-3zM50 26h1v5h-1zM14 28h1v3h-1zM10 29h4v2h-4zM51 32h1v4h-1zM5 36h46v2h-46z"/><path class="p-f" d="M6 8h31v2h-31zM6 10h2v6h-2zM35 10h2v9h-2zM18 15h14v2h-14zM7 16h1v19h-1zM6 17h1v18h-1zM35 19h1v1h-1zM36 21h1v14h-1zM33 22h1v1h-1zM35 22h1v13h-1zM32 23h1v1h-1zM39 26h11v1h-11zM39 27h1v7h-1zM49 27h1v7h-1zM8 33h27v2h-27zM40 33h9v1h-9z"/><path class="p-b" d="M53 9h1v1h-1zM52 10h1v1h-1zM5 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM18 30h3v3h-3zM5 31h1v1h-1zM37 31h2v1h-2zM50 31h2v1h-2z"/><path class="p-a" d="M8 10h27v1h-27zM8 11h2v2h-2zM13 11h15v2h-15zM31 11h4v2h-4zM10 12h3v1h-3zM28 12h3v1h-3zM18 25h3v3h-3zM10 28h4v1h-4zM41 28h5v1h-5z"/><path class="p-s" d="M10 11h3v1h-3zM8 13h27v1h-27zM8 14h1v19h-1zM16 14h19v1h-19zM16 15h2v18h-2zM32 15h3v6h-3zM18 17h14v2h-14zM30 19h2v14h-2zM18 20h12v1h-12zM28 21h2v5h-2zM32 21h2v1h-2zM18 22h10v3h-10zM32 22h1v1h-1zM34 22h1v11h-1zM33 23h1v10h-1zM32 24h1v9h-1zM21 25h7v1h-7zM21 26h1v7h-1zM22 27h8v4h-8zM40 27h9v1h-9zM18 28h3v2h-3zM40 28h1v5h-1zM46 28h3v2h-3zM41 29h5v1h-5zM48 30h1v3h-1zM9 31h7v2h-7zM28 31h2v2h-2zM41 31h7v2h-7zM22 32h6v1h-6z"/><path class="p-l" d="M28 11h3v1h-3zM5 32h1v4h-1zM37 32h2v4h-2zM50 32h1v4h-1zM39 34h11v2h-11zM6 35h31v1h-31z"/><path class="p-k" d="M41 12h3v2h-3zM42 14h2v1h-2z"/><path class="p-g" d="M40 14h2v2h-2zM10 16h5v1h-5zM10 19h4v1h-4zM18 19h12v1h-12zM18 21h10v1h-10zM10 22h5v1h-5zM10 25h3v1h-3zM22 26h8v1h-8zM41 30h7v1h-7zM22 31h6v1h-6z"/><path class="p-w" d="M39 16h2v1h-2zM38 17h2v1h-2zM37 18h2v1h-2zM36 19h2v1h-2zM35 20h2v1h-2zM34 21h2v1h-2z"/></svg></div>
 </section>
 
 <section class="docs-section-body">
@@ -96,7 +91,7 @@
     <div>
       <span class="content-eyebrow">Build and host</span>
       <h2>From a folder to a running app.</h2>
-      <p>The web runtime is the supported end-to-end path today: signed package, isolated iframe, short-lived lease and the bridge.</p>
+      <p>Start with the web runtime. Bundle the interface and its assets, then sign the manifest and import the package into your local shell. When you launch it, the shell opens an isolated frame and the platform issues a short-lived lease for bridge requests.</p>
     </div>
   </div>
   <div class="content-grid docs-start-grid">
@@ -163,7 +158,7 @@
     <div>
       <span class="content-eyebrow">Connect and secure</span>
       <h2>Give the app only what it needs.</h2>
-      <p>Permissions, settings, brokered network access and capabilities keep the app inside a known boundary.</p>
+      <p>Identify the operations your app needs before you request permissions. If it needs data from an external service, use the brokered network and tell users which feature depends on that service. When a user declines access, keep the app’s local features available.</p>
     </div>
   </div>
   <div class="content-grid docs-start-grid">
@@ -224,8 +219,8 @@
     <a class="rwds-card content-card docs-start-card" href="/docs/sdks/">
     <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="10" width="22" height="17"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="5" width="16" height="6"/><rect class="p-f" fill="var(--foreground)" x="8" y="22" width="16" height="3"/><rect class="p-s" fill="var(--surface)" x="14" y="6" width="4" height="5"/><rect class="p-s" fill="var(--surface)" x="14" y="17" width="4" height="5"/><rect class="p-f" fill="var(--foreground)" x="5" y="14" width="22" height="3"/></svg></span>
     <span class="content-area-label">Toolkit</span>
-    <h3>SDKs & tools</h3>
-    <p>Workspace packages, bridge client, contracts and the package CLI.</p>
+    <h3>SDKs & npm</h3>
+    <p>Published npm packages, bridge client, contracts and the package CLI.</p>
     <b>Open the toolkit <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
   </a>
     <a class="rwds-card content-card docs-start-card" href="/docs/versioning/">
@@ -340,6 +335,6 @@
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=56991dcd2ff6" defer></script>
+  <script src="/assets/site.js?v=b79dc4df8f26" defer></script>
 </body>
 </html>

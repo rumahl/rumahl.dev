@@ -1,4 +1,4 @@
-import {callout, code, icon, pixelIcon, pixelScene} from './ui.mjs';
+import {icon, pixelIcon, pixelScene} from './ui.mjs';
 
 export const docsIndex = {
   title: 'Documentation — rumahl.dev',
@@ -11,8 +11,8 @@ export const docsIndex = {
   <div class="page-header-inner">
     <div class="page-header-copy">
       <span class="content-eyebrow">${icon('book')} rumahl developers</span>
-      <h1>Build on <span class="gradient-text">rumahl.</span></h1>
-      <p class="lead">New to rumahl OS? Start with local setup, then build a small notes app. The guides for stores, themes and the platform are here when you need them.</p>
+      <h1>Developer <span class="gradient-text">documentation.</span></h1>
+      <p class="lead">Set up rumahl OS on your computer, build your first app or look up a specific API. The guides cover the full workflow from local development to publishing a signed package.</p>
       <button class="content-search" type="button" data-search-open>${icon('search')}<span>Search guides, APIs and contracts…</span><kbd>⌘K</kbd></button>
       <div class="page-tags">
         <a class="rwds-tag" data-tone="accent" href="/docs/build-an-app/">Web · available</a>
@@ -20,17 +20,7 @@ export const docsIndex = {
         <a class="rwds-tag" href="/docs/runtime-kinds/">Native · not available</a>
       </div>
     </div>
-    <div class="page-header-code">
-      ${code('bash', `git clone https://github.com/rumahl/rumahl.git
-cd rumahl
-
-pnpm --dir frontend install --frozen-lockfile
-pnpm --dir frontend dev
-
-# open
-https://localhost:8443`, 'start in four commands')}
-      <div class="page-code-note"><span>Start with the developer server.</span><span>Local setup →</span></div>
-    </div>
+    <div class="entry-art">${pixelScene('library', 576)}</div>
   </div>
 </section>
 
@@ -38,32 +28,32 @@ https://localhost:8443`, 'start in four commands')}
   <div class="content-head">
     <div>
       <span class="content-eyebrow">New to rumahl?</span>
-      <h2>Start with three steps.</h2>
-      <p>rumahl OS is a local-first platform for apps and home services. You do not need to learn the whole platform first: get the developer server running, build one small app, then choose an area.</p>
+      <h2>Run, build and connect</h2>
+      <p>Start the developer server and sign in to the shell. Then package a Notes app and launch it locally. Once it is running, use the bridge to connect an app feature to the platform.</p>
       <p>Before a release, check each area’s Dos and don’ts: <a href="/docs/apps/#dos-and-donts">Apps</a>, <a href="/docs/themes/#dos-and-donts">Themes</a>, <a href="/docs/stores/#dos-and-donts">Stores</a> and <a href="/docs/platform/#dos-and-donts">Platform</a>.</p>
     </div>
   </div>
   <div class="content-grid docs-onboarding">
     <a class="rwds-card content-card docs-start-card" href="/docs/quickstart/">
-      <span class="docs-card-icon">${pixelIcon('terminal', 28)}</span>
+      <div class="onboarding-art">${pixelScene('setup', 288)}</div>
       <span class="content-area-label">Step 1</span>
       <h3>Run the developer server</h3>
-      <p>Install the tools, start the real platform locally and sign in. No device image is required.</p>
+      <p>Install the development tools, trust the local HTTPS certificate and create an account for testing.</p>
       <b>Open local setup ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card docs-start-card" href="/docs/build-an-app/">
-      <span class="docs-card-icon">${pixelIcon('apps', 28)}</span>
+      <div class="onboarding-art">${pixelScene('notes', 288)}</div>
       <span class="content-area-label">Step 2</span>
       <h3>Build a tiny notes app</h3>
-      <p>Copy the tutorial, sign the package, import it and launch it in the shell.</p>
+      <p>Bundle the Notes interface, sign its manifest and launch the package in the shell.</p>
       <b>Start the tutorial ${icon('arrow-right')}</b>
     </a>
-    <a class="rwds-card content-card docs-start-card" href="/docs/apps/">
-      <span class="docs-card-icon">${pixelIcon('store', 28)}</span>
+    <a class="rwds-card content-card docs-start-card" href="/docs/bridge-reference/">
+      <div class="onboarding-art">${pixelScene('requestPath', 288)}</div>
       <span class="content-area-label">Step 3</span>
-      <h3>Choose where to go next</h3>
-      <p>Apps is the largest area. Stores distributes apps. Themes changes the OS. Platform explains the system.</p>
-      <b>Explore Apps ${icon('arrow-right')}</b>
+      <h3>Connect to the platform</h3>
+      <p>Follow the bridge handshake, call a platform method and handle a denied request in the app.</p>
+      <b>Open the bridge reference</b>
     </a>
   </div>
 </section>
@@ -106,19 +96,15 @@ https://localhost:8443`, 'start in four commands')}
 
 <section class="content-section" id="paths">
   <div class="content-head">
-    <div>
-      <span class="content-eyebrow">Start here</span>
-      <h2>Explore the four areas.</h2>
-      <p>Apps, Stores, Themes and Platform each have their own entry point. Start with Apps if you are unsure.</p>
-    </div>
+    <h2>Explore the four areas</h2>
     <a class="rwds-link" href="/docs/quickstart/">Set up locally ${icon('arrow-right')}</a>
   </div>
   <div class="docs-category-tiles">
     <article class="docs-category-tile">
       <div class="docs-tile-scene">${pixelScene('apps', 280)}</div>
-      <span class="content-area-label">Apps · largest area</span>
+      <span class="content-area-label">Apps</span>
       <h3>Build, host and connect apps</h3>
-      <p>The main developer path: package, sign, host, bridge, permissions, APIs and SDKs.</p>
+      <p>Build a signed web package, run it in the shell and connect app features through the bridge.</p>
       <ul>
         <li><a href="/docs/apps/">Apps overview</a></li>
         <li><a href="/docs/build-an-app/">Build your first app</a></li>
@@ -127,7 +113,7 @@ https://localhost:8443`, 'start in four commands')}
         <li><a href="/docs/permissions/">Permissions & capabilities</a></li>
         <li><a href="/docs/api/">HTTP API reference</a></li>
         <li><a href="/docs/bridge-reference/">Bridge SDK</a></li>
-        <li><a href="/docs/sdks/">SDKs & tools</a></li>
+        <li><a href="/docs/sdks/">SDKs & npm</a></li>
       </ul>
       <a class="docs-tile-link" href="/docs/apps/">Explore Apps ${icon('arrow-right')}</a>
     </article>
@@ -229,8 +215,8 @@ https://localhost:8443`, 'start in four commands')}
     </a>
     <a class="rwds-card content-card docs-start-card" href="/docs/themes/">
       <span class="docs-card-icon">${pixelIcon('palette', 28)}</span>
-      <span class="content-area-label">Platform</span>
-      <h3>Themes</h3>
+      <span class="content-area-label">Themes</span>
+      <h3>Theme authoring and packaging</h3>
       <p>Tokens, modes, parameters and portable theme packages for the OS.</p>
       <b>Create a theme ${icon('arrow-right')}</b>
     </a>
@@ -244,11 +230,31 @@ https://localhost:8443`, 'start in four commands')}
   </div>
 </section>
 
+<section class="content-section" id="npm">
+  <div class="asset-feature">
+    <div class="asset-feature-visual">
+      <div class="asset-feature-scene">${pixelScene('packages', 520)}</div>
+      <div class="asset-feature-caption"><span>Published on npm</span><span>0.1.0 · latest</span></div>
+    </div>
+    <div class="asset-feature-copy">
+      <span class="content-eyebrow">Install the toolkit</span>
+      <h3>Three packages you can use today.</h3>
+      <p>The component system, bridge client and typed contracts are public npm packages. The shell and the SSR server stay inside the workspace because they are the platform, not an app dependency.</p>
+      <ul class="asset-feature-list">
+        <li><strong>@rumahl/ui</strong> — RUI components, tokens, themes, icons and CSS.</li>
+        <li><strong>@rumahl/bridge-client</strong> — typed app-to-shell bridge for <code>rumahl.bridge.v1</code>.</li>
+        <li><strong>@rumahl/contracts</strong> — bridge, event, widget and snapshot contracts.</li>
+      </ul>
+      <a class="rwds-link" href="/docs/sdks/">Install and version guide ${icon('arrow-right')}</a>
+    </div>
+  </div>
+</section>
+
 <section class="content-section" id="contracts">
   <div class="content-head">
     <div>
       <span class="content-eyebrow">Contracts</span>
-      <h2>Find the exact contract.</h2>
+      <h2>Look up APIs and formats</h2>
       <p>Routes, protocol versions, error paths and the policies behind them.</p>
     </div>
   </div>
@@ -266,8 +272,7 @@ https://localhost:8443`, 'start in four commands')}
   <div class="content-head">
     <div>
       <span class="content-eyebrow">All documentation</span>
-      <h2>Every page in the library.</h2>
-      <p>37 documentation pages plus the changelog.</p>
+      <h2>Documentation by area</h2>
     </div>
   </div>
   <div class="docs-all-grid">
@@ -295,7 +300,7 @@ https://localhost:8443`, 'start in four commands')}
         <li><a href="/docs/api/">HTTP API</a></li>
         <li><a href="/docs/api-guide/">HTTP API guide</a></li>
         <li><a href="/docs/bridge-reference/">Bridge SDK</a></li>
-        <li><a href="/docs/sdks/">SDKs & tools</a></li>
+        <li><a href="/docs/sdks/">SDKs & npm</a></li>
         <li><a href="/docs/versioning/">Versions & compatibility</a></li>
       </ul>
     </div>

@@ -11,7 +11,7 @@ export const versioning = {
 <p class="eyebrow">Reference · compatibility</p>
 <h1>Versions and compatibility.</h1>
 <p class="doc-lead">rumahl versions its contracts independently of the operating system release. A package format, a store index and a bridge protocol are separate promises; do not infer one from another.</p>
-<div class="doc-meta"><span>6 min read</span><span>Updated 24 November 2026</span><span>Current contract versions</span></div>
+<div class="doc-meta"><span>8 min read</span><span>Updated 25 November 2026</span><span>Current contract versions</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="surfaces">Versioned surfaces</h2>
@@ -30,6 +30,17 @@ ${table(['Contract', 'Current version', 'Where it appears'], [
   ['Shell preferences', '<code>settingsVersion: 1</code>', '<code>/api/v1/shell/preferences</code>'],
 ])}
 <p>The operating system version is not a protocol version. A new OS release can add methods; it does not silently change the meaning of <code>formatVersion: 1</code>.</p>
+
+<h2 id="npm-packages">npm package versions</h2>
+<p>The public SDK packages have their own version line. They are not the OS release and they are not the bridge protocol.</p>
+${table(['Package', 'Latest tag', 'Notes'], [
+  ['<code>@rumahl/ui</code>', '<code>0.1.0</code>', '<code>0.1.1</code> exists on the registry but is not tagged <code>latest</code>'],
+  ['<code>@rumahl/bridge-client</code>', '<code>0.1.0</code>', 'Depends on <code>@rumahl/contracts@0.1.0</code>'],
+  ['<code>@rumahl/contracts</code>', '<code>0.1.0</code>', 'Types and parsers for the v1 contracts'],
+  ['<code>@rumahl/shell</code>', 'Not published', 'First-party workspace package'],
+  ['<code>@rumahl/ssr</code>', 'Not published', 'First-party workspace package'],
+])}
+${callout('note', 'Pin exact SDK versions', 'The packages are pre-1.0. The local checkout can be ahead of the registry, and the <code>latest</code> tag is not the same as every published version. Use exact versions in the lockfile and check the exports you import. See <a href="/docs/sdks/">SDKs and npm packages</a>.')}
 
 <h2 id="rules">Compatibility rules</h2>
 <ul>

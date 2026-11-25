@@ -60,7 +60,7 @@ export const navGroups = [
       {href: '/docs/api/', label: 'API reference', slug: 'api'},
       {href: '/docs/api-guide/', label: 'HTTP API guide', slug: 'api-guide'},
       {href: '/docs/bridge-reference/', label: 'Bridge SDK', slug: 'bridge-reference'},
-      {href: '/docs/sdks/', label: 'SDKs & tools', slug: 'sdks'},
+      {href: '/docs/sdks/', label: 'SDKs & npm', slug: 'sdks'},
       {href: '/docs/versioning/', label: 'Versions & compatibility', slug: 'versioning'},
     ],
   },
@@ -137,7 +137,7 @@ const areaGroups = {
         {href: '/docs/api/', label: 'API reference', slug: 'api'},
         {href: '/docs/api-guide/', label: 'HTTP API guide', slug: 'api-guide'},
         {href: '/docs/bridge-reference/', label: 'Bridge SDK', slug: 'bridge-reference'},
-        {href: '/docs/sdks/', label: 'SDKs & tools', slug: 'sdks'},
+        {href: '/docs/sdks/', label: 'SDKs & npm', slug: 'sdks'},
         {href: '/docs/versioning/', label: 'Versions & compatibility', slug: 'versioning'},
       ],
     },
@@ -307,6 +307,7 @@ function header(active = '') {
       </a>
       <nav class="site-nav" aria-label="Main">
         ${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}
+        <a href="/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a>
       </nav>
       <div class="site-actions">
         <button class="site-search" type="button" data-search-open>${icon('search')}<span>Search docs</span><kbd>⌘K</kbd></button>
@@ -345,6 +346,34 @@ function search() {
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>`;
+}
+
+function changelogSidebar() {
+  const filters = [
+    ['all', 'All entries'],
+    ['site', 'Site'],
+    ['docs', 'Docs'],
+    ['apps', 'Apps'],
+    ['stores', 'Stores'],
+    ['themes', 'Themes'],
+    ['platform', 'Platform'],
+  ];
+  return `<aside class="sidebar changelog-sidebar" id="sidebar" aria-label="Changelog navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-title">${pixelIcon('sparkle', 22)}<span>Changelog</span></div>
+      <p class="sidebar-group-label">Filter</p>
+      <div class="changelog-nav" role="group" aria-label="Filter changelog entries">
+        ${filters.map(([id, label]) => `<button type="button" data-changelog-filter="${id}"${id === 'all' ? ' data-active="true"' : ''}>${label}</button>`).join('')}
+      </div>
+      <p class="sidebar-group-label">Docs</p>
+      <nav class="changelog-docs" aria-label="Documentation">
+        <a href="/docs/">Documentation</a>
+        <a href="/docs/agents/">Agent docs</a>
+        <a href="/docs/contributing/">Contributing</a>
+      </nav>
+      <div class="sidebar-foot"><p>Product, documentation and site changes. Newest first.</p><a href="/docs/">Open docs ${icon('arrow-right')}</a></div>
+    </div>
+  </aside>`;
 }
 
 export function page({title, description, active = '', content, tocContent = content, bodyClass = '', canonical = '/', layout = 'article'}) {
@@ -388,7 +417,7 @@ export function page({title, description, active = '', content, tocContent = con
       : isDocsHome
         ? `<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections">${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}</nav>${content}</main>`
         : isChangelog
-        ? `<main id="main" class="changelog-main">${content}</main>`
+        ? `<div class="docs-shell changelog-shell">${changelogSidebar()}<main id="main" class="changelog-main">${content}</main></div>`
         : isSectionLanding
         ? `<div class="docs-shell">${sidebar(active)}<main id="main" class="docs-main docs-section-main">${content}</main></div>`
         : `<div class="docs-shell">

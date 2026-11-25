@@ -28,7 +28,7 @@ Full documentation: https://rumahl.dev/llms-full.txt
 - [API reference](https://rumahl.dev/docs/api/): The current rumahl OS route catalog: shell, apps, files, streams, consent, admin, recovery, OIDC and the bridge.
 - [HTTP API guide](https://rumahl.dev/docs/api-guide/): How to call the rumahl OS HTTP API: sessions, origin checks, request bodies, response shapes, limits, errors and complete examples for apps, settings, capabilities and the store.
 - [Bridge SDK reference](https://rumahl.dev/docs/bridge-reference/): The complete rumahl.bridge.v1 app-side contract: handshake, methods, types, settings, network requests, capability providers and error handling.
-- [SDKs and tools](https://rumahl.dev/docs/sdks/): The RUI component package, bridge client, contracts, shell workspace and package CLI available to rumahl developers.
+- [SDKs and npm packages](https://rumahl.dev/docs/sdks/): The published npm packages for rumahl OS: @rumahl/ui, @rumahl/bridge-client and @rumahl/contracts, plus the workspace packages and package CLI.
 - [Versions and compatibility](https://rumahl.dev/docs/versioning/): The versioned contracts in rumahl OS: package format, bridge protocol, store index, API response versions, app identity and the current compatibility policy.
 
 ## Stores

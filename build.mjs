@@ -66,7 +66,7 @@ const search = [
     title: doc.title.replace(' — rumahl.dev', ''),
     description: doc.description,
     href: doc.slug === 'overview' ? '/docs/' : doc.slug === 'changelog' ? '/changelog/' : `/docs/${doc.slug}/`,
-    group: doc.slug === 'overview' ? 'Docs' : doc.slug === 'changelog' ? 'Changelog' : doc.slug === 'api' ? 'Reference' : doc.slug === 'build-an-app' ? 'Tutorial' : 'Guide',
+    group: doc.slug === 'overview' ? 'Docs' : doc.slug === 'changelog' ? 'Changelog' : doc.slug === 'api' || doc.slug === 'sdks' ? 'Reference' : doc.slug === 'build-an-app' ? 'Tutorial' : 'Guide',
     keywords: strip(doc.content).slice(0, 1600),
   })),
 ];

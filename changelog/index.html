@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/changelog/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/site.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/site.css?v=b79dc4df8f26" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="changelog">
@@ -28,6 +28,7 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
+        <a href="/changelog/" aria-current="page">Changelog</a>
       </nav>
       <div class="site-actions">
         <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd>⌘K</kbd></button>
@@ -38,33 +39,62 @@
     </div>
   </header>
   <div class="mobile-scrim" data-menu-close></div>
-  <main id="main" class="changelog-main"><section class="changelog-hero">
-  <div class="changelog-hero-inner">
-    <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="6" width="24" height="4"/><rect x="4" y="10" width="4" height="16"/><rect x="24" y="10" width="4" height="16"/><rect x="4" y="24" width="24" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="16" y="20" width="8" height="4"/></g></svg> Changelog</span>
-    <h1>What’s new on <span class="gradient-text">rumahl.dev.</span></h1>
-    <p class="lead">Product, documentation and site changes. This page tracks the developer site and the docs — not rumahl OS releases.</p>
-    <div class="page-tags">
-      <span class="rwds-tag" data-tone="accent">Developer platform</span>
-      <span class="rwds-tag">Newest first</span>
+  <div class="docs-shell changelog-shell"><aside class="sidebar changelog-sidebar" id="sidebar" aria-label="Changelog navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-title"><svg class="pixel-icon" width="22" height="22" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="14" y="3" width="4" height="26"/><rect class="p-a" fill="var(--accent)" x="3" y="14" width="26" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="11" width="10" height="10"/><rect class="p-s" fill="var(--surface)" x="14" y="14" width="4" height="4"/></svg><span>Changelog</span></div>
+      <p class="sidebar-group-label">Filter</p>
+      <div class="changelog-nav" role="group" aria-label="Filter changelog entries">
+        <button type="button" data-changelog-filter="all" data-active="true">All entries</button><button type="button" data-changelog-filter="site">Site</button><button type="button" data-changelog-filter="docs">Docs</button><button type="button" data-changelog-filter="apps">Apps</button><button type="button" data-changelog-filter="stores">Stores</button><button type="button" data-changelog-filter="themes">Themes</button><button type="button" data-changelog-filter="platform">Platform</button>
+      </div>
+      <p class="sidebar-group-label">Docs</p>
+      <nav class="changelog-docs" aria-label="Documentation">
+        <a href="/docs/">Documentation</a>
+        <a href="/docs/agents/">Agent docs</a>
+        <a href="/docs/contributing/">Contributing</a>
+      </nav>
+      <div class="sidebar-foot"><p>Product, documentation and site changes. Newest first.</p><a href="/docs/">Open docs <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
     </div>
+  </aside><main id="main" class="changelog-main"><section class="changelog-hero">
+  <div class="changelog-hero-grid">
+    <div class="changelog-hero-inner">
+      <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="6" width="24" height="4"/><rect x="4" y="10" width="4" height="16"/><rect x="24" y="10" width="4" height="16"/><rect x="4" y="24" width="24" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="16" y="20" width="8" height="4"/></g></svg> Changelog</span>
+      <h1>What’s new on <span class="gradient-text">rumahl.dev.</span></h1>
+      <p class="lead">Product, documentation and site changes. This page tracks the developer site, the docs and the published npm packages — not rumahl OS releases.</p>
+      <div class="page-tags">
+        <span class="rwds-tag" data-tone="accent">Developer platform</span>
+        <span class="rwds-tag">Newest first</span>
+        <span class="rwds-tag">npm · 0.1.0</span>
+      </div>
+    </div>
+    <div class="changelog-hero-scene"><svg class="pixel-scene" width="420" height="315" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v2h-46zM3 5h6v2h-6zM10 5h7v2h-7zM18 5h31v1h-31zM52 5h1v1h-1zM18 6h30v1h-30zM3 7h2v7h-2zM22 7h25v3h-25zM22 10h5v3h-5zM29 10h4v3h-4zM52 11h1v10h-1zM50 12h2v19h-2zM22 13h4v18h-4zM30 13h3v18h-3zM3 14h1v22h-1zM4 15h1v21h-1zM12 15h2v2h-2zM18 15h2v2h-2zM33 16h17v2h-17zM26 17h1v4h-1zM29 17h1v4h-1zM9 19h2v2h-2zM52 22h1v12h-1zM12 23h2v2h-2zM18 23h2v2h-2zM33 24h17v2h-17zM26 25h1v4h-1zM29 25h1v4h-1zM9 28h2v1h-2zM15 28h2v1h-2zM51 31h1v5h-1zM52 35h1v1h-1zM5 36h46v2h-46z"/><path class="p-g" d="M9 5h1v4h-1zM17 5h1v4h-1zM40 12h8v1h-8zM35 14h11v1h-11zM40 20h8v1h-8zM35 22h11v1h-11zM9 27h9v1h-9zM40 28h8v1h-8zM35 30h11v1h-11z"/><path class="p-a" d="M49 5h3v2h-3zM48 6h1v2h-1zM52 6h1v5h-1zM47 7h1v3h-1zM49 7h2v1h-2zM53 7h1v3h-1zM49 8h1v1h-1zM51 8h1v4h-1zM7 9h13v1h-13zM48 9h1v2h-1zM50 9h1v3h-1zM7 10h1v3h-1zM11 10h2v3h-2zM17 10h3v3h-3zM49 10h1v2h-1zM8 11h3v2h-3zM13 11h4v2h-4zM35 11h4v2h-4zM26 13h4v1h-4zM26 14h1v3h-1zM29 14h1v3h-1zM27 16h2v1h-2zM15 19h2v2h-2zM35 19h4v2h-4zM26 21h4v1h-4zM26 22h1v3h-1zM29 22h1v3h-1zM27 24h2v1h-2zM35 27h4v2h-4zM26 29h4v1h-4zM26 30h1v3h-1zM29 30h1v3h-1zM27 32h2v1h-2z"/><path class="p-f" d="M5 7h4v2h-4zM10 7h7v2h-7zM18 7h4v2h-4zM5 9h2v4h-2zM20 9h2v24h-2zM33 10h15v1h-15zM33 11h1v5h-1zM49 12h1v4h-1zM6 13h1v1h-1zM5 14h1v19h-1zM6 15h1v18h-1zM34 15h15v1h-15zM33 18h17v1h-17zM33 19h1v5h-1zM49 19h1v5h-1zM34 23h15v1h-15zM33 26h17v1h-17zM33 27h1v5h-1zM49 27h1v5h-1zM7 31h13v2h-13zM34 31h15v1h-15z"/><path class="p-s" d="M51 7h1v1h-1zM48 8h1v1h-1zM50 8h1v1h-1zM49 9h1v1h-1zM8 10h3v1h-3zM34 11h1v4h-1zM39 11h10v1h-10zM39 12h1v2h-1zM48 12h1v3h-1zM7 13h13v2h-13zM35 13h4v1h-4zM40 13h8v1h-8zM27 14h2v2h-2zM46 14h2v1h-2zM7 15h2v16h-2zM11 15h1v12h-1zM14 15h1v12h-1zM17 15h1v12h-1zM9 17h2v2h-2zM12 17h2v2h-2zM15 17h2v2h-2zM18 17h2v2h-2zM34 19h1v4h-1zM39 19h10v1h-10zM39 20h1v2h-1zM48 20h1v3h-1zM9 21h2v2h-2zM12 21h2v2h-2zM15 21h2v2h-2zM18 21h2v2h-2zM35 21h4v1h-4zM40 21h8v1h-8zM27 22h2v2h-2zM46 22h2v1h-2zM9 25h2v2h-2zM12 25h2v2h-2zM15 25h2v2h-2zM18 25h2v2h-2zM34 27h1v4h-1zM39 27h10v1h-10zM11 28h1v3h-1zM14 28h1v3h-1zM17 28h1v3h-1zM39 28h1v2h-1zM48 28h1v3h-1zM9 29h2v2h-2zM12 29h2v2h-2zM15 29h2v2h-2zM18 29h2v2h-2zM35 29h4v1h-4zM40 29h8v1h-8zM27 30h2v2h-2zM46 30h2v1h-2z"/><path class="p-l" d="M13 10h4v1h-4zM9 15h2v2h-2zM15 15h2v2h-2zM12 19h2v2h-2zM18 19h2v2h-2zM9 23h2v2h-2zM15 23h2v2h-2zM18 27h2v2h-2zM12 28h2v1h-2zM22 32h4v4h-4zM30 32h21v4h-21zM5 33h17v3h-17zM26 33h1v3h-1zM29 33h1v3h-1zM27 34h2v2h-2z"/><path class="p-b" d="M27 10h2v3h-2zM5 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM27 17h2v4h-2zM53 20h1v1h-1zM52 21h1v1h-1zM27 25h2v4h-2zM22 31h4v1h-4zM30 31h3v1h-3zM50 31h1v1h-1zM27 33h2v1h-2zM53 33h1v1h-1zM52 34h1v1h-1z"/></svg></div>
   </div>
 </section>
 
 <section class="changelog-body">
-  <div class="changelog-toolbar" role="group" aria-label="Filter changelog entries">
-    <button type="button" data-changelog-filter="all" data-active="true">All</button>
-    <button type="button" data-changelog-filter="site">Site</button>
-    <button type="button" data-changelog-filter="docs">Docs</button>
-    <button type="button" data-changelog-filter="apps">Apps</button>
-    <button type="button" data-changelog-filter="stores">Stores</button>
-    <button type="button" data-changelog-filter="themes">Themes</button>
-    <button type="button" data-changelog-filter="platform">Platform</button>
-    <span class="changelog-count" data-changelog-count>8 entries</span>
+  <div class="changelog-summary">
+    <span class="changelog-count" data-changelog-count>9 entries</span>
+    <span class="changelog-summary-note">Filter in the sidebar</span>
   </div>
 
   <div class="changelog-list">
-    <article class="changelog-item" id="2026-11-25-rules-per-area" data-categories="docs apps stores themes platform">
+    <article class="changelog-item" id="2026-11-25-npm-and-sidenav" data-categories="site docs apps themes platform">
       <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Site</span><span>Docs</span><span>Apps</span><span>Themes</span><span>Platform</span></div>
+        <h2>npm packages, a changelog sidebar and more pixel illustrations</h2>
+        <p>The documentation now covers the published npm packages, the changelog has its own navigation, and the main entry pages use new pixel scenes and clearer copy.</p>
+        <ul>
+          <li>The SDK page documents <code>@rumahl/ui@0.1.0</code>, <code>@rumahl/bridge-client@0.1.0</code> and <code>@rumahl/contracts@0.1.0</code>, plus the workspace-only shell and SSR packages.</li>
+          <li>Home, the docs overview and versioning explain what is published, how to install it and why the registry can differ from the local checkout.</li>
+          <li>Changelog is in the main navigation and has a sidebar with category filters and docs links.</li>
+          <li>New pixel scenes cover the workbench, notes, setup, request path, catalog, appearance, library, packages and changelog.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/sdks/">Open SDKs & npm <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/versioning/#npm-packages">Package versions <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+      </div>
+    </article>
+
+    <article class="changelog-item" id="2026-11-25-rules-per-area" data-categories="docs apps stores themes platform">
+      <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Docs</span><span>Apps</span><span>Stores</span><span>Themes</span><span>Platform</span></div>
         <h2>Dos and don’ts moved into each area</h2>
@@ -190,7 +220,7 @@
   </div>
 
   <p class="changelog-empty" data-changelog-empty hidden>No entries in this category.</p>
-</section></main>
+</section></main></div>
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
@@ -214,6 +244,6 @@
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=56991dcd2ff6" defer></script>
+  <script src="/assets/site.js?v=b79dc4df8f26" defer></script>
 </body>
 </html>

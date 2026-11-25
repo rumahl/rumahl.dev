@@ -1,7 +1,7 @@
 import {code, icon, pixelScene} from './ui.mjs';
 
 export const home = {
-  title: 'rumahl.dev — Build apps for the home',
+  title: 'rumahl.dev — Build for rumahl OS',
   description: 'Developer documentation for rumahl OS: build signed apps, publish a store, author a theme, connect services and use the bridge and platform APIs.',
   slug: 'home',
   bodyClass: 'home',
@@ -10,72 +10,54 @@ export const home = {
   <div class="page-header-inner">
     <div class="page-header-copy">
       <span class="content-eyebrow">${icon('terminal')} rumahl developers</span>
-      <h1>Build software that lives <span class="gradient-text">at home.</span></h1>
-      <p class="lead">Apps, stores, themes and platform APIs for rumahl OS — a local-first platform for the services people already run. Signed packages, explicit permissions and one shared Store frontend.</p>
+      <h1>Build for <span class="gradient-text">rumahl OS.</span></h1>
+      <p class="lead">Build apps for a home server, distribute signed packages through the OS Store or create a theme for the shell. These guides take you from running rumahl locally to integrating with its platform APIs.</p>
       <div class="page-actions">
-        <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Start building ${icon('arrow-right')}</a>
-        <a class="rwds-button" data-variant="secondary" href="/docs/api/">Read the API</a>
+        <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Build your first app</a>
+        <a class="rwds-button" data-variant="secondary" href="/docs/">Browse the docs</a>
       </div>
       <div class="page-tags">
         <span class="rwds-tag">rumahl OS 0.8 · in development</span>
         <span class="rwds-tag">Apache-2.0</span>
-        <span class="rwds-tag">Local-first by design</span>
+        <span class="rwds-tag">npm · 0.1.0</span>
       </div>
     </div>
-    <div class="page-header-code">
-      ${code('bash', `$ rumahl-package verify --package dist/notes
-✓ manifest signature   ed25519:9f2c…41ad
-✓ 14 payload files      sha256 verified
-✓ limits                within package policy
-✓ trust store           publisher com.example
-
-$ rumahl-package sign --package dist/notes
-→ dist/notes/package.sig
-
-# import through the shell API
-POST /api/v1/shell/apps/import
-201 Created · installation 6f18…a2`, 'terminal / package')}
-      <div class="page-code-note"><span>One package. One installation.</span><span>POST /apps/import</span></div>
-    </div>
+    <div class="entry-art">${pixelScene('workbench', 576)}</div>
   </div>
 </section>
 
 <section class="content-section" id="paths">
   <div class="content-head">
-    <div>
-      <span class="content-eyebrow">Choose your path</span>
-      <h2>Start with the thing you want to <span class="gradient-text">build.</span></h2>
-      <p>Four areas, one platform. Apps is the largest; each area links to the contract and examples you need.</p>
-    </div>
+    <h2>What are you building?</h2>
     <a class="rwds-link" href="/docs/">Browse all documentation ${icon('arrow-right')}</a>
   </div>
   <div class="content-grid home-path-grid">
     <a class="rwds-card content-card home-path" href="/docs/apps/">
       <div class="home-card-scene">${pixelScene('apps', 320)}</div>
-      <span class="content-area-label">01 / Apps · largest area</span>
+      <span class="content-area-label">Apps</span>
       <h3>Build, host and connect apps</h3>
-      <p>Package a web app, sign it, connect the bridge and use permissions, APIs and SDKs.</p>
+      <p>Bundle a web app as a signed package, launch it in the shell and use the bridge to access platform features with explicit permissions.</p>
       <b>Explore Apps ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/stores/">
       <div class="home-card-scene">${pixelScene('stores', 320)}</div>
-      <span class="content-area-label">02 / Stores</span>
+      <span class="content-area-label">Stores</span>
       <h3>Publish and distribute</h3>
-      <p>Build a store source, add a custom storefront and publish signed packages that users can install.</p>
+      <p>Publish a catalogue of signed packages. Build a storefront for discovery and let users install and update apps through the OS Store.</p>
       <b>Explore Stores ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/themes/">
       <div class="home-card-scene">${pixelScene('themes', 320)}</div>
-      <span class="content-area-label">03 / Themes</span>
-      <h3>Shape the operating system</h3>
-      <p>Author RUI themes, define semantic tokens and package the result for local installation.</p>
+      <span class="content-area-label">Themes</span>
+      <h3>Design a theme for the shell</h3>
+      <p>Use RUI tokens to define colour, typography and appearance modes. Bundle the theme for installation on a local device.</p>
       <b>Explore Themes ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/platform/">
       <div class="home-card-scene">${pixelScene('platform', 320)}</div>
-      <span class="content-area-label">04 / Platform</span>
-      <h3>Understand the system</h3>
-      <p>Architecture, identity, storage and the contracts between the shell and the platform.</p>
+      <span class="content-area-label">Platform</span>
+      <h3>Work with platform APIs</h3>
+      <p>Follow a request from the shell to the platform, then look up how accounts, permissions and storage work.</p>
       <b>Explore Platform ${icon('arrow-right')}</b>
     </a>
   </div>
@@ -89,8 +71,8 @@ POST /api/v1/shell/apps/import
     </div>
     <div class="home-local-copy">
       <span class="content-eyebrow">Why local-first</span>
-      <h2>The server is already in the <span class="gradient-text">house.</span></h2>
-      <p>rumahl OS runs on the machine people already own — a NAS, a mini PC or a spare Linux box. Apps do not need an external account, a vendor cloud or a subscription to reach their data.</p>
+      <h2>Run apps on <span class="gradient-text">your own hardware.</span></h2>
+      <p>rumahl OS runs on a machine you control, such as a mini PC or a spare Linux box. An app can use local storage for its core features and ask for access to a NAS, a cloud drive or another service when a feature needs it.</p>
       <div class="home-local-points">
         <div><span>${icon('shield')}</span><strong>Explicit boundaries</strong><p>Permissions, capabilities and short-lived leases are checked by the platform, not trusted from the client.</p></div>
         <div><span>${icon('package')}</span><strong>Signed packages</strong><p>A manifest signature plus a SHA-256 digest for every payload file. No directory paths are trusted.</p></div>
@@ -101,12 +83,35 @@ POST /api/v1/shell/apps/import
   </div>
 </section>
 
+<section class="content-section" id="npm">
+  <div class="asset-feature">
+    <div class="asset-feature-visual">
+      <div class="asset-feature-scene">${pixelScene('packages', 520)}</div>
+      <div class="asset-feature-caption"><span>Public npm packages</span><span>0.1.0 · latest</span></div>
+    </div>
+    <div class="asset-feature-copy">
+      <span class="content-eyebrow">Install the toolkit</span>
+      <h3>Three packages. Not the whole OS.</h3>
+      <p>Use the component system, the bridge client and the typed contracts in any ESM project. The shell and the SSR server stay in the workspace because they are the platform, not an app dependency.</p>
+      <ul class="asset-feature-list">
+        <li><strong>@rumahl/ui</strong> — RUI components, tokens, themes and CSS.</li>
+        <li><strong>@rumahl/bridge-client</strong> — typed bridge calls from an installed app.</li>
+        <li><strong>@rumahl/contracts</strong> — bridge, event, widget and snapshot contracts.</li>
+      </ul>
+      ${code('bash', `pnpm add @rumahl/ui@0.1.0 \\
+  @rumahl/bridge-client@0.1.0 \\
+  @rumahl/contracts@0.1.0`, 'install')}
+      <a class="rwds-link" href="/docs/sdks/">Open SDKs & npm ${icon('arrow-right')}</a>
+    </div>
+  </div>
+</section>
+
 <section class="content-section home-platform" id="platform">
   <div class="content-head">
     <div>
       <span class="content-eyebrow">The shape of the platform</span>
-      <h2>An app is a guest. The platform is the <span class="gradient-text">host.</span></h2>
-      <p>Apps never talk to each other directly. They ask the platform; the platform checks the live installation, account and grants, and only then does the operation run.</p>
+      <h2>How apps reach <span class="gradient-text">local services.</span></h2>
+      <p>An app calls the bridge when it needs a platform feature or a capability provided by another app. The platform checks the current installation, account and grants before it runs the operation.</p>
     </div>
   </div>
   <div class="platform-diagram">
@@ -124,8 +129,8 @@ POST /api/v1/shell/apps/import
   <div class="content-head">
     <div>
       <span class="content-eyebrow">From zero to launch</span>
-      <h2>The short <span class="gradient-text">version.</span></h2>
-      <p>The full walkthrough is detailed. These are the three boundaries every app crosses.</p>
+      <h2>From signed package to running app</h2>
+      <p>Follow the package through three stages. The <a href="/docs/build-an-app/">Notes tutorial</a> includes the files and commands to complete each stage locally.</p>
     </div>
   </div>
   <div class="home-steps">
@@ -140,16 +145,21 @@ POST /api/v1/shell/apps/import
   "app": {
     "appId": "com.example.notes",
     "version": "1.0.0",
-    "runtime": { "kind": "web", "entrypoints": [] },
+    "runtime": {
+      "kind": "web",
+      "entrypoints": [
+        { "id": "main", "kind": "web-asset", "path": "index.html" }
+      ]
+    },
     "permissions": []
   }
-}`)}
+}`, 'manifest excerpt')}
     </div>
     <div class="home-step">
       <div class="home-step-scene">${pixelScene('sign', 260)}</div>
       <span class="content-area-label">02 / Sign</span>
-      <h3>Authenticate the bytes</h3>
-      <p>Ed25519 covers the exact manifest bytes; every payload file is authenticated by SHA-256.</p>
+      <h3>Sign the manifest</h3>
+      <p>Sign the exact manifest bytes with Ed25519. The manifest records a SHA-256 digest for each payload file so the platform can verify it on import.</p>
       ${code('bash', `rumahl-package sign \\
   --package dist/notes \\
   --manifest dist/notes/package.json \\
@@ -158,7 +168,7 @@ POST /api/v1/shell/apps/import
     <div class="home-step">
       <div class="home-step-scene">${pixelScene('launch', 260)}</div>
       <span class="content-area-label">03 / Launch</span>
-      <h3>Ask the platform</h3>
+      <h3>Import and launch in the shell</h3>
       <p>The platform imports, authorizes a launch and hands the app a short-lived lease.</p>
       ${code('bash', `POST /api/v1/shell/apps/import
 POST /api/v1/shell/apps/{id}/launch
@@ -173,8 +183,8 @@ POST /api/v1/shell/apps/{id}/launch
     <div class="home-rules-scene">${pixelScene('guidelines', 420)}</div>
     <div class="home-rules-copy">
       <span class="content-eyebrow">Dos and don’ts</span>
-      <h2>Most failures are boundary <span class="gradient-text">mistakes.</span></h2>
-      <p>Each area has its own rules. They live with the chapter they belong to, so you can read them before a release instead of searching a central list.</p>
+      <h2>Check the rules before release</h2>
+      <p>Before sharing a package, review how it handles permissions, assets and external accounts. The rules for each area include cases you can test during development.</p>
       <div class="home-rules-lists">
         <div class="home-rules-list">
           <strong>${icon('check')} Do</strong>
@@ -206,9 +216,8 @@ POST /api/v1/shell/apps/{id}/launch
 <section class="content-section" id="reference">
   <div class="content-head">
     <div>
-      <span class="content-eyebrow">Reference, not guesswork</span>
-      <h2>Every contract in <span class="gradient-text">one place.</span></h2>
-      <p>Written against the current checkout. The API reference lists all 72 routes, including the ones that are easy to miss.</p>
+      <h2>API and package reference</h2>
+      <p>Look up HTTP routes, bridge methods and manifest fields when you need the exact contract. The troubleshooting guide covers common failures during import, launch and consent.</p>
     </div>
     <a class="rwds-link" href="/docs/api/">Open the API reference ${icon('arrow-right')}</a>
   </div>
@@ -226,12 +235,12 @@ POST /api/v1/shell/apps/{id}/launch
   <div class="home-cta-card">
     <div>
       <span class="content-eyebrow">Read the source</span>
-      <h2>Build the missing piece.</h2>
-      <p>rumahl is developed in public. Architecture, tests, package tooling and this documentation live in the repository.</p>
+      <h2>Contribute to rumahl</h2>
+      <p>Browse the platform source and package tooling on GitHub. The contributing guide shows where to make a change and how to verify it locally.</p>
     </div>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Open GitHub ${icon('external')}</a>
-      <a class="rwds-button" data-variant="secondary" href="/docs/">Read the docs</a>
+      <a class="rwds-button" data-variant="secondary" href="/docs/contributing/">Read the contributing guide</a>
     </div>
   </div>
 </section>`,

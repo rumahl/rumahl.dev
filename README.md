@@ -35,7 +35,13 @@ The docs are split into four product areas, each with its own landing page:
 - **Platform** — architecture, identity, data and shell contracts.
 
 The docs start page lives at `/docs/` and is reached through the wordmark. Each
-navbar area has its own scoped sidebar. API, bridge and SDK docs belong to Apps.
+navbar area has its own scoped sidebar. Changelog is a fifth nav item with its
+own sidebar and category filters. API, bridge and SDK docs belong to Apps.
+
+The SDK page documents the three public npm packages (`@rumahl/ui`,
+`@rumahl/bridge-client`, `@rumahl/contracts`) and the workspace-only shell and
+SSR packages. It notes the registry versions and the fact that the local
+checkout can be ahead of the published tarballs.
 
 Apps and Themes document a local-assets-first policy: bundle CSS, JavaScript,
 fonts, icons and images in the package or theme instead of loading them from a
@@ -45,9 +51,9 @@ network; the theme package has no remote asset field.
 
 Small inline SVG graphics use a crisp pixel style in the blue theme. The same
 pixel grid is used for functional icons, detailed area illustrations and a subtle
-checker/dither pattern in page headers and section heroes. The start page and
-the docs overview use full scenes for Apps, Stores, Themes, Platform and the
-local-first story. Both icons and scenes read RWDS semantic roles; no component
+checker/dither pattern in page headers and section heroes. The start page, docs overview, area pages and selected guides use full scenes,
+including a workbench, notes, setup, request path, catalog, appearance, library,
+packages and changelog. Both icons and scenes read RWDS semantic roles; no component
 tokens or visual values are forked.
 
 Every area landing page carries its own Dos and don'ts section, with one
@@ -60,7 +66,7 @@ rules page.
 - `src/layout.mjs` — header, sidebar, footer, search dialog and page shell
 - `src/home.mjs`, `src/*.mjs` — page content
 - `src/pixel-art.mjs` — the 56×42 pixel-art illustrations used by the large scenes
-- `src/changelog.mjs` — the dedicated `/changelog/` page
+- `src/changelog.mjs` — the dedicated `/changelog/` page with its own sidebar and filters
 - `src/rules.mjs` — the green Do / red Don’t rule cards used on each area page
 - `src/agents.mjs` — the agent guide and Markdown source
 - `assets/rwds-tokens.css`, `assets/rwds.css` — the RWDS design system, synced from rumahl.com

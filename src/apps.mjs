@@ -49,7 +49,7 @@ export const apps = {
   <div class="section-hero-copy">
     <span class="content-eyebrow">${icon('package')} Apps</span>
     <h1>Build apps for <span class="gradient-text">rumahl.</span></h1>
-    <p class="lead">Package a web app, sign it, connect the bridge and use explicit permissions, APIs and SDKs. Apps run as isolated guests; the platform stays the host.</p>
+    <p class="lead">Bundle your web app, sign its manifest and launch it in the rumahl shell. Use the bridge to request platform features, from opening a window to calling a capability exposed by another app.</p>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Start building ${icon('arrow-right')}</a>
       <a class="rwds-button" data-variant="secondary" href="/docs/app-packages/">App packages</a>
@@ -61,13 +61,7 @@ export const apps = {
       <span class="rwds-tag">Local assets first</span>
     </div>
   </div>
-  <div class="pixel-panel">
-    <span class="pixel-panel-grid"></span>
-    <span class="pixel-panel-label">apps / web runtime</span>
-    ${pixelIcon('apps', 152, 'pixel-hero')}
-    <span class="pixel-spark spark-one">${pixelIcon('sparkle', 20)}</span>
-    <span class="pixel-spark spark-two">${pixelIcon('sparkle', 14)}</span>
-  </div>
+  <div class="entry-art">${pixelScene('notes', 576)}</div>
 </section>
 
 <section class="docs-section-body">
@@ -76,7 +70,7 @@ export const apps = {
     <div>
       <span class="content-eyebrow">Build and host</span>
       <h2>From a folder to a running app.</h2>
-      <p>The web runtime is the supported end-to-end path today: signed package, isolated iframe, short-lived lease and the bridge.</p>
+      <p>Start with the web runtime. Bundle the interface and its assets, then sign the manifest and import the package into your local shell. When you launch it, the shell opens an isolated frame and the platform issues a short-lived lease for bridge requests.</p>
     </div>
   </div>
   <div class="content-grid docs-start-grid">
@@ -119,7 +113,7 @@ export const apps = {
     <div>
       <span class="content-eyebrow">Connect and secure</span>
       <h2>Give the app only what it needs.</h2>
-      <p>Permissions, settings, brokered network access and capabilities keep the app inside a known boundary.</p>
+      <p>Identify the operations your app needs before you request permissions. If it needs data from an external service, use the brokered network and tell users which feature depends on that service. When a user declines access, keep the app’s local features available.</p>
     </div>
   </div>
   <div class="content-grid docs-start-grid">
@@ -141,7 +135,7 @@ export const apps = {
   <div class="content-grid docs-start-grid">
     ${card('/docs/api/', 'terminal', 'HTTP', 'API reference', 'All 72 routes, grouped by resource and authorization boundary.', 'Open the API reference')}
     ${card('/docs/api-guide/', 'reference', 'HTTP', 'HTTP API guide', 'Sessions, limits, request/response examples and status codes.', 'Read the API guide')}
-    ${card('/docs/sdks/', 'package', 'Toolkit', 'SDKs & tools', 'Workspace packages, bridge client, contracts and the package CLI.', 'Open the toolkit')}
+    ${card('/docs/sdks/', 'package', 'Toolkit', 'SDKs & npm', 'Published npm packages, bridge client, contracts and the package CLI.', 'Open the toolkit')}
     ${card('/docs/versioning/', 'reference', 'Compatibility', 'Versions & compatibility', 'Package, store, bridge and API versions in one table.', 'Read versions')}
   </div>
 </section>

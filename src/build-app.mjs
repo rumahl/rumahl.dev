@@ -1,4 +1,4 @@
-import {callout, code, icon, step, table} from './ui.mjs';
+import {callout, code, icon, step, table, pixelScene} from './ui.mjs';
 
 export const buildApp = {
   title: 'Build your first app — rumahl.dev',
@@ -10,10 +10,12 @@ export const buildApp = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Build an app</span></div>
 <p class="eyebrow">Apps · tutorial</p>
 <h1>Build your first app.</h1>
-<p class="doc-lead">You will build a small notes app as a signed web package, connect it to the shell, expose one capability and test the boundaries that matter: launch, permissions, denial and uninstall.</p>
+<p class="doc-lead">Build a small Notes app that runs in the rumahl shell. You’ll sign and import a web package, use the bridge to expose search to other apps and check what happens when the user denies access.</p>
 <div class="doc-meta"><span>25 min</span><span>Updated 24 November 2026</span><span>Web runtime</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
+<p>Before starting, open the shell and sign in with the test account from the <a href="/docs/quickstart/">local setup guide</a>.</p>
+<div class="guide-art">${pixelScene('notes', 576)}</div>
 <h2 id="what-you-will-build">What you will build</h2>
 <p>A web app called <strong>Notes</strong> with one screen. It runs in a sandboxed browser window that cannot read the shell session, provides a search capability to other apps and requests only the window permission it needs. The app is packaged, signed and imported through the platform API.</p>
 <p>You do not need to publish this app to a store yet. The goal is to understand the full path from a folder to a running app.</p>

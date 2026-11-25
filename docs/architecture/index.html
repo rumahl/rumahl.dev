@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/architecture/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/site.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/site.css?v=b79dc4df8f26" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -28,6 +28,7 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/" aria-current="page">Platform</a>
+        <a href="/changelog/">Changelog</a>
       </nav>
       <div class="site-actions">
         <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd>⌘K</kbd></button>
@@ -67,10 +68,12 @@
           <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Architecture</span></div>
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="3" y="4" width="26" height="7"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="22" height="3"/><rect class="p-b" fill="var(--accent-secondary)" x="5" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="3" y="13" width="26" height="7"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="5" y="15" width="22" height="3"/><rect class="p-s" fill="var(--surface)" x="23" y="15" width="2" height="2"/><rect class="p-f" fill="var(--foreground)" x="3" y="22" width="26" height="6"/><rect class="p-s" fill="var(--surface)" x="5" y="24" width="22" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="6" width="2" height="2"/></svg></span>Platform · architecture</p>
 <h1>Architecture.</h1>
-<p class="doc-lead">rumahl OS is a local-first platform, not a collection of privileged scripts. A small set of invariants decides where code belongs and which boundary owns a decision.</p>
+<p class="doc-lead">Trace how rumahl OS handles a request from the shell or an installed app. The path explains where the caller’s identity is established, where access is checked and which layer performs the work.</p>
 <div class="doc-meta"><span>9 min read</span><span>Updated 24 November 2026</span><span>Source of truth: ARCHITECTURE.md</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
+<p>For a concrete example of how the platform evaluates grants between apps, see the <a href="/docs/permissions/">permissions and capabilities guide</a>.</p>
+<div class="guide-art"><svg class="pixel-scene" width="576" height="432" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v3h-46zM3 5h2v3h-2zM51 5h2v2h-2zM5 6h20v1h-20zM28 6h23v1h-23zM6 7h18v1h-18zM29 7h23v4h-23zM3 8h1v6h-1zM5 8h1v6h-1zM7 8h17v3h-17zM52 8h1v25h-1zM4 9h1v5h-1zM6 9h1v5h-1zM24 9h1v2h-1zM28 9h1v2h-1zM7 11h14v3h-14zM32 11h20v3h-20zM16 14h5v4h-5zM32 14h7v4h-7zM51 14h1v22h-1zM16 18h2v2h-2zM20 18h1v2h-1zM32 18h3v2h-3zM37 18h2v2h-2zM41 18h8v2h-8zM16 21h5v1h-5zM32 21h7v1h-7zM16 22h2v9h-2zM20 22h1v9h-1zM32 22h3v9h-3zM37 22h2v9h-2zM41 22h8v2h-8zM18 24h2v7h-2zM35 24h2v7h-2zM41 26h8v1h-8zM3 27h13v4h-13zM21 30h11v1h-11zM39 30h12v1h-12zM3 31h2v5h-2zM52 34h1v2h-1zM5 36h46v2h-46z"/><path class="p-a" d="M25 6h3v2h-3zM24 7h1v2h-1zM28 7h1v2h-1zM25 8h1v3h-1zM27 8h1v3h-1zM26 9h1v2h-1zM24 14h2v1h-2zM39 14h12v3h-12zM5 16h9v2h-9zM24 18h2v1h-2zM24 22h2v1h-2zM24 26h2v1h-2zM39 27h12v3h-12z"/><path class="p-b" d="M5 7h1v1h-1zM52 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM53 8h1v1h-1zM28 15h1v1h-1zM39 17h12v1h-12zM18 18h2v3h-2zM35 18h2v3h-2zM39 18h2v9h-2zM49 18h2v9h-2zM28 19h1v1h-1zM16 20h2v1h-2zM20 20h1v1h-1zM32 20h3v1h-3zM37 20h2v1h-2zM41 20h8v2h-8zM18 22h2v2h-2zM35 22h2v2h-2zM28 23h1v1h-1zM41 24h8v2h-8zM28 27h1v1h-1zM5 31h46v1h-46zM52 33h1v1h-1z"/><path class="p-s" d="M26 8h1v1h-1zM23 13h7v1h-7zM23 14h1v14h-1zM29 14h1v14h-1zM24 16h5v2h-5zM5 18h9v1h-9zM5 19h1v6h-1zM11 19h3v6h-3zM6 20h5v1h-5zM24 20h5v2h-5zM10 21h1v4h-1zM6 22h4v3h-4zM24 24h5v2h-5z"/><path class="p-f" d="M21 11h11v2h-11zM21 13h2v17h-2zM30 13h2v17h-2zM3 14h13v2h-13zM3 16h2v11h-2zM14 16h2v11h-2zM5 25h9v2h-9zM23 28h7v2h-7z"/><path class="p-d" d="M26 14h3v1h-3zM24 15h4v1h-4zM26 18h3v1h-3zM24 19h4v1h-4zM26 22h3v1h-3zM24 23h4v1h-4zM26 26h3v1h-3zM24 27h4v1h-4z"/><path class="p-g" d="M6 19h5v1h-5zM6 21h4v1h-4z"/><path class="p-l" d="M5 32h46v4h-46z"/></svg></div>
 <h2 id="invariants">Platform invariants</h2>
 <ul>
   <li>Core provides mechanisms, not products. Core contains no app-specific behavior.</li>
@@ -164,6 +167,6 @@ persistence / host adapter</code></pre>
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=56991dcd2ff6" defer></script>
+  <script src="/assets/site.js?v=b79dc4df8f26" defer></script>
 </body>
 </html>

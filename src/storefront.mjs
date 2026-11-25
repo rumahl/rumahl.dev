@@ -1,4 +1,4 @@
-import {callout, code, table} from './ui.mjs';
+import {callout, code, table, pixelScene} from './ui.mjs';
 
 export const storefront = {
   title: 'Build a custom storefront — rumahl.dev',
@@ -10,10 +10,12 @@ export const storefront = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/store/">Build a store</a><span>/</span><span>Custom storefront</span></div>
 <p class="eyebrow">Stores · storefront</p>
 <h1>Build a custom storefront.</h1>
-<p class="doc-lead">A custom storefront is a website you own. It can present your catalogue with your own editorial voice, while rumahl OS keeps one common Store frontend and one signed install path.</p>
+<p class="doc-lead">Build a public website where people can find your apps, read release details and copy your source URL. The site reads your store index, and users add the source in rumahl OS to install signed packages.</p>
 <div class="doc-meta"><span>9 min read</span><span>Updated 24 November 2026</span><span>External website · store.json</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
+<p>If you still need an index, define your source and publish a catalogue with the <a href="/docs/store/">store source guide</a>.</p>
+<div class="guide-art">${pixelScene('catalog', 576)}</div>
 <h2 id="what">What a custom storefront is</h2>
 <p>It is a normal website hosted by the store. It reads the same public <code>store.json</code> index that rumahl OS reads inside the Store app. It can have a landing page, categories, editorial collections, search and app detail pages.</p>
 <p>It is <strong>not</strong> a replacement for the OS Store and it is not embedded in the shell. When a user adds your source URL in rumahl OS, the common Store frontend presents your catalogue. Your website is a separate discovery surface.</p>

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>rumahl.dev — Build apps for the home</title>
+  <title>rumahl.dev — Build for rumahl OS</title>
   <meta name="description" content="Developer documentation for rumahl OS: build signed apps, publish a store, author a theme, connect services and use the bridge and platform APIs." />
   <meta name="theme-color" content="#0b2244" />
-  <meta property="og:title" content="rumahl.dev — Build apps for the home" />
+  <meta property="og:title" content="rumahl.dev — Build for rumahl OS" />
   <meta property="og:description" content="Developer documentation for rumahl OS: build signed apps, publish a store, author a theme, connect services and use the bridge and platform APIs." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rumahl.dev/" />
@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/site.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/site.css?v=b79dc4df8f26" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="home">
@@ -28,6 +28,7 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
+        <a href="/changelog/">Changelog</a>
       </nav>
       <div class="site-actions">
         <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd>⌘K</kbd></button>
@@ -42,75 +43,54 @@
   <div class="page-header-inner">
     <div class="page-header-copy">
       <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="6" width="24" height="4"/><rect x="4" y="10" width="4" height="16"/><rect x="24" y="10" width="4" height="16"/><rect x="4" y="24" width="24" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="16" y="20" width="8" height="4"/></g></svg> rumahl developers</span>
-      <h1>Build software that lives <span class="gradient-text">at home.</span></h1>
-      <p class="lead">Apps, stores, themes and platform APIs for rumahl OS — a local-first platform for the services people already run. Signed packages, explicit permissions and one shared Store frontend.</p>
+      <h1>Build for <span class="gradient-text">rumahl OS.</span></h1>
+      <p class="lead">Build apps for a home server, distribute signed packages through the OS Store or create a theme for the shell. These guides take you from running rumahl locally to integrating with its platform APIs.</p>
       <div class="page-actions">
-        <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Start building <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
-        <a class="rwds-button" data-variant="secondary" href="/docs/api/">Read the API</a>
+        <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Build your first app</a>
+        <a class="rwds-button" data-variant="secondary" href="/docs/">Browse the docs</a>
       </div>
       <div class="page-tags">
         <span class="rwds-tag">rumahl OS 0.8 · in development</span>
         <span class="rwds-tag">Apache-2.0</span>
-        <span class="rwds-tag">Local-first by design</span>
+        <span class="rwds-tag">npm · 0.1.0</span>
       </div>
     </div>
-    <div class="page-header-code">
-      <figure class="code" data-code>
-    <figcaption><span>terminal / package</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
-    <pre><code data-lang="bash">$ rumahl-package verify --package dist/notes
-✓ manifest signature   ed25519:9f2c…41ad
-✓ 14 payload files      sha256 verified
-✓ limits                within package policy
-✓ trust store           publisher com.example
-
-$ rumahl-package sign --package dist/notes
-→ dist/notes/package.sig
-
-# import through the shell API
-POST /api/v1/shell/apps/import
-201 Created · installation 6f18…a2</code></pre>
-  </figure>
-      <div class="page-code-note"><span>One package. One installation.</span><span>POST /apps/import</span></div>
-    </div>
+    <div class="entry-art"><svg class="pixel-scene" width="576" height="432" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v5h-46zM3 5h2v4h-2zM51 5h2v5h-2zM5 8h15v1h-15zM40 8h11v2h-11zM3 9h1v5h-1zM19 9h1v12h-1zM40 10h5v2h-5zM46 10h6v2h-6zM52 11h1v19h-1zM40 12h2v12h-2zM51 12h1v18h-1zM3 15h1v15h-1zM4 21h15v1h-15zM33 21h4v3h-4zM4 22h13v8h-13zM17 24h2v2h-2zM41 24h1v2h-1zM40 25h1v1h-1zM17 26h1v4h-1zM21 27h7v1h-7zM32 27h7v1h-7zM21 28h3v2h-3zM36 28h3v2h-3zM18 29h3v1h-3zM24 29h12v1h-12zM39 29h12v1h-12zM3 32h2v4h-2zM51 32h2v1h-2zM51 33h1v3h-1zM52 34h1v2h-1zM5 36h2v2h-2zM9 36h38v2h-38zM49 36h2v2h-2zM7 37h2v1h-2zM47 37h2v1h-2z"/><path class="p-f" d="M20 8h20v2h-20zM4 9h15v2h-15zM20 10h2v11h-2zM38 10h2v16h-2zM4 11h2v2h-2zM17 11h2v10h-2zM42 12h9v1h-9zM5 13h1v1h-1zM42 13h1v16h-1zM50 13h1v16h-1zM4 14h1v7h-1zM5 15h1v6h-1zM6 19h11v2h-11zM21 21h1v6h-1zM19 23h2v3h-2zM22 24h16v2h-16zM22 26h6v1h-6zM32 26h7v1h-7zM43 28h1v1h-1zM49 28h1v1h-1z"/><path class="p-b" d="M53 9h1v1h-1zM52 10h1v1h-1zM28 12h9v2h-9zM4 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 16h2v1h-2zM33 16h4v4h-4zM48 16h1v1h-1zM48 20h1v1h-1zM17 22h2v2h-2zM48 24h1v1h-1zM48 28h1v1h-1zM3 30h50v1h-50zM52 33h1v1h-1z"/><path class="p-s" d="M22 10h16v1h-16zM22 11h1v13h-1zM27 11h11v1h-11zM27 12h1v12h-1zM37 12h1v12h-1zM10 13h5v1h-5zM43 13h7v2h-7zM28 14h9v2h-9zM43 15h1v13h-1zM49 15h1v13h-1zM32 16h1v8h-1zM44 17h5v2h-5zM28 20h4v1h-4zM33 20h4v1h-4zM44 21h5v2h-5zM23 23h4v1h-4zM44 25h5v2h-5z"/><path class="p-g" d="M45 10h1v2h-1zM10 16h4v1h-4zM40 24h1v1h-1z"/><path class="p-d" d="M6 11h11v2h-11zM6 13h1v6h-1zM9 13h1v6h-1zM15 13h2v6h-2zM7 14h2v2h-2zM10 14h5v2h-5zM46 15h3v1h-3zM14 16h1v3h-1zM44 16h4v1h-4zM7 17h2v2h-2zM10 17h4v2h-4zM46 19h3v1h-3zM44 20h4v1h-4zM46 23h3v1h-3zM44 24h4v1h-4zM28 26h4v3h-4zM46 27h3v1h-3zM24 28h4v1h-4zM32 28h4v1h-4zM44 28h4v1h-4zM3 31h50v1h-50zM7 32h2v5h-2zM47 32h2v5h-2z"/><path class="p-l" d="M23 11h4v12h-4zM28 21h4v3h-4zM5 32h2v4h-2zM9 32h38v4h-38zM49 32h2v4h-2z"/><path class="p-a" d="M7 13h2v1h-2zM44 15h2v1h-2zM28 16h4v4h-4zM44 19h2v1h-2zM19 21h2v2h-2zM44 23h2v1h-2zM44 27h2v1h-2z"/><path class="p-w" d="M18 26h3v3h-3zM39 26h3v3h-3z"/></svg></div>
   </div>
 </section>
 
 <section class="content-section" id="paths">
   <div class="content-head">
-    <div>
-      <span class="content-eyebrow">Choose your path</span>
-      <h2>Start with the thing you want to <span class="gradient-text">build.</span></h2>
-      <p>Four areas, one platform. Apps is the largest; each area links to the contract and examples you need.</p>
-    </div>
+    <h2>What are you building?</h2>
     <a class="rwds-link" href="/docs/">Browse all documentation <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
   </div>
   <div class="content-grid home-path-grid">
     <a class="rwds-card content-card home-path" href="/docs/apps/">
       <div class="home-card-scene"><svg class="pixel-scene" width="320" height="240" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-b" d="M39 2h1v1h-1zM38 3h1v1h-1zM40 3h1v1h-1zM53 4h1v1h-1zM52 5h1v1h-1zM54 5h1v1h-1zM42 11h3v3h-3zM5 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM16 15h2v1h-2zM16 17h2v1h-2zM29 18h4v3h-4zM16 19h2v1h-2zM16 21h2v1h-2zM4 23h2v2h-2zM6 24h1v1h-1zM8 24h2v2h-2zM5 31h17v1h-17zM27 31h24v1h-24z"/><path class="p-p" d="M5 3h33v3h-33zM39 3h1v28h-1zM41 3h10v3h-10zM38 4h1v27h-1zM40 4h1v2h-1zM3 5h2v10h-2zM51 5h1v2h-1zM5 6h1v8h-1zM13 6h25v4h-25zM52 6h1v30h-1zM37 10h1v21h-1zM6 12h6v3h-6zM20 13h14v1h-14zM20 14h1v1h-1zM26 14h8v1h-8zM3 15h1v21h-1zM5 15h1v8h-1zM7 15h5v6h-5zM4 16h1v7h-1zM6 16h1v5h-1zM40 19h1v12h-1zM41 20h11v3h-11zM9 21h3v3h-3zM41 23h7v1h-7zM49 23h3v5h-3zM7 24h1v3h-1zM10 24h2v7h-2zM29 24h4v2h-4zM41 24h6v1h-6zM48 24h1v3h-1zM4 25h2v2h-2zM41 25h5v2h-5zM47 25h1v2h-1zM8 26h2v1h-2zM29 26h3v1h-3zM46 26h1v1h-1zM4 27h1v9h-1zM9 27h1v4h-1zM41 27h4v4h-4zM50 28h2v3h-2zM12 30h10v1h-10zM27 30h10v1h-10zM49 30h1v1h-1zM51 31h1v5h-1zM5 36h5v2h-5zM12 36h31v2h-31zM45 36h6v2h-6zM10 37h2v1h-2zM43 37h2v1h-2z"/><path class="p-f" d="M6 6h7v1h-7zM40 6h11v1h-11zM6 7h1v5h-1zM12 7h1v23h-1zM40 7h1v12h-1zM50 7h1v12h-1zM13 10h24v2h-24zM7 11h5v1h-5zM46 11h4v1h-4zM13 12h1v18h-1zM35 12h2v18h-2zM21 17h6v1h-6zM28 17h6v1h-6zM21 18h1v4h-1zM26 18h1v4h-1zM28 18h1v4h-1zM33 18h1v4h-1zM41 18h9v1h-9zM22 21h4v1h-4zM29 21h4v1h-4zM21 23h6v1h-6zM28 23h6v1h-6zM21 24h1v6h-1zM26 24h1v6h-1zM28 24h1v6h-1zM33 24h1v6h-1zM6 25h1v2h-1zM32 26h1v4h-1zM22 27h4v3h-4zM29 27h3v3h-3zM34 27h1v3h-1zM14 28h7v2h-7zM27 28h1v2h-1z"/><path class="p-s" d="M7 7h5v1h-5zM7 8h1v3h-1zM11 8h1v3h-1zM41 9h9v2h-9zM8 10h3v1h-3zM41 11h1v7h-1zM45 11h1v5h-1zM14 12h21v1h-21zM46 12h4v1h-4zM14 13h1v15h-1zM19 13h1v15h-1zM34 13h1v14h-1zM49 13h1v5h-1zM42 14h3v2h-3zM46 14h3v2h-3zM20 15h14v2h-14zM20 17h1v11h-1zM27 17h1v11h-1zM42 17h7v1h-7zM21 22h6v1h-6zM28 22h6v1h-6zM15 27h4v1h-4z"/><path class="p-a" d="M41 7h9v2h-9zM8 8h3v2h-3zM22 18h4v3h-4zM6 21h3v3h-3z"/><path class="p-g" d="M51 7h1v13h-1zM46 13h3v1h-3zM21 14h5v1h-5zM42 16h7v1h-7zM41 19h10v1h-10zM48 23h1v1h-1zM47 24h1v1h-1zM46 25h1v1h-1z"/><path class="p-l" d="M15 13h4v2h-4zM15 15h1v12h-1zM18 15h1v12h-1zM16 16h2v1h-2zM16 18h2v1h-2zM16 20h2v1h-2zM16 22h2v5h-2zM22 24h4v3h-4zM5 32h2v4h-2zM49 32h2v4h-2zM7 33h3v3h-3zM12 33h31v3h-31zM45 33h4v3h-4z"/><path class="p-w" d="M5 27h4v4h-4zM45 27h4v4h-4zM49 28h1v2h-1z"/><path class="p-d" d="M22 30h5v3h-5zM7 32h15v1h-15zM27 32h22v1h-22zM10 33h2v4h-2zM43 33h2v4h-2z"/></svg></div>
-      <span class="content-area-label">01 / Apps · largest area</span>
+      <span class="content-area-label">Apps</span>
       <h3>Build, host and connect apps</h3>
-      <p>Package a web app, sign it, connect the bridge and use permissions, APIs and SDKs.</p>
+      <p>Bundle a web app as a signed package, launch it in the shell and use the bridge to access platform features with explicit permissions.</p>
       <b>Explore Apps <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/stores/">
       <div class="home-card-scene"><svg class="pixel-scene" width="320" height="240" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h12v1h-12zM18 3h33v1h-33zM5 4h11v3h-11zM17 4h1v6h-1zM19 4h32v1h-32zM3 5h2v3h-2zM16 5h1v5h-1zM18 5h1v5h-1zM33 5h9v5h-9zM6 7h10v3h-10zM3 8h1v1h-1zM5 8h1v15h-1zM4 9h1v16h-1zM3 10h1v15h-1zM6 10h1v13h-1zM41 10h1v1h-1zM40 11h1v18h-1zM7 14h2v9h-2zM11 14h2v1h-2zM15 14h2v1h-2zM19 14h2v1h-2zM23 14h2v1h-2zM27 14h2v1h-2zM31 14h2v1h-2zM35 14h2v1h-2zM39 14h1v15h-1zM41 14h1v15h-1zM42 17h1v12h-1zM43 18h10v2h-10zM43 20h9v1h-9zM43 21h5v1h-5zM50 21h1v1h-1zM52 21h1v3h-1zM43 22h4v2h-4zM48 22h2v2h-2zM51 22h1v2h-1zM8 23h1v3h-1zM43 24h2v5h-2zM6 26h1v3h-1zM3 27h2v2h-2zM7 28h2v1h-2zM3 29h1v7h-1zM8 29h1v2h-1zM44 29h1v2h-1zM4 33h1v3h-1zM5 36h46v2h-46z"/><path class="p-b" d="M17 3h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM5 7h1v1h-1zM4 8h1v1h-1zM3 9h1v1h-1zM44 10h3v3h-3zM52 20h1v1h-1zM51 21h1v1h-1zM53 21h1v1h-1zM3 25h2v2h-2zM5 26h1v1h-1zM7 26h2v2h-2zM8 31h1v1h-1zM44 31h1v1h-1z"/><path class="p-f" d="M19 5h5v1h-5zM27 5h6v1h-6zM42 5h11v1h-11zM19 6h1v5h-1zM32 6h1v5h-1zM42 6h1v11h-1zM52 6h1v11h-1zM7 10h12v1h-12zM20 10h12v1h-12zM33 10h8v1h-8zM48 10h3v1h-3zM7 11h1v3h-1zM41 11h1v3h-1zM9 15h1v19h-1zM38 15h1v16h-1zM43 16h9v1h-9zM11 18h8v1h-8zM30 18h8v1h-8zM11 19h1v7h-1zM14 19h1v7h-1zM18 19h1v7h-1zM30 19h1v7h-1zM33 19h1v7h-1zM37 19h1v7h-1zM12 22h2v1h-2zM15 22h3v1h-3zM31 22h2v1h-2zM34 22h3v1h-3zM21 23h8v1h-8zM21 24h1v10h-1zM28 24h1v10h-1zM45 24h8v1h-8zM12 25h2v1h-2zM15 25h3v1h-3zM31 25h2v1h-2zM34 25h3v1h-3zM45 25h1v10h-1zM52 25h1v10h-1zM5 27h1v2h-1zM39 29h1v1h-1zM41 29h3v1h-3zM43 30h1v1h-1zM22 32h6v2h-6zM38 32h1v3h-1zM43 32h1v3h-1zM10 33h11v1h-11zM29 33h9v1h-9zM39 34h1v1h-1zM41 34h2v1h-2zM46 34h6v1h-6z"/><path class="p-a" d="M24 5h3v1h-3zM24 6h1v4h-1zM26 6h1v4h-1zM43 6h9v2h-9zM23 7h1v3h-1zM25 7h1v1h-1zM27 7h1v3h-1zM25 9h1v1h-1zM8 11h4v3h-4zM16 11h4v3h-4zM24 11h4v3h-4zM32 11h4v3h-4zM9 14h2v1h-2zM17 14h2v1h-2zM25 14h2v1h-2zM33 14h2v1h-2zM5 23h3v3h-3zM22 24h6v1h-6zM22 25h1v7h-1zM27 25h1v3h-1zM23 28h4v4h-4zM47 28h4v1h-4zM47 29h1v3h-1zM50 29h1v3h-1zM27 30h1v2h-1zM48 31h2v1h-2z"/><path class="p-s" d="M20 6h4v1h-4zM25 6h1v1h-1zM27 6h5v1h-5zM20 7h3v3h-3zM28 7h4v3h-4zM25 8h1v1h-1zM43 8h9v2h-9zM43 10h1v6h-1zM47 10h1v5h-1zM51 10h1v6h-1zM12 11h4v3h-4zM20 11h4v3h-4zM28 11h4v3h-4zM36 11h4v3h-4zM48 11h3v1h-3zM50 12h1v3h-1zM44 13h3v2h-3zM48 13h2v2h-2zM13 14h2v4h-2zM21 14h2v9h-2zM29 14h2v4h-2zM37 14h2v1h-2zM10 15h3v3h-3zM15 15h6v3h-6zM23 15h6v8h-6zM31 15h7v3h-7zM10 18h1v15h-1zM19 18h2v15h-2zM29 18h1v15h-1zM12 19h2v3h-2zM31 19h2v3h-2zM12 23h2v1h-2zM31 23h2v1h-2zM11 26h8v7h-8zM30 26h8v7h-8zM46 27h6v1h-6zM46 28h1v6h-1zM51 28h1v6h-1zM40 29h1v6h-1zM48 29h2v2h-2zM38 31h2v1h-2zM41 31h3v1h-3zM47 32h4v2h-4z"/><path class="p-g" d="M53 6h1v12h-1zM48 12h2v1h-2zM44 15h7v1h-7zM43 17h10v1h-10zM8 34h30v1h-30zM45 35h8v1h-8z"/><path class="p-l" d="M15 19h3v3h-3zM34 19h3v3h-3zM15 23h3v2h-3zM34 23h3v2h-3zM12 24h2v1h-2zM31 24h2v1h-2zM23 25h4v3h-4zM8 32h1v2h-1zM44 32h1v4h-1zM5 33h3v3h-3zM8 35h36v1h-36z"/><path class="p-w" d="M48 21h2v1h-2zM47 22h1v2h-1zM50 22h1v2h-1zM46 25h6v2h-6zM27 28h1v2h-1zM4 29h4v4h-4zM39 30h1v1h-1zM41 30h2v1h-2zM39 32h1v2h-1zM41 32h2v2h-2z"/></svg></div>
-      <span class="content-area-label">02 / Stores</span>
+      <span class="content-area-label">Stores</span>
       <h3>Publish and distribute</h3>
-      <p>Build a store source, add a custom storefront and publish signed packages that users can install.</p>
+      <p>Publish a catalogue of signed packages. Build a storefront for discovery and let users install and update apps through the OS Store.</p>
       <b>Explore Stores <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/themes/">
       <div class="home-card-scene"><svg class="pixel-scene" width="320" height="240" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v1h-46zM5 4h14v1h-14zM23 4h15v3h-15zM3 5h4v26h-4zM8 5h1v1h-1zM10 5h9v2h-9zM52 5h1v10h-1zM7 6h1v25h-1zM9 6h1v1h-1zM8 7h1v22h-1zM33 7h5v22h-5zM38 14h1v9h-1zM39 15h12v1h-12zM39 16h11v1h-11zM52 16h1v17h-1zM39 17h10v1h-10zM51 17h1v6h-1zM39 18h9v1h-9zM50 18h1v5h-1zM39 19h8v1h-8zM49 19h1v4h-1zM39 20h7v2h-7zM48 20h1v3h-1zM11 22h4v2h-4zM39 22h6v1h-6zM47 22h1v1h-1zM15 23h1v1h-1zM39 24h1v1h-1zM50 24h1v1h-1zM34 29h4v2h-4zM44 29h2v2h-2zM48 29h2v2h-2zM3 31h2v5h-2zM51 33h1v3h-1zM52 34h1v2h-1zM5 36h2v2h-2zM36 36h15v2h-15zM7 37h3v1h-3zM11 37h21v1h-21zM33 37h3v1h-3z"/><path class="p-g" d="M19 4h1v3h-1zM22 4h1v3h-1zM51 5h1v10h-1zM20 6h2v1h-2zM39 14h12v1h-12zM46 20h2v2h-2zM7 36h3v1h-3zM11 36h21v1h-21zM33 36h3v1h-3z"/><path class="p-f" d="M20 4h2v2h-2zM38 4h1v10h-1zM50 4h1v10h-1zM9 7h24v2h-24zM42 7h2v1h-2zM41 8h1v4h-1zM44 8h1v4h-1zM9 9h2v21h-2zM31 9h2v21h-2zM42 9h2v1h-2zM39 13h2v1h-2zM49 13h1v1h-1zM15 19h1v4h-1zM38 23h7v1h-7zM47 23h5v1h-5zM38 24h1v9h-1zM51 24h1v9h-1zM11 27h20v3h-20zM8 29h1v2h-1zM33 29h1v2h-1zM12 31h1v2h-1zM21 31h2v5h-2zM30 31h1v2h-1zM39 32h12v1h-12zM11 33h1v3h-1zM31 33h1v3h-1zM10 36h1v2h-1zM32 36h1v2h-1z"/><path class="p-a" d="M39 4h11v1h-11zM47 8h2v1h-2zM41 13h2v1h-2zM12 16h7v2h-7zM13 18h5v1h-5zM45 22h2v2h-2zM11 24h20v3h-20zM40 25h2v2h-2z"/><path class="p-b" d="M7 5h1v1h-1zM9 5h1v1h-1zM8 6h1v1h-1zM47 10h2v1h-2zM43 13h2v1h-2zM13 15h5v1h-5zM11 18h2v2h-2zM18 18h2v6h-2zM53 18h1v1h-1zM54 19h1v1h-1zM16 20h2v4h-2zM11 21h4v1h-4zM20 21h11v3h-11zM44 25h2v2h-2zM5 31h7v1h-7zM13 31h8v1h-8zM23 31h7v1h-7zM31 31h7v1h-7zM39 31h1v1h-1zM50 31h1v1h-1zM5 32h1v1h-1zM53 32h1v1h-1zM6 33h1v1h-1zM52 33h1v1h-1zM5 34h1v1h-1zM36 34h1v1h-1zM37 35h1v1h-1z"/><path class="p-s" d="M39 5h11v2h-11zM39 7h3v1h-3zM44 7h6v1h-6zM39 8h2v5h-2zM42 8h2v1h-2zM45 8h2v5h-2zM49 8h1v5h-1zM47 9h2v1h-2zM42 10h2v3h-2zM15 11h2v2h-2zM47 11h2v1h-2zM14 12h1v1h-1zM17 12h1v1h-1zM41 12h1v1h-1zM44 12h1v1h-1zM40 24h10v1h-10zM39 25h1v6h-1zM42 25h2v7h-2zM46 25h2v7h-2zM50 25h1v6h-1zM40 27h2v2h-2zM44 27h2v2h-2zM48 27h2v2h-2zM40 31h2v1h-2zM44 31h2v1h-2zM48 31h2v1h-2z"/><path class="p-l" d="M11 9h20v2h-20zM11 11h4v1h-4zM17 11h8v1h-8zM29 11h2v10h-2zM11 12h3v3h-3zM18 12h7v4h-7zM14 13h4v2h-4zM45 13h2v1h-2zM25 14h4v7h-4zM11 15h2v1h-2zM11 16h1v2h-1zM19 16h6v2h-6zM20 18h5v3h-5zM13 19h2v2h-2zM16 19h2v1h-2zM11 20h2v1h-2zM40 29h2v2h-2zM6 32h6v1h-6zM13 32h8v4h-8zM23 32h7v4h-7zM31 32h7v1h-7zM5 33h1v1h-1zM7 33h4v3h-4zM12 33h1v3h-1zM30 33h1v3h-1zM32 33h19v1h-19zM6 34h1v2h-1zM32 34h4v2h-4zM37 34h14v1h-14zM5 35h1v1h-1zM36 35h1v1h-1zM38 35h13v1h-13z"/><path class="p-w" d="M25 11h4v1h-4zM25 12h1v2h-1zM28 12h1v2h-1zM47 12h2v2h-2zM26 13h2v1h-2zM51 15h1v1h-1zM50 16h1v1h-1zM49 17h1v1h-1zM48 18h1v1h-1zM47 19h1v1h-1zM48 25h2v2h-2zM9 30h24v1h-24z"/><path class="p-k" d="M26 12h2v1h-2zM52 15h1v1h-1zM51 16h1v1h-1zM50 17h1v1h-1zM49 18h1v1h-1zM48 19h1v1h-1z"/></svg></div>
-      <span class="content-area-label">03 / Themes</span>
-      <h3>Shape the operating system</h3>
-      <p>Author RUI themes, define semantic tokens and package the result for local installation.</p>
+      <span class="content-area-label">Themes</span>
+      <h3>Design a theme for the shell</h3>
+      <p>Use RUI tokens to define colour, typography and appearance modes. Bundle the theme for installation on a local device.</p>
       <b>Explore Themes <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/platform/">
       <div class="home-card-scene"><svg class="pixel-scene" width="320" height="240" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-f" d="M2 3h6v1h-6zM2 4h1v4h-1zM7 4h1v31h-1zM3 7h4v1h-4zM8 8h17v2h-17zM8 10h1v26h-1zM23 10h2v17h-2zM23 27h1v9h-1zM24 30h1v5h-1zM9 33h14v2h-14zM9 35h1v1h-1zM22 35h1v1h-1z"/><path class="p-p" d="M8 3h43v2h-43zM8 5h5v3h-5zM14 5h5v3h-5zM20 5h5v3h-5zM26 5h5v13h-5zM32 5h5v2h-5zM38 5h5v2h-5zM44 5h5v2h-5zM50 5h2v1h-2zM13 6h1v2h-1zM19 6h1v2h-1zM25 6h1v3h-1zM31 6h1v3h-1zM37 6h1v1h-1zM43 6h1v1h-1zM49 6h2v3h-2zM52 6h1v30h-1zM32 7h3v2h-3zM47 7h2v2h-2zM51 7h1v29h-1zM3 8h4v4h-4zM32 9h1v9h-1zM37 9h8v6h-8zM50 9h1v22h-1zM25 10h1v3h-1zM31 10h1v3h-1zM49 10h1v3h-1zM35 11h2v7h-2zM45 11h2v3h-2zM3 12h2v1h-2zM6 12h1v1h-1zM3 13h1v23h-1zM5 13h1v18h-1zM4 14h1v22h-1zM6 14h1v17h-1zM25 14h1v1h-1zM31 14h1v3h-1zM49 14h1v3h-1zM37 15h7v1h-7zM46 15h1v3h-1zM39 16h4v1h-4zM45 16h1v2h-1zM37 17h1v6h-1zM40 17h2v1h-2zM44 17h1v6h-1zM25 18h1v3h-1zM27 18h1v3h-1zM29 18h1v13h-1zM31 18h1v3h-1zM38 18h1v5h-1zM43 18h1v5h-1zM49 18h1v3h-1zM28 19h1v12h-1zM30 19h1v12h-1zM32 19h3v12h-3zM39 19h1v7h-1zM42 19h1v7h-1zM47 19h2v12h-2zM40 20h2v6h-2zM26 21h1v10h-1zM25 22h1v3h-1zM27 22h1v9h-1zM31 22h1v3h-1zM49 22h1v3h-1zM35 25h2v6h-2zM45 25h2v6h-2zM25 26h1v4h-1zM31 26h1v5h-1zM49 26h1v5h-1zM37 28h2v3h-2zM43 28h2v3h-2zM5 36h46v2h-46z"/><path class="p-s" d="M3 4h4v1h-4zM3 5h1v2h-1zM6 5h1v2h-1zM4 6h2v1h-2zM9 10h14v1h-14zM9 11h1v22h-1zM22 11h1v22h-1zM10 15h12v2h-12zM10 21h12v2h-12zM10 27h12v2h-12z"/><path class="p-a" d="M4 5h2v1h-2zM35 7h12v2h-12zM33 9h4v2h-4zM45 9h4v2h-4zM33 11h2v8h-2zM47 11h2v8h-2zM19 12h1v1h-1zM45 14h2v1h-2zM44 15h2v1h-2zM37 16h2v1h-2zM43 16h2v1h-2zM38 17h2v1h-2zM42 17h2v1h-2zM19 18h1v1h-1zM35 18h2v7h-2zM39 18h4v1h-4zM45 18h2v7h-2zM40 19h2v1h-2zM37 23h2v5h-2zM43 23h2v5h-2zM19 24h1v1h-1zM39 26h4v5h-4zM24 27h1v3h-1zM19 30h1v1h-1zM25 30h1v3h-1zM26 33h1v1h-1z"/><path class="p-l" d="M13 5h1v1h-1zM19 5h1v1h-1zM25 5h1v1h-1zM31 5h1v1h-1zM37 5h1v1h-1zM43 5h1v1h-1zM49 5h1v1h-1zM25 9h1v1h-1zM31 9h1v1h-1zM49 9h1v1h-1zM25 13h1v1h-1zM31 13h1v1h-1zM49 13h1v1h-1zM31 17h1v1h-1zM49 17h1v1h-1zM25 21h1v1h-1zM31 21h1v1h-1zM49 21h1v1h-1zM25 25h1v1h-1zM31 25h1v1h-1zM49 25h1v1h-1zM5 32h2v3h-2zM26 32h25v1h-25zM25 33h1v2h-1zM27 33h4v1h-4zM32 33h19v2h-19zM26 34h4v1h-4zM31 34h1v1h-1zM5 35h1v1h-1z"/><path class="p-b" d="M52 5h1v1h-1zM51 6h1v1h-1zM53 7h1v1h-1zM5 12h1v1h-1zM21 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM19 13h1v1h-1zM25 15h1v3h-1zM21 18h1v1h-1zM26 18h1v3h-1zM28 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM19 19h1v1h-1zM27 21h1v1h-1zM21 24h1v1h-1zM19 25h1v1h-1zM21 30h1v1h-1zM5 31h2v1h-2zM19 31h1v1h-1zM26 31h25v1h-25zM31 33h1v1h-1zM30 34h1v1h-1z"/><path class="p-d" d="M10 11h12v1h-12zM10 12h1v3h-1zM17 12h2v3h-2zM20 12h1v3h-1zM15 13h2v2h-2zM21 13h1v2h-1zM11 14h4v1h-4zM19 14h1v1h-1zM10 17h12v1h-12zM10 18h1v3h-1zM17 18h2v3h-2zM20 18h1v3h-1zM15 19h2v2h-2zM21 19h1v2h-1zM11 20h4v1h-4zM19 20h1v1h-1zM10 23h12v1h-12zM10 24h1v3h-1zM17 24h2v3h-2zM20 24h1v3h-1zM15 25h2v2h-2zM21 25h1v2h-1zM11 26h4v1h-4zM19 26h1v1h-1zM10 29h12v1h-12zM10 30h1v3h-1zM17 30h2v3h-2zM20 30h1v3h-1zM15 31h2v2h-2zM21 31h1v2h-1zM11 32h4v1h-4zM19 32h1v1h-1z"/><path class="p-g" d="M11 12h6v1h-6zM11 13h4v1h-4zM11 18h6v1h-6zM11 19h4v1h-4zM11 24h6v1h-6zM11 25h4v1h-4zM11 30h6v1h-6zM11 31h4v1h-4zM6 35h2v1h-2zM10 35h12v1h-12zM24 35h27v1h-27z"/></svg></div>
-      <span class="content-area-label">04 / Platform</span>
-      <h3>Understand the system</h3>
-      <p>Architecture, identity, storage and the contracts between the shell and the platform.</p>
+      <span class="content-area-label">Platform</span>
+      <h3>Work with platform APIs</h3>
+      <p>Follow a request from the shell to the platform, then look up how accounts, permissions and storage work.</p>
       <b>Explore Platform <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
     </a>
   </div>
@@ -124,8 +104,8 @@ POST /api/v1/shell/apps/import
     </div>
     <div class="home-local-copy">
       <span class="content-eyebrow">Why local-first</span>
-      <h2>The server is already in the <span class="gradient-text">house.</span></h2>
-      <p>rumahl OS runs on the machine people already own — a NAS, a mini PC or a spare Linux box. Apps do not need an external account, a vendor cloud or a subscription to reach their data.</p>
+      <h2>Run apps on <span class="gradient-text">your own hardware.</span></h2>
+      <p>rumahl OS runs on a machine you control, such as a mini PC or a spare Linux box. An app can use local storage for its core features and ask for access to a NAS, a cloud drive or another service when a feature needs it.</p>
       <div class="home-local-points">
         <div><span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="4" width="12" height="4"/><rect x="6" y="8" width="4" height="4"/><rect x="22" y="8" width="4" height="4"/><rect x="6" y="12" width="4" height="8"/><rect x="22" y="12" width="4" height="8"/><rect x="8" y="20" width="4" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="12" y="24" width="8" height="4"/><rect x="14" y="28" width="4" height="4"/><rect x="12" y="12" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/></g></svg></span><strong>Explicit boundaries</strong><p>Permissions, capabilities and short-lived leases are checked by the platform, not trusted from the client.</p></div>
         <div><span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="24" height="4"/><rect x="6" y="12" width="4" height="16"/><rect x="22" y="12" width="4" height="16"/><rect x="6" y="26" width="20" height="4"/><rect x="14" y="8" width="4" height="22"/></g></svg></span><strong>Signed packages</strong><p>A manifest signature plus a SHA-256 digest for every payload file. No directory paths are trusted.</p></div>
@@ -136,12 +116,38 @@ POST /api/v1/shell/apps/import
   </div>
 </section>
 
+<section class="content-section" id="npm">
+  <div class="asset-feature">
+    <div class="asset-feature-visual">
+      <div class="asset-feature-scene"><svg class="pixel-scene" width="520" height="390" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v1h-46zM5 4h3v7h-3zM40 4h11v10h-11zM3 5h2v7h-2zM51 5h2v4h-2zM51 9h1v6h-1zM52 10h1v6h-1zM6 11h2v1h-2zM3 12h1v21h-1zM5 12h1v10h-1zM7 12h1v10h-1zM4 13h1v20h-1zM6 13h1v9h-1zM40 14h8v1h-8zM40 15h7v1h-7zM40 16h6v5h-6zM8 17h12v5h-12zM32 17h8v4h-8zM46 19h1v2h-1zM52 19h1v10h-1zM47 20h1v1h-1zM51 20h1v8h-1zM32 21h3v10h-3zM49 21h2v10h-2zM18 22h2v9h-2zM51 29h1v4h-1zM52 30h1v3h-1zM3 35h2v1h-2zM51 35h2v1h-2zM5 36h2v2h-2zM9 36h38v2h-38zM49 36h2v2h-2z"/><path class="p-f" d="M8 4h32v1h-32zM8 5h1v12h-1zM39 5h1v12h-1zM9 7h1v10h-1zM38 7h1v10h-1zM10 15h28v2h-28zM20 17h12v1h-12zM20 18h1v15h-1zM31 18h1v15h-1zM23 20h3v1h-3zM27 20h2v1h-2zM23 21h1v7h-1zM28 21h1v7h-1zM35 21h14v1h-14zM5 22h13v1h-13zM35 22h1v11h-1zM48 22h1v11h-1zM5 23h1v10h-1zM17 23h1v10h-1zM38 24h7v1h-7zM9 25h6v1h-6zM38 25h1v5h-1zM44 25h1v5h-1zM9 26h1v5h-1zM24 27h4v1h-4zM42 29h2v1h-2zM10 30h5v1h-5zM6 32h11v1h-11zM21 32h10v1h-10zM36 32h12v1h-12z"/><path class="p-b" d="M9 5h30v2h-30zM53 8h1v1h-1zM52 9h1v1h-1zM5 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM25 24h2v2h-2zM39 25h4v1h-4zM12 26h1v1h-1zM51 28h1v1h-1zM52 29h1v1h-1zM18 31h2v1h-2zM32 31h3v1h-3zM49 31h2v1h-2zM3 33h50v1h-50z"/><path class="p-d" d="M10 7h28v1h-28zM10 8h1v7h-1zM13 8h1v7h-1zM22 8h16v2h-16zM14 9h8v1h-8zM11 10h2v2h-2zM19 10h2v2h-2zM31 10h7v5h-7zM14 11h5v1h-5zM21 11h10v4h-10zM11 13h2v2h-2zM14 13h7v2h-7zM3 34h50v1h-50zM7 35h2v4h-2zM47 35h2v4h-2z"/><path class="p-a" d="M11 8h2v2h-2zM11 12h2v1h-2zM48 14h3v2h-3zM47 15h1v2h-1zM51 15h1v5h-1zM46 16h1v3h-1zM48 16h2v1h-2zM52 16h1v3h-1zM48 17h1v1h-1zM50 17h1v4h-1zM47 18h1v2h-1zM49 18h1v3h-1zM48 19h1v2h-1zM26 20h1v4h-1zM25 22h1v2h-1zM10 26h1v1h-1z"/><path class="p-s" d="M14 8h8v1h-8zM50 16h1v1h-1zM47 17h1v1h-1zM49 17h1v1h-1zM29 18h1v14h-1zM48 18h1v1h-1zM24 21h2v1h-2zM27 21h1v6h-1zM24 22h1v5h-1zM46 22h1v10h-1zM15 23h1v9h-1zM43 25h1v2h-1zM11 26h1v3h-1zM13 26h1v3h-1zM25 26h2v1h-2zM39 26h4v1h-4zM10 27h1v2h-1zM12 27h1v2h-1zM14 27h1v3h-1zM39 28h5v1h-5z"/><path class="p-g" d="M14 10h5v1h-5zM21 10h10v1h-10zM14 12h7v1h-7zM39 27h5v1h-5zM10 29h4v1h-4zM39 29h3v1h-3z"/><path class="p-k" d="M21 18h8v2h-8zM30 18h1v14h-1zM21 20h2v12h-2zM36 22h10v2h-10zM47 22h1v10h-1zM6 23h9v2h-9zM16 23h1v9h-1zM36 24h2v8h-2zM45 24h1v8h-1zM6 25h3v7h-3zM23 28h6v4h-6zM38 30h7v2h-7zM9 31h6v1h-6z"/><path class="p-w" d="M14 26h1v1h-1z"/><path class="p-l" d="M18 32h2v1h-2zM32 32h3v1h-3zM49 32h2v1h-2zM5 35h2v1h-2zM9 35h38v1h-38zM49 35h2v1h-2z"/></svg></div>
+      <div class="asset-feature-caption"><span>Public npm packages</span><span>0.1.0 · latest</span></div>
+    </div>
+    <div class="asset-feature-copy">
+      <span class="content-eyebrow">Install the toolkit</span>
+      <h3>Three packages. Not the whole OS.</h3>
+      <p>Use the component system, the bridge client and the typed contracts in any ESM project. The shell and the SSR server stay in the workspace because they are the platform, not an app dependency.</p>
+      <ul class="asset-feature-list">
+        <li><strong>@rumahl/ui</strong> — RUI components, tokens, themes and CSS.</li>
+        <li><strong>@rumahl/bridge-client</strong> — typed bridge calls from an installed app.</li>
+        <li><strong>@rumahl/contracts</strong> — bridge, event, widget and snapshot contracts.</li>
+      </ul>
+      <figure class="code" data-code>
+    <figcaption><span>install</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">pnpm add @rumahl/ui@0.1.0 \
+  @rumahl/bridge-client@0.1.0 \
+  @rumahl/contracts@0.1.0</code></pre>
+  </figure>
+      <a class="rwds-link" href="/docs/sdks/">Open SDKs & npm <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+    </div>
+  </div>
+</section>
+
 <section class="content-section home-platform" id="platform">
   <div class="content-head">
     <div>
       <span class="content-eyebrow">The shape of the platform</span>
-      <h2>An app is a guest. The platform is the <span class="gradient-text">host.</span></h2>
-      <p>Apps never talk to each other directly. They ask the platform; the platform checks the live installation, account and grants, and only then does the operation run.</p>
+      <h2>How apps reach <span class="gradient-text">local services.</span></h2>
+      <p>An app calls the bridge when it needs a platform feature or a capability provided by another app. The platform checks the current installation, account and grants before it runs the operation.</p>
     </div>
   </div>
   <div class="platform-diagram">
@@ -159,8 +165,8 @@ POST /api/v1/shell/apps/import
   <div class="content-head">
     <div>
       <span class="content-eyebrow">From zero to launch</span>
-      <h2>The short <span class="gradient-text">version.</span></h2>
-      <p>The full walkthrough is detailed. These are the three boundaries every app crosses.</p>
+      <h2>From signed package to running app</h2>
+      <p>Follow the package through three stages. The <a href="/docs/build-an-app/">Notes tutorial</a> includes the files and commands to complete each stage locally.</p>
     </div>
   </div>
   <div class="home-steps">
@@ -170,14 +176,19 @@ POST /api/v1/shell/apps/import
       <h3>Describe the app</h3>
       <p>The signed manifest names the runtime, entrypoint, permissions, settings and capabilities.</p>
       <figure class="code" data-code>
-    <figcaption><span>json</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <figcaption><span>manifest excerpt</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
     <pre><code data-lang="json">{
   &quot;formatVersion&quot;: 1,
   &quot;publisherId&quot;: &quot;com.example&quot;,
   &quot;app&quot;: {
     &quot;appId&quot;: &quot;com.example.notes&quot;,
     &quot;version&quot;: &quot;1.0.0&quot;,
-    &quot;runtime&quot;: { &quot;kind&quot;: &quot;web&quot;, &quot;entrypoints&quot;: [] },
+    &quot;runtime&quot;: {
+      &quot;kind&quot;: &quot;web&quot;,
+      &quot;entrypoints&quot;: [
+        { &quot;id&quot;: &quot;main&quot;, &quot;kind&quot;: &quot;web-asset&quot;, &quot;path&quot;: &quot;index.html&quot; }
+      ]
+    },
     &quot;permissions&quot;: []
   }
 }</code></pre>
@@ -186,8 +197,8 @@ POST /api/v1/shell/apps/import
     <div class="home-step">
       <div class="home-step-scene"><svg class="pixel-scene" width="260" height="195" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v3h-46zM3 5h2v31h-2zM51 5h2v3h-2zM5 6h2v1h-2zM8 6h43v1h-43zM5 7h1v15h-1zM7 7h1v24h-1zM9 7h42v1h-42zM6 8h1v23h-1zM32 8h20v1h-20zM32 9h19v3h-19zM52 9h1v8h-1zM10 10h3v3h-3zM28 10h2v2h-2zM51 10h1v7h-1zM32 12h2v3h-2zM44 12h7v3h-7zM35 15h7v1h-7zM45 15h6v2h-6zM35 16h2v2h-2zM45 20h1v11h-1zM48 20h2v11h-2zM52 20h1v16h-1zM5 23h1v8h-1zM46 23h2v8h-2zM32 24h13v7h-13zM50 24h2v7h-2zM51 31h1v5h-1zM5 36h5v2h-5zM30 36h21v2h-21zM10 37h20v1h-20z"/><path class="p-b" d="M7 6h1v1h-1zM6 7h1v1h-1zM8 7h1v1h-1zM52 8h1v1h-1zM51 9h1v1h-1zM53 9h1v1h-1zM45 17h8v1h-8zM5 22h1v1h-1zM5 31h3v1h-3zM32 31h19v1h-19z"/><path class="p-f" d="M8 8h24v2h-24zM8 10h2v26h-2zM30 10h2v26h-2zM10 34h20v2h-20z"/><path class="p-s" d="M13 10h15v5h-15zM28 12h2v22h-2zM10 13h3v21h-3zM26 15h2v12h-2zM13 16h13v2h-13zM37 16h5v7h-5zM22 18h4v3h-4zM35 18h2v5h-2zM13 19h9v2h-9zM25 21h1v6h-1zM13 22h12v5h-12zM27 27h1v7h-1zM13 28h14v1h-14zM13 29h4v1h-4zM19 29h8v1h-8zM13 30h1v4h-1zM17 30h2v4h-2zM22 30h2v1h-2zM26 30h1v4h-1zM14 31h3v3h-3zM19 31h3v3h-3zM24 31h2v3h-2zM22 32h2v2h-2z"/><path class="p-a" d="M34 12h10v3h-10zM32 15h3v9h-3zM42 15h3v9h-3zM53 17h1v3h-1zM45 18h8v2h-8zM46 20h2v3h-2zM50 20h2v4h-2zM35 23h7v1h-7zM17 29h2v1h-2zM14 30h3v1h-3zM19 30h3v1h-3zM24 30h2v1h-2zM22 31h2v1h-2z"/><path class="p-g" d="M13 15h13v1h-13zM13 18h9v1h-9zM13 21h12v1h-12zM13 27h14v1h-14zM10 36h20v1h-20z"/><path class="p-l" d="M5 32h3v4h-3zM32 32h19v4h-19z"/></svg></div>
       <span class="content-area-label">02 / Sign</span>
-      <h3>Authenticate the bytes</h3>
-      <p>Ed25519 covers the exact manifest bytes; every payload file is authenticated by SHA-256.</p>
+      <h3>Sign the manifest</h3>
+      <p>Sign the exact manifest bytes with Ed25519. The manifest records a SHA-256 digest for each payload file so the platform can verify it on import.</p>
       <figure class="code" data-code>
     <figcaption><span>bash</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
     <pre><code data-lang="bash">rumahl-package sign \
@@ -199,7 +210,7 @@ POST /api/v1/shell/apps/import
     <div class="home-step">
       <div class="home-step-scene"><svg class="pixel-scene" width="260" height="195" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v1h-46zM5 4h22v2h-22zM29 4h22v1h-22zM3 5h2v31h-2zM29 5h17v1h-17zM47 5h6v1h-6zM5 6h21v2h-21zM30 6h15v2h-15zM46 6h1v25h-1zM48 6h5v25h-5zM45 7h1v24h-1zM47 7h1v24h-1zM5 8h19v1h-19zM32 8h13v2h-13zM5 9h4v1h-4zM10 9h14v1h-14zM5 10h3v21h-3zM9 10h1v21h-1zM11 10h12v6h-12zM33 10h12v2h-12zM8 11h1v20h-1zM10 11h1v20h-1zM33 12h5v9h-5zM41 12h4v19h-4zM38 13h3v13h-3zM11 16h6v6h-6zM19 16h4v5h-4zM17 17h2v5h-2zM19 21h1v10h-1zM36 21h2v10h-2zM11 22h5v3h-5zM18 22h1v9h-1zM16 23h2v8h-2zM11 25h3v1h-3zM15 25h1v6h-1zM11 26h2v5h-2zM14 26h1v5h-1zM38 26h1v5h-1zM13 27h1v4h-1zM39 27h2v4h-2zM20 28h1v3h-1zM23 28h2v2h-2zM31 28h1v2h-1zM34 28h2v3h-2zM21 30h3v1h-3zM25 30h1v1h-1zM30 30h1v1h-1zM32 30h2v1h-2zM51 31h2v5h-2zM5 36h13v2h-13zM38 36h13v2h-13z"/><path class="p-s" d="M27 4h2v2h-2zM26 15h4v1h-4zM26 16h1v3h-1zM28 16h2v3h-2zM27 17h1v2h-1zM43 31h2v2h-2zM11 32h3v2h-3zM41 32h2v1h-2zM45 32h2v1h-2zM10 33h1v1h-1zM14 33h1v1h-1z"/><path class="p-b" d="M46 5h1v1h-1zM26 6h4v4h-4zM45 6h1v1h-1zM47 6h1v1h-1zM24 8h2v6h-2zM30 8h2v2h-2zM9 9h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM38 12h3v1h-3zM24 14h1v10h-1zM17 16h2v1h-2zM25 20h1v4h-1zM20 21h3v7h-3zM33 21h3v7h-3zM16 22h2v1h-2zM14 25h1v1h-1zM13 26h1v1h-1zM39 26h2v1h-2zM5 31h19v1h-19zM25 31h1v1h-1zM30 31h1v1h-1zM32 31h11v1h-11zM45 31h6v1h-6z"/><path class="p-a" d="M23 10h1v18h-1zM26 10h7v4h-7zM31 14h2v14h-2zM26 20h5v8h-5zM24 24h2v4h-2zM21 28h2v2h-2zM32 28h2v2h-2zM21 35h3v1h-3zM32 35h3v1h-3z"/><path class="p-f" d="M25 14h6v1h-6zM25 15h1v5h-1zM30 15h1v5h-1zM26 19h4v1h-4zM18 36h20v2h-20z"/><path class="p-l" d="M27 16h1v1h-1zM5 32h6v1h-6zM14 32h12v1h-12zM30 32h11v3h-11zM47 32h4v4h-4zM5 33h5v3h-5zM15 33h15v2h-15zM41 33h6v3h-6zM10 34h5v2h-5zM15 35h6v1h-6zM24 35h8v1h-8zM35 35h6v1h-6z"/><path class="p-w" d="M25 28h6v2h-6zM24 30h1v2h-1zM31 30h1v2h-1z"/><path class="p-k" d="M26 30h4v3h-4z"/><path class="p-g" d="M16 38h24v1h-24z"/></svg></div>
       <span class="content-area-label">03 / Launch</span>
-      <h3>Ask the platform</h3>
+      <h3>Import and launch in the shell</h3>
       <p>The platform imports, authorizes a launch and hands the app a short-lived lease.</p>
       <figure class="code" data-code>
     <figcaption><span>bash</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
@@ -217,8 +228,8 @@ POST /api/v1/shell/apps/{id}/launch
     <div class="home-rules-scene"><svg class="pixel-scene" width="420" height="315" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h13v1h-13zM26 3h25v1h-25zM5 4h12v1h-12zM27 4h24v3h-24zM3 5h4v1h-4zM8 5h9v1h-9zM51 5h2v9h-2zM3 6h3v24h-3zM7 6h1v25h-1zM9 6h8v1h-8zM6 7h1v24h-1zM8 7h1v24h-1zM35 7h16v2h-16zM35 9h13v2h-13zM35 11h12v2h-12zM49 12h2v12h-2zM35 13h11v1h-11zM48 13h1v11h-1zM35 14h10v1h-10zM47 14h1v10h-1zM51 14h1v10h-1zM35 15h9v1h-9zM46 15h1v9h-1zM52 15h1v9h-1zM35 16h8v1h-8zM45 16h1v8h-1zM35 17h7v1h-7zM44 17h1v7h-1zM35 18h6v1h-6zM43 18h1v6h-1zM35 19h5v1h-5zM41 19h2v5h-2zM35 20h4v11h-4zM40 20h1v4h-1zM39 22h1v9h-1zM3 30h2v6h-2zM51 33h2v3h-2zM5 36h4v2h-4zM35 36h16v1h-16zM9 37h1v1h-1zM36 37h15v1h-15z"/><path class="p-f" d="M18 3h8v2h-8zM9 7h26v3h-26zM9 10h2v27h-2zM33 10h2v27h-2zM40 19h1v1h-1zM39 20h1v1h-1zM40 24h13v1h-13zM40 25h1v8h-1zM52 25h1v8h-1zM41 32h11v1h-11zM22 34h3v1h-3zM27 34h1v1h-1zM11 35h2v2h-2zM25 35h2v2h-2zM31 35h2v2h-2zM13 36h12v1h-12zM27 36h4v1h-4z"/><path class="p-g" d="M17 4h1v3h-1zM26 4h1v3h-1zM18 5h3v2h-3zM23 5h3v2h-3zM21 6h2v1h-2zM47 11h2v2h-2zM20 19h10v1h-10zM20 21h7v1h-7zM20 26h10v1h-10zM20 28h6v1h-6zM42 28h8v1h-8zM42 30h5v1h-5zM20 33h8v1h-8zM13 35h12v1h-12zM27 35h4v1h-4zM10 37h26v1h-26z"/><path class="p-b" d="M7 5h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM52 14h1v1h-1zM54 14h1v1h-1zM53 15h1v1h-1zM5 30h1v2h-1zM6 31h3v1h-3zM35 31h5v1h-5z"/><path class="p-s" d="M21 5h2v1h-2zM11 10h22v2h-22zM11 12h2v23h-2zM31 12h2v23h-2zM14 13h5v1h-5zM13 15h18v2h-18zM13 17h4v1h-4zM19 17h12v2h-12zM13 18h3v1h-3zM18 18h1v6h-1zM15 19h1v1h-1zM19 19h1v16h-1zM30 19h1v16h-1zM13 20h1v6h-1zM17 20h1v4h-1zM20 20h10v1h-10zM14 21h3v4h-3zM27 21h3v5h-3zM20 22h7v4h-7zM14 25h2v1h-2zM18 25h1v10h-1zM15 26h1v1h-1zM13 27h1v4h-1zM17 27h1v4h-1zM20 27h10v1h-10zM14 28h3v4h-3zM26 28h4v5h-4zM20 29h6v4h-6zM13 32h1v3h-1zM15 32h1v1h-1zM17 32h1v3h-1zM14 33h1v1h-1zM16 33h1v1h-1zM28 33h2v2h-2zM15 34h1v1h-1zM20 34h2v1h-2zM25 34h2v1h-2z"/><path class="p-k" d="M48 9h3v2h-3zM49 11h2v1h-2zM39 21h1v1h-1zM41 25h11v1h-11zM41 26h1v6h-1zM48 26h4v2h-4zM42 27h6v1h-6zM50 28h2v4h-2zM42 29h8v1h-8zM47 30h3v2h-3zM42 31h5v1h-5z"/><path class="p-a" d="M13 12h18v1h-18zM13 13h1v2h-1zM19 13h1v2h-1zM24 13h7v2h-7zM14 14h5v1h-5zM20 14h4v1h-4zM17 17h2v1h-2zM16 18h2v2h-2zM13 19h2v1h-2zM14 20h3v1h-3zM17 24h2v1h-2zM16 25h2v2h-2zM13 26h2v1h-2zM14 27h3v1h-3z"/><path class="p-l" d="M20 13h4v1h-4zM5 32h4v4h-4zM35 32h5v4h-5zM40 33h11v3h-11z"/><path class="p-w" d="M46 13h2v1h-2zM45 14h2v1h-2zM44 15h2v1h-2zM43 16h2v1h-2zM42 17h2v1h-2zM41 18h2v1h-2zM42 26h6v1h-6zM13 31h1v1h-1zM17 31h1v1h-1zM14 32h1v1h-1zM16 32h1v1h-1zM15 33h1v1h-1zM14 34h1v1h-1zM16 34h1v1h-1z"/></svg></div>
     <div class="home-rules-copy">
       <span class="content-eyebrow">Dos and don’ts</span>
-      <h2>Most failures are boundary <span class="gradient-text">mistakes.</span></h2>
-      <p>Each area has its own rules. They live with the chapter they belong to, so you can read them before a release instead of searching a central list.</p>
+      <h2>Check the rules before release</h2>
+      <p>Before sharing a package, review how it handles permissions, assets and external accounts. The rules for each area include cases you can test during development.</p>
       <div class="home-rules-lists">
         <div class="home-rules-list">
           <strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="18" width="4" height="4"/><rect x="8" y="22" width="4" height="4"/><rect x="12" y="18" width="4" height="4"/><rect x="16" y="14" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="24" y="6" width="4" height="4"/></g></svg> Do</strong>
@@ -250,9 +261,8 @@ POST /api/v1/shell/apps/{id}/launch
 <section class="content-section" id="reference">
   <div class="content-head">
     <div>
-      <span class="content-eyebrow">Reference, not guesswork</span>
-      <h2>Every contract in <span class="gradient-text">one place.</span></h2>
-      <p>Written against the current checkout. The API reference lists all 72 routes, including the ones that are easy to miss.</p>
+      <h2>API and package reference</h2>
+      <p>Look up HTTP routes, bridge methods and manifest fields when you need the exact contract. The troubleshooting guide covers common failures during import, launch and consent.</p>
     </div>
     <a class="rwds-link" href="/docs/api/">Open the API reference <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
   </div>
@@ -270,12 +280,12 @@ POST /api/v1/shell/apps/{id}/launch
   <div class="home-cta-card">
     <div>
       <span class="content-eyebrow">Read the source</span>
-      <h2>Build the missing piece.</h2>
-      <p>rumahl is developed in public. Architecture, tests, package tooling and this documentation live in the repository.</p>
+      <h2>Contribute to rumahl</h2>
+      <p>Browse the platform source and package tooling on GitHub. The contributing guide shows where to make a change and how to verify it locally.</p>
     </div>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Open GitHub <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a>
-      <a class="rwds-button" data-variant="secondary" href="/docs/">Read the docs</a>
+      <a class="rwds-button" data-variant="secondary" href="/docs/contributing/">Read the contributing guide</a>
     </div>
   </div>
 </section></main>
@@ -302,6 +312,6 @@ POST /api/v1/shell/apps/{id}/launch
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=56991dcd2ff6" defer></script>
+  <script src="/assets/site.js?v=b79dc4df8f26" defer></script>
 </body>
 </html>

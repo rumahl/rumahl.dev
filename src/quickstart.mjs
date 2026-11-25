@@ -1,4 +1,4 @@
-import {callout, code, step, table} from './ui.mjs';
+import {callout, code, step, table, pixelScene} from './ui.mjs';
 
 export const quickstart = {
   title: 'Local setup — rumahl.dev',
@@ -10,10 +10,12 @@ export const quickstart = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Local setup</span></div>
 <p class="eyebrow">Get started</p>
 <h1>Run rumahl locally.</h1>
-<p class="doc-lead">This guide runs the real rumahl OS platform on your computer with the developer server. You do not need a device image or a production server. By the end you will have a local shell, a local account and a browser session.</p>
+<p class="doc-lead">Run the rumahl OS developer server on Linux or WSL2. You’ll trust the local HTTPS certificate, open the shell in your browser and create a test account you can use to import your first app.</p>
 <div class="doc-meta"><span>8 min read</span><span>Updated 25 November 2026</span><span>Linux / WSL2</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
+<p>Once you can sign in to the local shell, you’re ready to <a href="/docs/build-an-app/">build and import the Notes app</a>.</p>
+<div class="guide-art">${pixelScene('setup', 576)}</div>
 <h2 id="what-you-get">What you will get</h2>
 <ul>
   <li>A local HTTPS shell at <code>https://localhost:8443</code>.</li>

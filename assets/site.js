@@ -46,7 +46,14 @@
       if (empty) empty.hidden = shown > 0;
       changelogFilters.forEach((button) => button.setAttribute('data-active', String(button.dataset.changelogFilter === filter)));
     };
-    changelogFilters.forEach((button) => button.addEventListener('click', () => apply(button.dataset.changelogFilter)));
+    changelogFilters.forEach((button) => button.addEventListener('click', () => {
+      apply(button.dataset.changelogFilter);
+      if (document.body.classList.contains('menu-open')) {
+        document.body.classList.remove('menu-open');
+        const menuToggle = document.querySelector('[data-menu-toggle]');
+        if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    }));
     apply('all');
   }
 

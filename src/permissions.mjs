@@ -114,7 +114,7 @@ ${table(['Symptom', 'What to check'], [
 <ul>
   <li><a href="/docs/app-hosting/">Hosting and bridge</a> — leases and isolation.</li>
   <li><a href="/docs/app-packages/">App packages</a> — manifest fields.</li>
-  <li><a href="/docs/sdks/">SDKs and tools</a> — bridge client and contracts.</li>
+  <li><a href="/docs/sdks/">SDKs and npm</a> — bridge client, contracts and install steps.</li>
 </ul>
 </div>`,
 };

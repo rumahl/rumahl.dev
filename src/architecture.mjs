@@ -1,4 +1,4 @@
-import {callout, code, table} from './ui.mjs';
+import {callout, code, table, pixelScene} from './ui.mjs';
 
 export const architecture = {
   title: 'Architecture — rumahl.dev',
@@ -10,10 +10,12 @@ export const architecture = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Architecture</span></div>
 <p class="eyebrow">Platform · architecture</p>
 <h1>Architecture.</h1>
-<p class="doc-lead">rumahl OS is a local-first platform, not a collection of privileged scripts. A small set of invariants decides where code belongs and which boundary owns a decision.</p>
+<p class="doc-lead">Trace how rumahl OS handles a request from the shell or an installed app. The path explains where the caller’s identity is established, where access is checked and which layer performs the work.</p>
 <div class="doc-meta"><span>9 min read</span><span>Updated 24 November 2026</span><span>Source of truth: ARCHITECTURE.md</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
+<p>For a concrete example of how the platform evaluates grants between apps, see the <a href="/docs/permissions/">permissions and capabilities guide</a>.</p>
+<div class="guide-art">${pixelScene('requestPath', 576)}</div>
 <h2 id="invariants">Platform invariants</h2>
 <ul>
   <li>Core provides mechanisms, not products. Core contains no app-specific behavior.</li>

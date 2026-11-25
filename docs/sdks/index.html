@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SDKs and tools — rumahl.dev</title>
-  <meta name="description" content="The RUI component package, bridge client, contracts, shell workspace and package CLI available to rumahl developers." />
+  <title>SDKs and npm packages — rumahl.dev</title>
+  <meta name="description" content="The published npm packages for rumahl OS: @rumahl/ui, @rumahl/bridge-client and @rumahl/contracts, plus the workspace packages and package CLI." />
   <meta name="theme-color" content="#0b2244" />
-  <meta property="og:title" content="SDKs and tools — rumahl.dev" />
-  <meta property="og:description" content="The RUI component package, bridge client, contracts, shell workspace and package CLI available to rumahl developers." />
+  <meta property="og:title" content="SDKs and npm packages — rumahl.dev" />
+  <meta property="og:description" content="The published npm packages for rumahl OS: @rumahl/ui, @rumahl/bridge-client and @rumahl/contracts, plus the workspace packages and package CLI." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rumahl.dev/docs/sdks/" />
   <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://rumahl.dev/docs/sdks/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=56991dcd2ff6" />
-  <link rel="stylesheet" href="/assets/site.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/site.css?v=b79dc4df8f26" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -28,6 +28,7 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="/docs/apps/" aria-current="page">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
+        <a href="/changelog/">Changelog</a>
       </nav>
       <div class="site-actions">
         <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd>⌘K</kbd></button>
@@ -58,7 +59,7 @@
             <ul><li><a href="/docs/integrations/">Connect a service</a></li><li><a href="/docs/permissions/">Permissions & capabilities</a></li></ul>
           </details><details class="nav-group" open>
             <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="2" y="5" width="28" height="22"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="5" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="4" y="9" width="24" height="16"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="13" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="9" y="15" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="17" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="13" y="19" width="6" height="2"/></svg><span>API & SDK</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
-            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge SDK</a></li><li><a href="/docs/sdks/" class="active" aria-current="page">SDKs & tools</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li></ul>
+            <ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge SDK</a></li><li><a href="/docs/sdks/" class="active" aria-current="page">SDKs & npm</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li></ul>
           </details>
       </nav>
       <div class="sidebar-foot">
@@ -67,19 +68,60 @@
       </div>
     </div>
   </aside>
-          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>SDKs & tools</span></div>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>SDKs & npm</span></div>
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>Reference · toolkit</p>
-<h1>SDKs and tools.</h1>
-<p class="doc-lead">The platform is developed as a workspace, not a set of published npm packages. These are the real packages, clients and CLIs you use inside a rumahl checkout today.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 24 November 2026</span><span>Workspace packages</span></div>
+<h1>SDKs and npm packages.</h1>
+<p class="doc-lead">Three packages are published on npm for building apps and themes against rumahl OS. The shell and the SSR server stay inside the workspace, because they are the platform rather than an app dependency.</p>
+<div class="doc-meta"><span>12 min read</span><span>Updated 25 November 2026</span><span>npm 0.1.0</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
-<h2 id="packages">Packages</h2>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Package</th><th>Use</th><th>Availability</th></tr></thead><tbody><tr><td><code>@rumahl/ui</code></td><td>RUI components, tokens, themes, SDK and styles</td><td>Workspace source; not published to npm</td></tr><tr><td><code>@rumahl/bridge-client</code></td><td>Typed app-side bridge client</td><td>Workspace source</td></tr><tr><td><code>@rumahl/contracts</code></td><td>Bridge methods, capability ids and shared contracts</td><td>Workspace source</td></tr><tr><td><code>@rumahl/shell</code></td><td>The first-party OS shell React app</td><td>First-party workspace</td></tr><tr><td><code>@rumahl/ssr</code></td><td>Server rendering and shell response pipeline</td><td>First-party workspace</td></tr><tr><td><code>rumahl-package</code></td><td>Keygen, sign and verify app packages</td><td>Rust binary in the repository</td></tr></tbody></table></div>
-<aside class="rwds-callout"><strong>Not an npm release yet</strong><p>Importing <code>@rumahl/ui</code> or <code>@rumahl/bridge-client</code> works inside the rumahl frontend workspace. A standalone npm consumer should not assume a published package, a CDN build or a semver support window.</p></aside>
+<p>This page is written against the current checkout and the public registry. The packages are early: the registry and the local source can be at different points in time. Pin the exact version you tested and check the exports you import.</p>
+<aside class="rwds-callout" data-tone="important"><strong>Registry status on 25 November 2026</strong><p>The <code>latest</code> tag points to <code>@rumahl/ui@0.1.0</code>, <code>@rumahl/bridge-client@0.1.0</code> and <code>@rumahl/contracts@0.1.0</code>. <code>@rumahl/ui@0.1.1</code> exists on the registry but is not the <code>latest</code> tag. <code>@rumahl/shell</code> and <code>@rumahl/ssr</code> are not published.</p></aside>
+
+<h2 id="packages">Published packages</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Package</th><th>Latest</th><th>Use</th><th>Where</th></tr></thead><tbody><tr><td><code>@rumahl/ui</code></td><td><code>0.1.0</code></td><td>RUI components, tokens, themes, icons and CSS</td><td>npm</td></tr><tr><td><code>@rumahl/bridge-client</code></td><td><code>0.1.0</code></td><td>Typed client for <code>rumahl.bridge.v1</code></td><td>npm</td></tr><tr><td><code>@rumahl/contracts</code></td><td><code>0.1.0</code></td><td>Bridge, event, widget and snapshot types</td><td>npm</td></tr><tr><td><code>@rumahl/shell</code></td><td>—</td><td>The first-party OS shell React app</td><td>workspace</td></tr><tr><td><code>@rumahl/ssr</code></td><td>—</td><td>Server rendering and shell response</td><td>workspace</td></tr><tr><td><code>rumahl-package</code></td><td>—</td><td>Keygen, sign and verify packages</td><td>repo binary</td></tr></tbody></table></div>
+<figure class="doc-illustration">
+  <svg class="pixel-scene" width="420" height="315" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v1h-46zM5 4h3v7h-3zM40 4h11v10h-11zM3 5h2v7h-2zM51 5h2v4h-2zM51 9h1v6h-1zM52 10h1v6h-1zM6 11h2v1h-2zM3 12h1v21h-1zM5 12h1v10h-1zM7 12h1v10h-1zM4 13h1v20h-1zM6 13h1v9h-1zM40 14h8v1h-8zM40 15h7v1h-7zM40 16h6v5h-6zM8 17h12v5h-12zM32 17h8v4h-8zM46 19h1v2h-1zM52 19h1v10h-1zM47 20h1v1h-1zM51 20h1v8h-1zM32 21h3v10h-3zM49 21h2v10h-2zM18 22h2v9h-2zM51 29h1v4h-1zM52 30h1v3h-1zM3 35h2v1h-2zM51 35h2v1h-2zM5 36h2v2h-2zM9 36h38v2h-38zM49 36h2v2h-2z"/><path class="p-f" d="M8 4h32v1h-32zM8 5h1v12h-1zM39 5h1v12h-1zM9 7h1v10h-1zM38 7h1v10h-1zM10 15h28v2h-28zM20 17h12v1h-12zM20 18h1v15h-1zM31 18h1v15h-1zM23 20h3v1h-3zM27 20h2v1h-2zM23 21h1v7h-1zM28 21h1v7h-1zM35 21h14v1h-14zM5 22h13v1h-13zM35 22h1v11h-1zM48 22h1v11h-1zM5 23h1v10h-1zM17 23h1v10h-1zM38 24h7v1h-7zM9 25h6v1h-6zM38 25h1v5h-1zM44 25h1v5h-1zM9 26h1v5h-1zM24 27h4v1h-4zM42 29h2v1h-2zM10 30h5v1h-5zM6 32h11v1h-11zM21 32h10v1h-10zM36 32h12v1h-12z"/><path class="p-b" d="M9 5h30v2h-30zM53 8h1v1h-1zM52 9h1v1h-1zM5 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM25 24h2v2h-2zM39 25h4v1h-4zM12 26h1v1h-1zM51 28h1v1h-1zM52 29h1v1h-1zM18 31h2v1h-2zM32 31h3v1h-3zM49 31h2v1h-2zM3 33h50v1h-50z"/><path class="p-d" d="M10 7h28v1h-28zM10 8h1v7h-1zM13 8h1v7h-1zM22 8h16v2h-16zM14 9h8v1h-8zM11 10h2v2h-2zM19 10h2v2h-2zM31 10h7v5h-7zM14 11h5v1h-5zM21 11h10v4h-10zM11 13h2v2h-2zM14 13h7v2h-7zM3 34h50v1h-50zM7 35h2v4h-2zM47 35h2v4h-2z"/><path class="p-a" d="M11 8h2v2h-2zM11 12h2v1h-2zM48 14h3v2h-3zM47 15h1v2h-1zM51 15h1v5h-1zM46 16h1v3h-1zM48 16h2v1h-2zM52 16h1v3h-1zM48 17h1v1h-1zM50 17h1v4h-1zM47 18h1v2h-1zM49 18h1v3h-1zM48 19h1v2h-1zM26 20h1v4h-1zM25 22h1v2h-1zM10 26h1v1h-1z"/><path class="p-s" d="M14 8h8v1h-8zM50 16h1v1h-1zM47 17h1v1h-1zM49 17h1v1h-1zM29 18h1v14h-1zM48 18h1v1h-1zM24 21h2v1h-2zM27 21h1v6h-1zM24 22h1v5h-1zM46 22h1v10h-1zM15 23h1v9h-1zM43 25h1v2h-1zM11 26h1v3h-1zM13 26h1v3h-1zM25 26h2v1h-2zM39 26h4v1h-4zM10 27h1v2h-1zM12 27h1v2h-1zM14 27h1v3h-1zM39 28h5v1h-5z"/><path class="p-g" d="M14 10h5v1h-5zM21 10h10v1h-10zM14 12h7v1h-7zM39 27h5v1h-5zM10 29h4v1h-4zM39 29h3v1h-3z"/><path class="p-k" d="M21 18h8v2h-8zM30 18h1v14h-1zM21 20h2v12h-2zM36 22h10v2h-10zM47 22h1v10h-1zM6 23h9v2h-9zM16 23h1v9h-1zM36 24h2v8h-2zM45 24h1v8h-1zM6 25h3v7h-3zM23 28h6v4h-6zM38 30h7v2h-7zM9 31h6v1h-6z"/><path class="p-w" d="M14 26h1v1h-1z"/><path class="p-l" d="M18 32h2v1h-2zM32 32h3v1h-3zM49 32h2v1h-2zM5 35h2v1h-2zM9 35h38v1h-38zM49 35h2v1h-2z"/></svg>
+  <figcaption><span>Three public packages</span><span>Workspace-only shell</span></figcaption>
+</figure>
+<aside class="rwds-callout"><strong>The site and the registry can diverge</strong><p>The documentation is generated from the local checkout. npm can be behind or ahead of that checkout. If an export or field is missing, compare the version in your lockfile before you change the code.</p></aside>
+
+<h2 id="install">Install</h2>
+<p>Install the three public packages with the version you verified. The bridge client depends on the matching contracts version.</p>
+<figure class="code" data-code>
+    <figcaption><span>install</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash"># pnpm
+pnpm add @rumahl/ui@0.1.0 @rumahl/bridge-client@0.1.0 @rumahl/contracts@0.1.0
+
+# npm
+npm install @rumahl/ui@0.1.0 @rumahl/bridge-client@0.1.0 @rumahl/contracts@0.1.0</code></pre>
+  </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Requirement</th><th>What you need</th></tr></thead><tbody><tr><td>Node.js</td><td><code>&gt;=20</code> for every published package</td></tr><tr><td>React</td><td><code>&gt;=19</code> as a peer dependency of <code>@rumahl/ui</code></td></tr><tr><td>Bundler</td><td>ESM support and CSS imports, for example Vite or Next.js</td></tr><tr><td>Next.js</td><td>Add <code>@rumahl/ui</code> to <code>transpilePackages</code> if your setup does not transpile package JavaScript automatically</td></tr></tbody></table></div>
+<aside class="rwds-callout" data-tone="warning"><strong>Pin exact versions for now</strong><p>The packages are pre-1.0. Use exact versions in the lockfile and read the package README before upgrading. A floating range can move the package underneath an app or theme that was tested against a different export surface.</p></aside>
+
+<h2 id="ui">RUI components and themes</h2>
+<p><code>@rumahl/ui</code> is the operating-system design system. It is not RWDS. Import the styles once, wrap the app in <code>ThemeProvider</code> and use semantic tokens instead of local colors.</p>
+<figure class="code" data-code>
+    <figcaption><span>Example.tsx</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="tsx">import { Button, GroupContainer, GroupRow } from &quot;@rumahl/ui/components&quot;;
+import &quot;@rumahl/ui/base.css&quot;;
+import &quot;@rumahl/ui/primitives.css&quot;;
+
+export function Example() {
+  return (
+    &lt;GroupContainer&gt;
+      &lt;GroupRow&gt;
+        &lt;Button variant=&quot;primary&quot;&gt;Continue&lt;/Button&gt;
+      &lt;/GroupRow&gt;
+    &lt;/GroupContainer&gt;
+  );
+}</code></pre>
+  </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Entry point</th><th>What it exposes</th></tr></thead><tbody><tr><td><code>@rumahl/ui</code></td><td>Tokens, color helpers, theme registry, slots and the SDK</td></tr><tr><td><code>@rumahl/ui/components</code></td><td>React components and controls</td></tr><tr><td><code>@rumahl/ui/icons</code></td><td>The system icon set</td></tr><tr><td><code>@rumahl/ui/i18n</code></td><td>The German and English message catalog provider</td></tr><tr><td><code>@rumahl/ui/*.css</code></td><td>Base, materials, primitives, controls and component styles</td></tr></tbody></table></div>
+<p>See <a href="/docs/themes/authoring/">Create a theme</a> for the token and package workflow. The theme package format is separate from the npm component package.</p>
 
 <h2 id="bridge-client">Bridge client</h2>
-<p><code>@rumahl/bridge-client</code> is framework-agnostic. It performs the <code>hello</code>/<code>welcome</code> handshake, binds messages to the parent frame and exposes typed helpers. Outside the shell, <code>available</code> is false and calls reject.</p>
+<p><code>@rumahl/bridge-client</code> is framework-agnostic. It performs the <code>hello</code>/<code>welcome</code> handshake, binds messages to the parent frame and exposes typed helpers. Outside the shell, <code>available</code> is false and calls reject instead of hanging.</p>
 <figure class="code" data-code>
     <figcaption><span>bridge.ts</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
     <pre><code data-lang="ts">import { connectRumahlBridge } from &quot;@rumahl/bridge-client&quot;;
@@ -96,6 +138,7 @@ rumahl.watchTheme((next) =&gt; applyTheme(next));
 rumahl.window.minimize();</code></pre>
   </figure>
 <div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Helper</th><th>Purpose</th></tr></thead><tbody><tr><td><code>info()</code></td><td>Bounded app and account information</td></tr><tr><td><code>theme()</code> / <code>watchTheme()</code></td><td>Read the semantic palette and follow changes</td></tr><tr><td><code>notify()</code></td><td>Send a user notification</td></tr><tr><td><code>settings()</code> / <code>setSettings()</code></td><td>Read or write the app’s own settings; secrets are write-only</td></tr><tr><td><code>requestNetwork()</code></td><td>Brokered HTTP(S) request to a consented origin</td></tr><tr><td><code>provide()</code></td><td>Register a provided capability handler</td></tr><tr><td><code>invokeCapability()</code></td><td>Call another app’s capability through the platform</td></tr><tr><td><code>window.*</code></td><td>Close, minimize or focus the app window</td></tr></tbody></table></div>
+<p>A method is refused unless the signed manifest declares the matching capability. The npm package does not bypass the platform’s consent, lease or origin checks.</p>
 
 <h2 id="contracts">Contracts</h2>
 <p><code>@rumahl/contracts/bridge</code> owns the protocol version, the complete method union, capability ids and message types. Use it instead of copying string literals into an app.</p>
@@ -103,34 +146,28 @@ rumahl.window.minimize();</code></pre>
     <figcaption><span>contracts.ts</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
     <pre><code data-lang="ts">import {
   RUMAHL_BRIDGE,
+  RUMAHL_BRIDGE_VERSION,
   BRIDGE_METHODS,
   BRIDGE_CAPABILITIES
 } from &quot;@rumahl/contracts/bridge&quot;;
 
-RUMAHL_BRIDGE;             // &quot;rumahl.bridge.v1&quot;
+RUMAHL_BRIDGE;              // &quot;rumahl.bridge.v1&quot;
+RUMAHL_BRIDGE_VERSION;      // 1
 BRIDGE_METHODS;             // the complete v1 method surface
 BRIDGE_CAPABILITIES.window; // &quot;com.rumahl.os.window&quot;</code></pre>
   </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Entry point</th><th>What it validates or exposes</th></tr></thead><tbody><tr><td><code>@rumahl/contracts</code></td><td>Snapshot and contribution types for UI contract v1</td></tr><tr><td><code>@rumahl/contracts/parse</code></td><td>Bounded shell snapshot parsers</td></tr><tr><td><code>@rumahl/contracts/events</code></td><td>Shell event parser</td></tr><tr><td><code>@rumahl/contracts/widget</code></td><td>Widget frame descriptor validation</td></tr><tr><td><code>@rumahl/contracts/bridge</code></td><td>The <code>rumahl.bridge.v1</code> message contract</td></tr></tbody></table></div>
 <p>The protocol is versioned. New methods are additive; a caller should still check the app’s declared capabilities and handle a refusal.</p>
 
-<h2 id="ui">RUI components and themes</h2>
-<p><code>@rumahl/ui</code> is the OS design system. It is not RWDS. Import styles once, wrap the app in <code>ThemeProvider</code> and use tokens rather than local colors.</p>
+<h2 id="workspace">Workspace-only packages</h2>
+<p><code>@rumahl/shell</code> and <code>@rumahl/ssr</code> are first-party applications, not an SDK. They are consumed inside the rumahl frontend workspace and are not published to npm. Cloning the repository is the supported way to run or modify them.</p>
 <figure class="code" data-code>
-    <figcaption><span>App.tsx</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
-    <pre><code data-lang="tsx">import { ThemeProvider } from &quot;@rumahl/ui&quot;;
-import { Button } from &quot;@rumahl/ui/components&quot;;
-import &quot;@rumahl/ui/default-theme.css&quot;;
-import &quot;@rumahl/ui/components/controls.css&quot;;
-
-export function App() {
-  return (
-    &lt;ThemeProvider&gt;
-      &lt;Button variant=&quot;primary&quot;&gt;Save&lt;/Button&gt;
-    &lt;/ThemeProvider&gt;
-  );
-}</code></pre>
+    <figcaption><span>workspace</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">git clone https://github.com/rumahl/rumahl.git
+cd rumahl
+pnpm --dir frontend install --frozen-lockfile</code></pre>
   </figure>
-<p>See <a href="/docs/themes/authoring/">Create a theme</a> for the complete token and package workflow.</p>
+<p>The local package manifests keep <code>private: true</code>. The public tarballs are built artifacts; do not infer that the source tree and the registry metadata are byte-identical.</p>
 
 <h2 id="cli">Package CLI</h2>
 <figure class="code" data-code>
@@ -145,6 +182,12 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- sign \
 cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
   --package dist/notes --trust-store trust.json</code></pre>
   </figure>
+<p>The CLI is a Rust binary in the repository. It is not part of the npm packages and does not read a shell session.</p>
+
+<h2 id="versions">Versions and compatibility</h2>
+<p>Package versions, contract versions and the OS release are separate promises. A new SDK patch does not silently change <code>formatVersion</code> or <code>rumahl.bridge.v1</code>.</p>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Version surface</th><th>Current</th><th>Rule</th></tr></thead><tbody><tr><td><code>@rumahl/ui</code></td><td><code>0.1.0</code></td><td>Pin exact; 0.1.1 exists but is not the latest tag</td></tr><tr><td><code>@rumahl/bridge-client</code></td><td><code>0.1.0</code></td><td>Keep it aligned with contracts 0.1.0</td></tr><tr><td><code>@rumahl/contracts</code></td><td><code>0.1.0</code></td><td>Use the matching protocol version</td></tr><tr><td>Bridge protocol</td><td><code>rumahl.bridge.v1</code></td><td>Additive methods; unknown required versions are unsupported</td></tr><tr><td>Package format</td><td><code>formatVersion: 1</code></td><td>The signed manifest is authoritative</td></tr></tbody></table></div>
+<p>See <a href="/docs/versioning/">Versions and compatibility</a> for the complete contract table and the rules for updates.</p>
 
 <h2 id="api">Platform APIs</h2>
 <p>The HTTP API, bridge, OIDC and store source endpoints are documented in the <a href="/docs/api/">API reference</a>. SDK helpers do not change the server-side authorization boundary; they only make the calls typed.</p>
@@ -165,7 +208,7 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
     <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
   </div><nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-page-link previous" href="/docs/bridge-reference/"><span>Previous</span><strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg> Bridge SDK</strong></a><a class="doc-page-link next" href="/docs/versioning/"><span>Next</span><strong>Versions & compatibility <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></strong></a></nav></article><aside class="toc" aria-label="On this page">
     <p class="toc-label">On this page</p>
-    <nav><a href="#packages" data-toc-link="packages" class="toc-level-2">Packages</a><a href="#bridge-client" data-toc-link="bridge-client" class="toc-level-2">Bridge client</a><a href="#contracts" data-toc-link="contracts" class="toc-level-2">Contracts</a><a href="#ui" data-toc-link="ui" class="toc-level-2">RUI components and themes</a><a href="#cli" data-toc-link="cli" class="toc-level-2">Package CLI</a><a href="#api" data-toc-link="api" class="toc-level-2">Platform APIs</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <nav><a href="#packages" data-toc-link="packages" class="toc-level-2">Published packages</a><a href="#install" data-toc-link="install" class="toc-level-2">Install</a><a href="#ui" data-toc-link="ui" class="toc-level-2">RUI components and themes</a><a href="#bridge-client" data-toc-link="bridge-client" class="toc-level-2">Bridge client</a><a href="#contracts" data-toc-link="contracts" class="toc-level-2">Contracts</a><a href="#workspace" data-toc-link="workspace" class="toc-level-2">Workspace-only packages</a><a href="#cli" data-toc-link="cli" class="toc-level-2">Package CLI</a><a href="#versions" data-toc-link="versions" class="toc-level-2">Versions and compatibility</a><a href="#api" data-toc-link="api" class="toc-level-2">Platform APIs</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
     <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg> Edit this page</a><button type="button" data-copy-link><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="10" width="10" height="4"/><rect x="4" y="14" width="4" height="8"/><rect x="6" y="22" width="10" height="4"/><rect x="16" y="10" width="10" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="16" y="22" width="10" height="4"/><rect x="12" y="14" width="8" height="4"/></g></svg> <span>Copy link</span></button></div>
   </aside></div></main>
         </div>
@@ -192,6 +235,6 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=56991dcd2ff6" defer></script>
+  <script src="/assets/site.js?v=b79dc4df8f26" defer></script>
 </body>
 </html>

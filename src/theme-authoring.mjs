@@ -1,4 +1,4 @@
-import {callout, code, table} from './ui.mjs';
+import {callout, code, table, pixelScene} from './ui.mjs';
 
 export const themeAuthoring = {
   title: 'Create a theme — rumahl.dev',
@@ -10,10 +10,12 @@ export const themeAuthoring = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/themes/">Themes</a><span>/</span><span>Create a theme</span></div>
 <p class="eyebrow">Themes · authoring</p>
 <h1>Create a theme for the OS.</h1>
-<p class="doc-lead">A RUI theme is data, not a fork of the shell. It supplies semantic tokens, appearance modes and optional safe presentation; components read the tokens, so one theme can restyle the whole OS.</p>
+<p class="doc-lead">Create a theme that changes how the rumahl shell looks using RUI tokens. Start with a base theme, define light and dark values, then package the theme and try it in Settings.</p>
 <div class="doc-meta"><span>15 min read</span><span>Updated 25 November 2026</span><span>RUI · theme package</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
+<p>Use the <a href="/docs/themes/tokens/">tokens and parameters reference</a> to choose roles before you add package files.</p>
+<div class="guide-art">${pixelScene('appearance', 576)}</div>
 <h2 id="what-is-a-theme">What a theme is</h2>
 <p>RUI is the operating-system design system. A theme is a resolved set of token values, a variant selection and optional metadata. The shell projects it onto the document root as <code>--rumahl-ui-*</code> custom properties. An app never needs to know which theme is active.</p>
 ${table(['Part', 'Purpose'], [
