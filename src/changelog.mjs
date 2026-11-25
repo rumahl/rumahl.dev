@@ -30,12 +30,27 @@ export const changelog = {
     <button type="button" data-changelog-filter="stores">Stores</button>
     <button type="button" data-changelog-filter="themes">Themes</button>
     <button type="button" data-changelog-filter="platform">Platform</button>
-    <span class="changelog-count" data-changelog-count>5 entries</span>
+    <span class="changelog-count" data-changelog-count>6 entries</span>
   </div>
 
   <div class="changelog-list">
-    <article class="changelog-item" id="2026-11-25-areas" data-categories="site docs apps stores themes platform">
+    <article class="changelog-item" id="2026-11-25-pixel-overview" data-categories="site docs">
       <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Site</span><span>Docs</span></div>
+        <h2>Pixel scenes, a larger overview and a dos and don’ts page</h2>
+        <p>The start page and the documentation overview now use pixel scenes for every area, and a new guidelines page states the rules for each topic.</p>
+        <ul>
+          <li>Area tiles and home path cards show large pixel scenes instead of small icons.</li>
+          <li>The overview explains the four page types and the start page adds a local-first section and a release checklist.</li>
+          <li><a href="/docs/dos-and-donts/">Dos and don’ts</a> covers apps, themes, stores and the platform with a pixel scene per topic.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/">Open the overview ${icon('arrow-right')}</a><a href="/docs/dos-and-donts/">Read the rules ${icon('arrow-right')}</a><a href="/">Start page ${icon('arrow-right')}</a></div>
+      </div>
+    </article>
+
+    <article class="changelog-item" id="2026-11-25-areas" data-categories="site docs apps stores themes platform">
+      <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Site</span><span>Docs</span><span>Apps</span><span>Themes</span><span>Platform</span></div>
         <h2>Four areas, pixel UI and LLM documentation</h2>

@@ -38,9 +38,14 @@ The docs start page lives at `/docs/` and is reached through the wordmark. Each
 navbar area has its own scoped sidebar. API, bridge and SDK docs belong to Apps.
 
 Small inline SVG graphics use a crisp pixel style in the blue theme. The same
-pixel grid is used for functional icons and for a subtle checker/dither pattern
-in page headers and section heroes. Both read RWDS semantic roles; no component
+pixel grid is used for functional icons, larger area scenes and a subtle
+checker/dither pattern in page headers and section heroes. The start page and
+the docs overview use scenes for Apps, Stores, Themes, Platform and the
+local-first story. Both icons and scenes read RWDS semantic roles; no component
 tokens or visual values are forked.
+
+`/docs/dos-and-donts/` collects the release rules for every area, with one
+pixel scene and a Do / Don't pair per topic.
 
 ## Structure
 
@@ -48,6 +53,7 @@ tokens or visual values are forked.
 - `src/layout.mjs` — header, sidebar, footer, search dialog and page shell
 - `src/home.mjs`, `src/*.mjs` — page content
 - `src/changelog.mjs` — the dedicated `/changelog/` page
+- `src/dos-donts.mjs` — the Dos and don’ts guidelines page
 - `src/agents.mjs` — the agent guide and Markdown source
 - `assets/rwds-tokens.css`, `assets/rwds.css` — the RWDS design system, synced from rumahl.com
 - `assets/site.css` — the developer-site layout layer, built on RWDS tokens

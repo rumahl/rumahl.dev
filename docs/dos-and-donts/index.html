@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dos and don’ts — rumahl.dev</title>
+  <meta name="description" content="Practical rules for building apps, publishing stores, authoring themes and working with the rumahl OS platform." />
+  <meta name="theme-color" content="#0b2244" />
+  <meta property="og:title" content="Dos and don’ts — rumahl.dev" />
+  <meta property="og:description" content="Practical rules for building apps, publishing stores, authoring themes and working with the rumahl OS platform." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/docs/dos-and-donts/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/docs/dos-and-donts/" />
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=575244bf0efc" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=575244bf0efc" />
+  <link rel="stylesheet" href="/assets/site.css?v=575244bf0efc" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/docs/" aria-label="rumahl.dev documentation">
+        <span class="brand-name">rumahl<span class="brand-dot">.dev</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="4" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="4" y="8" width="24" height="12"/><rect x="8" y="20" width="16" height="8"/><rect x="4" y="28" width="4" height="4"/><rect x="24" y="28" width="4" height="4"/><rect x="10" y="12" width="4" height="4" fill="var(--surface)"/><rect x="18" y="12" width="4" height="4" fill="var(--surface)"/><rect x="14" y="20" width="4" height="4" fill="var(--surface)"/></g></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="12" width="8" height="8"/><rect x="12" y="2" width="8" height="4"/><rect x="12" y="26" width="8" height="4"/><rect x="2" y="12" width="4" height="8"/><rect x="26" y="12" width="4" height="8"/><rect x="6" y="6" width="4" height="4"/><rect x="22" y="6" width="4" height="4"/><rect x="6" y="22" width="4" height="4"/><rect x="22" y="22" width="4" height="4"/></g></svg><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="20" height="16"/><rect x="8" y="24" width="16" height="4"/><rect x="16" y="8" width="8" height="12" fill="var(--surface)"/></g></svg></button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="8" width="24" height="4"/><rect x="4" y="14" width="24" height="4"/><rect x="4" y="20" width="24" height="4"/></g></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell">
+          <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-title"><svg class="pixel-icon" width="22" height="22" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="4" y="3" width="24" height="26"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="3" width="4" height="26"/><rect class="p-s" fill="var(--surface)" x="8" y="5" width="18" height="22"/><rect class="p-a" fill="var(--accent)" x="11" y="9" width="10" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="13" width="8" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="17" width="11" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="21" width="6" height="2"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="23" y="5" width="3" height="22"/></svg><span>Start here</span></div>
+      <label class="sidebar-filter"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
+      <nav class="sidebar-areas" aria-label="Documentation areas">
+        <a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
+      </nav>
+      <nav class="docs-nav" aria-label="Documentation sections">
+      <details class="nav-group" open>
+            <summary class="nav-label"><span>Start here</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/dos-and-donts/" class="active" aria-current="page">Dos & don’ts</a></li><li><a href="/docs/agents/">Agent docs</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
+          </details>
+      </nav>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a>
+      </div>
+    </div>
+  </aside>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Dos and don’ts</span></div>
+<p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="4" y="3" width="24" height="26"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="3" width="4" height="26"/><rect class="p-s" fill="var(--surface)" x="8" y="5" width="18" height="22"/><rect class="p-a" fill="var(--accent)" x="11" y="9" width="10" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="13" width="8" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="17" width="11" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="21" width="6" height="2"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="23" y="5" width="3" height="22"/></svg></span>Start here · guidelines</p>
+<h1>Dos and don’ts.</h1>
+<p class="doc-lead">The platform is small enough to learn in an afternoon. Most failures come from skipping a boundary, not from missing features. These are the rules that keep an app installable, a store trustworthy and a theme portable.</p>
+<div class="doc-meta"><span>12 min read</span><span>Updated 25 November 2026</span><span>All areas</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<p>Each area has its own contract. The lists below describe what the current checkout actually enforces, and which habits make the next release easier. They are guidelines, not a certification: rumahl does not run a formal app certification program.</p>
+<aside class="rwds-callout"><strong>Signed is not certified</strong><p>A valid signature proves who published a package and that the bytes were not changed. It does not mean the app was reviewed, endorsed or tested by rumahl. Say “signed”, not “certified”.</p></aside>
+<nav class="dosdonts-jump" aria-label="Jump to a topic">
+  <a href="#apps"><svg class="pixel-icon" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg> Apps</a>
+  <a href="#themes"><svg class="pixel-icon" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="12" y="4" width="8" height="4"/><rect class="p-f" fill="var(--foreground)" x="8" y="8" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="20" y="8" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="4" y="12" width="4" height="8"/><rect class="p-f" fill="var(--foreground)" x="24" y="12" width="4" height="8"/><rect class="p-f" fill="var(--foreground)" x="8" y="20" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="20" y="20" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="12" y="24" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="8" y="12" width="8" height="8"/><rect class="p-s" fill="var(--surface)" x="16" y="12" width="8" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="16" y="12" width="2" height="8"/></svg> Themes</a>
+  <a href="#stores"><svg class="pixel-icon" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="3" y="4" width="26" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="7" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="15" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="4" width="4" height="7"/><rect class="p-f" fill="var(--foreground)" x="5" y="11" width="22" height="17"/><rect class="p-s" fill="var(--surface)" x="7" y="13" width="18" height="13"/><rect class="p-a" fill="var(--accent)" x="8" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="18" width="6" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="19" width="4" height="2"/></svg> Stores</a>
+  <a href="#platform"><svg class="pixel-icon" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="3" y="4" width="26" height="7"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="22" height="3"/><rect class="p-b" fill="var(--accent-secondary)" x="5" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="3" y="13" width="26" height="7"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="5" y="15" width="22" height="3"/><rect class="p-s" fill="var(--surface)" x="23" y="15" width="2" height="2"/><rect class="p-f" fill="var(--foreground)" x="3" y="22" width="26" height="6"/><rect class="p-s" fill="var(--surface)" x="5" y="24" width="22" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="6" width="2" height="2"/></svg> Platform</a>
+  <a href="#checklist"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="18" width="4" height="4"/><rect x="8" y="22" width="4" height="4"/><rect x="12" y="18" width="4" height="4"/><rect x="16" y="14" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="24" y="6" width="4" height="4"/></g></svg> Checklist</a>
+</nav>
+
+<section class="dosdonts-topic">
+  <div class="dosdonts-topic-head">
+    <div class="dosdonts-topic-scene"><svg class="pixel-scene" width="380" height="285" viewBox="0 0 32 24" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" x="3" y="3" width="22" height="3"/><rect class="p-f" x="3" y="3" width="2" height="17"/><rect class="p-f" x="23" y="5" width="2" height="15"/><rect class="p-f" x="3" y="18" width="22" height="2"/><rect class="p-s" x="5" y="6" width="18" height="12"/><rect class="p-a" x="7" y="8" width="5" height="4"/><rect class="p-f" x="14" y="8" width="5" height="4"/><rect class="p-f" x="7" y="13" width="5" height="3"/><rect class="p-b" x="14" y="13" width="5" height="3"/><rect class="p-d" x="19" y="14" width="10" height="7"/><rect class="p-a" x="19" y="14" width="10" height="2"/><rect class="p-b" x="21" y="17" width="2" height="2"/><rect class="p-b" x="23" y="19" width="5" height="1"/><rect class="p-b" x="27" y="5" width="2" height="2"/><rect class="p-a" x="2" y="21" width="2" height="2"/></svg></div>
+    <div class="dosdonts-topic-copy">
+      <span class="content-area-label">Apps · the largest area</span>
+      <h2 id="apps">Build an app that can be trusted at launch.</h2>
+      <p>An app is a guest. It owns its interface, but the platform owns identity, data, permissions and the decision to launch. The package is the only thing the platform trusts, and only after verification.</p>
+    </div>
+  </div>
+  <div class="dosdonts-grid">
+    <div class="dosdonts-card dos">
+      <div class="dosdonts-card-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="18" width="4" height="4"/><rect x="8" y="22" width="4" height="4"/><rect x="12" y="18" width="4" height="4"/><rect x="16" y="14" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="24" y="6" width="4" height="4"/></g></svg><span>Do</span></div>
+      <ul><li>Sign the exact manifest bytes and authenticate every payload file with SHA-256.</li><li>Request the smallest permission set the app can ship with, then grow it only when a feature needs it.</li><li>Use the bridge for platform data, secrets and network access instead of reaching around it.</li><li>Handle denial as a normal state. A denied permission is not an error; it is a choice the user is allowed to make.</li><li>Test import, launch, denial, update and uninstall against a clean profile.</li><li>State the runtime kind honestly: <code>web</code> is available, <code>container</code> is contract-only, and native apps are not installable.</li></ul>
+    </div>
+    <div class="dosdonts-card dont">
+      <div class="dosdonts-card-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="7" y="7" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="19" y="19" width="4" height="4"/><rect x="23" y="23" width="4" height="4"/><rect x="23" y="7" width="4" height="4"/><rect x="19" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="11" y="19" width="4" height="4"/><rect x="7" y="23" width="4" height="4"/></g></svg><span>Don’t</span></div>
+      <ul><li>Ship a host directory or an unsigned manifest and expect the platform to infer trust.</li><li>Read or relay the shell session from inside an app frame.</li><li>Ask for a broad permission because it makes the demo shorter.</li><li>Depend on another app’s internal URL or storage instead of a declared capability.</li><li>Hide a failed verification step or leave the developer listener reachable beyond loopback.</li><li>Promise native installation or a complete container launch path that the checkout does not have.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="dosdonts-topic">
+  <div class="dosdonts-topic-head">
+    <div class="dosdonts-topic-scene"><svg class="pixel-scene" width="380" height="285" viewBox="0 0 32 24" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" x="11" y="3" width="10" height="2"/><rect class="p-f" x="9" y="5" width="2" height="8"/><rect class="p-f" x="21" y="5" width="2" height="8"/><rect class="p-f" x="11" y="13" width="10" height="2"/><rect class="p-a" x="11" y="5" width="5" height="8"/><rect class="p-s" x="16" y="5" width="5" height="8"/><rect class="p-a" x="4" y="15" width="12" height="6"/><rect class="p-b" x="6" y="17" width="2" height="2"/><rect class="p-b" x="10" y="17" width="2" height="2"/><rect class="p-s" x="8" y="19" width="2" height="2"/><rect class="p-f" x="18" y="16" width="2" height="7"/><rect class="p-b" x="20" y="15" width="4" height="4"/><rect class="p-b" x="25" y="5" width="4" height="3"/><rect class="p-a" x="25" y="9" width="4" height="3"/><rect class="p-f" x="25" y="13" width="4" height="3"/><rect class="p-a" x="2" y="3" width="2" height="2"/></svg></div>
+    <div class="dosdonts-topic-copy">
+      <span class="content-area-label">Themes · shape the operating system</span>
+      <h2 id="themes">Change the look without breaking the contract.</h2>
+      <p>A theme changes semantic tokens, not component structure. It should survive a new component, a new mode and a different screen without knowing which app is on screen.</p>
+    </div>
+  </div>
+  <div class="dosdonts-grid">
+    <div class="dosdonts-card dos">
+      <div class="dosdonts-card-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="18" width="4" height="4"/><rect x="8" y="22" width="4" height="4"/><rect x="12" y="18" width="4" height="4"/><rect x="16" y="14" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="24" y="6" width="4" height="4"/></g></svg><span>Do</span></div>
+      <ul><li>Start from the semantic token set and keep the light and dark roles paired.</li><li>Use parameters for user choices such as accent, density or radius; keep layout structure in the components.</li><li>Test every bundled mode, both color schemes and a 390px viewport.</li><li>Ship tokens, assets and the manifest together, and bump the version when any of them changes.</li><li>Give every parameter a safe default so the theme still renders when a value is missing.</li></ul>
+    </div>
+    <div class="dosdonts-card dont">
+      <div class="dosdonts-card-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="7" y="7" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="19" y="19" width="4" height="4"/><rect x="23" y="23" width="4" height="4"/><rect x="23" y="7" width="4" height="4"/><rect x="19" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="11" y="19" width="4" height="4"/><rect x="7" y="23" width="4" height="4"/></g></svg><span>Don’t</span></div>
+      <ul><li>Hard-code raw colors outside the token set, or override component internals with theme CSS.</li><li>Depend on a specific app, store catalogue or page being present.</li><li>Edit the synced RWDS files in place instead of extending them.</li><li>Use a parameter to change information architecture or hide required controls.</li><li>Publish a theme package without its assets or with a version that did not change.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="dosdonts-topic">
+  <div class="dosdonts-topic-head">
+    <div class="dosdonts-topic-scene"><svg class="pixel-scene" width="380" height="285" viewBox="0 0 32 24" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" x="4" y="4" width="24" height="6"/><rect class="p-b" x="8" y="4" width="4" height="6"/><rect class="p-b" x="16" y="4" width="4" height="6"/><rect class="p-b" x="24" y="4" width="4" height="6"/><rect class="p-f" x="6" y="10" width="20" height="12"/><rect class="p-s" x="8" y="12" width="16" height="8"/><rect class="p-a" x="14" y="15" width="6" height="7"/><rect class="p-b" x="9" y="13" width="4" height="4"/><rect class="p-b" x="21" y="13" width="4" height="4"/><rect class="p-b" x="2" y="18" width="5" height="4"/><rect class="p-f" x="27" y="16" width="3" height="6"/><rect class="p-a" x="25" y="20" width="2" height="2"/><rect class="p-b" x="4" y="3" width="2" height="2"/></svg></div>
+    <div class="dosdonts-topic-copy">
+      <span class="content-area-label">Stores · publish and distribute</span>
+      <h2 id="stores">Make discovery honest and installation boring.</h2>
+      <p>Every store uses the same OS Store frontend for install and updates. A custom storefront may help people discover packages, but it does not replace the OS Store or its rules.</p>
+    </div>
+  </div>
+  <div class="dosdonts-grid">
+    <div class="dosdonts-card dos">
+      <div class="dosdonts-card-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="18" width="4" height="4"/><rect x="8" y="22" width="4" height="4"/><rect x="12" y="18" width="4" height="4"/><rect x="16" y="14" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="24" y="6" width="4" height="4"/></g></svg><span>Do</span></div>
+      <ul><li>Serve signed packages with clear source metadata, versions and compatibility notes.</li><li>Run the publisher preflight before every release and fix what it reports.</li><li>Keep one common OS Store frontend for installation, updates and removal.</li><li>State limits, support expectations and the current runtime status in the listing.</li><li>Link to the exact package and version a user is about to install.</li></ul>
+    </div>
+    <div class="dosdonts-card dont">
+      <div class="dosdonts-card-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="7" y="7" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="19" y="19" width="4" height="4"/><rect x="23" y="23" width="4" height="4"/><rect x="23" y="7" width="4" height="4"/><rect x="19" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="11" y="19" width="4" height="4"/><rect x="7" y="23" width="4" height="4"/></g></svg><span>Don’t</span></div>
+      <ul><li>Present a signed package as reviewed, certified or endorsed by rumahl.</li><li>Build a storefront that replaces installation, checkout or update handling inside the OS.</li><li>Mirror packages you do not control or cannot verify.</li><li>Hide a failed preflight, an unsigned artifact or a missing compatibility note.</li><li>Use a custom storefront to bypass the store guidelines that apply to every source.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="dosdonts-topic">
+  <div class="dosdonts-topic-head">
+    <div class="dosdonts-topic-scene"><svg class="pixel-scene" width="380" height="285" viewBox="0 0 32 24" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" x="4" y="4" width="20" height="4"/><rect class="p-s" x="6" y="5" width="16" height="2"/><rect class="p-b" x="20" y="5" width="2" height="2"/><rect class="p-a" x="4" y="10" width="24" height="4"/><rect class="p-l" x="6" y="11" width="20" height="2"/><rect class="p-s" x="24" y="11" width="2" height="2"/><rect class="p-f" x="4" y="16" width="20" height="4"/><rect class="p-s" x="6" y="17" width="16" height="2"/><rect class="p-b" x="20" y="17" width="2" height="2"/><rect class="p-a" x="25" y="4" width="5" height="5"/><rect class="p-s" x="26" y="5" width="3" height="3"/><rect class="p-b" x="26" y="16" width="2" height="2"/><rect class="p-b" x="29" y="19" width="2" height="2"/><rect class="p-a" x="2" y="21" width="2" height="2"/></svg></div>
+    <div class="dosdonts-topic-copy">
+      <span class="content-area-label">Platform · architecture, security and data</span>
+      <h2 id="platform">Treat the live state as the only authority.</h2>
+      <p>The platform is local-first, but local does not mean unguarded. Identity, installations, grants and secrets are checked against live state every time an operation crosses a boundary.</p>
+    </div>
+  </div>
+  <div class="dosdonts-grid">
+    <div class="dosdonts-card dos">
+      <div class="dosdonts-card-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="18" width="4" height="4"/><rect x="8" y="22" width="4" height="4"/><rect x="12" y="18" width="4" height="4"/><rect x="16" y="14" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="24" y="6" width="4" height="4"/></g></svg><span>Do</span></div>
+      <ul><li>Authorize from the live account, installation and grants at launch and at each capability call.</li><li>Keep data on the machine unless a user explicitly connects an external service.</li><li>Use short-lived leases and re-check them instead of caching a decision forever.</li><li>Document available, contract-only and blocked states explicitly.</li><li>Keep the developer listener on loopback and use SSH forwarding for remote work.</li></ul>
+    </div>
+    <div class="dosdonts-card dont">
+      <div class="dosdonts-card-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="7" y="7" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="19" y="19" width="4" height="4"/><rect x="23" y="23" width="4" height="4"/><rect x="23" y="7" width="4" height="4"/><rect x="19" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="11" y="19" width="4" height="4"/><rect x="7" y="23" width="4" height="4"/></g></svg><span>Don’t</span></div>
+      <ul><li>Trust a manifest path, a cached grant or a claim made by the client.</li><li>Expose the developer server as the public OS interface.</li><li>Bypass the platform by calling an app service directly.</li><li>Store secrets in a theme, a storefront or a client-side bundle.</li><li>Promise production stability for a development checkout.</li></ul>
+    </div>
+  </div>
+</section>
+
+<h2 id="checklist">The short checklist.</h2>
+<p>If a release feels risky, these are the checks that usually find the problem first.</p>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Before you ship</th><th>What good looks like</th></tr></thead><tbody><tr><td>Package</td><td>Signed manifest, every payload file verified, limits inside policy.</td></tr><tr><td>Permissions</td><td>Minimum scopes, denial handled, no session access from the frame.</td></tr><tr><td>Launch</td><td>Import, launch and a fresh account tested on a clean profile.</td></tr><tr><td>Theme</td><td>Light and dark modes, every parameter default, 390px checked.</td></tr><tr><td>Store</td><td>Preflight passes, version and compatibility stated, no certification claim.</td></tr><tr><td>Platform</td><td>Live grants checked, secrets local, listener on loopback only.</td></tr></tbody></table></div>
+<aside class="rwds-callout" data-tone="important"><strong>When the rules and the code disagree</strong><p>The code wins, and the documentation is the bug. Open an issue or send a patch instead of documenting a workaround as the contract.</p></aside>
+<p>Ready to apply this? Start with <a href="/docs/quickstart/">Local setup</a>, then <a href="/docs/build-an-app/">build your first app</a>. For area-specific rules, read the <a href="/docs/store-guidelines/">store guidelines</a>, the <a href="/docs/themes/authoring/">theme authoring guide</a> and the <a href="/docs/permissions/">permissions model</a>.</p>
+</div><div class="doc-feedback">
+    <p>Was this page helpful?</p>
+    <div class="doc-feedback-actions">
+      <button type="button" data-feedback="yes" aria-pressed="false">Yes</button>
+      <button type="button" data-feedback="no" aria-pressed="false">No</button>
+    </div>
+    <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
+  </div><nav class="doc-pagination" aria-label="Documentation pages"><span></span><a class="doc-page-link next" href="/docs/agents/"><span>Next</span><strong>Agent docs <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></strong></a></nav></article><aside class="toc" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <nav><a href="#apps" data-toc-link="apps" class="toc-level-2">Build an app that can be trusted at launch.</a><a href="#themes" data-toc-link="themes" class="toc-level-2">Change the look without breaking the contract.</a><a href="#stores" data-toc-link="stores" class="toc-level-2">Make discovery honest and installation boring.</a><a href="#platform" data-toc-link="platform" class="toc-level-2">Treat the live state as the only authority.</a><a href="#checklist" data-toc-link="checklist" class="toc-level-2">The short checklist.</a></nav>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg> Edit this page</a><button type="button" data-copy-link><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="10" width="10" height="4"/><rect x="4" y="14" width="4" height="8"/><rect x="6" y="22" width="10" height="4"/><rect x="16" y="10" width="10" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="16" y="22" width="10" height="4"/><rect x="12" y="14" width="8" height="4"/></g></svg> <span>Copy link</span></button></div>
+  </aside></div></main>
+        </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark" role="img" aria-label="rumahl">rumahl</span>
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a></div>
+        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
+        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a></div>
+        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell & UI</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/docs/dos-and-donts/">Dos & don’ts</a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=575244bf0efc" defer></script>
+</body>
+</html>

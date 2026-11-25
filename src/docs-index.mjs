@@ -1,4 +1,4 @@
-import {code, icon, pixelIcon} from './ui.mjs';
+import {callout, code, icon, pixelIcon, pixelScene} from './ui.mjs';
 
 export const docsIndex = {
   title: 'Documentation — rumahl.dev',
@@ -40,6 +40,7 @@ https://localhost:8443`, 'start in four commands')}
       <span class="content-eyebrow">New to rumahl?</span>
       <h2>Start with three steps.</h2>
       <p>rumahl OS is a local-first platform for apps and home services. You do not need to learn the whole platform first: get the developer server running, build one small app, then choose an area.</p>
+      <p>Before a release, check the <a href="/docs/dos-and-donts/">Dos and don’ts</a> for apps, stores, themes and the platform.</p>
     </div>
   </div>
   <div class="content-grid docs-onboarding">
@@ -67,6 +68,42 @@ https://localhost:8443`, 'start in four commands')}
   </div>
 </section>
 
+<section class="content-section" id="how-to-read">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">How to read these docs</span>
+      <h2>Four page types.</h2>
+      <p>Every page has a job. Start with a tutorial, use guides for a task and references for exact contracts.</p>
+    </div>
+  </div>
+  <div class="content-grid docs-legend">
+    <a class="rwds-card content-card" href="/docs/build-an-app/">
+      <span class="content-area-label">Tutorial</span>
+      <h3>Build along</h3>
+      <p>Follow a complete path from an empty folder to a running app.</p>
+      <b>Start the tutorial ${icon('arrow-right')}</b>
+    </a>
+    <a class="rwds-card content-card" href="/docs/apps/">
+      <span class="content-area-label">Guide</span>
+      <h3>Understand a task</h3>
+      <p>Learn a boundary, workflow, integration or publishing path.</p>
+      <b>Open a guide ${icon('arrow-right')}</b>
+    </a>
+    <a class="rwds-card content-card" href="/docs/api/">
+      <span class="content-area-label">Reference</span>
+      <h3>Look something up</h3>
+      <p>Routes, bridge methods, fields, limits and versions.</p>
+      <b>Open the reference ${icon('arrow-right')}</b>
+    </a>
+    <a class="rwds-card content-card" href="/docs/runtime-kinds/">
+      <span class="content-area-label">Status</span>
+      <h3>Check what exists</h3>
+      <p>Available, contract-only or blocked — stated explicitly.</p>
+      <b>Check runtime status ${icon('arrow-right')}</b>
+    </a>
+  </div>
+</section>
+
 <section class="content-section" id="paths">
   <div class="content-head">
     <div>
@@ -78,7 +115,7 @@ https://localhost:8443`, 'start in four commands')}
   </div>
   <div class="docs-category-tiles">
     <article class="docs-category-tile">
-      <span class="docs-tile-icon">${pixelIcon('apps', 36)}</span>
+      <div class="docs-tile-scene">${pixelScene('apps', 280)}</div>
       <span class="content-area-label">Apps · largest area</span>
       <h3>Build, host and connect apps</h3>
       <p>The main developer path: package, sign, host, bridge, permissions, APIs and SDKs.</p>
@@ -95,7 +132,7 @@ https://localhost:8443`, 'start in four commands')}
       <a class="docs-tile-link" href="/docs/apps/">Explore Apps ${icon('arrow-right')}</a>
     </article>
     <article class="docs-category-tile">
-      <span class="docs-tile-icon">${pixelIcon('store', 36)}</span>
+      <div class="docs-tile-scene">${pixelScene('stores', 280)}</div>
       <span class="content-area-label">Stores</span>
       <h3>Publish and distribute</h3>
       <p>Build a store source, add a custom storefront and publish signed packages that users can install.</p>
@@ -109,7 +146,7 @@ https://localhost:8443`, 'start in four commands')}
       <a class="docs-tile-link" href="/docs/stores/">Explore Stores ${icon('arrow-right')}</a>
     </article>
     <article class="docs-category-tile">
-      <span class="docs-tile-icon">${pixelIcon('theme', 36)}</span>
+      <div class="docs-tile-scene">${pixelScene('themes', 280)}</div>
       <span class="content-area-label">Themes</span>
       <h3>Shape the operating system</h3>
       <p>Author RUI themes, define semantic tokens, add parameters and package the result.</p>
@@ -122,7 +159,7 @@ https://localhost:8443`, 'start in four commands')}
       <a class="docs-tile-link" href="/docs/themes/">Explore Themes ${icon('arrow-right')}</a>
     </article>
     <article class="docs-category-tile">
-      <span class="docs-tile-icon">${pixelIcon('platform', 36)}</span>
+      <div class="docs-tile-scene">${pixelScene('platform', 280)}</div>
       <span class="content-area-label">Platform</span>
       <h3>Understand the system</h3>
       <p>Architecture, local identity, secrets, storage and the contracts between shell and platform.</p>
@@ -230,7 +267,7 @@ https://localhost:8443`, 'start in four commands')}
     <div>
       <span class="content-eyebrow">All documentation</span>
       <h2>Every page in the library.</h2>
-      <p>37 documentation pages plus the changelog.</p>
+      <p>38 documentation pages plus the changelog.</p>
     </div>
   </div>
   <div class="docs-all-grid">
@@ -238,6 +275,7 @@ https://localhost:8443`, 'start in four commands')}
       <h3>Get started</h3>
       <ul>
         <li><a href="/docs/">Documentation</a></li>
+        <li><a href="/docs/dos-and-donts/">Dos and don’ts</a></li>
         <li><a href="/docs/agents/">Agent documentation</a></li>
         <li><a href="/changelog/">Changelog</a></li>
         <li><a href="/docs/contributing/">Contributing</a></li>

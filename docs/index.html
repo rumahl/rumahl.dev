@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=0f539e579923" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=0f539e579923" />
-  <link rel="stylesheet" href="/assets/site.css?v=0f539e579923" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=575244bf0efc" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=575244bf0efc" />
+  <link rel="stylesheet" href="/assets/site.css?v=575244bf0efc" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs docs-home-page">
@@ -74,6 +74,7 @@ https://localhost:8443</code></pre>
       <span class="content-eyebrow">New to rumahl?</span>
       <h2>Start with three steps.</h2>
       <p>rumahl OS is a local-first platform for apps and home services. You do not need to learn the whole platform first: get the developer server running, build one small app, then choose an area.</p>
+      <p>Before a release, check the <a href="/docs/dos-and-donts/">Dos and don’ts</a> for apps, stores, themes and the platform.</p>
     </div>
   </div>
   <div class="content-grid docs-onboarding">
@@ -101,6 +102,42 @@ https://localhost:8443</code></pre>
   </div>
 </section>
 
+<section class="content-section" id="how-to-read">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">How to read these docs</span>
+      <h2>Four page types.</h2>
+      <p>Every page has a job. Start with a tutorial, use guides for a task and references for exact contracts.</p>
+    </div>
+  </div>
+  <div class="content-grid docs-legend">
+    <a class="rwds-card content-card" href="/docs/build-an-app/">
+      <span class="content-area-label">Tutorial</span>
+      <h3>Build along</h3>
+      <p>Follow a complete path from an empty folder to a running app.</p>
+      <b>Start the tutorial <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+    </a>
+    <a class="rwds-card content-card" href="/docs/apps/">
+      <span class="content-area-label">Guide</span>
+      <h3>Understand a task</h3>
+      <p>Learn a boundary, workflow, integration or publishing path.</p>
+      <b>Open a guide <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+    </a>
+    <a class="rwds-card content-card" href="/docs/api/">
+      <span class="content-area-label">Reference</span>
+      <h3>Look something up</h3>
+      <p>Routes, bridge methods, fields, limits and versions.</p>
+      <b>Open the reference <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+    </a>
+    <a class="rwds-card content-card" href="/docs/runtime-kinds/">
+      <span class="content-area-label">Status</span>
+      <h3>Check what exists</h3>
+      <p>Available, contract-only or blocked — stated explicitly.</p>
+      <b>Check runtime status <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+    </a>
+  </div>
+</section>
+
 <section class="content-section" id="paths">
   <div class="content-head">
     <div>
@@ -112,7 +149,7 @@ https://localhost:8443</code></pre>
   </div>
   <div class="docs-category-tiles">
     <article class="docs-category-tile">
-      <span class="docs-tile-icon"><svg class="pixel-icon" width="36" height="36" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>
+      <div class="docs-tile-scene"><svg class="pixel-scene" width="280" height="210" viewBox="0 0 32 24" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" x="3" y="3" width="22" height="3"/><rect class="p-f" x="3" y="3" width="2" height="17"/><rect class="p-f" x="23" y="5" width="2" height="15"/><rect class="p-f" x="3" y="18" width="22" height="2"/><rect class="p-s" x="5" y="6" width="18" height="12"/><rect class="p-a" x="7" y="8" width="5" height="4"/><rect class="p-f" x="14" y="8" width="5" height="4"/><rect class="p-f" x="7" y="13" width="5" height="3"/><rect class="p-b" x="14" y="13" width="5" height="3"/><rect class="p-d" x="19" y="14" width="10" height="7"/><rect class="p-a" x="19" y="14" width="10" height="2"/><rect class="p-b" x="21" y="17" width="2" height="2"/><rect class="p-b" x="23" y="19" width="5" height="1"/><rect class="p-b" x="27" y="5" width="2" height="2"/><rect class="p-a" x="2" y="21" width="2" height="2"/></svg></div>
       <span class="content-area-label">Apps · largest area</span>
       <h3>Build, host and connect apps</h3>
       <p>The main developer path: package, sign, host, bridge, permissions, APIs and SDKs.</p>
@@ -129,7 +166,7 @@ https://localhost:8443</code></pre>
       <a class="docs-tile-link" href="/docs/apps/">Explore Apps <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
     </article>
     <article class="docs-category-tile">
-      <span class="docs-tile-icon"><svg class="pixel-icon" width="36" height="36" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="3" y="4" width="26" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="7" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="15" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="4" width="4" height="7"/><rect class="p-f" fill="var(--foreground)" x="5" y="11" width="22" height="17"/><rect class="p-s" fill="var(--surface)" x="7" y="13" width="18" height="13"/><rect class="p-a" fill="var(--accent)" x="8" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="18" width="6" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="19" width="4" height="2"/></svg></span>
+      <div class="docs-tile-scene"><svg class="pixel-scene" width="280" height="210" viewBox="0 0 32 24" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" x="4" y="4" width="24" height="6"/><rect class="p-b" x="8" y="4" width="4" height="6"/><rect class="p-b" x="16" y="4" width="4" height="6"/><rect class="p-b" x="24" y="4" width="4" height="6"/><rect class="p-f" x="6" y="10" width="20" height="12"/><rect class="p-s" x="8" y="12" width="16" height="8"/><rect class="p-a" x="14" y="15" width="6" height="7"/><rect class="p-b" x="9" y="13" width="4" height="4"/><rect class="p-b" x="21" y="13" width="4" height="4"/><rect class="p-b" x="2" y="18" width="5" height="4"/><rect class="p-f" x="27" y="16" width="3" height="6"/><rect class="p-a" x="25" y="20" width="2" height="2"/><rect class="p-b" x="4" y="3" width="2" height="2"/></svg></div>
       <span class="content-area-label">Stores</span>
       <h3>Publish and distribute</h3>
       <p>Build a store source, add a custom storefront and publish signed packages that users can install.</p>
@@ -143,7 +180,7 @@ https://localhost:8443</code></pre>
       <a class="docs-tile-link" href="/docs/stores/">Explore Stores <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
     </article>
     <article class="docs-category-tile">
-      <span class="docs-tile-icon"><svg class="pixel-icon" width="36" height="36" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="12" y="4" width="8" height="4"/><rect class="p-f" fill="var(--foreground)" x="8" y="8" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="20" y="8" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="4" y="12" width="4" height="8"/><rect class="p-f" fill="var(--foreground)" x="24" y="12" width="4" height="8"/><rect class="p-f" fill="var(--foreground)" x="8" y="20" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="20" y="20" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="12" y="24" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="8" y="12" width="8" height="8"/><rect class="p-s" fill="var(--surface)" x="16" y="12" width="8" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="16" y="12" width="2" height="8"/></svg></span>
+      <div class="docs-tile-scene"><svg class="pixel-scene" width="280" height="210" viewBox="0 0 32 24" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" x="11" y="3" width="10" height="2"/><rect class="p-f" x="9" y="5" width="2" height="8"/><rect class="p-f" x="21" y="5" width="2" height="8"/><rect class="p-f" x="11" y="13" width="10" height="2"/><rect class="p-a" x="11" y="5" width="5" height="8"/><rect class="p-s" x="16" y="5" width="5" height="8"/><rect class="p-a" x="4" y="15" width="12" height="6"/><rect class="p-b" x="6" y="17" width="2" height="2"/><rect class="p-b" x="10" y="17" width="2" height="2"/><rect class="p-s" x="8" y="19" width="2" height="2"/><rect class="p-f" x="18" y="16" width="2" height="7"/><rect class="p-b" x="20" y="15" width="4" height="4"/><rect class="p-b" x="25" y="5" width="4" height="3"/><rect class="p-a" x="25" y="9" width="4" height="3"/><rect class="p-f" x="25" y="13" width="4" height="3"/><rect class="p-a" x="2" y="3" width="2" height="2"/></svg></div>
       <span class="content-area-label">Themes</span>
       <h3>Shape the operating system</h3>
       <p>Author RUI themes, define semantic tokens, add parameters and package the result.</p>
@@ -156,7 +193,7 @@ https://localhost:8443</code></pre>
       <a class="docs-tile-link" href="/docs/themes/">Explore Themes <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
     </article>
     <article class="docs-category-tile">
-      <span class="docs-tile-icon"><svg class="pixel-icon" width="36" height="36" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="3" y="4" width="26" height="7"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="22" height="3"/><rect class="p-b" fill="var(--accent-secondary)" x="5" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="3" y="13" width="26" height="7"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="5" y="15" width="22" height="3"/><rect class="p-s" fill="var(--surface)" x="23" y="15" width="2" height="2"/><rect class="p-f" fill="var(--foreground)" x="3" y="22" width="26" height="6"/><rect class="p-s" fill="var(--surface)" x="5" y="24" width="22" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="6" width="2" height="2"/></svg></span>
+      <div class="docs-tile-scene"><svg class="pixel-scene" width="280" height="210" viewBox="0 0 32 24" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" x="4" y="4" width="20" height="4"/><rect class="p-s" x="6" y="5" width="16" height="2"/><rect class="p-b" x="20" y="5" width="2" height="2"/><rect class="p-a" x="4" y="10" width="24" height="4"/><rect class="p-l" x="6" y="11" width="20" height="2"/><rect class="p-s" x="24" y="11" width="2" height="2"/><rect class="p-f" x="4" y="16" width="20" height="4"/><rect class="p-s" x="6" y="17" width="16" height="2"/><rect class="p-b" x="20" y="17" width="2" height="2"/><rect class="p-a" x="25" y="4" width="5" height="5"/><rect class="p-s" x="26" y="5" width="3" height="3"/><rect class="p-b" x="26" y="16" width="2" height="2"/><rect class="p-b" x="29" y="19" width="2" height="2"/><rect class="p-a" x="2" y="21" width="2" height="2"/></svg></div>
       <span class="content-area-label">Platform</span>
       <h3>Understand the system</h3>
       <p>Architecture, local identity, secrets, storage and the contracts between shell and platform.</p>
@@ -264,7 +301,7 @@ https://localhost:8443</code></pre>
     <div>
       <span class="content-eyebrow">All documentation</span>
       <h2>Every page in the library.</h2>
-      <p>37 documentation pages plus the changelog.</p>
+      <p>38 documentation pages plus the changelog.</p>
     </div>
   </div>
   <div class="docs-all-grid">
@@ -272,6 +309,7 @@ https://localhost:8443</code></pre>
       <h3>Get started</h3>
       <ul>
         <li><a href="/docs/">Documentation</a></li>
+        <li><a href="/docs/dos-and-donts/">Dos and don’ts</a></li>
         <li><a href="/docs/agents/">Agent documentation</a></li>
         <li><a href="/changelog/">Changelog</a></li>
         <li><a href="/docs/contributing/">Contributing</a></li>
@@ -359,7 +397,7 @@ https://localhost:8443</code></pre>
         <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell & UI</a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/docs/dos-and-donts/">Dos & don’ts</a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
@@ -371,6 +409,6 @@ https://localhost:8443</code></pre>
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=0f539e579923" defer></script>
+  <script src="/assets/site.js?v=575244bf0efc" defer></script>
 </body>
 </html>

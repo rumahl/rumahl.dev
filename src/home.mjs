@@ -1,4 +1,4 @@
-import {code, icon, pixelIcon} from './ui.mjs';
+import {code, icon, pixelScene} from './ui.mjs';
 
 export const home = {
   title: 'rumahl.dev — Build apps for the home',
@@ -51,33 +51,53 @@ POST /api/v1/shell/apps/import
   </div>
   <div class="content-grid home-path-grid">
     <a class="rwds-card content-card home-path" href="/docs/apps/">
-      <span class="home-card-icon">${pixelIcon('apps', 30)}</span>
+      <div class="home-card-scene">${pixelScene('apps', 320)}</div>
       <span class="content-area-label">01 / Apps · largest area</span>
       <h3>Build, host and connect apps</h3>
       <p>Package a web app, sign it, connect the bridge and use permissions, APIs and SDKs.</p>
       <b>Explore Apps ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/stores/">
-      <span class="home-card-icon">${pixelIcon('store', 30)}</span>
+      <div class="home-card-scene">${pixelScene('stores', 320)}</div>
       <span class="content-area-label">02 / Stores</span>
       <h3>Publish and distribute</h3>
       <p>Build a store source, add a custom storefront and publish signed packages that users can install.</p>
       <b>Explore Stores ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/themes/">
-      <span class="home-card-icon">${pixelIcon('theme', 30)}</span>
+      <div class="home-card-scene">${pixelScene('themes', 320)}</div>
       <span class="content-area-label">03 / Themes</span>
       <h3>Shape the operating system</h3>
       <p>Author RUI themes, define semantic tokens and package the result for local installation.</p>
       <b>Explore Themes ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/platform/">
-      <span class="home-card-icon">${pixelIcon('platform', 30)}</span>
+      <div class="home-card-scene">${pixelScene('platform', 320)}</div>
       <span class="content-area-label">04 / Platform</span>
       <h3>Understand the system</h3>
       <p>Architecture, identity, storage and the contracts between the shell and the platform.</p>
       <b>Explore Platform ${icon('arrow-right')}</b>
     </a>
+  </div>
+</section>
+
+<section class="content-section" id="why">
+  <div class="home-local">
+    <div class="home-local-visual">
+      <div class="home-local-scene">${pixelScene('home', 520)}</div>
+      <div class="home-local-caption"><span>Your hardware</span><span>One HTTPS origin</span></div>
+    </div>
+    <div class="home-local-copy">
+      <span class="content-eyebrow">Why local-first</span>
+      <h2>The server is already in the <span class="gradient-text">house.</span></h2>
+      <p>rumahl OS runs on the machine people already own — a NAS, a mini PC or a spare Linux box. Apps do not need an external account, a vendor cloud or a subscription to reach their data.</p>
+      <div class="home-local-points">
+        <div><span>${icon('shield')}</span><strong>Explicit boundaries</strong><p>Permissions, capabilities and short-lived leases are checked by the platform, not trusted from the client.</p></div>
+        <div><span>${icon('package')}</span><strong>Signed packages</strong><p>A manifest signature plus a SHA-256 digest for every payload file. No directory paths are trusted.</p></div>
+        <div><span>${icon('plug')}</span><strong>Services stay independent</strong><p>A NAS, cloud drive or smart-home bridge is an integration — never a dependency of the OS.</p></div>
+      </div>
+      <a class="rwds-link" href="/docs/architecture/">Read the architecture ${icon('arrow-right')}</a>
+    </div>
   </div>
 </section>
 
@@ -110,6 +130,7 @@ POST /api/v1/shell/apps/import
   </div>
   <div class="home-steps">
     <div class="home-step">
+      <div class="home-step-scene">${pixelScene('package', 260)}</div>
       <span class="content-area-label">01 / Package</span>
       <h3>Describe the app</h3>
       <p>The signed manifest names the runtime, entrypoint, permissions, settings and capabilities.</p>
@@ -125,6 +146,7 @@ POST /api/v1/shell/apps/import
 }`)}
     </div>
     <div class="home-step">
+      <div class="home-step-scene">${pixelScene('sign', 260)}</div>
       <span class="content-area-label">02 / Sign</span>
       <h3>Authenticate the bytes</h3>
       <p>Ed25519 covers the exact manifest bytes; every payload file is authenticated by SHA-256.</p>
@@ -134,6 +156,7 @@ POST /api/v1/shell/apps/import
   --keystore keys/example.json`)}
     </div>
     <div class="home-step">
+      <div class="home-step-scene">${pixelScene('launch', 260)}</div>
       <span class="content-area-label">03 / Launch</span>
       <h3>Ask the platform</h3>
       <p>The platform imports, authorizes a launch and hands the app a short-lived lease.</p>
@@ -141,6 +164,36 @@ POST /api/v1/shell/apps/import
 POST /api/v1/shell/apps/{id}/launch
 
 # frameUrl + 90s renewable lease`)}
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="rules">
+  <div class="home-rules">
+    <div class="home-rules-scene">${pixelScene('guidelines', 420)}</div>
+    <div class="home-rules-copy">
+      <span class="content-eyebrow">Dos and don’ts</span>
+      <h2>Most failures are boundary <span class="gradient-text">mistakes.</span></h2>
+      <p>A short, explicit list for apps, stores, themes and the platform. Read it before a release, not after a failed import.</p>
+      <div class="home-rules-lists">
+        <div class="home-rules-list">
+          <strong>${icon('check')} Do</strong>
+          <ul>
+            <li>Sign the exact manifest bytes.</li>
+            <li>Request the smallest permission set.</li>
+            <li>Test denial, update and uninstall.</li>
+          </ul>
+        </div>
+        <div class="home-rules-list home-rules-dont">
+          <strong>${icon('x')} Don’t</strong>
+          <ul>
+            <li>Trust a manifest path or cached grant.</li>
+            <li>Relay the shell session into an app.</li>
+            <li>Call it certified because it is signed.</li>
+          </ul>
+        </div>
+      </div>
+      <a class="rwds-button" data-variant="secondary" href="/docs/dos-and-donts/">Open Dos and don’ts ${icon('arrow-right')}</a>
     </div>
   </div>
 </section>

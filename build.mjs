@@ -40,10 +40,11 @@ import {apiExamples} from './src/api-guide.mjs';
 import {troubleshooting} from './src/troubleshooting.mjs';
 import {versioning} from './src/versioning.mjs';
 import {changelog} from './src/changelog.mjs';
+import {dosDonts} from './src/dos-donts.mjs';
 import {notFound} from './src/not-found.mjs';
 
 const out = new URL('.', import.meta.url).pathname;
-const docs = [docsIndex, agents, apps, stores, themes, platform, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
+const docs = [docsIndex, dosDonts, agents, apps, stores, themes, platform, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);
@@ -66,7 +67,7 @@ const search = [
     title: doc.title.replace(' — rumahl.dev', ''),
     description: doc.description,
     href: doc.slug === 'overview' ? '/docs/' : doc.slug === 'changelog' ? '/changelog/' : `/docs/${doc.slug}/`,
-    group: doc.slug === 'overview' ? 'Docs' : doc.slug === 'changelog' ? 'Changelog' : doc.slug === 'api' ? 'Reference' : doc.slug === 'build-an-app' ? 'Tutorial' : 'Guide',
+    group: doc.slug === 'overview' ? 'Docs' : doc.slug === 'changelog' ? 'Changelog' : doc.slug === 'dos-and-donts' ? 'Start here' : doc.slug === 'api' ? 'Reference' : doc.slug === 'build-an-app' ? 'Tutorial' : 'Guide',
     keywords: strip(doc.content).slice(0, 1600),
   })),
 ];
@@ -129,7 +130,7 @@ function htmlToMarkdown(html) {
 
 const docsByActive = new Map(docs.map((doc) => [doc.active, doc]));
 const docHref = (doc) => doc.slug === 'overview' ? '/docs/' : doc.slug === 'changelog' ? '/changelog/' : `/docs/${doc.slug}/`;
-const startDocs = ['overview', 'agents', 'changelog', 'contributing'].map((slug) => docsByActive.get(slug)).filter(Boolean);
+const startDocs = ['overview', 'dos-and-donts', 'agents', 'changelog', 'contributing'].map((slug) => docsByActive.get(slug)).filter(Boolean);
 const startSlugs = new Set(startDocs.map((doc) => doc.active));
 const groupedPages = [
   {label: 'Start here', docs: startDocs},
