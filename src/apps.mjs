@@ -1,4 +1,4 @@
-import {icon, pixelIcon} from './ui.mjs';
+import {callout, icon, pixelIcon} from './ui.mjs';
 
 function card(href, iconName, label, title, body, action) {
   return `<a class="rwds-card content-card docs-start-card" href="${href}">
@@ -43,6 +43,7 @@ export const apps = {
 </section>
 
 <section class="docs-section-body">
+  ${callout('note', 'New to rumahl apps?', 'Start with <a href="/docs/quickstart/">Local setup</a>, then follow <a href="/docs/build-an-app/">Build your first app</a>. You do not need to read the API or bridge reference before your first package works.')}
   <div class="content-head">
     <div>
       <span class="content-eyebrow">Build and host</span>

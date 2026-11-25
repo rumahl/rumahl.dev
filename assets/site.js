@@ -29,6 +29,27 @@
     });
   }
 
+  const changelogFilters = [...document.querySelectorAll('[data-changelog-filter]')];
+  if (changelogFilters.length) {
+    const entries = [...document.querySelectorAll('.changelog-item')];
+    const count = document.querySelector('[data-changelog-count]');
+    const empty = document.querySelector('[data-changelog-empty]');
+    const apply = (filter) => {
+      let shown = 0;
+      entries.forEach((entry) => {
+        const categories = (entry.dataset.categories || '').split(' ').filter(Boolean);
+        const match = filter === 'all' || categories.includes(filter);
+        entry.hidden = !match;
+        if (match) shown += 1;
+      });
+      if (count) count.textContent = `${shown} ${shown === 1 ? 'entry' : 'entries'}`;
+      if (empty) empty.hidden = shown > 0;
+      changelogFilters.forEach((button) => button.setAttribute('data-active', String(button.dataset.changelogFilter === filter)));
+    };
+    changelogFilters.forEach((button) => button.addEventListener('click', () => apply(button.dataset.changelogFilter)));
+    apply('all');
+  }
+
   document.querySelectorAll('[data-copy-link]').forEach((button) => {
     button.addEventListener('click', async () => {
       try {

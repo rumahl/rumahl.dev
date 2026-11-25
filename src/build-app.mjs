@@ -15,7 +15,8 @@ export const buildApp = {
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="what-you-will-build">What you will build</h2>
-<p>A web app called <strong>Notes</strong> with one screen. It runs in a sandboxed iframe, provides a search capability to other apps and requests only the window permission it needs. The app is packaged, signed and imported through the platform API.</p>
+<p>A web app called <strong>Notes</strong> with one screen. It runs in a sandboxed browser window that cannot read the shell session, provides a search capability to other apps and requests only the window permission it needs. The app is packaged, signed and imported through the platform API.</p>
+<p>You do not need to publish this app to a store yet. The goal is to understand the full path from a folder to a running app.</p>
 ${table(['Piece', 'Value in this tutorial'], [
   ['App ID', '<code>com.example.notes</code>'],
   ['Runtime', '<code>web</code> with a <code>web-asset</code> entrypoint'],
@@ -26,6 +27,15 @@ ${table(['Piece', 'Value in this tutorial'], [
 ])}
 ${callout('important', 'A working app is more than a page', 'The platform does not trust a manifest path or a host directory. The package must be signed, every payload file must be authenticated, and the live account, installation and grants are checked again at launch.')}
 
+<h2 id="what-you-will-learn">What you will learn</h2>
+<ul>
+  <li>How a signed app package is structured.</li>
+  <li>How to sign a manifest and verify every payload file.</li>
+  <li>How the shell imports and launches an app.</li>
+  <li>How the bridge connects an app to the platform.</li>
+  <li>How permissions, denial and uninstall behave in practice.</li>
+</ul>
+
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
   <li>A running developer server, as described in <a href="/docs/quickstart/">local setup</a>.</li>
@@ -33,6 +43,8 @@ ${callout('important', 'A working app is more than a page', 'The platform does n
   <li>A terminal and a browser profile that trusts the development certificate.</li>
   <li>No published npm package is required; the CLI runs from the repository.</li>
 </ul>
+
+${callout('note', 'First time here?', 'Complete <a href="/docs/quickstart/">Local setup</a> first. You need a running developer server and a browser profile that trusts the local certificate before the import steps will work.')}
 
 <h2 id="boundaries">Understand the three boundaries</h2>
 <h3>The package boundary</h3>

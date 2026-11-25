@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Changelog — rumahl.dev</title>
+  <meta name="description" content="Product, documentation and site changes for rumahl.dev and the rumahl developer platform." />
+  <meta name="theme-color" content="#0b2244" />
+  <meta property="og:title" content="Changelog — rumahl.dev" />
+  <meta property="og:description" content="Product, documentation and site changes for rumahl.dev and the rumahl developer platform." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/changelog/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/changelog/" />
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=0f539e579923" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=0f539e579923" />
+  <link rel="stylesheet" href="/assets/site.css?v=0f539e579923" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="changelog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/docs/" aria-label="rumahl.dev documentation">
+        <span class="brand-name">rumahl<span class="brand-dot">.dev</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="4" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="4" y="8" width="24" height="12"/><rect x="8" y="20" width="16" height="8"/><rect x="4" y="28" width="4" height="4"/><rect x="24" y="28" width="4" height="4"/><rect x="10" y="12" width="4" height="4" fill="var(--surface)"/><rect x="18" y="12" width="4" height="4" fill="var(--surface)"/><rect x="14" y="20" width="4" height="4" fill="var(--surface)"/></g></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="12" width="8" height="8"/><rect x="12" y="2" width="8" height="4"/><rect x="12" y="26" width="8" height="4"/><rect x="2" y="12" width="4" height="8"/><rect x="26" y="12" width="4" height="8"/><rect x="6" y="6" width="4" height="4"/><rect x="22" y="6" width="4" height="4"/><rect x="6" y="22" width="4" height="4"/><rect x="22" y="22" width="4" height="4"/></g></svg><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="20" height="16"/><rect x="8" y="24" width="16" height="4"/><rect x="16" y="8" width="8" height="12" fill="var(--surface)"/></g></svg></button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="8" width="24" height="4"/><rect x="4" y="14" width="24" height="4"/><rect x="4" y="20" width="24" height="4"/></g></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-scrim" data-menu-close></div>
+  <main id="main" class="changelog-main"><section class="changelog-hero">
+  <div class="changelog-hero-inner">
+    <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="6" width="24" height="4"/><rect x="4" y="10" width="4" height="16"/><rect x="24" y="10" width="4" height="16"/><rect x="4" y="24" width="24" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="16" y="20" width="8" height="4"/></g></svg> Changelog</span>
+    <h1>What’s new on <span class="gradient-text">rumahl.dev.</span></h1>
+    <p class="lead">Product, documentation and site changes. This page tracks the developer site and the docs — not rumahl OS releases.</p>
+    <div class="page-tags">
+      <span class="rwds-tag" data-tone="accent">Developer platform</span>
+      <span class="rwds-tag">Newest first</span>
+    </div>
+  </div>
+</section>
+
+<section class="changelog-body">
+  <div class="changelog-toolbar" role="group" aria-label="Filter changelog entries">
+    <button type="button" data-changelog-filter="all" data-active="true">All</button>
+    <button type="button" data-changelog-filter="site">Site</button>
+    <button type="button" data-changelog-filter="docs">Docs</button>
+    <button type="button" data-changelog-filter="apps">Apps</button>
+    <button type="button" data-changelog-filter="stores">Stores</button>
+    <button type="button" data-changelog-filter="themes">Themes</button>
+    <button type="button" data-changelog-filter="platform">Platform</button>
+    <span class="changelog-count" data-changelog-count>5 entries</span>
+  </div>
+
+  <div class="changelog-list">
+    <article class="changelog-item" id="2026-11-25-areas" data-categories="site docs apps stores themes platform">
+      <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Site</span><span>Docs</span><span>Apps</span><span>Themes</span><span>Platform</span></div>
+        <h2>Four areas, pixel UI and LLM documentation</h2>
+        <p>The documentation now has exactly four areas — Apps, Stores, Themes and Platform — with their own scoped sidebars. Apps is the largest area and now owns the HTTP API, bridge and SDK docs.</p>
+        <ul>
+          <li>The navbar contains Apps, Stores, Themes and Platform. Docs is only the start page, reached through the rumahl.dev wordmark.</li>
+          <li>Themes is a full area with overview, authoring, tokens and packaging pages.</li>
+          <li>Platform uses collapsible submenus with pixel icons before group and link labels.</li>
+          <li>Callouts, code, tables, steps, lists and diagrams use pixel frames while body text stays in RWDS typography.</li>
+          <li>Agent documentation is separate: <code>/docs/agents/</code>, <code>/llms.txt</code> and <code>/llms-full.txt</code>.</li>
+          <li>The wordmark is now a pixel lockup; the favicon is a blue pixel tile with a white r.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/apps/">Open Apps <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/themes/">Open Themes <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/agents/">Agent docs <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+      </div>
+    </article>
+
+    <article class="changelog-item" id="2026-11-24-stores" data-categories="stores docs">
+      <div class="changelog-meta"><time datetime="2026-11-24">24 Nov 2026</time></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Stores</span><span>Docs</span></div>
+        <h2>Storefronts, publishing and trust</h2>
+        <p>Store documentation now covers the three store types, the shared OS Store frontend, custom storefronts and the publisher preflight.</p>
+        <ul>
+          <li>Added API-only stores, API stores with a custom storefront and GitHub repositories.</li>
+          <li>Added the complete store example and Store guidelines.</li>
+          <li>Clarified that signed packages are not certifications.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/stores/">Stores overview <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/store-guidelines/">Store guidelines <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+      </div>
+    </article>
+
+    <article class="changelog-item" id="2026-11-24-api" data-categories="apps platform docs">
+      <div class="changelog-meta"><time datetime="2026-11-24">24 Nov 2026</time></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Apps</span><span>Platform</span></div>
+        <h2>Permissions, bridge and HTTP API</h2>
+        <p>The app-facing contract is documented end to end, from the first permission to the final capability call.</p>
+        <ul>
+          <li>Added the permissions and capabilities model for app-to-app communication.</li>
+          <li>Added the complete bridge SDK reference and HTTP API guide with request and response examples.</li>
+          <li>Added versioning, troubleshooting and the 72-route API catalog.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/permissions/">Permissions <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/bridge-reference/">Bridge SDK <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/api/">API reference <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+      </div>
+    </article>
+
+    <article class="changelog-item" id="2026-11-24-themes" data-categories="themes apps docs">
+      <div class="changelog-meta"><time datetime="2026-11-24">24 Nov 2026</time></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Themes</span><span>Docs</span></div>
+        <h2>Themes documentation and runtime status</h2>
+        <p>Theme authoring moved into its own full area, and runtime support is stated without ambiguity.</p>
+        <ul>
+          <li>Added theme authoring, token and parameter reference and packaging pages.</li>
+          <li>Documented the web, container and native runtime matrix.</li>
+          <li>Added the web-app tutorial and the signed-package workflow.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/themes/">Themes <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/runtime-kinds/">Runtime kinds <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+      </div>
+    </article>
+
+    <article class="changelog-item" id="2026-11-24-launch" data-categories="site docs">
+      <div class="changelog-meta"><time datetime="2026-11-24">24 Nov 2026</time></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Site</span><span>Docs</span></div>
+        <h2>The first complete developer site</h2>
+        <p>The first local version of rumahl.dev documented the platform, the package contract, hosting, identity, data and the API.</p>
+        <ul>
+          <li>Covered setup, architecture, packages, hosting, lifecycle and shell contracts.</li>
+          <li>Published the API reference for the current checkout.</li>
+          <li>Established the static, self-contained documentation build.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/">Start page <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+      </div>
+    </article>
+  </div>
+
+  <p class="changelog-empty" data-changelog-empty hidden>No entries in this category.</p>
+</section></main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark" role="img" aria-label="rumahl">rumahl</span>
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a></div>
+        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
+        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a></div>
+        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell & UI</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=0f539e579923" defer></script>
+</body>
+</html>

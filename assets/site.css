@@ -237,6 +237,7 @@ p{text-wrap:pretty}
 .callout-next .rwds-button{flex-shrink:0}
 
 /* ── Docs index ─────────────────────────────────────────────────────────── */
+.docs-onboarding{grid-template-columns:repeat(3,minmax(0,1fr))}
 .docs-category-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .docs-category-tile{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid color-mix(in srgb,var(--accent) 20%,var(--border));border-radius:24px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),color-mix(in srgb,var(--accent) 3%,var(--surface)) 60%);min-width:0}
 .docs-tile-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);margin-bottom:2px}
@@ -438,6 +439,55 @@ p{text-wrap:pretty}
 .changelog-end{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--foreground-muted);border-top:1px solid var(--border);padding-top:20px;margin-top:10px}
 .changelog-end .icon{width:15px;height:15px;color:var(--accent);margin-top:2px}
 
+/* ── Dedicated changelog ────────────────────────────────────────────────── */
+.changelog-main{max-width:1180px;margin:auto;padding:0 32px 90px}
+.changelog-hero{padding:64px 0 38px;border-bottom:1px solid var(--border)}
+.changelog-hero-inner{max-width:900px}
+.changelog-hero h1{font-size:clamp(42px,6vw,72px);font-weight:500;letter-spacing:var(--tracking-display);line-height:1.04;margin:16px 0 18px}
+.changelog-hero .lead{font-size:18px;line-height:1.65;color:var(--foreground-muted);max-width:680px}
+.changelog-body{padding-top:24px}
+.changelog-toolbar{position:sticky;top:var(--topbar);z-index:12;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 0;background:color-mix(in srgb,var(--background) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.changelog-toolbar button{min-height:34px;padding:5px 12px;border:2px solid var(--border);border-radius:2px;background:var(--surface);color:var(--foreground-muted);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.changelog-toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+.changelog-toolbar button[data-active=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast)}
+.changelog-count{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--foreground-muted);white-space:nowrap}
+.changelog-list{position:relative;display:grid;gap:26px;margin-top:30px}
+.changelog-list:before{content:'';position:absolute;left:140px;top:0;bottom:0;width:2px;background:var(--border)}
+.changelog-item{display:grid;grid-template-columns:140px minmax(0,1fr);gap:32px;position:relative}
+.changelog-item[hidden]{display:none}
+.changelog-meta{text-align:right;padding-top:22px;padding-right:20px}
+.changelog-meta time{display:block;font-family:var(--mono);font-size:10.5px;line-height:1.5;color:var(--foreground-muted)}
+.changelog-badge{display:inline-flex;margin-top:8px;padding:3px 7px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border));border-radius:2px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--accent);font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.changelog-card{position:relative;padding:24px 26px;border:2px solid var(--border);border-radius:2px;background:var(--surface);box-shadow:4px 4px 0 var(--pixel-shadow)}
+.changelog-card:before{content:'';position:absolute;left:-37px;top:27px;width:10px;height:10px;background:var(--accent);box-shadow:0 0 0 4px var(--background)}
+.changelog-tags{display:flex;flex-wrap:wrap;gap:6px}
+.changelog-tags span{padding:3px 7px;border:1px solid var(--border);border-radius:2px;background:var(--background);color:var(--foreground-muted);font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.changelog-card h2{font-size:24px;font-weight:500;letter-spacing:-.03em;line-height:1.2;margin:12px 0 9px}
+.changelog-card p{font-size:15px;line-height:1.7;color:var(--foreground-muted);max-width:68ch}
+.changelog-card ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px;max-width:70ch}
+.changelog-card li{position:relative;padding-left:18px;font-size:14px;line-height:1.65;color:var(--foreground-muted)}
+.changelog-card li:before{content:'';position:absolute;left:1px;top:8px;width:6px;height:6px;border-radius:0;background:var(--accent)}
+.changelog-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
+.changelog-links a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--accent)}
+.changelog-links .icon{width:14px;height:14px}
+.changelog-empty{text-align:center;padding:36px;border:2px dashed var(--border);border-radius:2px;color:var(--foreground-muted);margin-top:24px}
+@media(max-width:900px){
+  .changelog-main{padding-inline:24px}
+  .changelog-list:before{display:none}
+  .changelog-item{grid-template-columns:1fr;gap:10px}
+  .changelog-meta{text-align:left;padding-top:0}
+  .changelog-card:before{display:none}
+  .changelog-toolbar{top:var(--topbar)}
+}
+@media(max-width:600px){
+  .changelog-main{padding-inline:20px}
+  .changelog-hero{padding-top:44px}
+  .changelog-hero h1{font-size:40px}
+  .changelog-card{padding:20px}
+  .changelog-toolbar{position:static;padding:12px 0}
+  .changelog-count{width:100%;margin-left:0}
+}
+
 /* ── Page feedback and sequential navigation ────────────────────────────── */
 .doc-feedback{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:56px;padding-top:22px;border-top:1px solid var(--border);font-size:13px;color:var(--foreground-muted)}
 .doc-feedback p{font-size:13px;margin:0;color:var(--foreground-muted)}
@@ -508,7 +558,7 @@ p{text-wrap:pretty}
   .footer-inner{grid-template-columns:1fr;gap:40px;padding-inline:32px}
 }
 @media(max-width:900px){
-  .content-grid,.docs-start-grid,.home-path-grid,.home-reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .content-grid,.docs-start-grid,.home-path-grid,.home-reference-grid,.docs-onboarding{grid-template-columns:repeat(2,minmax(0,1fr))}
   .docs-all-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .home-steps{grid-template-columns:1fr}
   .content-head{align-items:start;flex-direction:column;gap:16px;margin-bottom:26px}

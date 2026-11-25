@@ -47,6 +47,8 @@ tokens or visual values are forked.
 - `build.mjs` — writes the HTML, search index, sitemap and robots file
 - `src/layout.mjs` — header, sidebar, footer, search dialog and page shell
 - `src/home.mjs`, `src/*.mjs` — page content
+- `src/changelog.mjs` — the dedicated `/changelog/` page
+- `src/agents.mjs` — the agent guide and Markdown source
 - `assets/rwds-tokens.css`, `assets/rwds.css` — the RWDS design system, synced from rumahl.com
 - `assets/site.css` — the developer-site layout layer, built on RWDS tokens
 - `scripts/sync-rwds.sh` — refresh RWDS from the rumahl.com checkout
@@ -54,6 +56,8 @@ tokens or visual values are forked.
 - `assets/site.js` — theme, search, copy, tabs, mobile navigation and scrollspy
 - `assets/inter.woff2`, `assets/jetbrains.woff2`, `assets/pixelify-sans-500.woff2` — self-hosted type
 - `assets/pixelify-sans-OFL.txt` — Pixelify Sans license
+- `assets/favicon.png` — blue pixel tile with a white pixel r
+- `llms.txt`, `llms-full.txt`, `docs/ai.md` — generated LLM documentation
 - `docs/` — generated pages
 
 ## Deployment

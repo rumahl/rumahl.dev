@@ -12,7 +12,7 @@ export const docsIndex = {
     <div class="page-header-copy">
       <span class="content-eyebrow">${icon('book')} rumahl developers</span>
       <h1>Build on <span class="gradient-text">rumahl.</span></h1>
-      <p class="lead">Everything you need to package an app, publish a store, author a theme and work with the platform. Written against the current implementation, with the rough edges left visible.</p>
+      <p class="lead">New to rumahl OS? Start with local setup, then build a small notes app. The guides for stores, themes and the platform are here when you need them.</p>
       <button class="content-search" type="button" data-search-open>${icon('search')}<span>Search guides, APIs and contracts…</span><kbd>⌘K</kbd></button>
       <div class="page-tags">
         <a class="rwds-tag" data-tone="accent" href="/docs/build-an-app/">Web · available</a>
@@ -21,21 +21,49 @@ export const docsIndex = {
       </div>
     </div>
     <div class="page-header-code">
-      ${code('bash', `$ curl --cookie session.txt \\
-  "$RUMAHL/api/v1/shell/apps"
+      ${code('bash', `git clone https://github.com/rumahl/rumahl.git
+cd rumahl
 
-{
-  "catalogVersion": 1,
-  "apps": [
-    { "id": "com.example.notes", "launchable": true }
-  ]
-}
+pnpm --dir frontend install --frozen-lockfile
+pnpm --dir frontend dev
 
-# every launch is authorized again
-POST /api/v1/shell/apps/{id}/launch
-# → frameUrl + short-lived lease`, 'first request')}
-      <div class="page-code-note"><span>The platform boundary</span><span>bridge · HTTP · leases</span></div>
+# open
+https://localhost:8443`, 'start in four commands')}
+      <div class="page-code-note"><span>Start with the developer server.</span><span>Local setup →</span></div>
     </div>
+  </div>
+</section>
+
+<section class="content-section" id="new">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">New to rumahl?</span>
+      <h2>Start with three steps.</h2>
+      <p>rumahl OS is a local-first platform for apps and home services. You do not need to learn the whole platform first: get the developer server running, build one small app, then choose an area.</p>
+    </div>
+  </div>
+  <div class="content-grid docs-onboarding">
+    <a class="rwds-card content-card docs-start-card" href="/docs/quickstart/">
+      <span class="docs-card-icon">${pixelIcon('terminal', 28)}</span>
+      <span class="content-area-label">Step 1</span>
+      <h3>Run the developer server</h3>
+      <p>Install the tools, start the real platform locally and sign in. No device image is required.</p>
+      <b>Open local setup ${icon('arrow-right')}</b>
+    </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/build-an-app/">
+      <span class="docs-card-icon">${pixelIcon('apps', 28)}</span>
+      <span class="content-area-label">Step 2</span>
+      <h3>Build a tiny notes app</h3>
+      <p>Copy the tutorial, sign the package, import it and launch it in the shell.</p>
+      <b>Start the tutorial ${icon('arrow-right')}</b>
+    </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/apps/">
+      <span class="docs-card-icon">${pixelIcon('store', 28)}</span>
+      <span class="content-area-label">Step 3</span>
+      <h3>Choose where to go next</h3>
+      <p>Apps is the largest area. Stores distributes apps. Themes changes the OS. Platform explains the system.</p>
+      <b>Explore Apps ${icon('arrow-right')}</b>
+    </a>
   </div>
 </section>
 
@@ -43,8 +71,8 @@ POST /api/v1/shell/apps/{id}/launch
   <div class="content-head">
     <div>
       <span class="content-eyebrow">Start here</span>
-      <h2>Choose a path.</h2>
-      <p>Four areas, one platform. Each area links to the guides and references you need, without a generic detour.</p>
+      <h2>Explore the four areas.</h2>
+      <p>Apps, Stores, Themes and Platform each have their own entry point. Start with Apps if you are unsure.</p>
     </div>
     <a class="rwds-link" href="/docs/quickstart/">Set up locally ${icon('arrow-right')}</a>
   </div>
@@ -202,7 +230,7 @@ POST /api/v1/shell/apps/{id}/launch
     <div>
       <span class="content-eyebrow">All documentation</span>
       <h2>Every page in the library.</h2>
-      <p>38 pages across apps, stores, themes, platform and the agent guide.</p>
+      <p>37 documentation pages plus the changelog.</p>
     </div>
   </div>
   <div class="docs-all-grid">
@@ -211,7 +239,7 @@ POST /api/v1/shell/apps/{id}/launch
       <ul>
         <li><a href="/docs/">Documentation</a></li>
         <li><a href="/docs/agents/">Agent documentation</a></li>
-        <li><a href="/docs/changelog/">Changelog</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
         <li><a href="/docs/contributing/">Contributing</a></li>
       </ul>
     </div>

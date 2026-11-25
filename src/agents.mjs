@@ -36,7 +36,7 @@ rumahl OS is in development. The developer server runs the real Rust platform an
 
 ## Changelog
 
-https://rumahl.dev/docs/changelog/
+https://rumahl.dev/changelog/
 `;
 
 export const agents = {

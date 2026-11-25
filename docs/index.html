@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=7ef5418491ef" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=7ef5418491ef" />
-  <link rel="stylesheet" href="/assets/site.css?v=7ef5418491ef" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=0f539e579923" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=0f539e579923" />
+  <link rel="stylesheet" href="/assets/site.css?v=0f539e579923" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs docs-home-page">
@@ -43,7 +43,7 @@
     <div class="page-header-copy">
       <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="4" width="20" height="4"/><rect x="6" y="8" width="4" height="20"/><rect x="22" y="8" width="4" height="20"/><rect x="6" y="26" width="20" height="4"/><rect x="10" y="10" width="10" height="4"/><rect x="10" y="16" width="8" height="4"/><rect x="10" y="22" width="12" height="4"/></g></svg> rumahl developers</span>
       <h1>Build on <span class="gradient-text">rumahl.</span></h1>
-      <p class="lead">Everything you need to package an app, publish a store, author a theme and work with the platform. Written against the current implementation, with the rough edges left visible.</p>
+      <p class="lead">New to rumahl OS? Start with local setup, then build a small notes app. The guides for stores, themes and the platform are here when you need them.</p>
       <button class="content-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search guides, APIs and contracts…</span><kbd>⌘K</kbd></button>
       <div class="page-tags">
         <a class="rwds-tag" data-tone="accent" href="/docs/build-an-app/">Web · available</a>
@@ -53,23 +53,51 @@
     </div>
     <div class="page-header-code">
       <figure class="code" data-code>
-    <figcaption><span>first request</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
-    <pre><code data-lang="bash">$ curl --cookie session.txt \
-  &quot;$RUMAHL/api/v1/shell/apps&quot;
+    <figcaption><span>start in four commands</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="bash">git clone https://github.com/rumahl/rumahl.git
+cd rumahl
 
-{
-  &quot;catalogVersion&quot;: 1,
-  &quot;apps&quot;: [
-    { &quot;id&quot;: &quot;com.example.notes&quot;, &quot;launchable&quot;: true }
-  ]
-}
+pnpm --dir frontend install --frozen-lockfile
+pnpm --dir frontend dev
 
-# every launch is authorized again
-POST /api/v1/shell/apps/{id}/launch
-# → frameUrl + short-lived lease</code></pre>
+# open
+https://localhost:8443</code></pre>
   </figure>
-      <div class="page-code-note"><span>The platform boundary</span><span>bridge · HTTP · leases</span></div>
+      <div class="page-code-note"><span>Start with the developer server.</span><span>Local setup →</span></div>
     </div>
+  </div>
+</section>
+
+<section class="content-section" id="new">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">New to rumahl?</span>
+      <h2>Start with three steps.</h2>
+      <p>rumahl OS is a local-first platform for apps and home services. You do not need to learn the whole platform first: get the developer server running, build one small app, then choose an area.</p>
+    </div>
+  </div>
+  <div class="content-grid docs-onboarding">
+    <a class="rwds-card content-card docs-start-card" href="/docs/quickstart/">
+      <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="2" y="5" width="28" height="22"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="5" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="4" y="9" width="24" height="16"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="13" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="9" y="15" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="17" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="13" y="19" width="6" height="2"/></svg></span>
+      <span class="content-area-label">Step 1</span>
+      <h3>Run the developer server</h3>
+      <p>Install the tools, start the real platform locally and sign in. No device image is required.</p>
+      <b>Open local setup <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+    </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/build-an-app/">
+      <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>
+      <span class="content-area-label">Step 2</span>
+      <h3>Build a tiny notes app</h3>
+      <p>Copy the tutorial, sign the package, import it and launch it in the shell.</p>
+      <b>Start the tutorial <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+    </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/apps/">
+      <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="3" y="4" width="26" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="7" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="15" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="4" width="4" height="7"/><rect class="p-f" fill="var(--foreground)" x="5" y="11" width="22" height="17"/><rect class="p-s" fill="var(--surface)" x="7" y="13" width="18" height="13"/><rect class="p-a" fill="var(--accent)" x="8" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="18" width="6" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="19" width="4" height="2"/></svg></span>
+      <span class="content-area-label">Step 3</span>
+      <h3>Choose where to go next</h3>
+      <p>Apps is the largest area. Stores distributes apps. Themes changes the OS. Platform explains the system.</p>
+      <b>Explore Apps <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+    </a>
   </div>
 </section>
 
@@ -77,8 +105,8 @@ POST /api/v1/shell/apps/{id}/launch
   <div class="content-head">
     <div>
       <span class="content-eyebrow">Start here</span>
-      <h2>Choose a path.</h2>
-      <p>Four areas, one platform. Each area links to the guides and references you need, without a generic detour.</p>
+      <h2>Explore the four areas.</h2>
+      <p>Apps, Stores, Themes and Platform each have their own entry point. Start with Apps if you are unsure.</p>
     </div>
     <a class="rwds-link" href="/docs/quickstart/">Set up locally <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
   </div>
@@ -236,7 +264,7 @@ POST /api/v1/shell/apps/{id}/launch
     <div>
       <span class="content-eyebrow">All documentation</span>
       <h2>Every page in the library.</h2>
-      <p>38 pages across apps, stores, themes, platform and the agent guide.</p>
+      <p>37 documentation pages plus the changelog.</p>
     </div>
   </div>
   <div class="docs-all-grid">
@@ -245,7 +273,7 @@ POST /api/v1/shell/apps/{id}/launch
       <ul>
         <li><a href="/docs/">Documentation</a></li>
         <li><a href="/docs/agents/">Agent documentation</a></li>
-        <li><a href="/docs/changelog/">Changelog</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
         <li><a href="/docs/contributing/">Contributing</a></li>
       </ul>
     </div>
@@ -331,7 +359,7 @@ POST /api/v1/shell/apps/{id}/launch
         <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell & UI</a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
@@ -343,6 +371,6 @@ POST /api/v1/shell/apps/{id}/launch
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=7ef5418491ef" defer></script>
+  <script src="/assets/site.js?v=0f539e579923" defer></script>
 </body>
 </html>

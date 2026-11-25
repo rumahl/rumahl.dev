@@ -10,10 +10,19 @@ export const quickstart = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Local setup</span></div>
 <p class="eyebrow">Get started</p>
 <h1>Run rumahl locally.</h1>
-<p class="doc-lead">The developer server runs the real Rust platform, SQLite accounts and the React shell behind one HTTPS origin. It is the fastest way to work on apps, capabilities and the bridge.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 24 November 2026</span><span>Linux / WSL2</span></div>
+<p class="doc-lead">This guide runs the real rumahl OS platform on your computer with the developer server. You do not need a device image or a production server. By the end you will have a local shell, a local account and a browser session.</p>
+<div class="doc-meta"><span>8 min read</span><span>Updated 25 November 2026</span><span>Linux / WSL2</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
+<h2 id="what-you-get">What you will get</h2>
+<ul>
+  <li>A local HTTPS shell at <code>https://localhost:8443</code>.</li>
+  <li>A local developer account stored in SQLite.</li>
+  <li>An app catalog that starts empty until you import an app.</li>
+  <li>A repeatable environment for testing apps, capabilities and the bridge.</li>
+</ul>
+<p>This is a development environment. It is not a production installer and it is not exposed to your network.</p>
+
 <h2 id="before-you-start">Before you start</h2>
 <p>The developer server is for development and testing. It is not a production installer, it listens on loopback and it should never be exposed as the public OS interface.</p>
 ${table(['Requirement', 'What you need'], [
@@ -25,6 +34,16 @@ ${table(['Requirement', 'What you need'], [
   ['Browser', 'A dedicated profile for local HTTPS certificates'],
 ])}
 ${callout('warning', 'Do not use this as your household server', 'The development listener binds to <code>127.0.0.1</code>. For remote development, use SSH port forwarding rather than exposing the port.')}
+
+<h2 id="short-version">The short version</h2>
+<p>If the tools above are already installed, these are the commands. The detailed steps below explain what each one does.</p>
+${code('bash', `git clone https://github.com/rumahl/rumahl.git
+cd rumahl
+
+pnpm --dir frontend install --frozen-lockfile
+pnpm --dir frontend dev
+
+# open https://localhost:8443 and sign in`, 'shell')}
 
 <h2 id="check-out">Check out the repository</h2>
 <p>All commands below run from the root of the rumahl repository, not the documentation project.</p>
@@ -59,11 +78,20 @@ ${code('bash', `cat .rumahl-dev/credentials.json`, 'shell')}
 <div class="step"><span class="step-number">2</span><div class="step-body"><h3>Inspect the app catalog</h3><p>The catalog is session-filtered. An empty catalog is not automatically a broken installation; it can mean no app has been imported or granted.</p></div></div>
 <div class="step"><span class="step-number">3</span><div class="step-body"><h3>Check persistence</h3><p>Sign out, sign in again, then restart the server. Local accounts and sessions live in SQLite and survive a restart.</p></div></div>
 
+<h2 id="troubleshooting">If something goes wrong</h2>
+${table(['Symptom', 'What to check'], [
+  ['Browser warns about the certificate', 'Trust the local certificate in a dedicated profile. A dismissed warning can break WebSockets and hot reload.'],
+  ['Port 8443 is already in use', 'Start on another port with <code>--port 9443</code> and use that origin.'],
+  ['Login fails', 'Read <code>.rumahl-dev/credentials.json</code>. There is no universal default password.'],
+  ['The app catalog is empty', 'That is normal before an app is imported. Continue with the tutorial.'],
+  ['The page loads but data does not update', 'Check that the certificate is trusted and the developer server is still running.'],
+])}
+
 <h2 id="next">Next</h2>
 <ul>
-  <li><a href="/docs/build-an-app/">Build your first app</a> — package, sign, import and launch.</li>
-  <li><a href="/docs/app-hosting/">Hosting and bridge</a> — leases, isolation and capability calls.</li>
-  <li><a href="/docs/api/">API reference</a> — routes and authorization rules.</li>
+  <li><a href="/docs/build-an-app/">Build your first app</a> — package, sign, import and launch your first app.</li>
+  <li><a href="/docs/apps/">Apps overview</a> — the full app development path.</li>
+  <li><a href="/docs/troubleshooting/">Troubleshooting</a> — diagnostics for import, launch, bridge and consent.</li>
 </ul>
 </div>`,
 };

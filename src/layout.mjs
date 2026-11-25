@@ -134,7 +134,7 @@ const utilityGroup = {
   label: 'Start here',
   links: [
     {href: '/docs/agents/', label: 'Agent docs', slug: 'agents'},
-    {href: '/docs/changelog/', label: 'Changelog', slug: 'changelog'},
+    {href: '/changelog/', label: 'Changelog', slug: 'changelog'},
     {href: '/docs/contributing/', label: 'Contributing', slug: 'contributing'},
   ],
 };
@@ -252,7 +252,7 @@ function footer() {
         <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell & UI</a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© ${new Date().getFullYear()} rumahl</span><span>rumahl.dev</span></div>
@@ -273,6 +273,7 @@ export function page({title, description, active = '', content, tocContent = con
   const isHome = bodyClass.includes('home');
   const isDocsHome = active === 'overview';
   const isSectionLanding = layout === 'section';
+  const isChangelog = layout === 'changelog';
   const section = sectionFor(active);
   const pixel = {apps: 'apps', stores: 'store', themes: 'theme', platform: 'platform'}[section] ?? 'reference';
   const articleContent = active && !isHome && !isDocsHome && !isSectionLanding
@@ -308,6 +309,8 @@ export function page({title, description, active = '', content, tocContent = con
       ? `<main id="main" class="site-main">${content}</main>`
       : isDocsHome
         ? `<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections">${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}</nav>${content}</main>`
+        : isChangelog
+        ? `<main id="main" class="changelog-main">${content}</main>`
         : isSectionLanding
         ? `<div class="docs-shell">${sidebar(active)}<main id="main" class="docs-main docs-section-main">${content}</main></div>`
         : `<div class="docs-shell">

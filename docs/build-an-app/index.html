@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/build-an-app/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=7ef5418491ef" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=7ef5418491ef" />
-  <link rel="stylesheet" href="/assets/site.css?v=7ef5418491ef" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=0f539e579923" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=0f539e579923" />
+  <link rel="stylesheet" href="/assets/site.css?v=0f539e579923" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -66,9 +66,19 @@
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="what-you-will-build">What you will build</h2>
-<p>A web app called <strong>Notes</strong> with one screen. It runs in a sandboxed iframe, provides a search capability to other apps and requests only the window permission it needs. The app is packaged, signed and imported through the platform API.</p>
+<p>A web app called <strong>Notes</strong> with one screen. It runs in a sandboxed browser window that cannot read the shell session, provides a search capability to other apps and requests only the window permission it needs. The app is packaged, signed and imported through the platform API.</p>
+<p>You do not need to publish this app to a store yet. The goal is to understand the full path from a folder to a running app.</p>
 <div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Piece</th><th>Value in this tutorial</th></tr></thead><tbody><tr><td>App ID</td><td><code>com.example.notes</code></td></tr><tr><td>Runtime</td><td><code>web</code> with a <code>web-asset</code> entrypoint</td></tr><tr><td>Lifecycle</td><td><code>on-demand</code></td></tr><tr><td>Permission</td><td><code>com.rumahl.os.window</code>, scope <code>user-own</code></td></tr><tr><td>Capability</td><td><code>com.example.notes.search</code></td></tr><tr><td>Hosting</td><td>Assets published under the installation asset root</td></tr></tbody></table></div>
 <aside class="rwds-callout" data-tone="important"><strong>A working app is more than a page</strong><p>The platform does not trust a manifest path or a host directory. The package must be signed, every payload file must be authenticated, and the live account, installation and grants are checked again at launch.</p></aside>
+
+<h2 id="what-you-will-learn">What you will learn</h2>
+<ul>
+  <li>How a signed app package is structured.</li>
+  <li>How to sign a manifest and verify every payload file.</li>
+  <li>How the shell imports and launches an app.</li>
+  <li>How the bridge connects an app to the platform.</li>
+  <li>How permissions, denial and uninstall behave in practice.</li>
+</ul>
 
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
@@ -77,6 +87,8 @@
   <li>A terminal and a browser profile that trusts the development certificate.</li>
   <li>No published npm package is required; the CLI runs from the repository.</li>
 </ul>
+
+<aside class="rwds-callout"><strong>First time here?</strong><p>Complete <a href="/docs/quickstart/">Local setup</a> first. You need a running developer server and a browser profile that trusts the local certificate before the import steps will work.</p></aside>
 
 <h2 id="boundaries">Understand the three boundaries</h2>
 <h3>The package boundary</h3>
@@ -352,7 +364,7 @@ const result = await rumahl.invokeCapability('com.example.notes.search', {
     <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
   </div><nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-page-link previous" href="/docs/quickstart/"><span>Previous</span><strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg> Local setup</strong></a><a class="doc-page-link next" href="/docs/app-packages/"><span>Next</span><strong>App packages <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></strong></a></nav></article><aside class="toc" aria-label="On this page">
     <p class="toc-label">On this page</p>
-    <nav><a href="#what-you-will-build" data-toc-link="what-you-will-build" class="toc-level-2">What you will build</a><a href="#prerequisites" data-toc-link="prerequisites" class="toc-level-2">Prerequisites</a><a href="#boundaries" data-toc-link="boundaries" class="toc-level-2">Understand the three boundaries</a><a href="#scaffold" data-toc-link="scaffold" class="toc-level-2">1. Create the package</a><a href="#manifest" data-toc-link="manifest" class="toc-level-2">2. Write the manifest</a><a href="#settings" data-toc-link="settings" class="toc-level-2">3. Add the app logic</a><a href="#sign" data-toc-link="sign" class="toc-level-2">4. Sign and verify</a><a href="#import" data-toc-link="import" class="toc-level-2">5. Import the package</a><a href="#launch" data-toc-link="launch" class="toc-level-2">6. Launch and connect</a><a href="#settings-network" data-toc-link="settings-network" class="toc-level-2">7. Settings and local network access</a><a href="#capabilities" data-toc-link="capabilities" class="toc-level-2">8. Expose and invoke a capability</a><a href="#test" data-toc-link="test" class="toc-level-2">9. Test the boundaries</a><a href="#publish" data-toc-link="publish" class="toc-level-2">10. Publish checklist</a><a href="#next" data-toc-link="next" class="toc-level-2">Where to go next</a></nav>
+    <nav><a href="#what-you-will-build" data-toc-link="what-you-will-build" class="toc-level-2">What you will build</a><a href="#what-you-will-learn" data-toc-link="what-you-will-learn" class="toc-level-2">What you will learn</a><a href="#prerequisites" data-toc-link="prerequisites" class="toc-level-2">Prerequisites</a><a href="#boundaries" data-toc-link="boundaries" class="toc-level-2">Understand the three boundaries</a><a href="#scaffold" data-toc-link="scaffold" class="toc-level-2">1. Create the package</a><a href="#manifest" data-toc-link="manifest" class="toc-level-2">2. Write the manifest</a><a href="#settings" data-toc-link="settings" class="toc-level-2">3. Add the app logic</a><a href="#sign" data-toc-link="sign" class="toc-level-2">4. Sign and verify</a><a href="#import" data-toc-link="import" class="toc-level-2">5. Import the package</a><a href="#launch" data-toc-link="launch" class="toc-level-2">6. Launch and connect</a><a href="#settings-network" data-toc-link="settings-network" class="toc-level-2">7. Settings and local network access</a><a href="#capabilities" data-toc-link="capabilities" class="toc-level-2">8. Expose and invoke a capability</a><a href="#test" data-toc-link="test" class="toc-level-2">9. Test the boundaries</a><a href="#publish" data-toc-link="publish" class="toc-level-2">10. Publish checklist</a><a href="#next" data-toc-link="next" class="toc-level-2">Where to go next</a></nav>
     <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg> Edit this page</a><button type="button" data-copy-link><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="10" width="10" height="4"/><rect x="4" y="14" width="4" height="8"/><rect x="6" y="22" width="10" height="4"/><rect x="16" y="10" width="10" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="16" y="22" width="10" height="4"/><rect x="12" y="14" width="8" height="4"/></g></svg> <span>Copy link</span></button></div>
   </aside></div></main>
         </div>
@@ -367,7 +379,7 @@ const result = await rumahl.invokeCapability('com.example.notes.search', {
         <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell & UI</a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
@@ -379,6 +391,6 @@ const result = await rumahl.invokeCapability('com.example.notes.search', {
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=7ef5418491ef" defer></script>
+  <script src="/assets/site.js?v=0f539e579923" defer></script>
 </body>
 </html>

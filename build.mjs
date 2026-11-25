@@ -55,7 +55,7 @@ async function write(relative, body) {
 await write('index.html', page(home));
 await write('404.html', page(notFound));
 for (const doc of docs) {
-  const relative = doc.slug === 'overview' ? 'docs/index.html' : `docs/${doc.slug}/index.html`;
+  const relative = doc.slug === 'overview' ? 'docs/index.html' : doc.slug === 'changelog' ? 'changelog/index.html' : `docs/${doc.slug}/index.html`;
   await write(relative, page(doc));
 }
 
@@ -65,14 +65,14 @@ const search = [
   ...docs.map((doc) => ({
     title: doc.title.replace(' — rumahl.dev', ''),
     description: doc.description,
-    href: doc.slug === 'overview' ? '/docs/' : `/docs/${doc.slug}/`,
-    group: doc.slug === 'overview' ? 'Docs' : doc.slug === 'api' ? 'Reference' : doc.slug === 'build-an-app' ? 'Tutorial' : 'Guide',
+    href: doc.slug === 'overview' ? '/docs/' : doc.slug === 'changelog' ? '/changelog/' : `/docs/${doc.slug}/`,
+    group: doc.slug === 'overview' ? 'Docs' : doc.slug === 'changelog' ? 'Changelog' : doc.slug === 'api' ? 'Reference' : doc.slug === 'build-an-app' ? 'Tutorial' : 'Guide',
     keywords: strip(doc.content).slice(0, 1600),
   })),
 ];
 await write('assets/search-index.json', JSON.stringify(search, null, 2));
 
-const urls = ['/', '/docs/', ...docs.filter((doc) => doc.slug !== 'overview').map((doc) => `/docs/${doc.slug}/`)];
+const urls = ['/', '/docs/', ...docs.filter((doc) => doc.slug !== 'overview').map((doc) => doc.slug === 'changelog' ? '/changelog/' : `/docs/${doc.slug}/`)];
 
 const decodeEntities = (value) => String(value)
   .replace(/&nbsp;/g, ' ')
@@ -128,7 +128,7 @@ function htmlToMarkdown(html) {
 }
 
 const docsByActive = new Map(docs.map((doc) => [doc.active, doc]));
-const docHref = (doc) => doc.slug === 'overview' ? '/docs/' : `/docs/${doc.slug}/`;
+const docHref = (doc) => doc.slug === 'overview' ? '/docs/' : doc.slug === 'changelog' ? '/changelog/' : `/docs/${doc.slug}/`;
 const startDocs = ['overview', 'agents', 'changelog', 'contributing'].map((slug) => docsByActive.get(slug)).filter(Boolean);
 const startSlugs = new Set(startDocs.map((doc) => doc.active));
 const groupedPages = [
@@ -184,7 +184,7 @@ Compact index: https://rumahl.dev/llms.txt
 
 ${fullGroups.map((group) => `# ${group.label}\n\n${group.docs.map((doc) => `## ${doc.title.replace(' — rumahl.dev', '')}\n\nURL: https://rumahl.dev${docHref(doc)}\n\n${doc.description}\n\n${htmlToMarkdown(doc.content)}\n\n---`).join('\n\n')}`).join('\n\n')}
 `;
-await write('llms-full.txt', full);
+await write('llms-full.txt', `${full.replace(/[ \t]+$/gm, '').trim()}\n`);
 await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((url) => `  <url><loc>https://rumahl.dev${url}</loc></url>`).join('\n')}
