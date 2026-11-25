@@ -34,8 +34,10 @@ The docs are split into four product areas, each with its own landing page:
 - **Platform** — architecture, identity, data and shell contracts.
 - **Reference** — HTTP routes, bridge methods, SDKs and versions.
 
-Small inline SVG graphics use a crisp pixel style in the blue theme. They are
-decorative (aria-hidden) and do not replace the RWDS icon set in controls.
+Small inline SVG graphics use a crisp pixel style in the blue theme. The same
+pixel grid is used for functional icons and for a subtle checker/dither pattern
+in page headers and section heroes. Both read RWDS semantic roles; no component
+tokens or visual values are forked.
 
 ## Structure
 
