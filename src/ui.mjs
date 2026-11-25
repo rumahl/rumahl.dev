@@ -41,6 +41,7 @@ const pixelPaths = {
   reference: `<rect class="p-a" x="4" y="3" width="24" height="26"/><rect class="p-b" x="4" y="3" width="4" height="26"/><rect class="p-s" x="8" y="5" width="18" height="22"/><rect class="p-a" x="11" y="9" width="10" height="2"/><rect class="p-a" x="11" y="13" width="8" height="2"/><rect class="p-a" x="11" y="17" width="11" height="2"/><rect class="p-b" x="11" y="21" width="6" height="2"/><rect class="p-l" x="23" y="5" width="3" height="22"/>`,
   terminal: `<rect class="p-f" x="2" y="5" width="28" height="22"/><rect class="p-b" x="4" y="5" width="24" height="4"/><rect class="p-s" x="4" y="9" width="24" height="16"/><rect class="p-s" x="5" y="6" width="2" height="2"/><rect class="p-s" x="9" y="6" width="2" height="2"/><rect class="p-a" x="7" y="13" width="2" height="2"/><rect class="p-a" x="9" y="15" width="2" height="2"/><rect class="p-a" x="7" y="17" width="2" height="2"/><rect class="p-b" x="13" y="19" width="6" height="2"/>`,
   sparkle: `<rect class="p-a" x="14" y="3" width="4" height="26"/><rect class="p-a" x="3" y="14" width="26" height="4"/><rect class="p-b" x="11" y="11" width="10" height="10"/><rect class="p-s" x="14" y="14" width="4" height="4"/>`,
+  shield: `<rect class="p-a" x="8" y="4" width="16" height="4"/><rect class="p-a" x="5" y="8" width="22" height="7"/><rect class="p-a" x="6" y="15" width="20" height="6"/><rect class="p-a" x="9" y="21" width="14" height="4"/><rect class="p-a" x="13" y="25" width="6" height="3"/><rect class="p-l" x="9" y="9" width="14" height="8"/><rect class="p-b" x="14" y="13" width="4" height="4"/>`,
   theme: `<rect class="p-f" x="12" y="4" width="8" height="4"/><rect class="p-f" x="8" y="8" width="4" height="4"/><rect class="p-f" x="20" y="8" width="4" height="4"/><rect class="p-f" x="4" y="12" width="4" height="8"/><rect class="p-f" x="24" y="12" width="4" height="8"/><rect class="p-f" x="8" y="20" width="4" height="4"/><rect class="p-f" x="20" y="20" width="4" height="4"/><rect class="p-f" x="12" y="24" width="8" height="4"/><rect class="p-a" x="8" y="12" width="8" height="8"/><rect class="p-s" x="16" y="12" width="8" height="8"/><rect class="p-b" x="16" y="12" width="2" height="8"/>`,
   palette: `<rect class="p-a" x="5" y="8" width="22" height="16"/><rect class="p-l" x="8" y="5" width="16" height="4"/><rect class="p-l" x="9" y="23" width="12" height="4"/><rect class="p-s" x="14" y="12" width="5" height="5"/><rect class="p-b" x="8" y="10" width="4" height="4"/><rect class="p-f" x="17" y="8" width="4" height="4"/><rect class="p-b" x="22" y="16" width="4" height="4"/><rect class="p-f" x="11" y="18" width="4" height="4"/>`,
   package: `<rect class="p-a" x="5" y="10" width="22" height="17"/><rect class="p-b" x="8" y="5" width="16" height="6"/><rect class="p-f" x="8" y="22" width="16" height="3"/><rect class="p-s" x="14" y="6" width="4" height="5"/><rect class="p-s" x="14" y="17" width="4" height="5"/><rect class="p-f" x="5" y="14" width="22" height="3"/>`,
@@ -56,65 +57,6 @@ export function pixelIcon(name, size = 40, className = '') {
   return `<svg class="pixel-icon${className ? ` ${className}` : ''}" width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true">${fallback}</svg>`;
 }
 
-
-const pixelMarkRows = [
-  '..........',
-  '....#####.',
-  '...######.',
-  '..#######.',
-  '.######...',
-  '.####.....',
-  '.###......',
-  '.###......',
-  '.###......',
-  '.###......',
-  '.###......',
-  '.###......',
-  '.###......',
-  '.###......',
-  '.###......',
-  '.###......',
-  '.###......',
-  '..........',
-];
-const pixelWordmarkRows = [
-  '..................................................##..........#.',
-  '..................................................##.........###',
-  '..................................................##.........###',
-  '..................................................##.........###',
-  '..####.###......##...#####...#####......######....########...###',
-  '.#####.###......##..###############....########...#########..###',
-  '.###...###......##..##....####...##...###....###..####...##..###',
-  '###....###......##.###....###....###..##......##..###....###.###',
-  '###....###......##.###....###.....##.###......###.##......##.###',
-  '###....###......##.###....###.....##.###......###.##......##.###',
-  '###....###......##.###....###.....##.###......###.##......##.###',
-  '###.....##.....###.###....###.....##..###....####.##......##.###',
-  '###.....#########..###....###.....##..###########.##......##.###',
-  '###......#######...###....###.....##...##########.##......##.###',
-  '...........###...........................###....................',
-];
-const pixelDevRows = [
-  '....#..###..#...#',
-  '....#.#...#.#...#',
-  '.####.#...#.#...#',
-  '#...#.#####.#...#',
-  '#...#.#......#.#.',
-  '#...#.#...#..#.#.',
-  '.####..###....#..',
-];
-function rectsFromRows(rows) {
-  return rows.map((row, y) => [...row].map((ch, x) => ch === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '').join('')).join('');
-}
-export function pixelMark(size = 26) {
-  return `<svg class="brand-pixel-mark" width="${size * 10 / 18}" height="${size}" viewBox="0 0 10 18" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${rectsFromRows(pixelMarkRows)}</svg>`;
-}
-export function pixelDev(size = 20) {
-  return `<svg class="brand-pixel-dev" width="${size * 17 / 7}" height="${size}" viewBox="0 0 17 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${rectsFromRows(pixelDevRows)}</svg>`;
-}
-export function pixelWordmark(size = 30) {
-  return `<svg class="brand-pixel-wordmark" width="${size * 64 / 15}" height="${size}" viewBox="0 0 64 15" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${rectsFromRows(pixelWordmarkRows)}</svg>`;
-}
 
 export function code(language, body, filename = '') {
   return `<figure class="code" data-code>

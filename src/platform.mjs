@@ -78,10 +78,10 @@ export const platform = {
   <div class="callout-next">
     <div>
       <span class="content-eyebrow">Next</span>
-      <h2>Work against the platform.</h2>
-      <p>Apps consume the platform contracts; the reference lists every route and bridge method.</p>
+      <h2>Build on the platform.</h2>
+      <p>Apps consume the platform contracts; the Apps area has the package, API and bridge guides.</p>
     </div>
-    <a class="rwds-button" data-variant="primary" href="/docs/reference/">Go to Reference ${icon('arrow-right')}</a>
+    <a class="rwds-button" data-variant="primary" href="/docs/apps/">Go to Apps ${icon('arrow-right')}</a>
   </div>
 </section>`,
 };

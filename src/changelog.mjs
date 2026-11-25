@@ -22,7 +22,7 @@ export const changelog = {
     <li>Page headers and section heroes carry a subtle accent checker/dither pattern built from RWDS colour roles.</li>
     <li>The sidebar is scoped to the current area: Apps, Stores, Platform or Reference.</li>
     <li>The mobile drawer gets area pills for switching between docs areas.</li>
-    <li>The header logo, footer wordmark and favicon now use pixel lockups; Themes is surfaced in the featured guides.</li>
+    <li>The navbar now uses the rumahl.dev wordmark, the footer and favicon use redrawn pixel lockups, and Themes is surfaced in the featured guides.</li>
   </ul>
 </div>
 <div class="changelog-entry">

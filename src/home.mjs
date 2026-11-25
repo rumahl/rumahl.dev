@@ -2,7 +2,7 @@ import {code, icon, pixelIcon} from './ui.mjs';
 
 export const home = {
   title: 'rumahl.dev — Build apps for the home',
-  description: 'Developer documentation for rumahl OS: build signed apps, publish a store, build a custom storefront, connect services and use the bridge and platform APIs.',
+  description: 'Developer documentation for rumahl OS: build signed apps, publish a store, author a theme, connect services and use the bridge and platform APIs.',
   slug: 'home',
   bodyClass: 'home',
   canonical: '/',
@@ -11,7 +11,7 @@ export const home = {
     <div class="page-header-copy">
       <span class="content-eyebrow">${icon('terminal')} rumahl developers</span>
       <h1>Build software that lives <span class="gradient-text">at home.</span></h1>
-      <p class="lead">Apps, stores and APIs for rumahl OS — a local-first platform for the services people already run. Signed packages, explicit permissions and one shared Store frontend.</p>
+      <p class="lead">Apps, stores, themes and platform APIs for rumahl OS — a local-first platform for the services people already run. Signed packages, explicit permissions and one shared Store frontend.</p>
       <div class="page-actions">
         <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Start building ${icon('arrow-right')}</a>
         <a class="rwds-button" data-variant="secondary" href="/docs/api/">Read the API</a>
@@ -45,38 +45,38 @@ POST /api/v1/shell/apps/import
     <div>
       <span class="content-eyebrow">Choose your path</span>
       <h2>Start with the thing you want to <span class="gradient-text">build.</span></h2>
-      <p>Four entry points into the same platform. Each one links to the contract and the examples you need, without a generic detour.</p>
+      <p>Four areas, one platform. Apps is the largest; each area links to the contract and examples you need.</p>
     </div>
     <a class="rwds-link" href="/docs/">Browse all documentation ${icon('arrow-right')}</a>
   </div>
   <div class="content-grid home-path-grid">
-    <a class="rwds-card content-card home-path" href="/docs/build-an-app/">
+    <a class="rwds-card content-card home-path" href="/docs/apps/">
       <span class="home-card-icon">${pixelIcon('apps', 30)}</span>
-      <span class="content-area-label">01 / Apps</span>
-      <h3>Build your first app</h3>
-      <p>Package a web app, sign it, import it and connect it to the shell through the bridge.</p>
-      <b>Open the tutorial ${icon('arrow-right')}</b>
+      <span class="content-area-label">01 / Apps · largest area</span>
+      <h3>Build, host and connect apps</h3>
+      <p>Package a web app, sign it, connect the bridge and use permissions, APIs and SDKs.</p>
+      <b>Explore Apps ${icon('arrow-right')}</b>
     </a>
-    <a class="rwds-card content-card home-path" href="/docs/storefront/">
+    <a class="rwds-card content-card home-path" href="/docs/stores/">
       <span class="home-card-icon">${pixelIcon('store', 30)}</span>
       <span class="content-area-label">02 / Stores</span>
-      <h3>Build a custom storefront</h3>
-      <p>Read the public index, present signed packages on your own site and send users to the common OS Store.</p>
-      <b>Read the storefront guide ${icon('arrow-right')}</b>
+      <h3>Publish and distribute</h3>
+      <p>Build a store source, add a custom storefront and publish signed packages that users can install.</p>
+      <b>Explore Stores ${icon('arrow-right')}</b>
     </a>
-    <a class="rwds-card content-card home-path" href="/docs/api/">
-      <span class="home-card-icon">${pixelIcon('terminal', 30)}</span>
-      <span class="content-area-label">03 / APIs</span>
-      <h3>Work with the platform API</h3>
-      <p>Shell state, app launch, capabilities, settings, streams, consent and the OIDC surface.</p>
-      <b>Open the reference ${icon('arrow-right')}</b>
+    <a class="rwds-card content-card home-path" href="/docs/themes/">
+      <span class="home-card-icon">${pixelIcon('theme', 30)}</span>
+      <span class="content-area-label">03 / Themes</span>
+      <h3>Shape the operating system</h3>
+      <p>Author RUI themes, define semantic tokens and package the result for local installation.</p>
+      <b>Explore Themes ${icon('arrow-right')}</b>
     </a>
-    <a class="rwds-card content-card home-path" href="/docs/runtime-kinds/">
+    <a class="rwds-card content-card home-path" href="/docs/platform/">
       <span class="home-card-icon">${pixelIcon('platform', 30)}</span>
-      <span class="content-area-label">04 / Runtime</span>
-      <h3>Understand what runs today</h3>
-      <p>Web apps are available. Container apps are a contract. Native apps are not installable yet.</p>
-      <b>Read the runtime status ${icon('arrow-right')}</b>
+      <span class="content-area-label">04 / Platform</span>
+      <h3>Understand the system</h3>
+      <p>Architecture, identity, storage and the contracts between the shell and the platform.</p>
+      <b>Explore Platform ${icon('arrow-right')}</b>
     </a>
   </div>
 </section>

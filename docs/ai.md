@@ -6,11 +6,11 @@ Canonical site: https://rumahl.dev/
 Documentation: https://rumahl.dev/docs/
 API reference: https://rumahl.dev/docs/api/
 
-- [Documentation](https://rumahl.dev/docs/): Developer documentation for rumahl OS: build apps, publish a store, build a custom storefront, connect services and use the platform APIs.
+- [Documentation](https://rumahl.dev/docs/): Developer documentation for rumahl OS: build apps, publish a store, author a theme, connect services and use the platform APIs.
 - [Apps](https://rumahl.dev/docs/apps/): Build, package, host and connect apps for rumahl OS: signed web packages, the bridge, permissions, settings and local services.
 - [Stores](https://rumahl.dev/docs/stores/): Build a store source, add a custom storefront, publish signed apps and understand the shared OS Store frontend and trust rules.
+- [Themes](https://rumahl.dev/docs/themes/): Author, package and install RUI themes for rumahl OS: the data contract, token roles, ports, parameters and safe code.
 - [Platform](https://rumahl.dev/docs/platform/): The rumahl OS platform: architecture, local identity, themes, secrets, storage, shell contracts and release checks.
-- [Reference](https://rumahl.dev/docs/reference/): The rumahl OS reference: 72 HTTP routes, the bridge SDK, workspace SDKs, versioned contracts, troubleshooting and the docs changelog.
 - [Local setup](https://rumahl.dev/docs/quickstart/): Install the rumahl OS developer environment, trust the local certificate and open your first local session.
 - [Architecture](https://rumahl.dev/docs/architecture/): The platform invariants, repository boundaries and request path from the OS shell to the Rust domain core.
 - [Build your first app](https://rumahl.dev/docs/build-an-app/): A complete guide to packaging, signing, importing and launching a web app on rumahl OS.
@@ -20,7 +20,9 @@ API reference: https://rumahl.dev/docs/api/
 - [Connect a service](https://rumahl.dev/docs/integrations/): Integration levels, connector bundles, brokered network access and OpenID Connect for local services.
 - [Permissions and capabilities](https://rumahl.dev/docs/permissions/): Permission scopes, grants, the OS catalog, bridge capabilities and app-to-app communication through the platform.
 - [Identity and OpenID Connect](https://rumahl.dev/docs/identity/): Local accounts, sessions, the OpenID Provider and consent for installed applications.
-- [Create a theme](https://rumahl.dev/docs/themes/): Author, package and install a rumahl UI theme: tokens, modes, parameters, CSS, safe code and validation.
+- [Create a theme](https://rumahl.dev/docs/themes/authoring/): Author, package and install a rumahl UI theme: tokens, modes, parameters, CSS, safe code and validation.
+- [Theme tokens and parameters](https://rumahl.dev/docs/themes/tokens/): The complete RUI theme token and parameter contract: colour, material, shape, motion, typography, modes, variants and control kinds.
+- [Theme packages and install](https://rumahl.dev/docs/themes/packages/): Package, validate and install an RUI theme: theme.json, ZIP layout, styles.css, code trust, previews, uninstall and troubleshooting.
 - [Secrets and storage](https://rumahl.dev/docs/secrets/): How app secrets are sealed at rest, delivered to the runtime and kept out of logs, bundles and the frontend.
 - [Storage and updates](https://rumahl.dev/docs/storage-updates/): Volumes, private state, schema safety and the current boundary around system updates.
 - [Runtime kinds](https://rumahl.dev/docs/runtime-kinds/): What web, container and native apps can do today, what the package contract requires and where the current implementation stops.

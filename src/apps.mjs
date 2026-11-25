@@ -22,7 +22,7 @@ export const apps = {
   <div class="section-hero-copy">
     <span class="content-eyebrow">${icon('package')} Apps</span>
     <h1>Build apps for <span class="gradient-text">rumahl.</span></h1>
-    <p class="lead">Package a web app, sign it, connect the bridge and use explicit permissions. Apps run as isolated guests; the platform stays the host.</p>
+    <p class="lead">Package a web app, sign it, connect the bridge and use explicit permissions, APIs and SDKs. Apps run as isolated guests; the platform stays the host.</p>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Start building ${icon('arrow-right')}</a>
       <a class="rwds-button" data-variant="secondary" href="/docs/app-packages/">App packages</a>
@@ -71,6 +71,22 @@ export const apps = {
     ${card('/docs/integrations/', 'platform', 'Integration', 'Connect a service', 'Connectors, OIDC, settings and user-approved network origins.', 'Read the integration model')}
     ${card('/docs/runtime-kinds/', 'package', 'Status', 'Runtime kinds', 'What web, container and native apps can do today.', 'Check runtime support')}
     ${card('/docs/bridge-reference/', 'terminal', 'Reference', 'Bridge SDK', 'Handshake, methods, settings, network and providers.', 'Open the SDK reference')}
+  </div>
+</section>
+
+<section class="docs-section-body">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">API & SDK</span>
+      <h2>Build against the platform.</h2>
+      <p>Apps is also the home of the HTTP API, bridge SDK and versioned contracts.</p>
+    </div>
+  </div>
+  <div class="content-grid docs-start-grid">
+    ${card('/docs/api/', 'terminal', 'HTTP', 'API reference', 'All 72 routes, grouped by resource and authorization boundary.', 'Open the API reference')}
+    ${card('/docs/api-guide/', 'reference', 'HTTP', 'HTTP API guide', 'Sessions, limits, request/response examples and status codes.', 'Read the API guide')}
+    ${card('/docs/sdks/', 'package', 'Toolkit', 'SDKs & tools', 'Workspace packages, bridge client, contracts and the package CLI.', 'Open the toolkit')}
+    ${card('/docs/versioning/', 'reference', 'Compatibility', 'Versions & compatibility', 'Package, store, bridge and API versions in one table.', 'Read versions')}
   </div>
 </section>
 

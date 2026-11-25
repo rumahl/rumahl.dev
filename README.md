@@ -29,10 +29,13 @@ it does not fork component CSS.
 
 The docs are split into four product areas, each with its own landing page:
 
-- **Apps** — build, package, host and connect applications.
+- **Apps** — the largest area: build, package, host, connect, API and SDKs.
 - **Stores** — sources, custom storefronts, publishing and trust.
+- **Themes** — RUI tokens, authoring, parameters, packaging and install.
 - **Platform** — architecture, identity, data and shell contracts.
-- **Reference** — HTTP routes, bridge methods, SDKs and versions.
+
+The docs start page lives at `/docs/` and is reached through the wordmark. Each
+navbar area has its own scoped sidebar. API, bridge and SDK docs belong to Apps.
 
 Small inline SVG graphics use a crisp pixel style in the blue theme. The same
 pixel grid is used for functional icons and for a subtle checker/dither pattern
@@ -49,7 +52,8 @@ tokens or visual values are forked.
 - `scripts/sync-rwds.sh` — refresh RWDS from the rumahl.com checkout
 - Content-hashed CSS/JS URLs — each build gets a new `?v=` value so browsers do not keep stale styles or scripts
 - `assets/site.js` — theme, search, copy, tabs, mobile navigation and scrollspy
-- `assets/inter.woff2`, `assets/jetbrains.woff2` — self-hosted type
+- `assets/inter.woff2`, `assets/jetbrains.woff2`, `assets/pixelify-sans-500.woff2` — self-hosted type
+- `assets/pixelify-sans-OFL.txt` — Pixelify Sans license
 - `docs/` — generated pages
 
 ## Deployment

@@ -77,7 +77,7 @@ export function App() {
     </ThemeProvider>
   );
 }`, 'App.tsx')}
-<p>See <a href="/docs/themes/">Create a theme</a> for the complete token and package workflow.</p>
+<p>See <a href="/docs/themes/authoring/">Create a theme</a> for the complete token and package workflow.</p>
 
 <h2 id="cli">Package CLI</h2>
 ${code('bash', `cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \\
@@ -98,7 +98,7 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- verify \\
   <li><a href="/docs/bridge-reference/">Bridge SDK reference</a> — the complete app-side contract.</li>
   <li><a href="/docs/permissions/">Permissions and capabilities</a> — app-to-app calls.</li>
   <li><a href="/docs/publish/">Publish an app</a> — package and store metadata.</li>
-  <li><a href="/docs/themes/">Create a theme</a> — RUI tokens and packages.</li>
+  <li><a href="/docs/themes/authoring/">Create a theme</a> — RUI tokens and packages.</li>
 </ul>
 </div>`,
 };

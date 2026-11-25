@@ -2,7 +2,7 @@ import {code, icon, pixelIcon} from './ui.mjs';
 
 export const docsIndex = {
   title: 'Documentation — rumahl.dev',
-  description: 'Developer documentation for rumahl OS: build apps, publish a store, build a custom storefront, connect services and use the platform APIs.',
+  description: 'Developer documentation for rumahl OS: build apps, publish a store, author a theme, connect services and use the platform APIs.',
   slug: 'overview',
   active: 'overview',
   canonical: '/docs/',
@@ -12,7 +12,7 @@ export const docsIndex = {
     <div class="page-header-copy">
       <span class="content-eyebrow">${icon('book')} rumahl developers</span>
       <h1>Build on <span class="gradient-text">rumahl.</span></h1>
-      <p class="lead">Everything you need to package an app, publish a store, build a custom storefront and work with the platform. Written against the current implementation, with the rough edges left visible.</p>
+      <p class="lead">Everything you need to package an app, publish a store, author a theme and work with the platform. Written against the current implementation, with the rough edges left visible.</p>
       <button class="content-search" type="button" data-search-open>${icon('search')}<span>Search guides, APIs and contracts…</span><kbd>⌘K</kbd></button>
       <div class="page-tags">
         <a class="rwds-tag" data-tone="accent" href="/docs/build-an-app/">Web · available</a>
@@ -51,15 +51,18 @@ POST /api/v1/shell/apps/{id}/launch
   <div class="docs-category-tiles">
     <article class="docs-category-tile">
       <span class="docs-tile-icon">${pixelIcon('apps', 36)}</span>
-      <span class="content-area-label">Apps</span>
-      <h3>Build and host an app</h3>
-      <p>Package a web app, sign it, connect the bridge and work with permissions and settings.</p>
+      <span class="content-area-label">Apps · largest area</span>
+      <h3>Build, host and connect apps</h3>
+      <p>The main developer path: package, sign, host, bridge, permissions, APIs and SDKs.</p>
       <ul>
         <li><a href="/docs/apps/">Apps overview</a></li>
         <li><a href="/docs/build-an-app/">Build your first app</a></li>
         <li><a href="/docs/app-packages/">App packages & manifest</a></li>
         <li><a href="/docs/app-hosting/">Hosting & bridge</a></li>
         <li><a href="/docs/permissions/">Permissions & capabilities</a></li>
+        <li><a href="/docs/api/">HTTP API reference</a></li>
+        <li><a href="/docs/bridge-reference/">Bridge SDK</a></li>
+        <li><a href="/docs/sdks/">SDKs & tools</a></li>
       </ul>
       <a class="docs-tile-link" href="/docs/apps/">Explore Apps ${icon('arrow-right')}</a>
     </article>
@@ -78,32 +81,31 @@ POST /api/v1/shell/apps/{id}/launch
       <a class="docs-tile-link" href="/docs/stores/">Explore Stores ${icon('arrow-right')}</a>
     </article>
     <article class="docs-category-tile">
+      <span class="docs-tile-icon">${pixelIcon('theme', 36)}</span>
+      <span class="content-area-label">Themes</span>
+      <h3>Shape the operating system</h3>
+      <p>Author RUI themes, define semantic tokens, add parameters and package the result.</p>
+      <ul>
+        <li><a href="/docs/themes/">Themes overview</a></li>
+        <li><a href="/docs/themes/authoring/">Create a theme</a></li>
+        <li><a href="/docs/themes/tokens/">Tokens & parameters</a></li>
+        <li><a href="/docs/themes/packages/">Package & install</a></li>
+      </ul>
+      <a class="docs-tile-link" href="/docs/themes/">Explore Themes ${icon('arrow-right')}</a>
+    </article>
+    <article class="docs-category-tile">
       <span class="docs-tile-icon">${pixelIcon('platform', 36)}</span>
       <span class="content-area-label">Platform</span>
       <h3>Understand the system</h3>
-      <p>Architecture, local identity, appearance, secrets and the contracts between shell and platform.</p>
+      <p>Architecture, local identity, secrets, storage and the contracts between shell and platform.</p>
       <ul>
         <li><a href="/docs/platform/">Platform overview</a></li>
         <li><a href="/docs/architecture/">Architecture</a></li>
         <li><a href="/docs/identity/">Identity & OIDC</a></li>
-        <li><a href="/docs/themes/">Themes</a></li>
         <li><a href="/docs/secrets/">Secrets & storage</a></li>
+        <li><a href="/docs/shell-ui/">Shell & UI</a></li>
       </ul>
       <a class="docs-tile-link" href="/docs/platform/">Explore Platform ${icon('arrow-right')}</a>
-    </article>
-    <article class="docs-category-tile">
-      <span class="docs-tile-icon">${pixelIcon('reference', 36)}</span>
-      <span class="content-area-label">Reference</span>
-      <h3>Use the contracts</h3>
-      <p>Every route, bridge method and versioned contract, plus the guides that explain the boundaries.</p>
-      <ul>
-        <li><a href="/docs/reference/">Reference overview</a></li>
-        <li><a href="/docs/api/">HTTP API reference</a></li>
-        <li><a href="/docs/bridge-reference/">Bridge SDK reference</a></li>
-        <li><a href="/docs/sdks/">SDKs & tools</a></li>
-        <li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
-      </ul>
-      <a class="docs-tile-link" href="/docs/reference/">Explore Reference ${icon('arrow-right')}</a>
     </article>
   </div>
 </section>
@@ -148,7 +150,7 @@ POST /api/v1/shell/apps/{id}/launch
     </a>
     <a class="rwds-card content-card docs-start-card" href="/docs/bridge-reference/">
       <span class="docs-card-icon">${pixelIcon('terminal', 28)}</span>
-      <span class="content-area-label">Reference</span>
+      <span class="content-area-label">Apps</span>
       <h3>Bridge SDK</h3>
       <p>Handshake, methods, settings, network requests and capability providers.</p>
       <b>Open the SDK reference ${icon('arrow-right')}</b>
@@ -177,10 +179,10 @@ POST /api/v1/shell/apps/{id}/launch
   </div>
 </section>
 
-<section class="content-section" id="reference">
+<section class="content-section" id="contracts">
   <div class="content-head">
     <div>
-      <span class="content-eyebrow">Reference</span>
+      <span class="content-eyebrow">Contracts</span>
       <h2>Find the exact contract.</h2>
       <p>Routes, protocol versions, error paths and the policies behind them.</p>
     </div>
@@ -200,7 +202,7 @@ POST /api/v1/shell/apps/{id}/launch
     <div>
       <span class="content-eyebrow">All documentation</span>
       <h2>Every page in the library.</h2>
-      <p>35 pages across apps, stores, platform and reference.</p>
+      <p>37 pages across apps, stores, themes and platform.</p>
     </div>
   </div>
   <div class="docs-all-grid">
@@ -208,13 +210,15 @@ POST /api/v1/shell/apps/{id}/launch
       <h3>Get started</h3>
       <ul>
         <li><a href="/docs/">Documentation</a></li>
-        <li><a href="/docs/quickstart/">Local setup</a></li>
+        <li><a href="/docs/changelog/">Changelog</a></li>
+        <li><a href="/docs/contributing/">Contributing</a></li>
       </ul>
     </div>
     <div class="docs-all-group">
       <h3>Apps</h3>
       <ul>
         <li><a href="/docs/apps/">Apps overview</a></li>
+        <li><a href="/docs/quickstart/">Local setup</a></li>
         <li><a href="/docs/build-an-app/">Build your first app</a></li>
         <li><a href="/docs/app-packages/">App packages</a></li>
         <li><a href="/docs/app-hosting/">Hosting & bridge</a></li>
@@ -222,6 +226,11 @@ POST /api/v1/shell/apps/{id}/launch
         <li><a href="/docs/runtime-kinds/">Runtime kinds</a></li>
         <li><a href="/docs/integrations/">Connect a service</a></li>
         <li><a href="/docs/permissions/">Permissions & capabilities</a></li>
+        <li><a href="/docs/api/">HTTP API</a></li>
+        <li><a href="/docs/api-guide/">HTTP API guide</a></li>
+        <li><a href="/docs/bridge-reference/">Bridge SDK</a></li>
+        <li><a href="/docs/sdks/">SDKs & tools</a></li>
+        <li><a href="/docs/versioning/">Versions & compatibility</a></li>
       </ul>
     </div>
     <div class="docs-all-group">
@@ -238,30 +247,25 @@ POST /api/v1/shell/apps/{id}/launch
       </ul>
     </div>
     <div class="docs-all-group">
+      <h3>Themes</h3>
+      <ul>
+        <li><a href="/docs/themes/">Themes overview</a></li>
+        <li><a href="/docs/themes/authoring/">Create a theme</a></li>
+        <li><a href="/docs/themes/tokens/">Tokens & parameters</a></li>
+        <li><a href="/docs/themes/packages/">Package & install</a></li>
+      </ul>
+    </div>
+    <div class="docs-all-group">
       <h3>Platform</h3>
       <ul>
         <li><a href="/docs/platform/">Platform overview</a></li>
         <li><a href="/docs/architecture/">Architecture</a></li>
         <li><a href="/docs/identity/">Identity & OIDC</a></li>
-        <li><a href="/docs/themes/">Themes</a></li>
         <li><a href="/docs/secrets/">Secrets & storage</a></li>
         <li><a href="/docs/storage-updates/">Storage & updates</a></li>
         <li><a href="/docs/shell-ui/">Shell & UI</a></li>
         <li><a href="/docs/testing/">Testing & release</a></li>
         <li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
-      </ul>
-    </div>
-    <div class="docs-all-group">
-      <h3>Reference</h3>
-      <ul>
-        <li><a href="/docs/reference/">Reference overview</a></li>
-        <li><a href="/docs/api/">HTTP API</a></li>
-        <li><a href="/docs/api-guide/">HTTP API guide</a></li>
-        <li><a href="/docs/bridge-reference/">Bridge SDK</a></li>
-        <li><a href="/docs/sdks/">SDKs & tools</a></li>
-        <li><a href="/docs/versioning/">Versions & compatibility</a></li>
-        <li><a href="/docs/changelog/">Changelog</a></li>
-        <li><a href="/docs/contributing/">Contributing</a></li>
       </ul>
     </div>
   </div>

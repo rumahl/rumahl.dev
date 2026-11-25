@@ -36,7 +36,7 @@ ${table(['Route area', 'Owner'], [
 <h2 id="front-page">Custom front page in the browser</h2>
 <p>The shell front page is owned by the shell. It is not a user-supplied HTML slot. Customize it through the supported presentation settings: desktop or launcher mode, launcher/shell layout variants, the active RUI theme, wallpaper and account/device preferences. A web app can be a useful front-page experience, but it opens in an app window; it cannot replace the shell or inject arbitrary chrome.</p>
 <ul>
-  <li>Use <a href="/docs/themes/">a theme package</a> for visual identity.</li>
+  <li>Use <a href="/docs/themes/authoring/">a theme package</a> for visual identity.</li>
   <li>Use shell and launcher variants for structure, not for embedding arbitrary markup.</li>
   <li>Use a storefront source for a custom catalogue front page; see <a href="/docs/store/">Build a store</a> and <a href="/docs/storefront/">Build a custom storefront</a>.</li>
   <li>There is no documented browser new-tab or shell-homepage plugin API. Do not assume one.</li>

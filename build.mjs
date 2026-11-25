@@ -6,7 +6,6 @@ import {docsIndex} from './src/docs-index.mjs';
 import {apps} from './src/apps.mjs';
 import {stores} from './src/stores.mjs';
 import {platform} from './src/platform.mjs';
-import {reference} from './src/reference.mjs';
 import {quickstart} from './src/quickstart.mjs';
 import {buildApp} from './src/build-app.mjs';
 import {appPackages} from './src/app-packages.mjs';
@@ -19,6 +18,9 @@ import {identity} from './src/identity.mjs';
 import {secrets} from './src/secrets.mjs';
 import {storageUpdates} from './src/storage-updates.mjs';
 import {themes} from './src/themes.mjs';
+import {themeAuthoring} from './src/theme-authoring.mjs';
+import {themeTokens} from './src/theme-tokens.mjs';
+import {themePackages} from './src/theme-packages.mjs';
 import {runtimeKinds} from './src/runtime-kinds.mjs';
 import {shellUi} from './src/shell-ui.mjs';
 import {testing} from './src/testing.mjs';
@@ -40,7 +42,7 @@ import {changelog} from './src/changelog.mjs';
 import {notFound} from './src/not-found.mjs';
 
 const out = new URL('.', import.meta.url).pathname;
-const docs = [docsIndex, apps, stores, platform, reference, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themes, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
+const docs = [docsIndex, apps, stores, themes, platform, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);

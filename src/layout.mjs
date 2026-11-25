@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {icon, pixelDev, pixelIcon, pixelMark, pixelWordmark} from './ui.mjs';
+import {icon, pixelIcon} from './ui.mjs';
 
 const assetVersion = (() => {
   const hash = createHash('sha256');
@@ -11,26 +11,29 @@ const assetVersion = (() => {
 })();
 
 export const docsSections = {
-  docs: {label: 'Docs', href: '/docs/', slugs: ['overview', 'quickstart']},
   apps: {
     label: 'Apps',
     href: '/docs/apps/',
-    slugs: ['apps', 'build-an-app', 'app-packages', 'app-hosting', 'app-lifecycle', 'runtime-kinds', 'integrations', 'permissions'],
+    slugs: [
+      'apps', 'quickstart', 'build-an-app', 'app-packages', 'app-hosting', 'app-lifecycle',
+      'runtime-kinds', 'integrations', 'permissions', 'api', 'api-guide',
+      'bridge-reference', 'sdks', 'versioning',
+    ],
   },
   stores: {
     label: 'Stores',
     href: '/docs/stores/',
     slugs: ['stores', 'store', 'storefront', 'store-guidelines', 'store-example', 'publish', 'review', 'certification'],
   },
+  themes: {
+    label: 'Themes',
+    href: '/docs/themes/',
+    slugs: ['themes', 'theme-authoring', 'theme-tokens', 'theme-packages'],
+  },
   platform: {
     label: 'Platform',
     href: '/docs/platform/',
-    slugs: ['platform', 'architecture', 'identity', 'themes', 'secrets', 'storage-updates', 'shell-ui', 'testing', 'troubleshooting'],
-  },
-  reference: {
-    label: 'Reference',
-    href: '/docs/reference/',
-    slugs: ['reference', 'api', 'api-guide', 'bridge-reference', 'sdks', 'versioning', 'changelog', 'contributing'],
+    slugs: ['platform', 'architecture', 'identity', 'secrets', 'storage-updates', 'shell-ui', 'testing', 'troubleshooting'],
   },
 };
 
@@ -43,16 +46,10 @@ function sectionFor(active) {
 
 export const navGroups = [
   {
-    label: 'Get started',
-    links: [
-      {href: '/docs/', label: 'Documentation', slug: 'overview'},
-      {href: '/docs/quickstart/', label: 'Local setup', slug: 'quickstart'},
-    ],
-  },
-  {
     label: 'Apps',
     links: [
       {href: '/docs/apps/', label: 'Apps overview', slug: 'apps'},
+      {href: '/docs/quickstart/', label: 'Local setup', slug: 'quickstart'},
       {href: '/docs/build-an-app/', label: 'Build your first app', slug: 'build-an-app'},
       {href: '/docs/app-packages/', label: 'App packages', slug: 'app-packages'},
       {href: '/docs/app-hosting/', label: 'Hosting & bridge', slug: 'app-hosting'},
@@ -60,6 +57,11 @@ export const navGroups = [
       {href: '/docs/runtime-kinds/', label: 'Runtime kinds', slug: 'runtime-kinds'},
       {href: '/docs/integrations/', label: 'Connect a service', slug: 'integrations'},
       {href: '/docs/permissions/', label: 'Permissions & capabilities', slug: 'permissions'},
+      {href: '/docs/api/', label: 'API reference', slug: 'api'},
+      {href: '/docs/api-guide/', label: 'HTTP API guide', slug: 'api-guide'},
+      {href: '/docs/bridge-reference/', label: 'Bridge SDK', slug: 'bridge-reference'},
+      {href: '/docs/sdks/', label: 'SDKs & tools', slug: 'sdks'},
+      {href: '/docs/versioning/', label: 'Versions & compatibility', slug: 'versioning'},
     ],
   },
   {
@@ -76,12 +78,20 @@ export const navGroups = [
     ],
   },
   {
+    label: 'Themes',
+    links: [
+      {href: '/docs/themes/', label: 'Themes overview', slug: 'themes'},
+      {href: '/docs/themes/authoring/', label: 'Create a theme', slug: 'theme-authoring'},
+      {href: '/docs/themes/tokens/', label: 'Tokens & parameters', slug: 'theme-tokens'},
+      {href: '/docs/themes/packages/', label: 'Package & install', slug: 'theme-packages'},
+    ],
+  },
+  {
     label: 'Platform',
     links: [
       {href: '/docs/platform/', label: 'Platform overview', slug: 'platform'},
       {href: '/docs/architecture/', label: 'Architecture', slug: 'architecture'},
       {href: '/docs/identity/', label: 'Identity & OIDC', slug: 'identity'},
-      {href: '/docs/themes/', label: 'Themes', slug: 'themes'},
       {href: '/docs/secrets/', label: 'Secrets & storage', slug: 'secrets'},
       {href: '/docs/storage-updates/', label: 'Storage & updates', slug: 'storage-updates'},
       {href: '/docs/shell-ui/', label: 'Shell & UI', slug: 'shell-ui'},
@@ -89,27 +99,57 @@ export const navGroups = [
       {href: '/docs/troubleshooting/', label: 'Troubleshooting', slug: 'troubleshooting'},
     ],
   },
+];
+
+const platformGroups = [
   {
-    label: 'Reference',
+    label: 'Architecture',
+    icon: 'platform',
     links: [
-      {href: '/docs/reference/', label: 'Reference overview', slug: 'reference'},
-      {href: '/docs/api/', label: 'API reference', slug: 'api'},
-      {href: '/docs/api-guide/', label: 'HTTP API guide', slug: 'api-guide'},
-      {href: '/docs/bridge-reference/', label: 'Bridge SDK', slug: 'bridge-reference'},
-      {href: '/docs/sdks/', label: 'SDKs & tools', slug: 'sdks'},
-      {href: '/docs/versioning/', label: 'Versions & compatibility', slug: 'versioning'},
-      {href: '/docs/changelog/', label: 'Changelog', slug: 'changelog'},
-      {href: '/docs/contributing/', label: 'Contributing', slug: 'contributing'},
+      {href: '/docs/platform/', label: 'Platform overview', slug: 'platform', icon: 'book'},
+      {href: '/docs/architecture/', label: 'Architecture', slug: 'architecture', icon: 'layer'},
+      {href: '/docs/shell-ui/', label: 'Shell & UI', slug: 'shell-ui', icon: 'code'},
+    ],
+  },
+  {
+    label: 'Security & data',
+    icon: 'shield',
+    links: [
+      {href: '/docs/identity/', label: 'Identity & OIDC', slug: 'identity', icon: 'shield'},
+      {href: '/docs/secrets/', label: 'Secrets & storage', slug: 'secrets', icon: 'shield'},
+      {href: '/docs/storage-updates/', label: 'Storage & updates', slug: 'storage-updates', icon: 'package'},
+    ],
+  },
+  {
+    label: 'Operations',
+    icon: 'terminal',
+    links: [
+      {href: '/docs/testing/', label: 'Testing & release', slug: 'testing', icon: 'check'},
+      {href: '/docs/troubleshooting/', label: 'Troubleshooting', slug: 'troubleshooting', icon: 'info'},
     ],
   },
 ];
 
+const utilityGroup = {
+  label: 'Start here',
+  links: [
+    {href: '/docs/changelog/', label: 'Changelog', slug: 'changelog'},
+    {href: '/docs/contributing/', label: 'Contributing', slug: 'contributing'},
+  ],
+};
+
 function sidebar(active) {
   const current = sectionFor(active);
-  const areaLabel = current && current !== 'docs' ? docsSections[current].label : null;
-  const groups = navGroups.filter((group) => group.label === 'Get started' || group.label === areaLabel);
+  const groups = current === 'platform'
+    ? platformGroups
+    : current
+      ? navGroups.filter((group) => group.label === docsSections[current].label)
+      : [utilityGroup];
+  const areaLabel = current ? docsSections[current].label : 'Start here';
+  const areaIcon = current ? {apps: 'apps', stores: 'store', themes: 'theme', platform: 'platform'}[current] : 'reference';
   return `<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
     <div class="sidebar-inner">
+      <div class="sidebar-title">${pixelIcon(areaIcon, 22)}<span>${areaLabel}</span></div>
       <label class="sidebar-filter">${icon('search')}<input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
       <nav class="sidebar-areas" aria-label="Documentation areas">
         ${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}
@@ -117,14 +157,17 @@ function sidebar(active) {
       <nav class="docs-nav" aria-label="Documentation sections">
       ${groups
         .map(
-          (group) => `<details class="nav-group" open>
-            <summary class="nav-label"><span>${group.label}</span>${icon('chevron')}</summary>
+          (group) => {
+            const open = current !== 'platform' || group.links.some((link) => link.slug === active);
+            return `<details class="nav-group"${open ? ' open' : ''}>
+            <summary class="nav-label">${group.icon ? pixelIcon(group.icon, 18) : ''}<span>${group.label}</span>${icon('chevron')}</summary>
             <ul>${group.links
               .map(
-                (link) => `<li><a href="${link.href}"${link.slug === active ? ' class="active" aria-current="page"' : ''}>${link.label}</a></li>`
+                (link) => `<li><a href="${link.href}"${link.slug === active ? ' class="active" aria-current="page"' : ''}>${link.icon ? `<span class="nav-link-icon">${icon(link.icon, 14)}</span>` : ''}${link.label}</a></li>`
               )
               .join('')}</ul>
-          </details>`
+          </details>`;
+          }
         )
         .join('')}
       </nav>
@@ -152,7 +195,8 @@ function toc(content) {
 
 
 function pageNav(active) {
-  const group = navGroups.find((entry) => entry.links.some((link) => link.slug === active));
+  const group = navGroups.find((entry) => entry.links.some((link) => link.slug === active))
+    ?? (utilityGroup.links.some((link) => link.slug === active) ? utilityGroup : null);
   if (!group) return '';
   const links = group.links;
   const index = links.findIndex((link) => link.slug === active);
@@ -179,8 +223,8 @@ function feedback() {
 function header(active = '') {
   return `<header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="/" aria-label="rumahl.dev home">
-        ${pixelMark(26)}<span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">${pixelDev(20)}</span>
+      <a class="site-brand" href="/docs/" aria-label="rumahl.dev documentation">
+        <span class="brand-name">rumahl<span class="brand-dot">.dev</span></span>
       </a>
       <nav class="site-nav" aria-label="Main">
         ${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}
@@ -199,13 +243,14 @@ function footer() {
   return `<footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <span class="footer-wordmark" role="img" aria-label="rumahl">${pixelWordmark(30)}</span>
+        <span class="footer-wordmark" role="img" aria-label="rumahl">rumahl</span>
         <p>An independent open-source platform for local apps and home services. Built in public.</p>
       </div>
       <div class="footer-cols">
         <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a></div>
         <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
-        <div><p>Reference</p><a href="/docs/api/">HTTP API</a><a href="/docs/bridge-reference/">Bridge SDK</a><a href="/docs/versioning/">Versions</a><a href="/docs/changelog/">Changelog</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source ${icon('external')}</a></div>
+        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a></div>
+        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell & UI</a></div>
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
@@ -228,7 +273,7 @@ export function page({title, description, active = '', content, tocContent = con
   const isDocsHome = active === 'overview';
   const isSectionLanding = layout === 'section';
   const section = sectionFor(active);
-  const pixel = {apps: 'apps', stores: 'store', platform: 'platform', reference: 'reference', docs: 'reference'}[section] ?? 'reference';
+  const pixel = {apps: 'apps', stores: 'store', themes: 'theme', platform: 'platform'}[section] ?? 'reference';
   const articleContent = active && !isHome && !isDocsHome && !isSectionLanding
     ? content.replace('<p class="eyebrow">', `<p class="eyebrow"><span class="eyebrow-pixel">${pixelIcon(pixel, 20)}</span>`)
     : content;

@@ -4,8 +4,8 @@
   <url><loc>https://rumahl.dev/docs/</loc></url>
   <url><loc>https://rumahl.dev/docs/apps/</loc></url>
   <url><loc>https://rumahl.dev/docs/stores/</loc></url>
+  <url><loc>https://rumahl.dev/docs/themes/</loc></url>
   <url><loc>https://rumahl.dev/docs/platform/</loc></url>
-  <url><loc>https://rumahl.dev/docs/reference/</loc></url>
   <url><loc>https://rumahl.dev/docs/quickstart/</loc></url>
   <url><loc>https://rumahl.dev/docs/architecture/</loc></url>
   <url><loc>https://rumahl.dev/docs/build-an-app/</loc></url>
@@ -15,7 +15,9 @@
   <url><loc>https://rumahl.dev/docs/integrations/</loc></url>
   <url><loc>https://rumahl.dev/docs/permissions/</loc></url>
   <url><loc>https://rumahl.dev/docs/identity/</loc></url>
-  <url><loc>https://rumahl.dev/docs/themes/</loc></url>
+  <url><loc>https://rumahl.dev/docs/themes/authoring/</loc></url>
+  <url><loc>https://rumahl.dev/docs/themes/tokens/</loc></url>
+  <url><loc>https://rumahl.dev/docs/themes/packages/</loc></url>
   <url><loc>https://rumahl.dev/docs/secrets/</loc></url>
   <url><loc>https://rumahl.dev/docs/storage-updates/</loc></url>
   <url><loc>https://rumahl.dev/docs/runtime-kinds/</loc></url>
