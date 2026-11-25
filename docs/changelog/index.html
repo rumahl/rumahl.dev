@@ -64,9 +64,19 @@
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="4" y="3" width="24" height="26"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="3" width="4" height="26"/><rect class="p-s" fill="var(--surface)" x="8" y="5" width="18" height="22"/><rect class="p-a" fill="var(--accent)" x="11" y="9" width="10" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="13" width="8" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="17" width="11" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="21" width="6" height="2"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="23" y="5" width="3" height="22"/></svg></span>Reference · docs</p>
 <h1>Documentation changelog.</h1>
 <p class="doc-lead">What changed in the developer docs, the references and the site. Dates are the publication date, not a promise of API stability.</p>
-<div class="doc-meta"><span>Living page</span><span>Updated 24 November 2026</span><span>Newest first</span></div>
+<div class="doc-meta"><span>Living page</span><span>Updated 25 November 2026</span><span>Newest first</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
+<div class="changelog-entry">
+  <span class="changelog-date">25 November 2026</span>
+  <h2 id="pixel-icons">Pixel icons, dither backgrounds and scoped areas</h2>
+  <ul>
+    <li>Every functional and content icon in the docs now uses the pixel glyph set.</li>
+    <li>Page headers and section heroes carry a subtle accent checker/dither pattern built from RWDS colour roles.</li>
+    <li>The sidebar is scoped to the current area: Apps, Stores, Platform or Reference.</li>
+    <li>The mobile drawer gets area pills for switching between docs areas.</li>
+  </ul>
+</div>
 <div class="changelog-entry">
   <span class="changelog-date">24 November 2026</span>
   <h2 id="docs-frame">Shopify-style documentation frame</h2>
@@ -133,7 +143,7 @@
     <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
   </div><nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-page-link previous" href="/docs/versioning/"><span>Previous</span><strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg> Versions & compatibility</strong></a><a class="doc-page-link next" href="/docs/contributing/"><span>Next</span><strong>Contributing <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></strong></a></nav></article><aside class="toc" aria-label="On this page">
     <p class="toc-label">On this page</p>
-    <nav><a href="#docs-frame" data-toc-link="docs-frame" class="toc-level-2">Shopify-style documentation frame</a><a href="#storefronts" data-toc-link="storefronts" class="toc-level-2">Storefronts, publishing and trust</a><a href="#permissions" data-toc-link="permissions" class="toc-level-2">Permissions and app-to-app communication</a><a href="#store-publish" data-toc-link="store-publish" class="toc-level-2">Store, publish and SDK foundations</a><a href="#first-site" data-toc-link="first-site" class="toc-level-2">First complete developer site</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <nav><a href="#pixel-icons" data-toc-link="pixel-icons" class="toc-level-2">Pixel icons, dither backgrounds and scoped areas</a><a href="#docs-frame" data-toc-link="docs-frame" class="toc-level-2">Shopify-style documentation frame</a><a href="#storefronts" data-toc-link="storefronts" class="toc-level-2">Storefronts, publishing and trust</a><a href="#permissions" data-toc-link="permissions" class="toc-level-2">Permissions and app-to-app communication</a><a href="#store-publish" data-toc-link="store-publish" class="toc-level-2">Store, publish and SDK foundations</a><a href="#first-site" data-toc-link="first-site" class="toc-level-2">First complete developer site</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
     <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg> Edit this page</a><button type="button" data-copy-link><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="10" width="10" height="4"/><rect x="4" y="14" width="4" height="8"/><rect x="6" y="22" width="10" height="4"/><rect x="16" y="10" width="10" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="16" y="22" width="10" height="4"/><rect x="12" y="14" width="8" height="4"/></g></svg> <span>Copy link</span></button></div>
   </aside></div></main>
         </div>

@@ -11,9 +11,19 @@ export const changelog = {
 <p class="eyebrow">Reference · docs</p>
 <h1>Documentation changelog.</h1>
 <p class="doc-lead">What changed in the developer docs, the references and the site. Dates are the publication date, not a promise of API stability.</p>
-<div class="doc-meta"><span>Living page</span><span>Updated 24 November 2026</span><span>Newest first</span></div>
+<div class="doc-meta"><span>Living page</span><span>Updated 25 November 2026</span><span>Newest first</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
+<div class="changelog-entry">
+  <span class="changelog-date">25 November 2026</span>
+  <h2 id="pixel-icons">Pixel icons, dither backgrounds and scoped areas</h2>
+  <ul>
+    <li>Every functional and content icon in the docs now uses the pixel glyph set.</li>
+    <li>Page headers and section heroes carry a subtle accent checker/dither pattern built from RWDS colour roles.</li>
+    <li>The sidebar is scoped to the current area: Apps, Stores, Platform or Reference.</li>
+    <li>The mobile drawer gets area pills for switching between docs areas.</li>
+  </ul>
+</div>
 <div class="changelog-entry">
   <span class="changelog-date">24 November 2026</span>
   <h2 id="docs-frame">Shopify-style documentation frame</h2>
