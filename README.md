@@ -45,6 +45,7 @@ decorative (aria-hidden) and do not replace the RWDS icon set in controls.
 - `assets/rwds-tokens.css`, `assets/rwds.css` — the RWDS design system, synced from rumahl.com
 - `assets/site.css` — the developer-site layout layer, built on RWDS tokens
 - `scripts/sync-rwds.sh` — refresh RWDS from the rumahl.com checkout
+- Content-hashed CSS/JS URLs — each build gets a new `?v=` value so browsers do not keep stale styles or scripts
 - `assets/site.js` — theme, search, copy, tabs, mobile navigation and scrollspy
 - `assets/inter.woff2`, `assets/jetbrains.woff2` — self-hosted type
 - `docs/` — generated pages

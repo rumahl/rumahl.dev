@@ -41,7 +41,13 @@ const pixelPaths = {
 };
 
 export function pixelIcon(name, size = 40, className = '') {
-  return `<svg class="pixel-icon${className ? ` ${className}` : ''}" width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true">${pixelPaths[name] ?? pixelPaths.apps}</svg>`;
+  const fallback = (pixelPaths[name] ?? pixelPaths.apps)
+    .replaceAll('class="p-a"', 'class="p-a" fill="var(--accent)"')
+    .replaceAll('class="p-b"', 'class="p-b" fill="var(--accent-secondary)"')
+    .replaceAll('class="p-f"', 'class="p-f" fill="var(--foreground)"')
+    .replaceAll('class="p-s"', 'class="p-s" fill="var(--surface)"')
+    .replaceAll('class="p-l"', 'class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))"');
+  return `<svg class="pixel-icon${className ? ` ${className}` : ''}" width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true">${fallback}</svg>`;
 }
 
 export function code(language, body, filename = '') {

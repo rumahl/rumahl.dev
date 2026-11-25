@@ -1,4 +1,14 @@
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {icon, pixelIcon} from './ui.mjs';
+
+const assetVersion = (() => {
+  const hash = createHash('sha256');
+  for (const file of ['../assets/rwds-tokens.css', '../assets/rwds.css', '../assets/site.css', '../assets/site.js']) {
+    hash.update(readFileSync(new URL(file, import.meta.url)));
+  }
+  return hash.digest('hex').slice(0, 12);
+})();
 
 export const docsSections = {
   docs: {label: 'Docs', href: '/docs/', slugs: ['overview', 'quickstart']},
@@ -238,9 +248,9 @@ export function page({title, description, active = '', content, tocContent = con
   <link rel="canonical" href="https://rumahl.dev${canonical}" />
   <link rel="icon" href="/assets/rumahl-mark-blue.svg" type="image/svg+xml" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css" />
-  <link rel="stylesheet" href="/assets/rwds.css" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261124" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=${assetVersion}" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=${assetVersion}" />
+  <link rel="stylesheet" href="/assets/site.css?v=${assetVersion}" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="${bodyClass}${isDocsHome ? ' docs-home-page' : ''}">
@@ -261,7 +271,7 @@ export function page({title, description, active = '', content, tocContent = con
   }
   ${footer()}
   ${search()}
-  <script src="/assets/site.js?v=20261124" defer></script>
+  <script src="/assets/site.js?v=${assetVersion}" defer></script>
 </body>
 </html>`;
 }
