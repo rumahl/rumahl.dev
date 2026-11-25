@@ -113,7 +113,7 @@ POST /api/v1/shell/apps/{id}/launch
     <div>
       <span class="content-eyebrow">Featured</span>
       <h2>Start with a guide.</h2>
-      <p>The six pages that answer the most common questions first.</p>
+      <p>The eight pages that answer the most common questions first.</p>
     </div>
     <a class="rwds-link" href="/docs/build-an-app/">Start the tutorial ${icon('arrow-right')}</a>
   </div>
@@ -159,6 +159,20 @@ POST /api/v1/shell/apps/{id}/launch
       <h3>Runtime status</h3>
       <p>What web, container and native apps can do today — and what is blocked.</p>
       <b>Check the matrix ${icon('arrow-right')}</b>
+    </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/themes/">
+      <span class="docs-card-icon">${pixelIcon('palette', 28)}</span>
+      <span class="content-area-label">Platform</span>
+      <h3>Themes</h3>
+      <p>Tokens, modes, parameters and portable theme packages for the OS.</p>
+      <b>Create a theme ${icon('arrow-right')}</b>
+    </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/store-example/">
+      <span class="docs-card-icon">${pixelIcon('package', 28)}</span>
+      <span class="content-area-label">Stores</span>
+      <h3>Complete store example</h3>
+      <p>Signed packages, a catalogue, a storefront and a deployment workflow.</p>
+      <b>Open the example ${icon('arrow-right')}</b>
     </a>
   </div>
 </section>

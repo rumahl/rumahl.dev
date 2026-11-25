@@ -53,7 +53,7 @@ export const platform = {
   <div class="content-grid docs-start-grid">
     ${card('/docs/architecture/', 'platform', 'Model', 'Architecture', 'Invariants, repository boundaries and the request path.', 'Read the architecture')}
     ${card('/docs/identity/', 'reference', 'Identity', 'Identity & OIDC', 'Local accounts, sessions, PKCE and the OpenID Provider.', 'Read identity')}
-    ${card('/docs/themes/', 'apps', 'Appearance', 'Themes', 'Tokens, modes, parameters and portable theme packages.', 'Create a theme')}
+    ${card('/docs/themes/', 'theme', 'Appearance', 'Themes', 'Tokens, modes, parameters and portable theme packages.', 'Create a theme')}
     ${card('/docs/shell-ui/', 'terminal', 'Shell', 'Shell & UI', 'Routes, snapshots, surfaces and the custom front page.', 'Read the shell contract')}
   </div>
 </section>

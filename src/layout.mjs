@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {icon, pixelIcon} from './ui.mjs';
+import {icon, pixelDev, pixelIcon, pixelMark, pixelWordmark} from './ui.mjs';
 
 const assetVersion = (() => {
   const hash = createHash('sha256');
@@ -180,7 +180,7 @@ function header(active = '') {
   return `<header class="site-header">
     <div class="site-header-inner">
       <a class="site-brand" href="/" aria-label="rumahl.dev home">
-        <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+        ${pixelMark(26)}<span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">${pixelDev(20)}</span>
       </a>
       <nav class="site-nav" aria-label="Main">
         ${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}
@@ -199,7 +199,7 @@ function footer() {
   return `<footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <span class="footer-wordmark" role="img" aria-label="rumahl"></span>
+        <span class="footer-wordmark" role="img" aria-label="rumahl">${pixelWordmark(30)}</span>
         <p>An independent open-source platform for local apps and home services. Built in public.</p>
       </div>
       <div class="footer-cols">
@@ -246,7 +246,7 @@ export function page({title, description, active = '', content, tocContent = con
   <meta property="og:url" content="https://rumahl.dev${canonical}" />
   <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://rumahl.dev${canonical}" />
-  <link rel="icon" href="/assets/rumahl-mark-blue.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/rumahl-pixel-mark.svg" type="image/svg+xml" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/rwds-tokens.css?v=${assetVersion}" />
   <link rel="stylesheet" href="/assets/rwds.css?v=${assetVersion}" />
