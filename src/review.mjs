@@ -8,7 +8,7 @@ export const review = {
   canonical: '/docs/review/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/publish/">Publish</a><span>/</span><span>Review & release</span></div>
-<p class="eyebrow">Distribution · release</p>
+<p class="eyebrow">Stores · release</p>
 <h1>Review and release.</h1>
 <p class="doc-lead">A repeatable preflight before a package reaches a store. This is not a certification program; it is the work a publisher can do today to make a package safe to install and honest to list.</p>
 <div class="doc-meta"><span>9 min read</span><span>Updated 24 November 2026</span><span>Publisher preflight</span></div>

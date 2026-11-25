@@ -8,7 +8,7 @@ export const storeGuidelines = {
   canonical: '/docs/store-guidelines/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/store/">Build a store</a><span>/</span><span>Store guidelines</span></div>
-<p class="eyebrow">Distribution · policy</p>
+<p class="eyebrow">Stores · policy</p>
 <h1>Store guidelines.</h1>
 <p class="doc-lead">A store is a source of signed packages and descriptive metadata. These rules apply to every source and to every custom storefront that presents it. They exist so a store can be independent without becoming a second platform.</p>
 <div class="doc-meta"><span>8 min read</span><span>Updated 24 November 2026</span><span>All store types</span></div>

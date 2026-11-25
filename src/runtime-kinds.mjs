@@ -8,7 +8,7 @@ export const runtimeKinds = {
   canonical: '/docs/runtime-kinds/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Runtime kinds</span></div>
-<p class="eyebrow">Reference · runtimes</p>
+<p class="eyebrow">Apps · runtimes</p>
 <h1>Web, container, native.</h1>
 <p class="doc-lead">The manifest has three runtime kinds, but they are not equally usable today. This page states exactly what the current implementation supports so nobody plans around a contract that stops at the package boundary.</p>
 <div class="doc-meta"><span>7 min read</span><span>Updated 24 November 2026</span><span>Current working tree</span></div>

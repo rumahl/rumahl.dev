@@ -8,7 +8,7 @@ export const appLifecycle = {
   canonical: '/docs/app-lifecycle/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>App lifecycle</span></div>
-<p class="eyebrow">Platform · resources</p>
+<p class="eyebrow">Apps · lifecycle</p>
 <h1>Install, data and removal.</h1>
 <p class="doc-lead">Installing an app crosses persistence, runtime, identity and secrets boundaries that cannot share one transaction. rumahl records ordered steps and can resume or compensate after a crash.</p>
 <div class="doc-meta"><span>8 min read</span><span>Updated 24 November 2026</span><span>Operation journal</span></div>

@@ -8,7 +8,7 @@ export const identity = {
   canonical: '/docs/identity/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Identity & OIDC</span></div>
-<p class="eyebrow">Identity & security</p>
+<p class="eyebrow">Platform · identity</p>
 <h1>Local accounts. Standards-based identity.</h1>
 <p class="doc-lead">rumahl OS owns local accounts and acts as its own OpenID Provider. Installed applications can authenticate through a live local session without turning rumahl into a cloud account provider.</p>
 <div class="doc-meta"><span>12 min read</span><span>Updated 24 November 2026</span><span>OAuth 2.0 · OpenID Connect</span></div>

@@ -8,7 +8,7 @@ export const permissions = {
   canonical: '/docs/permissions/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Permissions & capabilities</span></div>
-<p class="eyebrow">Platform contract</p>
+<p class="eyebrow">Apps · contract</p>
 <h1>Permissions and app-to-app calls.</h1>
 <p class="doc-lead">A permission request is not a grant. A capability is not a contribution. Apps talk to each other only through the platform, which knows the caller, installation, account and current consent.</p>
 <div class="doc-meta"><span>10 min read</span><span>Updated 24 November 2026</span><span>Bridge v1</span></div>

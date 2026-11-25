@@ -8,7 +8,7 @@ export const troubleshooting = {
   canonical: '/docs/troubleshooting/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Troubleshooting</span></div>
-<p class="eyebrow">Reference · diagnostics</p>
+<p class="eyebrow">Platform · diagnostics</p>
 <h1>Troubleshooting.</h1>
 <p class="doc-lead">Most failures are one of five boundaries: package verification, launch authorization, asset publishing, the bridge channel or user consent. Find the boundary before changing code.</p>
 <div class="doc-meta"><span>10 min read</span><span>Updated 24 November 2026</span><span>Import · launch · bridge · store</span></div>

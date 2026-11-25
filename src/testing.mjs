@@ -8,7 +8,7 @@ export const testing = {
   canonical: '/docs/testing/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Testing & release</span></div>
-<p class="eyebrow">Reference · release</p>
+<p class="eyebrow">Platform · release</p>
 <h1>Test the boundary, not only the screen.</h1>
 <p class="doc-lead">A green unit test does not prove that an image boots or that a permission is enforced. Check the smallest boundary you changed, then the integration path that actually ships.</p>
 <div class="doc-meta"><span>7 min read</span><span>Updated 24 November 2026</span><span>Check matrix</span></div>

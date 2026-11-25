@@ -8,7 +8,7 @@ export const sdks = {
   canonical: '/docs/sdks/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>SDKs & tools</span></div>
-<p class="eyebrow">Developer toolkit</p>
+<p class="eyebrow">Reference · toolkit</p>
 <h1>SDKs and tools.</h1>
 <p class="doc-lead">The platform is developed as a workspace, not a set of published npm packages. These are the real packages, clients and CLIs you use inside a rumahl checkout today.</p>
 <div class="doc-meta"><span>8 min read</span><span>Updated 24 November 2026</span><span>Workspace packages</span></div>

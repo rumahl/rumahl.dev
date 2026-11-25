@@ -8,7 +8,7 @@ export const appPackages = {
   canonical: '/docs/app-packages/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>App packages</span></div>
-<p class="eyebrow">Reference · package contract</p>
+<p class="eyebrow">Apps · package contract</p>
 <h1>App packages and manifest.</h1>
 <p class="doc-lead">An app is a signed directory package. The manifest is the contract; the signature covers the exact manifest bytes and every payload file is authenticated.</p>
 <div class="doc-meta"><span>10 min read</span><span>Updated 24 November 2026</span><span>Package format v1</span></div>

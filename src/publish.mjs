@@ -8,7 +8,7 @@ export const publish = {
   canonical: '/docs/publish/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Publish an app</span></div>
-<p class="eyebrow">Distribution</p>
+<p class="eyebrow">Stores · publishing</p>
 <h1>Publish an app.</h1>
 <p class="doc-lead">A store publishes two things: a signed package document and a catalogue entry. The package carries the trust; the index carries the discovery and front-page metadata.</p>
 <div class="doc-meta"><span>10 min read</span><span>Updated 24 November 2026</span><span>Store package + index</span></div>

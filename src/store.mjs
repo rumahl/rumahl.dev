@@ -8,7 +8,7 @@ export const store = {
   canonical: '/docs/store/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Build a store</span></div>
-<p class="eyebrow">Distribution</p>
+<p class="eyebrow">Stores</p>
 <h1>Build your own store.</h1>
 <p class="doc-lead">The rumahl Store is source-agnostic. Stores come as API-only sources, sources with their own storefront, or GitHub repositories. Inside rumahl OS, every source uses the same Store frontend; the platform owns verification, installation and device trust.</p>
 <div class="doc-meta"><span>12 min read</span><span>Updated 24 November 2026</span><span>Store source · storeVersion 1</span></div>

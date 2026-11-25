@@ -8,7 +8,7 @@ export const appHosting = {
   canonical: '/docs/app-hosting/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Hosting & bridge</span></div>
-<p class="eyebrow">Runtime contract</p>
+<p class="eyebrow">Apps · runtime</p>
 <h1>Hosting, leases and the bridge.</h1>
 <p class="doc-lead">Installed apps are not trusted shell code. The platform authorizes a launch for a live account, gives the window a short-lived lease and exposes only declared bridge methods.</p>
 <div class="doc-meta"><span>9 min read</span><span>Updated 24 November 2026</span><span>rumahl.bridge.v1</span></div>

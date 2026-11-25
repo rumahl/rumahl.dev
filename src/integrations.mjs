@@ -8,7 +8,7 @@ export const integrations = {
   canonical: '/docs/integrations/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Integrations</span></div>
-<p class="eyebrow">Integration model</p>
+<p class="eyebrow">Apps · integration</p>
 <h1>Connect a service without swallowing it.</h1>
 <p class="doc-lead">rumahl connects existing services instead of replacing them. The integration level describes who owns installation and updates — not what the app is allowed to do.</p>
 <div class="doc-meta"><span>8 min read</span><span>Updated 24 November 2026</span><span>Connected · Enhanced · Native</span></div>

@@ -8,7 +8,7 @@ export const storeExample = {
   canonical: '/docs/store-example/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/store/">Build a store</a><span>/</span><span>Complete example</span></div>
-<p class="eyebrow">Distribution · tutorial</p>
+<p class="eyebrow">Stores · tutorial</p>
 <h1>A complete store source.</h1>
 <p class="doc-lead">One repository that produces signed packages, a valid <code>store.json</code>, a custom storefront and a GitHub source. This is the smallest end-to-end shape that works in rumahl OS.</p>
 <div class="doc-meta"><span>12 min read</span><span>Updated 24 November 2026</span><span>Static hosting · GitHub</span></div>

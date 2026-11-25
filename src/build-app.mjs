@@ -8,7 +8,7 @@ export const buildApp = {
   canonical: '/docs/build-an-app/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Build an app</span></div>
-<p class="eyebrow">Tutorial</p>
+<p class="eyebrow">Apps · tutorial</p>
 <h1>Build your first app.</h1>
 <p class="doc-lead">You will build a small notes app as a signed web package, connect it to the shell, expose one capability and test the boundaries that matter: launch, permissions, denial and uninstall.</p>
 <div class="doc-meta"><span>25 min</span><span>Updated 24 November 2026</span><span>Web runtime</span></div>

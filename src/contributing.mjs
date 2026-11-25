@@ -8,7 +8,7 @@ export const contributing = {
   canonical: '/docs/contributing/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Contributing</span></div>
-<p class="eyebrow">Project</p>
+<p class="eyebrow">Reference · project</p>
 <h1>Make a reviewable contribution.</h1>
 <p class="doc-lead">rumahl is developed in public. A useful contribution can be a code fix, a reproducible bug report, a clearer guide or a test that names a boundary.</p>
 <div class="doc-meta"><span>7 min read</span><span>Updated 24 November 2026</span><span>DCO · Conventional Commits</span></div>

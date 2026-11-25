@@ -8,7 +8,7 @@ export const shellUi = {
   canonical: '/docs/shell-ui/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Shell & UI</span></div>
-<p class="eyebrow">Frontend contract</p>
+<p class="eyebrow">Platform · frontend</p>
 <h1>One shell. Two presentations.</h1>
 <p class="doc-lead">The rumahl OS shell owns OS-level navigation, window behavior and preference state. Apps provide content through explicit contracts; they do not take over the shell.</p>
 <div class="doc-meta"><span>7 min read</span><span>Updated 24 November 2026</span><span>Shell contracts</span></div>

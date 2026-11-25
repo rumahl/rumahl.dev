@@ -8,7 +8,7 @@ export const changelog = {
   canonical: '/docs/changelog/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Changelog</span></div>
-<p class="eyebrow">Documentation</p>
+<p class="eyebrow">Reference · docs</p>
 <h1>Documentation changelog.</h1>
 <p class="doc-lead">What changed in the developer docs, the references and the site. Dates are the publication date, not a promise of API stability.</p>
 <div class="doc-meta"><span>Living page</span><span>Updated 24 November 2026</span><span>Newest first</span></div>

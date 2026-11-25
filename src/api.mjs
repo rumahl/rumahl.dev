@@ -14,7 +14,7 @@ export const api = {
   canonical: '/docs/api/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>API reference</span></div>
-<p class="eyebrow">Reference</p>
+<p class="eyebrow">Reference · HTTP</p>
 <h1>API reference.</h1>
 <p class="doc-lead">Every documented rumahl OS route in one place: shell state, files, apps, consent, streams, admin, recovery, OIDC and the app bridge. The current checkout is the source of truth.</p>
 <div class="doc-meta"><span>Current working tree</span><span>Updated 24 November 2026</span><span>72 API routes</span></div>

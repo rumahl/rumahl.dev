@@ -8,7 +8,7 @@ export const themes = {
   canonical: '/docs/themes/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Themes</span></div>
-<p class="eyebrow">RUI · appearance</p>
+<p class="eyebrow">Platform · appearance</p>
 <h1>Create a theme for the OS.</h1>
 <p class="doc-lead">A RUI theme is data, not a fork of the shell. It supplies semantic tokens, appearance modes and optional safe presentation; components read the tokens, so one theme can restyle the whole OS.</p>
 <div class="doc-meta"><span>12 min read</span><span>Updated 24 November 2026</span><span>RUI · theme package</span></div>

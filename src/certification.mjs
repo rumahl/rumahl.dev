@@ -8,7 +8,7 @@ export const certification = {
   canonical: '/docs/certification/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Certification & trust</span></div>
-<p class="eyebrow">Distribution · trust</p>
+<p class="eyebrow">Stores · trust</p>
 <h1>Certification and trust.</h1>
 <p class="doc-lead">rumahl verifies packages and shows source provenance. It does not yet have an app certification program, a verified-publisher badge or a behavioral review authority. This page separates what exists from what does not.</p>
 <div class="doc-meta"><span>6 min read</span><span>Updated 24 November 2026</span><span>No formal certification yet</span></div>

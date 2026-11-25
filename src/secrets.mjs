@@ -8,7 +8,7 @@ export const secrets = {
   canonical: '/docs/secrets/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Secrets & storage</span></div>
-<p class="eyebrow">Identity & security</p>
+<p class="eyebrow">Platform · security</p>
 <h1>Secrets stay on the platform side.</h1>
 <p class="doc-lead">A secret is not a string in a manifest. It is a write-only value sealed at rest, resolved server-side for one authorized operation and never returned to the app or the frontend bundle.</p>
 <div class="doc-meta"><span>10 min read</span><span>Updated 24 November 2026</span><span>Encrypted at rest</span></div>

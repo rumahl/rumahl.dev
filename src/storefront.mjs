@@ -8,7 +8,7 @@ export const storefront = {
   canonical: '/docs/storefront/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/store/">Build a store</a><span>/</span><span>Custom storefront</span></div>
-<p class="eyebrow">Distribution · storefront</p>
+<p class="eyebrow">Stores · storefront</p>
 <h1>Build a custom storefront.</h1>
 <p class="doc-lead">A custom storefront is a website you own. It can present your catalogue with your own editorial voice, while rumahl OS keeps one common Store frontend and one signed install path.</p>
 <div class="doc-meta"><span>9 min read</span><span>Updated 24 November 2026</span><span>External website · store.json</span></div>

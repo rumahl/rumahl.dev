@@ -8,7 +8,7 @@ export const architecture = {
   canonical: '/docs/architecture/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Architecture</span></div>
-<p class="eyebrow">Platform model</p>
+<p class="eyebrow">Platform · architecture</p>
 <h1>Architecture.</h1>
 <p class="doc-lead">rumahl OS is a local-first platform, not a collection of privileged scripts. A small set of invariants decides where code belongs and which boundary owns a decision.</p>
 <div class="doc-meta"><span>9 min read</span><span>Updated 24 November 2026</span><span>Source of truth: ARCHITECTURE.md</span></div>

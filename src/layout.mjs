@@ -95,11 +95,17 @@ export const navGroups = [
 ];
 
 function sidebar(active) {
+  const current = sectionFor(active);
+  const areaLabel = current && current !== 'docs' ? docsSections[current].label : null;
+  const groups = navGroups.filter((group) => group.label === 'Get started' || group.label === areaLabel);
   return `<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
     <div class="sidebar-inner">
       <label class="sidebar-filter">${icon('search')}<input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
+      <nav class="sidebar-areas" aria-label="Documentation areas">
+        ${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}
+      </nav>
       <nav class="docs-nav" aria-label="Documentation sections">
-      ${navGroups
+      ${groups
         .map(
           (group) => `<details class="nav-group" open>
             <summary class="nav-label"><span>${group.label}</span>${icon('chevron')}</summary>
@@ -136,7 +142,9 @@ function toc(content) {
 
 
 function pageNav(active) {
-  const links = navGroups.flatMap((group) => group.links);
+  const group = navGroups.find((entry) => entry.links.some((link) => link.slug === active));
+  if (!group) return '';
+  const links = group.links;
   const index = links.findIndex((link) => link.slug === active);
   if (index < 0) return '';
   const previous = index > 0 ? links[index - 1] : null;
