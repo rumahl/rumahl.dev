@@ -101,34 +101,116 @@ export const navGroups = [
   },
 ];
 
-const platformGroups = [
-  {
-    label: 'Architecture',
-    icon: 'platform',
-    links: [
-      {href: '/docs/platform/', label: 'Platform overview', slug: 'platform', icon: 'book'},
-      {href: '/docs/architecture/', label: 'Architecture', slug: 'architecture', icon: 'layer'},
-      {href: '/docs/shell-ui/', label: 'Shell & UI', slug: 'shell-ui', icon: 'code'},
-    ],
-  },
-  {
-    label: 'Security & data',
-    icon: 'shield',
-    links: [
-      {href: '/docs/identity/', label: 'Identity & OIDC', slug: 'identity', icon: 'shield'},
-      {href: '/docs/secrets/', label: 'Secrets & storage', slug: 'secrets', icon: 'shield'},
-      {href: '/docs/storage-updates/', label: 'Storage & updates', slug: 'storage-updates', icon: 'package'},
-    ],
-  },
-  {
-    label: 'Operations',
-    icon: 'terminal',
-    links: [
-      {href: '/docs/testing/', label: 'Testing & release', slug: 'testing', icon: 'check'},
-      {href: '/docs/troubleshooting/', label: 'Troubleshooting', slug: 'troubleshooting', icon: 'info'},
-    ],
-  },
-];
+const areaGroups = {
+  apps: [
+    {
+      label: 'Get started',
+      icon: 'apps',
+      links: [
+        {href: '/docs/apps/', label: 'Apps overview', slug: 'apps'},
+        {href: '/docs/quickstart/', label: 'Local setup', slug: 'quickstart'},
+        {href: '/docs/build-an-app/', label: 'Build your first app', slug: 'build-an-app'},
+      ],
+    },
+    {
+      label: 'Build & host',
+      icon: 'package',
+      links: [
+        {href: '/docs/app-packages/', label: 'App packages', slug: 'app-packages'},
+        {href: '/docs/app-hosting/', label: 'Hosting & bridge', slug: 'app-hosting'},
+        {href: '/docs/app-lifecycle/', label: 'Lifecycle & data', slug: 'app-lifecycle'},
+        {href: '/docs/runtime-kinds/', label: 'Runtime kinds', slug: 'runtime-kinds'},
+      ],
+    },
+    {
+      label: 'Connect & secure',
+      icon: 'shield',
+      links: [
+        {href: '/docs/integrations/', label: 'Connect a service', slug: 'integrations'},
+        {href: '/docs/permissions/', label: 'Permissions & capabilities', slug: 'permissions'},
+      ],
+    },
+    {
+      label: 'API & SDK',
+      icon: 'terminal',
+      links: [
+        {href: '/docs/api/', label: 'API reference', slug: 'api'},
+        {href: '/docs/api-guide/', label: 'HTTP API guide', slug: 'api-guide'},
+        {href: '/docs/bridge-reference/', label: 'Bridge SDK', slug: 'bridge-reference'},
+        {href: '/docs/sdks/', label: 'SDKs & tools', slug: 'sdks'},
+        {href: '/docs/versioning/', label: 'Versions & compatibility', slug: 'versioning'},
+      ],
+    },
+  ],
+  stores: [
+    {
+      label: 'Sources',
+      icon: 'store',
+      links: [
+        {href: '/docs/stores/', label: 'Stores overview', slug: 'stores'},
+        {href: '/docs/store/', label: 'Build a store', slug: 'store'},
+        {href: '/docs/storefront/', label: 'Custom storefront', slug: 'storefront'},
+        {href: '/docs/store-example/', label: 'Complete store example', slug: 'store-example'},
+      ],
+    },
+    {
+      label: 'Publish & trust',
+      icon: 'package',
+      links: [
+        {href: '/docs/publish/', label: 'Publish an app', slug: 'publish'},
+        {href: '/docs/review/', label: 'Review & release', slug: 'review'},
+        {href: '/docs/certification/', label: 'Certification & trust', slug: 'certification'},
+        {href: '/docs/store-guidelines/', label: 'Store guidelines', slug: 'store-guidelines'},
+      ],
+    },
+  ],
+  themes: [
+    {
+      label: 'Start',
+      icon: 'theme',
+      links: [
+        {href: '/docs/themes/', label: 'Themes overview', slug: 'themes'},
+        {href: '/docs/themes/authoring/', label: 'Create a theme', slug: 'theme-authoring'},
+      ],
+    },
+    {
+      label: 'Reference',
+      icon: 'reference',
+      links: [
+        {href: '/docs/themes/tokens/', label: 'Tokens & parameters', slug: 'theme-tokens'},
+        {href: '/docs/themes/packages/', label: 'Package & install', slug: 'theme-packages'},
+      ],
+    },
+  ],
+  platform: [
+    {
+      label: 'Architecture',
+      icon: 'platform',
+      links: [
+        {href: '/docs/platform/', label: 'Platform overview', slug: 'platform', icon: 'book'},
+        {href: '/docs/architecture/', label: 'Architecture', slug: 'architecture', icon: 'layer'},
+        {href: '/docs/shell-ui/', label: 'Shell & UI', slug: 'shell-ui', icon: 'code'},
+      ],
+    },
+    {
+      label: 'Security & data',
+      icon: 'shield',
+      links: [
+        {href: '/docs/identity/', label: 'Identity & OIDC', slug: 'identity', icon: 'shield'},
+        {href: '/docs/secrets/', label: 'Secrets & storage', slug: 'secrets', icon: 'shield'},
+        {href: '/docs/storage-updates/', label: 'Storage & updates', slug: 'storage-updates', icon: 'package'},
+      ],
+    },
+    {
+      label: 'Operations',
+      icon: 'terminal',
+      links: [
+        {href: '/docs/testing/', label: 'Testing & release', slug: 'testing', icon: 'check'},
+        {href: '/docs/troubleshooting/', label: 'Troubleshooting', slug: 'troubleshooting', icon: 'info'},
+      ],
+    },
+  ],
+};
 
 const utilityGroup = {
   label: 'Start here',
@@ -141,11 +223,7 @@ const utilityGroup = {
 
 function sidebar(active) {
   const current = sectionFor(active);
-  const groups = current === 'platform'
-    ? platformGroups
-    : current
-      ? navGroups.filter((group) => group.label === docsSections[current].label)
-      : [utilityGroup];
+  const groups = current ? areaGroups[current] : [utilityGroup];
   const areaLabel = current ? docsSections[current].label : 'Start here';
   const areaIcon = current ? {apps: 'apps', stores: 'store', themes: 'theme', platform: 'platform'}[current] : 'reference';
   return `<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
@@ -159,7 +237,7 @@ function sidebar(active) {
       ${groups
         .map(
           (group) => {
-            const open = current !== 'platform' || group.links.some((link) => link.slug === active);
+            const open = Boolean(current) ? group.links.some((link) => link.slug === active) : true;
             return `<details class="nav-group"${open ? ' open' : ''}>
             <summary class="nav-label">${group.icon ? pixelIcon(group.icon, 18) : ''}<span>${group.label}</span>${icon('chevron')}</summary>
             <ul>${group.links
