@@ -1,3 +1,5 @@
+import {pixelArt} from './pixel-art.mjs';
+
 export const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 
@@ -35,21 +37,52 @@ const pixelGlyphs = {
   sparkle: `<g fill="currentColor"><rect x="14" y="4" width="4" height="24"/><rect x="4" y="14" width="24" height="4"/><rect x="10" y="10" width="12" height="12"/></g>`,
 };
 
-const pixelScenes = {
-  apps: `<rect class="p-a" x="3" y="3" width="22" height="3"/><rect class="p-f" x="3" y="3" width="2" height="17"/><rect class="p-f" x="23" y="5" width="2" height="15"/><rect class="p-f" x="3" y="18" width="22" height="2"/><rect class="p-s" x="5" y="6" width="18" height="12"/><rect class="p-a" x="7" y="8" width="5" height="4"/><rect class="p-f" x="14" y="8" width="5" height="4"/><rect class="p-f" x="7" y="13" width="5" height="3"/><rect class="p-b" x="14" y="13" width="5" height="3"/><rect class="p-d" x="19" y="14" width="10" height="7"/><rect class="p-a" x="19" y="14" width="10" height="2"/><rect class="p-b" x="21" y="17" width="2" height="2"/><rect class="p-b" x="23" y="19" width="5" height="1"/><rect class="p-b" x="27" y="5" width="2" height="2"/><rect class="p-a" x="2" y="21" width="2" height="2"/>`,
-  stores: `<rect class="p-a" x="4" y="4" width="24" height="6"/><rect class="p-b" x="8" y="4" width="4" height="6"/><rect class="p-b" x="16" y="4" width="4" height="6"/><rect class="p-b" x="24" y="4" width="4" height="6"/><rect class="p-f" x="6" y="10" width="20" height="12"/><rect class="p-s" x="8" y="12" width="16" height="8"/><rect class="p-a" x="14" y="15" width="6" height="7"/><rect class="p-b" x="9" y="13" width="4" height="4"/><rect class="p-b" x="21" y="13" width="4" height="4"/><rect class="p-b" x="2" y="18" width="5" height="4"/><rect class="p-f" x="27" y="16" width="3" height="6"/><rect class="p-a" x="25" y="20" width="2" height="2"/><rect class="p-b" x="4" y="3" width="2" height="2"/>`,
-  themes: `<rect class="p-f" x="11" y="3" width="10" height="2"/><rect class="p-f" x="9" y="5" width="2" height="8"/><rect class="p-f" x="21" y="5" width="2" height="8"/><rect class="p-f" x="11" y="13" width="10" height="2"/><rect class="p-a" x="11" y="5" width="5" height="8"/><rect class="p-s" x="16" y="5" width="5" height="8"/><rect class="p-a" x="4" y="15" width="12" height="6"/><rect class="p-b" x="6" y="17" width="2" height="2"/><rect class="p-b" x="10" y="17" width="2" height="2"/><rect class="p-s" x="8" y="19" width="2" height="2"/><rect class="p-f" x="18" y="16" width="2" height="7"/><rect class="p-b" x="20" y="15" width="4" height="4"/><rect class="p-b" x="25" y="5" width="4" height="3"/><rect class="p-a" x="25" y="9" width="4" height="3"/><rect class="p-f" x="25" y="13" width="4" height="3"/><rect class="p-a" x="2" y="3" width="2" height="2"/>`,
-  platform: `<rect class="p-f" x="4" y="4" width="20" height="4"/><rect class="p-s" x="6" y="5" width="16" height="2"/><rect class="p-b" x="20" y="5" width="2" height="2"/><rect class="p-a" x="4" y="10" width="24" height="4"/><rect class="p-l" x="6" y="11" width="20" height="2"/><rect class="p-s" x="24" y="11" width="2" height="2"/><rect class="p-f" x="4" y="16" width="20" height="4"/><rect class="p-s" x="6" y="17" width="16" height="2"/><rect class="p-b" x="20" y="17" width="2" height="2"/><rect class="p-a" x="25" y="4" width="5" height="5"/><rect class="p-s" x="26" y="5" width="3" height="3"/><rect class="p-b" x="26" y="16" width="2" height="2"/><rect class="p-b" x="29" y="19" width="2" height="2"/><rect class="p-a" x="2" y="21" width="2" height="2"/>`,
-  home: `<rect class="p-f" x="2" y="20" width="28" height="2"/><rect class="p-l" x="7" y="9" width="15" height="11"/><rect class="p-a" x="5" y="7" width="19" height="2"/><rect class="p-a" x="8" y="5" width="13" height="2"/><rect class="p-a" x="12" y="3" width="5" height="2"/><rect class="p-s" x="9" y="11" width="3" height="3"/><rect class="p-s" x="17" y="11" width="3" height="3"/><rect class="p-a" x="13" y="13" width="3" height="7"/><rect class="p-f" x="24" y="10" width="6" height="10"/><rect class="p-s" x="25" y="11" width="4" height="2"/><rect class="p-b" x="25" y="14" width="4" height="1"/><rect class="p-b" x="25" y="16" width="4" height="1"/><rect class="p-a" x="25" y="18" width="2" height="2"/><rect class="p-b" x="3" y="17" width="2" height="3"/><rect class="p-b" x="5" y="15" width="2" height="5"/><rect class="p-b" x="23" y="6" width="2" height="2"/><rect class="p-b" x="27" y="4" width="2" height="2"/>`,
-  package: `<rect class="p-f" x="4" y="20" width="24" height="2"/><rect class="p-a" x="6" y="5" width="20" height="3"/><rect class="p-b" x="6" y="8" width="20" height="12"/><rect class="p-l" x="8" y="10" width="16" height="8"/><rect class="p-a" x="15" y="8" width="2" height="12"/><rect class="p-s" x="9" y="12" width="4" height="4"/><rect class="p-f" x="9" y="13" width="4" height="1"/><rect class="p-s" x="17" y="14" width="5" height="2"/><rect class="p-s" x="17" y="17" width="4" height="1"/><rect class="p-b" x="26" y="4" width="2" height="2"/><rect class="p-b" x="3" y="14" width="2" height="2"/>`,
-  sign: `<rect class="p-f" x="3" y="19" width="20" height="1"/><rect class="p-f" x="5" y="21" width="12" height="1"/><rect class="p-a" x="6" y="5" width="8" height="2"/><rect class="p-a" x="4" y="7" width="2" height="8"/><rect class="p-a" x="6" y="15" width="8" height="2"/><rect class="p-a" x="12" y="7" width="2" height="8"/><rect class="p-s" x="7" y="8" width="4" height="6"/><rect class="p-b" x="14" y="10" width="12" height="2"/><rect class="p-b" x="18" y="12" width="2" height="2"/><rect class="p-b" x="22" y="12" width="2" height="3"/><rect class="p-b" x="26" y="5" width="2" height="2"/><rect class="p-b" x="25" y="17" width="4" height="1"/>`,
-  launch: `<rect class="p-f" x="5" y="4" width="22" height="3"/><rect class="p-f" x="5" y="7" width="2" height="12"/><rect class="p-f" x="25" y="7" width="2" height="12"/><rect class="p-f" x="5" y="19" width="22" height="2"/><rect class="p-s" x="7" y="7" width="18" height="12"/><rect class="p-a" x="13" y="9" width="3" height="8"/><rect class="p-a" x="16" y="11" width="3" height="4"/><rect class="p-b" x="19" y="12" width="2" height="2"/><rect class="p-f" x="3" y="21" width="26" height="1"/>`,
-  guidelines: `<rect class="p-f" x="3" y="21" width="26" height="1"/><rect class="p-a" x="8" y="3" width="16" height="3"/><rect class="p-f" x="8" y="6" width="2" height="14"/><rect class="p-f" x="22" y="6" width="2" height="14"/><rect class="p-f" x="8" y="19" width="16" height="2"/><rect class="p-s" x="10" y="7" width="12" height="10"/><rect class="p-b" x="12" y="9" width="2" height="2"/><rect class="p-a" x="15" y="9" width="4" height="2"/><rect class="p-b" x="12" y="13" width="2" height="2"/><rect class="p-a" x="15" y="13" width="4" height="2"/><rect class="p-b" x="25" y="5" width="3" height="2"/><rect class="p-b" x="26" y="9" width="2" height="2"/><rect class="p-b" x="4" y="9" width="2" height="2"/><rect class="p-b" x="3" y="13" width="2" height="2"/>`,
-};
+const pixelArtCache = new Map();
+
+function sceneRects(rows) {
+  const height = rows.length;
+  const width = rows[0].length;
+  const used = Array.from({length: height}, () => new Uint8Array(width));
+  const groups = new Map();
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const color = rows[y][x];
+      if (color === '.' || used[y][x]) continue;
+      let runWidth = 1;
+      while (x + runWidth < width && !used[y][x + runWidth] && rows[y][x + runWidth] === color) {
+        runWidth += 1;
+      }
+      let runHeight = 1;
+      outer: while (y + runHeight < height) {
+        for (let xx = x; xx < x + runWidth; xx += 1) {
+          if (used[y + runHeight][xx] || rows[y + runHeight][xx] !== color) break outer;
+        }
+        runHeight += 1;
+      }
+      for (let yy = y; yy < y + runHeight; yy += 1) used[yy].fill(1, x, x + runWidth);
+      if (!groups.has(color)) groups.set(color, []);
+      groups.get(color).push(`M${x} ${y}h${runWidth}v${runHeight}h-${runWidth}z`);
+    }
+  }
+  return [...groups].map(([color, parts]) => `<path class="p-${color}" d="${parts.join('')}"/>`).join('');
+}
+
+function sceneData(name) {
+  const key = pixelArt[name] ? name : 'apps';
+  if (!pixelArtCache.has(key)) {
+    const rows = pixelArt[key];
+    pixelArtCache.set(key, {
+      width: rows[0].length,
+      height: rows.length,
+      body: sceneRects(rows),
+    });
+  }
+  return pixelArtCache.get(key);
+}
 
 export function pixelScene(name, width = 360, className = '') {
-  const scene = pixelScenes[name] ?? pixelScenes.apps;
-  return `<svg class="pixel-scene${className ? ` ${className}` : ''}" width="${width}" height="${width * 24 / 32}" viewBox="0 0 32 24" fill="none" shape-rendering="crispEdges" aria-hidden="true">${scene}</svg>`;
+  const {width: artWidth, height: artHeight, body} = sceneData(name);
+  return `<svg class="pixel-scene${className ? ` ${className}` : ''}" width="${width}" height="${Math.round((width * artHeight) / artWidth)}" viewBox="0 0 ${artWidth} ${artHeight}" fill="none" shape-rendering="crispEdges" aria-hidden="true">${body}</svg>`;
 }
 
 const pixelPaths = {

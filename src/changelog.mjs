@@ -38,12 +38,13 @@ export const changelog = {
       <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time><span class="changelog-badge">Latest</span></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Site</span><span>Docs</span></div>
-        <h2>Pixel scenes, a larger overview and a dos and don’ts page</h2>
-        <p>The start page and the documentation overview now use pixel scenes for every area, and a new guidelines page states the rules for each topic.</p>
+        <h2>Pixel illustrations, a larger overview and a dos and don’ts page</h2>
+        <p>The start page and the documentation overview now use detailed pixel illustrations for every area, and a new guidelines page states the rules for each topic.</p>
         <ul>
-          <li>Area tiles and home path cards show large pixel scenes instead of small icons.</li>
+          <li>Area tiles and home path cards show full pixel illustrations instead of abstract icon scenes.</li>
           <li>The overview explains the four page types and the start page adds a local-first section and a release checklist.</li>
-          <li><a href="/docs/dos-and-donts/">Dos and don’ts</a> covers apps, themes, stores and the platform with a pixel scene per topic.</li>
+          <li><a href="/docs/dos-and-donts/">Dos and don’ts</a> covers apps, themes, stores and the platform with a full illustration per topic.</li>
+          <li>The illustrations are inline SVG, so they adapt to light and dark mode without raster assets.</li>
         </ul>
         <div class="changelog-links"><a href="/docs/">Open the overview ${icon('arrow-right')}</a><a href="/docs/dos-and-donts/">Read the rules ${icon('arrow-right')}</a><a href="/">Start page ${icon('arrow-right')}</a></div>
       </div>

@@ -38,9 +38,9 @@ The docs start page lives at `/docs/` and is reached through the wordmark. Each
 navbar area has its own scoped sidebar. API, bridge and SDK docs belong to Apps.
 
 Small inline SVG graphics use a crisp pixel style in the blue theme. The same
-pixel grid is used for functional icons, larger area scenes and a subtle
+pixel grid is used for functional icons, detailed area illustrations and a subtle
 checker/dither pattern in page headers and section heroes. The start page and
-the docs overview use scenes for Apps, Stores, Themes, Platform and the
+the docs overview use full scenes for Apps, Stores, Themes, Platform and the
 local-first story. Both icons and scenes read RWDS semantic roles; no component
 tokens or visual values are forked.
 
@@ -52,6 +52,7 @@ pixel scene and a Do / Don't pair per topic.
 - `build.mjs` — writes the HTML, search index, sitemap and robots file
 - `src/layout.mjs` — header, sidebar, footer, search dialog and page shell
 - `src/home.mjs`, `src/*.mjs` — page content
+- `src/pixel-art.mjs` — the 56×42 pixel-art illustrations used by the large scenes
 - `src/changelog.mjs` — the dedicated `/changelog/` page
 - `src/dos-donts.mjs` — the Dos and don’ts guidelines page
 - `src/agents.mjs` — the agent guide and Markdown source

@@ -31,6 +31,8 @@
   --navy:#0b1728;
   --white:#ffffff;
   --amber:#8a5c24;
+  --scene-warm:#d97706;
+  --scene-skin:#e9b98a;
   --hero-base:#0b2244;
   --hero-light:#93c5fd;
   --hero-bottom:#1e40af;
@@ -66,6 +68,8 @@
   --violet:#1e3a8a;
   --navy:#07101d;
   --amber:#e0b878;
+  --scene-warm:#e0b878;
+  --scene-skin:#c4946e;
   --hero-base:#071426;
   --hero-light:#60a5fa;
   --hero-bottom:#1e40af;
@@ -207,13 +211,18 @@ p{text-wrap:pretty}
 .pixel-icon .p-b{fill:var(--accent-secondary)}
 .pixel-icon .p-f{fill:var(--foreground)}
 .pixel-icon .p-s{fill:var(--surface)}
-.pixel-icon .p-l,.pixel-scene .p-l{fill:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.pixel-icon .p-l{fill:color-mix(in srgb,var(--accent) 14%,var(--surface))}
 .pixel-scene{display:block;max-width:100%;height:auto}
 .pixel-scene .p-a{fill:var(--accent)}
 .pixel-scene .p-b{fill:var(--accent-secondary)}
 .pixel-scene .p-f{fill:var(--foreground)}
 .pixel-scene .p-s{fill:var(--surface)}
 .pixel-scene .p-d{fill:var(--navy)}
+.pixel-scene .p-l{fill:color-mix(in srgb,var(--accent) 45%,var(--surface))}
+.pixel-scene .p-p{fill:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.pixel-scene .p-w{fill:var(--scene-warm)}
+.pixel-scene .p-k{fill:var(--scene-skin)}
+.pixel-scene .p-g{fill:color-mix(in srgb,var(--foreground-muted) 65%,var(--surface))}
 
 /* ── Section landing pages ──────────────────────────────────────────────── */
 .docs-section-main{padding:30px 48px 84px}

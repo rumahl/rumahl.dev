@@ -337,19 +337,21 @@ Product, documentation and site changes. This page tracks the developer site and
  Site Docs
 
 
-## Pixel scenes, a larger overview and a dos and don’ts page
+## Pixel illustrations, a larger overview and a dos and don’ts page
 
 
 
-The start page and the documentation overview now use pixel scenes for every area, and a new guidelines page states the rules for each topic.
+The start page and the documentation overview now use detailed pixel illustrations for every area, and a new guidelines page states the rules for each topic.
 
 
 
-- Area tiles and home path cards show large pixel scenes instead of small icons.
+- Area tiles and home path cards show full pixel illustrations instead of abstract icon scenes.
 
 - The overview explains the four page types and the start page adds a local-first section and a release checklist.
 
-- [Dos and don’ts](/docs/dos-and-donts/) covers apps, themes, stores and the platform with a pixel scene per topic.
+- [Dos and don’ts](/docs/dos-and-donts/) covers apps, themes, stores and the platform with a full illustration per topic.
+
+- The illustrations are inline SVG, so they adapt to light and dark mode without raster assets.
 
  [Open the overview](/docs/)[Read the rules](/docs/dos-and-donts/)[Start page](/)
 
