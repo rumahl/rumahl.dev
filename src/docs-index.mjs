@@ -17,7 +17,9 @@ export const docsIndex = {
       <div class="page-tags">
         <a class="rwds-tag" data-tone="accent" href="/docs/build-an-app/">Web · available</a>
         <a class="rwds-tag" data-tone="warning" href="/docs/runtime-kinds/">Container · contract only</a>
-        <a class="rwds-tag" href="/docs/runtime-kinds/">Native · not available</a>
+        <a class="rwds-tag" href="/docs/runtime-kinds/">Native · not installable</a>
+        <a class="rwds-tag" data-tone="accent" href="/docs/themes/">Themes · available</a>
+        <a class="rwds-tag" data-tone="warning" href="/docs/runtime-kinds/#missing">Production install · not available</a>
       </div>
     </div>
     <div class="entry-art">${pixelScene('library', 576)}</div>

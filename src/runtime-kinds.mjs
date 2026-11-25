@@ -11,7 +11,7 @@ export const runtimeKinds = {
 <p class="eyebrow">Apps · runtimes</p>
 <h1>Web, container, native.</h1>
 <p class="doc-lead">The manifest has three runtime kinds, but they are not equally usable today. This page states exactly what the current implementation supports so nobody plans around a contract that stops at the package boundary.</p>
-<div class="doc-meta"><span>7 min read</span><span>Updated 24 November 2026</span><span>Current working tree</span></div>
+<div class="doc-meta"><span>8 min read</span><span>Updated 25 November 2026</span><span>Current working tree</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 ${callout('important', 'Short answer', 'A web app and a RUI theme can be built end-to-end from this documentation today. A container package can be prepared and validated, but the current shell does not complete a container launch. A native app cannot be installed or launched at all: the validator rejects it because the native trust policy is not available.')}
@@ -91,6 +91,17 @@ ${table(['If you need…', 'Choose'], [
   ['An always-on service or connector bundle', 'Container contract — not launchable end-to-end yet'],
   ['Direct host integration', 'Not available through an app; use an isolated platform service by design'],
 ])}
+
+<h2 id="missing">What is still missing</h2>
+<p>The three runtime tags describe packaging and launch support, not the whole product. A web app is the only app runtime that works end-to-end today; themes are also available, but only as local packages.</p>
+${table(['Area', 'What exists', 'What is missing'], [
+  ['<strong>Web</strong>', 'Signed web package, import, launch lease, sandboxed iframe and bridge', 'Production installer, stable update channel, public app catalog and a support window'],
+  ['<strong>Container</strong>', 'Manifest, signing, image staging and supervisor contracts', 'End-user launch path, container web proxy, networked backend, general bridge and public catalog'],
+  ['<strong>Native</strong>', 'Core runtime type and endpoint declaration', 'Native trust policy, validator acceptance, install, launch and distribution'],
+  ['<strong>Themes</strong>', 'Local theme package, RUI tokens, modes, parameters and install', 'Public theme marketplace and general third-party distribution'],
+  ['<strong>Trust</strong>', 'Signed packages, publisher identity and publisher review', 'Certification program, review authority, revocation policy and a stable support promise'],
+])}
+${callout('important', 'Availability depends on the path', '“Web · available” means the developer path in this checkout, not a production OS install. “Themes · available” means local installation, not a public marketplace. Do not turn either label into a support promise.')}
 
 <h2 id="next">Next</h2>
 <ul>

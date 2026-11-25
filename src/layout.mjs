@@ -232,6 +232,7 @@ function sidebar(active) {
       <label class="sidebar-filter">${icon('search')}<input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
       <nav class="sidebar-areas" aria-label="Documentation areas">
         ${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}
+        <a href="/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a>
       </nav>
       <nav class="docs-nav" aria-label="Documentation sections">
       ${groups
@@ -415,7 +416,7 @@ export function page({title, description, active = '', content, tocContent = con
     isHome
       ? `<main id="main" class="site-main">${content}</main>`
       : isDocsHome
-        ? `<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections">${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}</nav>${content}</main>`
+        ? `<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections">${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}<a href="/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a></nav>${content}</main>`
         : isChangelog
         ? `<div class="docs-shell changelog-shell">${changelogSidebar()}<main id="main" class="changelog-main">${content}</main></div>`
         : isSectionLanding

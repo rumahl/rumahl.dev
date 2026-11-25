@@ -43,6 +43,7 @@ export const changelog = {
           <li>Home, the docs overview and versioning explain what is published, how to install it and why the registry can differ from the local checkout.</li>
           <li>Changelog is in the main navigation and has a sidebar with category filters and docs links.</li>
           <li>New pixel scenes cover the workbench, notes, setup, request path, catalog, appearance, library, packages and changelog.</li>
+          <li>Runtime status now separates the web developer path, contract-only containers, non-installable native apps, available themes and the missing production pieces.</li>
         </ul>
         <div class="changelog-links"><a href="/docs/sdks/">Open SDKs & npm ${icon('arrow-right')}</a><a href="/docs/versioning/#npm-packages">Package versions ${icon('arrow-right')}</a><a href="/changelog/">Changelog ${icon('arrow-right')}</a></div>
       </div>
