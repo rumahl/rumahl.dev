@@ -1,4 +1,4 @@
-import {callout, code, step, table} from './ui.mjs';
+import {callout, code, icon, step, table} from './ui.mjs';
 
 export const buildApp = {
   title: 'Build your first app — rumahl.dev',
@@ -44,11 +44,11 @@ ${callout('important', 'A working app is more than a page', 'The platform does n
 <div class="diagram">
   <div class="diagram-track">
     <div class="diagram-node"><strong>Signed package</strong><span>manifest + SHA-256 payload</span></div>
-    <span class="diagram-arrow">→</span>
+    <span class="diagram-arrow">${icon('arrow-right')}</span>
     <div class="diagram-node"><strong>Import</strong><span>verify, publish, install</span></div>
-    <span class="diagram-arrow">→</span>
+    <span class="diagram-arrow">${icon('arrow-right')}</span>
     <div class="diagram-node primary"><strong>Launch</strong><span>account + grants + lease</span></div>
-    <span class="diagram-arrow">→</span>
+    <span class="diagram-arrow">${icon('arrow-right')}</span>
     <div class="diagram-node"><strong>Bridge</strong><span>declared methods only</span></div>
   </div>
 </div>
