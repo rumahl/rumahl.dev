@@ -1,8 +1,9 @@
 import {mkdir, writeFile} from 'node:fs/promises';
 import {dirname, join} from 'node:path';
-import {page} from './src/layout.mjs';
+import {page, navGroups} from './src/layout.mjs';
 import {home} from './src/home.mjs';
 import {docsIndex} from './src/docs-index.mjs';
+import {agents, agentsMarkdown} from './src/agents.mjs';
 import {apps} from './src/apps.mjs';
 import {stores} from './src/stores.mjs';
 import {platform} from './src/platform.mjs';
@@ -42,7 +43,7 @@ import {changelog} from './src/changelog.mjs';
 import {notFound} from './src/not-found.mjs';
 
 const out = new URL('.', import.meta.url).pathname;
-const docs = [docsIndex, apps, stores, themes, platform, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
+const docs = [docsIndex, agents, apps, stores, themes, platform, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);
@@ -72,20 +73,118 @@ const search = [
 await write('assets/search-index.json', JSON.stringify(search, null, 2));
 
 const urls = ['/', '/docs/', ...docs.filter((doc) => doc.slug !== 'overview').map((doc) => `/docs/${doc.slug}/`)];
-const agentIndex = `# rumahl.dev
+
+const decodeEntities = (value) => String(value)
+  .replace(/&nbsp;/g, ' ')
+  .replace(/&quot;/g, '"')
+  .replace(/&#39;/g, "'")
+  .replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>')
+  .replace(/&amp;/g, '&')
+  .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+  .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)));
+
+const stripTags = (value) => decodeEntities(String(value).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim();
+
+function htmlToMarkdown(html) {
+  let out = String(html);
+  out = out.replace(/<svg[\s\S]*?<\/svg>/g, '');
+  out = out.replace(/<button[\s\S]*?<\/button>/g, '');
+  out = out.replace(/<div class="breadcrumb">[\s\S]*?<\/div>/g, '');
+  out = out.replace(/<p class="eyebrow">[\s\S]*?<\/p>/g, '');
+  out = out.replace(/<div class="doc-meta">[\s\S]*?<\/div>/g, '');
+  out = out.replace(/<h1[^>]*>[\s\S]*?<\/h1>/g, '');
+  out = out.replace(/<hr class="doc-divider" \/>/g, '');
+  out = out.replace(/<figure class="code"[^>]*>([\s\S]*?)<\/figure>/g, (_, inner) => {
+    const caption = inner.match(/<figcaption>[\s\S]*?<span>([\s\S]*?)<\/span>/)?.[1] ?? 'code';
+    const body = inner.match(/<pre><code[^>]*>([\s\S]*?)<\/code><\/pre>/)?.[1] ?? '';
+    return `\n\n**${stripTags(caption)}**\n\n\`\`\`\n${decodeEntities(body)}\n\`\`\`\n\n`;
+  });
+  out = out.replace(/<table[^>]*>([\s\S]*?)<\/table>/g, (_, inner) => {
+    const rows = [...inner.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)]
+      .map((row) => [...row[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((cell) => stripTags(cell[1]).replace(/\|/g, '\\|')))
+      .filter((row) => row.length);
+    if (!rows.length) return '';
+    const width = Math.max(...rows.map((row) => row.length));
+    const normalized = rows.map((row) => [...row, ...Array(width - row.length).fill('')]);
+    return `\n\n${[normalized[0], Array(width).fill('---'), ...normalized.slice(1)].map((row) => `| ${row.join(' | ')} |`).join('\n')}\n\n`;
+  });
+  out = out.replace(/<aside class="rwds-callout"[^>]*>([\s\S]*?)<\/aside>/g, (_, inner) => {
+    const title = inner.match(/<strong>([\s\S]*?)<\/strong>/)?.[1] ?? '';
+    const body = inner.replace(/<strong>[\s\S]*?<\/strong>/, '');
+    return `\n\n> **${stripTags(title)}**\n> ${stripTags(body)}\n\n`;
+  });
+  out = out.replace(/<h([2-4])[^>]*>([\s\S]*?)<\/h\1>/g, (_, level, text) => `\n\n${'#'.repeat(Number(level))} ${stripTags(text)}\n\n`);
+  out = out.replace(/<a[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (_, href, text) => `[${stripTags(text)}](${decodeEntities(href)})`);
+  out = out.replace(/<strong[^>]*>([\s\S]*?)<\/strong>/g, '**$1**');
+  out = out.replace(/<em[^>]*>([\s\S]*?)<\/em>/g, '*$1*');
+  out = out.replace(/<code[^>]*>([\s\S]*?)<\/code>/g, '`$1`');
+  out = out.replace(/<li[^>]*>([\s\S]*?)<\/li>/g, (_, text) => `\n- ${stripTags(text)}`);
+  out = out.replace(/<p[^>]*>([\s\S]*?)<\/p>/g, (_, text) => `\n\n${stripTags(text)}\n\n`);
+  out = out.replace(/<br\s*\/?>/g, '\n');
+  out = out.replace(/<[^>]+>/g, ' ');
+  out = decodeEntities(out);
+  return out.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').replace(/^\s+|\s+$/g, '');
+}
+
+const docsByActive = new Map(docs.map((doc) => [doc.active, doc]));
+const docHref = (doc) => doc.slug === 'overview' ? '/docs/' : `/docs/${doc.slug}/`;
+const startDocs = ['overview', 'agents', 'changelog', 'contributing'].map((slug) => docsByActive.get(slug)).filter(Boolean);
+const startSlugs = new Set(startDocs.map((doc) => doc.active));
+const groupedPages = [
+  {label: 'Start here', docs: startDocs},
+  ...navGroups.map((group) => ({
+    label: group.label,
+    docs: group.links.map((link) => docsByActive.get(link.slug)).filter((doc) => doc && !startSlugs.has(doc.active)),
+  })),
+];
+const seen = new Set();
+for (const group of groupedPages) {
+  group.docs = group.docs.filter((doc) => {
+    if (!doc || seen.has(doc.active)) return false;
+    seen.add(doc.active);
+    return true;
+  });
+}
+
+const compactIndex = `# rumahl.dev
 
 > Developer documentation and API reference for rumahl OS, a local-first open-source platform for home apps and services.
 
 Canonical site: https://rumahl.dev/
 Documentation: https://rumahl.dev/docs/
-API reference: https://rumahl.dev/docs/api/
+Agent guide: https://rumahl.dev/docs/agents/
+Full documentation: https://rumahl.dev/llms-full.txt
 
-${docs.map((doc) => `- [${doc.title.replace(' — rumahl.dev', '')}](https://rumahl.dev${doc.slug === 'overview' ? '/docs/' : '/docs/' + doc.slug + '/'}): ${doc.description}`).join('\n')}
+${groupedPages.filter((group) => group.docs.length).map((group) => `## ${group.label}\n\n${group.docs.map((doc) => `- [${doc.title.replace(' — rumahl.dev', '')}](https://rumahl.dev${docHref(doc)}): ${doc.description}`).join('\n')}`).join('\n\n')}
 
-The project is in active development. No public signed hardware installer, general app catalog or stable update channel is available yet. API routes and authorization are described in the API reference.
+## Optional
+
+- [Full documentation](https://rumahl.dev/llms-full.txt): Every page in one text file.
+- [Sitemap](https://rumahl.dev/sitemap.xml): Canonical URLs.
+
+The project is in active development. No public signed hardware installer, general app catalog or stable update channel is available yet.
 `;
-await write('llms.txt', agentIndex);
-await write('docs/ai.md', agentIndex);
+await write('llms.txt', compactIndex);
+
+const pageIndex = groupedPages.filter((group) => group.docs.length).map((group) => `## ${group.label}\n\n${group.docs.map((doc) => `- [${doc.title.replace(' — rumahl.dev', '')}](https://rumahl.dev${docHref(doc)}): ${doc.description}`).join('\n')}`).join('\n\n');
+await write('docs/ai.md', `${agentsMarkdown}\n\n${pageIndex}\n\n## Full text\n\n- [llms-full.txt](https://rumahl.dev/llms-full.txt)\n`);
+
+const fullGroups = groupedPages
+  .map((group) => ({...group, docs: group.docs.filter((doc) => doc.active !== 'overview' && doc.layout !== 'section')}))
+  .filter((group) => group.docs.length);
+const full = `# rumahl.dev — full documentation
+
+> Generated from the same source as the human documentation. Landing pages and navigation indexes are omitted here; use llms.txt for the page index.
+
+Canonical site: https://rumahl.dev/
+Documentation: https://rumahl.dev/docs/
+Agent guide: https://rumahl.dev/docs/agents/
+Compact index: https://rumahl.dev/llms.txt
+
+${fullGroups.map((group) => `# ${group.label}\n\n${group.docs.map((doc) => `## ${doc.title.replace(' — rumahl.dev', '')}\n\nURL: https://rumahl.dev${docHref(doc)}\n\n${doc.description}\n\n${htmlToMarkdown(doc.content)}\n\n---`).join('\n\n')}`).join('\n\n')}
+`;
+await write('llms-full.txt', full);
 await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((url) => `  <url><loc>https://rumahl.dev${url}</loc></url>`).join('\n')}

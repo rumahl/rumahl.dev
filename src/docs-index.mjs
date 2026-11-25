@@ -202,7 +202,7 @@ POST /api/v1/shell/apps/{id}/launch
     <div>
       <span class="content-eyebrow">All documentation</span>
       <h2>Every page in the library.</h2>
-      <p>37 pages across apps, stores, themes and platform.</p>
+      <p>38 pages across apps, stores, themes, platform and the agent guide.</p>
     </div>
   </div>
   <div class="docs-all-grid">
@@ -210,6 +210,7 @@ POST /api/v1/shell/apps/{id}/launch
       <h3>Get started</h3>
       <ul>
         <li><a href="/docs/">Documentation</a></li>
+        <li><a href="/docs/agents/">Agent documentation</a></li>
         <li><a href="/docs/changelog/">Changelog</a></li>
         <li><a href="/docs/contributing/">Contributing</a></li>
       </ul>
@@ -275,13 +276,13 @@ POST /api/v1/shell/apps/{id}/launch
   <div class="docs-ai-panel">
     <span class="docs-ai-icon">${icon('info')}</span>
     <div>
-      <h2>For AI agents</h2>
-      <p>A direct Markdown entry point with the current status, answering rules and links to every article. Use the compact index for discovery or the full text for retrieval.</p>
+      <h2>Agent documentation</h2>
+      <p>A separate documentation surface for LLMs and AI agents. Use the compact index for discovery or the full text for complete retrieval.</p>
     </div>
     <div class="docs-ai-actions">
-      <a class="rwds-button" data-variant="primary" data-size="sm" href="/docs/ai.md">Open ai.md</a>
+      <a class="rwds-button" data-variant="primary" data-size="sm" href="/docs/agents/">Open agent docs</a>
       <a class="rwds-link" href="/llms.txt">llms.txt</a>
-      <a class="rwds-link" href="/sitemap.xml">Sitemap</a>
+      <a class="rwds-link" href="/llms-full.txt">Full text</a>
     </div>
   </div>
 </section>`,

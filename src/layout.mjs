@@ -133,6 +133,7 @@ const platformGroups = [
 const utilityGroup = {
   label: 'Start here',
   links: [
+    {href: '/docs/agents/', label: 'Agent docs', slug: 'agents'},
     {href: '/docs/changelog/', label: 'Changelog', slug: 'changelog'},
     {href: '/docs/contributing/', label: 'Contributing', slug: 'contributing'},
   ],
@@ -254,7 +255,7 @@ function footer() {
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
-    <div class="footer-bottom"><span>© ${new Date().getFullYear()} rumahl</span><span>Apache-2.0 code · Status: in development</span><span>rumahl.dev</span></div>
+    <div class="footer-bottom"><span>© ${new Date().getFullYear()} rumahl</span><span>rumahl.dev</span></div>
   </footer>`;
 }
 
@@ -291,7 +292,7 @@ export function page({title, description, active = '', content, tocContent = con
   <meta property="og:url" content="https://rumahl.dev${canonical}" />
   <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://rumahl.dev${canonical}" />
-  <link rel="icon" href="/assets/rumahl-pixel-mark.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/rwds-tokens.css?v=${assetVersion}" />
   <link rel="stylesheet" href="/assets/rwds.css?v=${assetVersion}" />
