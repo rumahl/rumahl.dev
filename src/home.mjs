@@ -1,4 +1,4 @@
-import {code, icon} from './ui.mjs';
+import {code, icon, pixelIcon} from './ui.mjs';
 
 export const home = {
   title: 'rumahl.dev — Build apps for the home',
@@ -51,28 +51,28 @@ POST /api/v1/shell/apps/import
   </div>
   <div class="content-grid home-path-grid">
     <a class="rwds-card content-card home-path" href="/docs/build-an-app/">
-      <span class="home-card-icon">${icon('package')}</span>
+      <span class="home-card-icon">${pixelIcon('apps', 30)}</span>
       <span class="content-area-label">01 / Apps</span>
       <h3>Build your first app</h3>
       <p>Package a web app, sign it, import it and connect it to the shell through the bridge.</p>
       <b>Open the tutorial ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/storefront/">
-      <span class="home-card-icon">${icon('external')}</span>
+      <span class="home-card-icon">${pixelIcon('store', 30)}</span>
       <span class="content-area-label">02 / Stores</span>
       <h3>Build a custom storefront</h3>
       <p>Read the public index, present signed packages on your own site and send users to the common OS Store.</p>
       <b>Read the storefront guide ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/api/">
-      <span class="home-card-icon">${icon('code')}</span>
+      <span class="home-card-icon">${pixelIcon('terminal', 30)}</span>
       <span class="content-area-label">03 / APIs</span>
       <h3>Work with the platform API</h3>
       <p>Shell state, app launch, capabilities, settings, streams, consent and the OIDC surface.</p>
       <b>Open the reference ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/runtime-kinds/">
-      <span class="home-card-icon">${icon('layer')}</span>
+      <span class="home-card-icon">${pixelIcon('platform', 30)}</span>
       <span class="content-area-label">04 / Runtime</span>
       <h3>Understand what runs today</h3>
       <p>Web apps are available. Container apps are a contract. Native apps are not installable yet.</p>

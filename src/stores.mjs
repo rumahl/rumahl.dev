@@ -1,0 +1,98 @@
+import {icon, pixelIcon} from './ui.mjs';
+
+function card(href, iconName, label, title, body, action) {
+  return `<a class="rwds-card content-card docs-start-card" href="${href}">
+    <span class="docs-card-icon">${pixelIcon(iconName, 28)}</span>
+    <span class="content-area-label">${label}</span>
+    <h3>${title}</h3>
+    <p>${body}</p>
+    <b>${action} ${icon('arrow-right')}</b>
+  </a>`;
+}
+
+export const stores = {
+  title: 'Stores — rumahl.dev',
+  description: 'Build a store source, add a custom storefront, publish signed apps and understand the shared OS Store frontend and trust rules.',
+  slug: 'stores',
+  active: 'stores',
+  canonical: '/docs/stores/',
+  bodyClass: 'docs',
+  layout: 'section',
+  content: `<section class="section-hero">
+  <div class="section-hero-copy">
+    <span class="content-eyebrow">${icon('package')} Stores</span>
+    <h1>Publish and <span class="gradient-text">distribute.</span></h1>
+    <p class="lead">API-only sources, API sources with their own storefront, and Git repositories. Inside rumahl OS, every source uses the same Store frontend.</p>
+    <div class="page-actions">
+      <a class="rwds-button" data-variant="primary" href="/docs/store/">Build a store ${icon('arrow-right')}</a>
+      <a class="rwds-button" data-variant="secondary" href="/docs/store-guidelines/">Store guidelines</a>
+    </div>
+    <div class="page-tags">
+      <span class="rwds-tag" data-tone="accent">Three store types</span>
+      <span class="rwds-tag">One OS frontend</span>
+      <span class="rwds-tag">Signed packages</span>
+    </div>
+  </div>
+  <div class="pixel-panel">
+    <span class="pixel-panel-grid"></span>
+    <span class="pixel-panel-label">store / signed packages</span>
+    ${pixelIcon('store', 152, 'pixel-hero')}
+    <span class="pixel-spark spark-one">${pixelIcon('sparkle', 20)}</span>
+    <span class="pixel-spark spark-two">${pixelIcon('sparkle', 14)}</span>
+  </div>
+</section>
+
+<section class="docs-section-body">
+  <div class="callout-next">
+    <div>
+      <span class="content-eyebrow">The rule that matters</span>
+      <h2>One frontend inside rumahl OS.</h2>
+      <p>Every configured source is browsed, searched and installed through the common Store app. A custom storefront is an additional website outside the shell, not a replacement for the OS Store.</p>
+    </div>
+    <a class="rwds-button" data-variant="secondary" href="/docs/store-guidelines/">Read the guidelines ${icon('arrow-right')}</a>
+  </div>
+</section>
+
+<section class="docs-section-body">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">Sources</span>
+      <h2>Choose the store type.</h2>
+      <p>All three publish the same signed packages. The difference is where the catalogue lives and whether you add a website.</p>
+    </div>
+  </div>
+  <div class="content-grid docs-start-grid">
+    ${card('/docs/store/', 'store', 'API-only', 'Build a store source', 'An HTTPS store.json index and signed package URLs. No custom storefront.', 'Build the source')}
+    ${card('/docs/storefront/', 'apps', 'Custom storefront', 'Build a custom storefront', 'An external website for discovery on the same signed packages.', 'Build a storefront')}
+    ${card('/docs/store-example/', 'package', 'Repository', 'A complete store source', 'A full repository with signing, index, storefront and deployment.', 'Open the example')}
+    ${card('/docs/store/#front-page', 'apps', 'Catalogue', 'Store metadata', 'Featured apps, categories, ratings and artwork on the common Store frontend.', 'Read the metadata contract')}
+  </div>
+</section>
+
+<section class="docs-section-body">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">Publish and trust</span>
+      <h2>Make the listing honest.</h2>
+      <p>The package carries the signature. The index carries discovery. Neither one is a certification.</p>
+    </div>
+  </div>
+  <div class="content-grid docs-start-grid">
+    ${card('/docs/publish/', 'package', 'Publishing', 'Publish an app', 'Package document, catalogue entry, updates and removal.', 'Publish an app')}
+    ${card('/docs/review/', 'reference', 'Release', 'Review & release', 'A repeatable publisher preflight, QA and rollback path.', 'Review a release')}
+    ${card('/docs/certification/', 'platform', 'Trust', 'Certification & trust', 'What signatures, publisher identity and source trust prove.', 'Read the trust model')}
+    ${card('/docs/store-guidelines/', 'terminal', 'Policy', 'Store guidelines', 'The rules for sources, custom storefronts and metadata.', 'Read the rules')}
+  </div>
+</section>
+
+<section class="docs-section-body">
+  <div class="callout-next">
+    <div>
+      <span class="content-eyebrow">Next</span>
+      <h2>Need to build the app first?</h2>
+      <p>Apps covers the package, bridge and permission model that a store distributes.</p>
+    </div>
+    <a class="rwds-button" data-variant="primary" href="/docs/apps/">Go to Apps ${icon('arrow-right')}</a>
+  </div>
+</section>`,
+};

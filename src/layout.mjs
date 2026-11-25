@@ -1,4 +1,35 @@
-import {icon} from './ui.mjs';
+import {icon, pixelIcon} from './ui.mjs';
+
+export const docsSections = {
+  docs: {label: 'Docs', href: '/docs/', slugs: ['overview', 'quickstart']},
+  apps: {
+    label: 'Apps',
+    href: '/docs/apps/',
+    slugs: ['apps', 'build-an-app', 'app-packages', 'app-hosting', 'app-lifecycle', 'runtime-kinds', 'integrations', 'permissions'],
+  },
+  stores: {
+    label: 'Stores',
+    href: '/docs/stores/',
+    slugs: ['stores', 'store', 'storefront', 'store-guidelines', 'store-example', 'publish', 'review', 'certification'],
+  },
+  platform: {
+    label: 'Platform',
+    href: '/docs/platform/',
+    slugs: ['platform', 'architecture', 'identity', 'themes', 'secrets', 'storage-updates', 'shell-ui', 'testing', 'troubleshooting'],
+  },
+  reference: {
+    label: 'Reference',
+    href: '/docs/reference/',
+    slugs: ['reference', 'api', 'api-guide', 'bridge-reference', 'sdks', 'versioning', 'changelog', 'contributing'],
+  },
+};
+
+function sectionFor(active) {
+  for (const [key, section] of Object.entries(docsSections)) {
+    if (section.slugs.includes(active)) return key;
+  }
+  return null;
+}
 
 export const navGroups = [
   {
@@ -6,23 +37,25 @@ export const navGroups = [
     links: [
       {href: '/docs/', label: 'Documentation', slug: 'overview'},
       {href: '/docs/quickstart/', label: 'Local setup', slug: 'quickstart'},
-      {href: '/docs/architecture/', label: 'Architecture', slug: 'architecture'},
-      {href: '/docs/build-an-app/', label: 'Build your first app', slug: 'build-an-app'},
     ],
   },
   {
-    label: 'Build',
+    label: 'Apps',
     links: [
+      {href: '/docs/apps/', label: 'Apps overview', slug: 'apps'},
+      {href: '/docs/build-an-app/', label: 'Build your first app', slug: 'build-an-app'},
       {href: '/docs/app-packages/', label: 'App packages', slug: 'app-packages'},
       {href: '/docs/app-hosting/', label: 'Hosting & bridge', slug: 'app-hosting'},
       {href: '/docs/app-lifecycle/', label: 'Lifecycle & data', slug: 'app-lifecycle'},
       {href: '/docs/runtime-kinds/', label: 'Runtime kinds', slug: 'runtime-kinds'},
       {href: '/docs/integrations/', label: 'Connect a service', slug: 'integrations'},
+      {href: '/docs/permissions/', label: 'Permissions & capabilities', slug: 'permissions'},
     ],
   },
   {
-    label: 'Distribute',
+    label: 'Stores',
     links: [
+      {href: '/docs/stores/', label: 'Stores overview', slug: 'stores'},
       {href: '/docs/store/', label: 'Build a store', slug: 'store'},
       {href: '/docs/storefront/', label: 'Custom storefront', slug: 'storefront'},
       {href: '/docs/store-guidelines/', label: 'Store guidelines', slug: 'store-guidelines'},
@@ -35,7 +68,8 @@ export const navGroups = [
   {
     label: 'Platform',
     links: [
-      {href: '/docs/permissions/', label: 'Permissions & capabilities', slug: 'permissions'},
+      {href: '/docs/platform/', label: 'Platform overview', slug: 'platform'},
+      {href: '/docs/architecture/', label: 'Architecture', slug: 'architecture'},
       {href: '/docs/identity/', label: 'Identity & OIDC', slug: 'identity'},
       {href: '/docs/themes/', label: 'Themes', slug: 'themes'},
       {href: '/docs/secrets/', label: 'Secrets & storage', slug: 'secrets'},
@@ -48,9 +82,10 @@ export const navGroups = [
   {
     label: 'Reference',
     links: [
+      {href: '/docs/reference/', label: 'Reference overview', slug: 'reference'},
       {href: '/docs/api/', label: 'API reference', slug: 'api'},
       {href: '/docs/api-guide/', label: 'HTTP API guide', slug: 'api-guide'},
-      {href: '/docs/bridge-reference/', label: 'Bridge reference', slug: 'bridge-reference'},
+      {href: '/docs/bridge-reference/', label: 'Bridge SDK', slug: 'bridge-reference'},
       {href: '/docs/sdks/', label: 'SDKs & tools', slug: 'sdks'},
       {href: '/docs/versioning/', label: 'Versions & compatibility', slug: 'versioning'},
       {href: '/docs/changelog/', label: 'Changelog', slug: 'changelog'},
@@ -130,11 +165,7 @@ function header(active = '') {
         <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/docs/"${active && active !== 'changelog' ? ' aria-current="page"' : ''}>Docs</a>
-        <a href="/docs/api/">API</a>
-        <a href="/docs/store/">Stores</a>
-        <a href="/docs/sdks/">SDKs</a>
-        <a href="/docs/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a>
+        ${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}
       </nav>
       <div class="site-actions">
         <button class="site-search" type="button" data-search-open>${icon('search')}<span>Search docs</span><kbd>⌘K</kbd></button>
@@ -154,8 +185,8 @@ function footer() {
         <p>An independent open-source platform for local apps and home services. Built in public.</p>
       </div>
       <div class="footer-cols">
-        <div><p>Build</p><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/app-hosting/">Bridge</a><a href="/docs/permissions/">Permissions</a></div>
-        <div><p>Distribute</p><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/store-guidelines/">Store guidelines</a><a href="/docs/publish/">Publish an app</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a></div>
+        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
         <div><p>Reference</p><a href="/docs/api/">HTTP API</a><a href="/docs/bridge-reference/">Bridge SDK</a><a href="/docs/versioning/">Versions</a><a href="/docs/changelog/">Changelog</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source ${icon('external')}</a></div>
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
@@ -174,9 +205,15 @@ function search() {
   </div>`;
 }
 
-export function page({title, description, active = '', content, tocContent = content, bodyClass = '', canonical = '/'}) {
+export function page({title, description, active = '', content, tocContent = content, bodyClass = '', canonical = '/', layout = 'article'}) {
   const isHome = bodyClass.includes('home');
   const isDocsHome = active === 'overview';
+  const isSectionLanding = layout === 'section';
+  const section = sectionFor(active);
+  const pixel = {apps: 'apps', stores: 'store', platform: 'platform', reference: 'reference', docs: 'reference'}[section] ?? 'reference';
+  const articleContent = active && !isHome && !isDocsHome && !isSectionLanding
+    ? content.replace('<p class="eyebrow">', `<p class="eyebrow"><span class="eyebrow-pixel">${pixelIcon(pixel, 20)}</span>`)
+    : content;
   return `<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -206,10 +243,12 @@ export function page({title, description, active = '', content, tocContent = con
     isHome
       ? `<main id="main" class="site-main">${content}</main>`
       : isDocsHome
-        ? `<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections"><a href="/docs/" aria-current="page">Docs</a><a href="/docs/api/">API</a><a href="/docs/store/">Stores</a><a href="/docs/sdks/">SDKs</a><a href="/docs/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a></nav>${content}</main>`
+        ? `<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections">${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}</nav>${content}</main>`
+        : isSectionLanding
+        ? `<div class="docs-shell">${sidebar(active)}<main id="main" class="docs-main docs-section-main">${content}</main></div>`
         : `<div class="docs-shell">
           ${sidebar(active)}
-          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc">${content}${active ? feedback() + pageNav(active) : ''}</article>${toc(tocContent)}</div></main>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc">${articleContent}${active ? feedback() + pageNav(active) : ''}</article>${toc(tocContent)}</div></main>
         </div>`
   }
   ${footer()}

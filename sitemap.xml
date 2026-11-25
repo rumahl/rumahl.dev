@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://rumahl.dev/</loc></url>
   <url><loc>https://rumahl.dev/docs/</loc></url>
+  <url><loc>https://rumahl.dev/docs/apps/</loc></url>
+  <url><loc>https://rumahl.dev/docs/stores/</loc></url>
+  <url><loc>https://rumahl.dev/docs/platform/</loc></url>
+  <url><loc>https://rumahl.dev/docs/reference/</loc></url>
   <url><loc>https://rumahl.dev/docs/quickstart/</loc></url>
   <url><loc>https://rumahl.dev/docs/architecture/</loc></url>
   <url><loc>https://rumahl.dev/docs/build-an-app/</loc></url>

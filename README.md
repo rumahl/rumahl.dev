@@ -25,6 +25,18 @@ persistent section sidebar, a white article surface and an on-this-page rail.
 rumahl.com. The blue palette is a semantic-role override in `assets/site.css`;
 it does not fork component CSS.
 
+## Documentation areas
+
+The docs are split into four product areas, each with its own landing page:
+
+- **Apps** — build, package, host and connect applications.
+- **Stores** — sources, custom storefronts, publishing and trust.
+- **Platform** — architecture, identity, data and shell contracts.
+- **Reference** — HTTP routes, bridge methods, SDKs and versions.
+
+Small inline SVG graphics use a crisp pixel style in the blue theme. They are
+decorative (aria-hidden) and do not replace the RWDS icon set in controls.
+
 ## Structure
 
 - `build.mjs` — writes the HTML, search index, sitemap and robots file

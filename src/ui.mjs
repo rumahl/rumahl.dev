@@ -29,6 +29,21 @@ export function icon(name, size = 16) {
   return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] ?? paths.info}</svg>`;
 }
 
+
+const pixelPaths = {
+  apps: `<rect class="p-a" x="2" y="4" width="28" height="24"/><rect class="p-l" x="4" y="8" width="24" height="18"/><rect class="p-b" x="4" y="4" width="24" height="4"/><rect class="p-s" x="5" y="5" width="2" height="2"/><rect class="p-s" x="9" y="5" width="2" height="2"/><rect class="p-a" x="7" y="11" width="7" height="6"/><rect class="p-f" x="17" y="11" width="8" height="6"/><rect class="p-f" x="7" y="19" width="7" height="5"/><rect class="p-b" x="17" y="19" width="8" height="5"/>`,
+  store: `<rect class="p-a" x="3" y="4" width="26" height="7"/><rect class="p-b" x="7" y="4" width="4" height="7"/><rect class="p-b" x="15" y="4" width="4" height="7"/><rect class="p-b" x="23" y="4" width="4" height="7"/><rect class="p-f" x="5" y="11" width="22" height="17"/><rect class="p-s" x="7" y="13" width="18" height="13"/><rect class="p-a" x="8" y="15" width="4" height="4"/><rect class="p-a" x="20" y="15" width="4" height="4"/><rect class="p-a" x="13" y="18" width="6" height="8"/><rect class="p-b" x="14" y="19" width="4" height="2"/>`,
+  platform: `<rect class="p-f" x="3" y="4" width="26" height="7"/><rect class="p-s" x="5" y="6" width="22" height="3"/><rect class="p-b" x="5" y="6" width="2" height="2"/><rect class="p-a" x="3" y="13" width="26" height="7"/><rect class="p-l" x="5" y="15" width="22" height="3"/><rect class="p-s" x="23" y="15" width="2" height="2"/><rect class="p-f" x="3" y="22" width="26" height="6"/><rect class="p-s" x="5" y="24" width="22" height="2"/><rect class="p-b" x="23" y="6" width="2" height="2"/>`,
+  reference: `<rect class="p-a" x="4" y="3" width="24" height="26"/><rect class="p-b" x="4" y="3" width="4" height="26"/><rect class="p-s" x="8" y="5" width="18" height="22"/><rect class="p-a" x="11" y="9" width="10" height="2"/><rect class="p-a" x="11" y="13" width="8" height="2"/><rect class="p-a" x="11" y="17" width="11" height="2"/><rect class="p-b" x="11" y="21" width="6" height="2"/><rect class="p-l" x="23" y="5" width="3" height="22"/>`,
+  terminal: `<rect class="p-f" x="2" y="5" width="28" height="22"/><rect class="p-b" x="4" y="5" width="24" height="4"/><rect class="p-s" x="4" y="9" width="24" height="16"/><rect class="p-s" x="5" y="6" width="2" height="2"/><rect class="p-s" x="9" y="6" width="2" height="2"/><rect class="p-a" x="7" y="13" width="2" height="2"/><rect class="p-a" x="9" y="15" width="2" height="2"/><rect class="p-a" x="7" y="17" width="2" height="2"/><rect class="p-b" x="13" y="19" width="6" height="2"/>`,
+  sparkle: `<rect class="p-a" x="14" y="3" width="4" height="26"/><rect class="p-a" x="3" y="14" width="26" height="4"/><rect class="p-b" x="11" y="11" width="10" height="10"/><rect class="p-s" x="14" y="14" width="4" height="4"/>`,
+  package: `<rect class="p-a" x="5" y="10" width="22" height="17"/><rect class="p-b" x="8" y="5" width="16" height="6"/><rect class="p-f" x="8" y="22" width="16" height="3"/><rect class="p-s" x="14" y="6" width="4" height="5"/><rect class="p-s" x="14" y="17" width="4" height="5"/><rect class="p-f" x="5" y="14" width="22" height="3"/>`,
+};
+
+export function pixelIcon(name, size = 40, className = '') {
+  return `<svg class="pixel-icon${className ? ` ${className}` : ''}" width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true">${pixelPaths[name] ?? pixelPaths.apps}</svg>`;
+}
+
 export function code(language, body, filename = '') {
   return `<figure class="code" data-code>
     <figcaption><span>${filename || language}</span><button type="button" data-copy>${icon('copy')}<span>Copy</span></button></figcaption>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reference — rumahl.dev</title>
+  <meta name="description" content="The rumahl OS reference: 72 HTTP routes, the bridge SDK, workspace SDKs, versioned contracts, troubleshooting and the docs changelog." />
+  <meta name="theme-color" content="#0b2244" />
+  <meta property="og:title" content="Reference — rumahl.dev" />
+  <meta property="og:description" content="The rumahl OS reference: 72 HTTP routes, the bridge SDK, workspace SDKs, versioned contracts, troubleshooting and the docs changelog." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/docs/reference/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/docs/reference/" />
+  <link rel="icon" href="/assets/rumahl-mark-blue.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css" />
+  <link rel="stylesheet" href="/assets/rwds.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261124" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-dev">dev</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/">Docs</a><a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/platform/">Platform</a><a href="/docs/reference/" aria-current="page">Reference</a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell"><aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-inner">
+      <label class="sidebar-filter"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
+      <nav class="docs-nav" aria-label="Documentation sections">
+      <details class="nav-group" open>
+            <summary class="nav-label"><span>Get started</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+            <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/quickstart/">Local setup</a></li></ul>
+          </details><details class="nav-group" open>
+            <summary class="nav-label"><span>Apps</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+            <ul><li><a href="/docs/apps/">Apps overview</a></li><li><a href="/docs/build-an-app/">Build your first app</a></li><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/integrations/">Connect a service</a></li><li><a href="/docs/permissions/">Permissions & capabilities</a></li></ul>
+          </details><details class="nav-group" open>
+            <summary class="nav-label"><span>Stores</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+            <ul><li><a href="/docs/stores/">Stores overview</a></li><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/storefront/">Custom storefront</a></li><li><a href="/docs/store-guidelines/">Store guidelines</a></li><li><a href="/docs/store-example/">Complete store example</a></li><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/review/">Review & release</a></li><li><a href="/docs/certification/">Certification & trust</a></li></ul>
+          </details><details class="nav-group" open>
+            <summary class="nav-label"><span>Platform</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+            <ul><li><a href="/docs/platform/">Platform overview</a></li><li><a href="/docs/architecture/">Architecture</a></li><li><a href="/docs/identity/">Identity & OIDC</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/secrets/">Secrets & storage</a></li><li><a href="/docs/storage-updates/">Storage & updates</a></li><li><a href="/docs/shell-ui/">Shell & UI</a></li><li><a href="/docs/testing/">Testing & release</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+          </details><details class="nav-group" open>
+            <summary class="nav-label"><span>Reference</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+            <ul><li><a href="/docs/reference/" class="active" aria-current="page">Reference overview</a></li><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge SDK</a></li><li><a href="/docs/sdks/">SDKs & tools</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li><li><a href="/docs/changelog/">Changelog</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
+          </details>
+      </nav>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </div>
+    </div>
+  </aside><main id="main" class="docs-main docs-section-main"><section class="section-hero">
+  <div class="section-hero-copy">
+    <span class="content-eyebrow"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg> Reference</span>
+    <h1>Every contract in <span class="gradient-text">one place.</span></h1>
+    <p class="lead">All 72 routes in the current checkout, the complete <code>rumahl.bridge.v1</code> method surface, the workspace SDKs and the version fields that tie them together.</p>
+    <div class="page-actions">
+      <a class="rwds-button" data-variant="primary" href="/docs/api/">Open the API <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="rwds-button" data-variant="secondary" href="/docs/bridge-reference/">Bridge SDK</a>
+    </div>
+    <div class="page-tags">
+      <span class="rwds-tag" data-tone="accent">72 routes</span>
+      <span class="rwds-tag">Bridge v1</span>
+      <span class="rwds-tag">Current checkout</span>
+    </div>
+  </div>
+  <div class="pixel-panel">
+    <span class="pixel-panel-grid"></span>
+    <span class="pixel-panel-label">reference / contracts</span>
+    <svg class="pixel-icon pixel-hero" width="152" height="152" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" x="4" y="3" width="24" height="26"/><rect class="p-b" x="4" y="3" width="4" height="26"/><rect class="p-s" x="8" y="5" width="18" height="22"/><rect class="p-a" x="11" y="9" width="10" height="2"/><rect class="p-a" x="11" y="13" width="8" height="2"/><rect class="p-a" x="11" y="17" width="11" height="2"/><rect class="p-b" x="11" y="21" width="6" height="2"/><rect class="p-l" x="23" y="5" width="3" height="22"/></svg>
+    <span class="pixel-spark spark-one"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" x="14" y="3" width="4" height="26"/><rect class="p-a" x="3" y="14" width="26" height="4"/><rect class="p-b" x="11" y="11" width="10" height="10"/><rect class="p-s" x="14" y="14" width="4" height="4"/></svg></span>
+    <span class="pixel-spark spark-two"><svg class="pixel-icon" width="14" height="14" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" x="14" y="3" width="4" height="26"/><rect class="p-a" x="3" y="14" width="26" height="4"/><rect class="p-b" x="11" y="11" width="10" height="10"/><rect class="p-s" x="14" y="14" width="4" height="4"/></svg></span>
+  </div>
+</section>
+
+<section class="docs-section-body">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">HTTP and app contracts</span>
+      <h2>Call the platform with confidence.</h2>
+      <p>Sessions, origins, request limits, response shapes and the app-side bridge all follow the same authorization boundary.</p>
+    </div>
+  </div>
+  <div class="content-grid docs-start-grid">
+    <a class="rwds-card content-card docs-start-card" href="/docs/api/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" x="2" y="5" width="28" height="22"/><rect class="p-b" x="4" y="5" width="24" height="4"/><rect class="p-s" x="4" y="9" width="24" height="16"/><rect class="p-s" x="5" y="6" width="2" height="2"/><rect class="p-s" x="9" y="6" width="2" height="2"/><rect class="p-a" x="7" y="13" width="2" height="2"/><rect class="p-a" x="9" y="15" width="2" height="2"/><rect class="p-a" x="7" y="17" width="2" height="2"/><rect class="p-b" x="13" y="19" width="6" height="2"/></svg></span>
+    <span class="content-area-label">HTTP</span>
+    <h3>API reference</h3>
+    <p>All 72 routes, grouped by resource and authorization boundary.</p>
+    <b>Open the reference <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/api-guide/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" x="4" y="3" width="24" height="26"/><rect class="p-b" x="4" y="3" width="4" height="26"/><rect class="p-s" x="8" y="5" width="18" height="22"/><rect class="p-a" x="11" y="9" width="10" height="2"/><rect class="p-a" x="11" y="13" width="8" height="2"/><rect class="p-a" x="11" y="17" width="11" height="2"/><rect class="p-b" x="11" y="21" width="6" height="2"/><rect class="p-l" x="23" y="5" width="3" height="22"/></svg></span>
+    <span class="content-area-label">HTTP</span>
+    <h3>HTTP API guide</h3>
+    <p>Sessions, limits, request/response examples and status codes.</p>
+    <b>Read the guide <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/bridge-reference/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" x="2" y="4" width="28" height="24"/><rect class="p-l" x="4" y="8" width="24" height="18"/><rect class="p-b" x="4" y="4" width="24" height="4"/><rect class="p-s" x="5" y="5" width="2" height="2"/><rect class="p-s" x="9" y="5" width="2" height="2"/><rect class="p-a" x="7" y="11" width="7" height="6"/><rect class="p-f" x="17" y="11" width="8" height="6"/><rect class="p-f" x="7" y="19" width="7" height="5"/><rect class="p-b" x="17" y="19" width="8" height="5"/></svg></span>
+    <span class="content-area-label">Bridge</span>
+    <h3>Bridge SDK</h3>
+    <p>Handshake, methods, settings, network and capability providers.</p>
+    <b>Open the SDK <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/sdks/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" x="5" y="10" width="22" height="17"/><rect class="p-b" x="8" y="5" width="16" height="6"/><rect class="p-f" x="8" y="22" width="16" height="3"/><rect class="p-s" x="14" y="6" width="4" height="5"/><rect class="p-s" x="14" y="17" width="4" height="5"/><rect class="p-f" x="5" y="14" width="22" height="3"/></svg></span>
+    <span class="content-area-label">Toolkit</span>
+    <h3>SDKs & tools</h3>
+    <p>Workspace packages, contracts and the package CLI.</p>
+    <b>Open the toolkit <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></b>
+  </a>
+  </div>
+</section>
+
+<section class="docs-section-body">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">Compatibility and help</span>
+      <h2>Know the version and the failure.</h2>
+      <p>Version fields are independent contracts. A failure should point to the boundary that refused it.</p>
+    </div>
+  </div>
+  <div class="content-grid docs-start-grid">
+    <a class="rwds-card content-card docs-start-card" href="/docs/versioning/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" x="4" y="3" width="24" height="26"/><rect class="p-b" x="4" y="3" width="4" height="26"/><rect class="p-s" x="8" y="5" width="18" height="22"/><rect class="p-a" x="11" y="9" width="10" height="2"/><rect class="p-a" x="11" y="13" width="8" height="2"/><rect class="p-a" x="11" y="17" width="11" height="2"/><rect class="p-b" x="11" y="21" width="6" height="2"/><rect class="p-l" x="23" y="5" width="3" height="22"/></svg></span>
+    <span class="content-area-label">Compatibility</span>
+    <h3>Versions & compatibility</h3>
+    <p>Package, store, bridge and API versions in one table.</p>
+    <b>Read versions <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/changelog/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" x="2" y="5" width="28" height="22"/><rect class="p-b" x="4" y="5" width="24" height="4"/><rect class="p-s" x="4" y="9" width="24" height="16"/><rect class="p-s" x="5" y="6" width="2" height="2"/><rect class="p-s" x="9" y="6" width="2" height="2"/><rect class="p-a" x="7" y="13" width="2" height="2"/><rect class="p-a" x="9" y="15" width="2" height="2"/><rect class="p-a" x="7" y="17" width="2" height="2"/><rect class="p-b" x="13" y="19" width="6" height="2"/></svg></span>
+    <span class="content-area-label">Docs</span>
+    <h3>Changelog</h3>
+    <p>Recent changes to the docs, references and the site.</p>
+    <b>Open the changelog <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/troubleshooting/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" x="2" y="4" width="28" height="24"/><rect class="p-l" x="4" y="8" width="24" height="18"/><rect class="p-b" x="4" y="4" width="24" height="4"/><rect class="p-s" x="5" y="5" width="2" height="2"/><rect class="p-s" x="9" y="5" width="2" height="2"/><rect class="p-a" x="7" y="11" width="7" height="6"/><rect class="p-f" x="17" y="11" width="8" height="6"/><rect class="p-f" x="7" y="19" width="7" height="5"/><rect class="p-b" x="17" y="19" width="8" height="5"/></svg></span>
+    <span class="content-area-label">Diagnostics</span>
+    <h3>Troubleshooting</h3>
+    <p>Import, launch, bridge, store and consent failures.</p>
+    <b>Troubleshoot <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/contributing/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" x="3" y="4" width="26" height="7"/><rect class="p-s" x="5" y="6" width="22" height="3"/><rect class="p-b" x="5" y="6" width="2" height="2"/><rect class="p-a" x="3" y="13" width="26" height="7"/><rect class="p-l" x="5" y="15" width="22" height="3"/><rect class="p-s" x="23" y="15" width="2" height="2"/><rect class="p-f" x="3" y="22" width="26" height="6"/><rect class="p-s" x="5" y="24" width="22" height="2"/><rect class="p-b" x="23" y="6" width="2" height="2"/></svg></span>
+    <span class="content-area-label">Project</span>
+    <h3>Contributing</h3>
+    <p>Repository boundaries, checks and review expectations.</p>
+    <b>Contribute <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></b>
+  </a>
+  </div>
+</section>
+
+<section class="docs-section-body">
+  <div class="callout-next">
+    <div>
+      <span class="content-eyebrow">Next</span>
+      <h2>Build the app, then publish it.</h2>
+      <p>The reference is only useful when it points back to the product path. Apps and Stores are the two main ones.</p>
+    </div>
+    <a class="rwds-button" data-variant="primary" href="/docs/apps/">Go to Apps <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  </div>
+</section></main></div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark" role="img" aria-label="rumahl"></span>
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a></div>
+        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
+        <div><p>Reference</p><a href="/docs/api/">HTTP API</a><a href="/docs/bridge-reference/">Bridge SDK</a><a href="/docs/versioning/">Versions</a><a href="/docs/changelog/">Changelog</a><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>Apache-2.0 code · Status: in development</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=20261124" defer></script>
+</body>
+</html>

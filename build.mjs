@@ -3,6 +3,10 @@ import {dirname, join} from 'node:path';
 import {page} from './src/layout.mjs';
 import {home} from './src/home.mjs';
 import {docsIndex} from './src/docs-index.mjs';
+import {apps} from './src/apps.mjs';
+import {stores} from './src/stores.mjs';
+import {platform} from './src/platform.mjs';
+import {reference} from './src/reference.mjs';
 import {quickstart} from './src/quickstart.mjs';
 import {buildApp} from './src/build-app.mjs';
 import {appPackages} from './src/app-packages.mjs';
@@ -36,7 +40,7 @@ import {changelog} from './src/changelog.mjs';
 import {notFound} from './src/not-found.mjs';
 
 const out = new URL('.', import.meta.url).pathname;
-const docs = [docsIndex, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themes, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
+const docs = [docsIndex, apps, stores, platform, reference, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themes, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);

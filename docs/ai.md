@@ -7,6 +7,10 @@ Documentation: https://rumahl.dev/docs/
 API reference: https://rumahl.dev/docs/api/
 
 - [Documentation](https://rumahl.dev/docs/): Developer documentation for rumahl OS: build apps, publish a store, build a custom storefront, connect services and use the platform APIs.
+- [Apps](https://rumahl.dev/docs/apps/): Build, package, host and connect apps for rumahl OS: signed web packages, the bridge, permissions, settings and local services.
+- [Stores](https://rumahl.dev/docs/stores/): Build a store source, add a custom storefront, publish signed apps and understand the shared OS Store frontend and trust rules.
+- [Platform](https://rumahl.dev/docs/platform/): The rumahl OS platform: architecture, local identity, themes, secrets, storage, shell contracts and release checks.
+- [Reference](https://rumahl.dev/docs/reference/): The rumahl OS reference: 72 HTTP routes, the bridge SDK, workspace SDKs, versioned contracts, troubleshooting and the docs changelog.
 - [Local setup](https://rumahl.dev/docs/quickstart/): Install the rumahl OS developer environment, trust the local certificate and open your first local session.
 - [Architecture](https://rumahl.dev/docs/architecture/): The platform invariants, repository boundaries and request path from the OS shell to the Rust domain core.
 - [Build your first app](https://rumahl.dev/docs/build-an-app/): A complete guide to packaging, signing, importing and launching a web app on rumahl OS.
