@@ -37,6 +37,12 @@ The docs are split into four product areas, each with its own landing page:
 The docs start page lives at `/docs/` and is reached through the wordmark. Each
 navbar area has its own scoped sidebar. API, bridge and SDK docs belong to Apps.
 
+Apps and Themes document a local-assets-first policy: bundle CSS, JavaScript,
+fonts, icons and images in the package or theme instead of loading them from a
+CDN. Apps that need an external service or account must disclose the feature,
+the dependency and what still works without it. Themes must render without the
+network; the theme package has no remote asset field.
+
 Small inline SVG graphics use a crisp pixel style in the blue theme. The same
 pixel grid is used for functional icons, detailed area illustrations and a subtle
 checker/dither pattern in page headers and section heroes. The start page and
@@ -44,8 +50,9 @@ the docs overview use full scenes for Apps, Stores, Themes, Platform and the
 local-first story. Both icons and scenes read RWDS semantic roles; no component
 tokens or visual values are forked.
 
-`/docs/dos-and-donts/` collects the release rules for every area, with one
-pixel scene and a Do / Don't pair per topic.
+Every area landing page carries its own Dos and don'ts section, with one
+pixel scene and a green Do / red Don't card per rule. There is no central
+rules page.
 
 ## Structure
 
@@ -54,7 +61,7 @@ pixel scene and a Do / Don't pair per topic.
 - `src/home.mjs`, `src/*.mjs` — page content
 - `src/pixel-art.mjs` — the 56×42 pixel-art illustrations used by the large scenes
 - `src/changelog.mjs` — the dedicated `/changelog/` page
-- `src/dos-donts.mjs` — the Dos and don’ts guidelines page
+- `src/rules.mjs` — the green Do / red Don’t rule cards used on each area page
 - `src/agents.mjs` — the agent guide and Markdown source
 - `assets/rwds-tokens.css`, `assets/rwds.css` — the RWDS design system, synced from rumahl.com
 - `assets/site.css` — the developer-site layout layer, built on RWDS tokens

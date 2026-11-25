@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/themes/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=98f96ef97a1e" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=98f96ef97a1e" />
-  <link rel="stylesheet" href="/assets/site.css?v=98f96ef97a1e" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/site.css?v=56991dcd2ff6" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -72,6 +72,7 @@
       <span class="rwds-tag" data-tone="accent">RUI · not RWDS</span>
       <span class="rwds-tag">Light & dark</span>
       <span class="rwds-tag">Sandboxed code</span>
+      <span class="rwds-tag">No remote assets</span>
     </div>
   </div>
   <div class="pixel-panel">
@@ -123,6 +124,33 @@
   </div>
 </section>
 
+<section class="docs-section-body" id="self-contained">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">Self-contained by default</span>
+      <h2>A theme must render without the network.</h2>
+      <p>A theme is visual data. Remote fonts, images, styles or scripts are dependencies, not theme assets. Use tokens, local CSS and system resources; keep the preview image for the gallery, not the runtime.</p>
+    </div>
+    <a class="rwds-link" href="/docs/themes/authoring/#self-contained">Read the theme rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+  </div>
+  <div class="asset-feature">
+    <div class="asset-feature-visual">
+      <div class="asset-feature-scene"><svg class="pixel-scene" width="520" height="390" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-w" d="M51 1h2v1h-2zM50 2h2v1h-2zM49 3h2v1h-2zM48 4h2v1h-2zM47 5h2v1h-2zM46 6h2v1h-2zM45 7h2v1h-2zM44 8h2v1h-2zM43 9h2v1h-2zM42 10h2v1h-2zM41 11h2v1h-2zM40 12h2v1h-2z"/><path class="p-p" d="M5 3h44v1h-44zM5 4h43v1h-43zM50 4h1v2h-1zM3 5h44v1h-44zM49 5h1v1h-1zM51 5h2v2h-2zM3 6h41v1h-41zM3 7h4v6h-4zM35 7h7v4h-7zM35 11h6v1h-6zM52 11h1v8h-1zM35 12h1v19h-1zM37 12h3v10h-3zM42 12h10v5h-10zM3 13h3v1h-3zM36 13h1v18h-1zM40 13h2v9h-2zM3 14h2v22h-2zM6 14h1v17h-1zM5 15h1v16h-1zM21 16h9v1h-9zM21 17h1v2h-1zM25 17h5v2h-5zM42 17h6v1h-6zM51 17h1v1h-1zM22 18h3v1h-3zM42 18h5v1h-5zM42 19h4v3h-4zM52 22h1v14h-1zM51 23h1v13h-1zM5 36h46v2h-46z"/><path class="p-l" d="M44 6h2v1h-2zM48 6h3v5h-3zM42 7h2v1h-2zM47 7h1v4h-1zM51 7h2v1h-2zM43 8h1v1h-1zM46 8h1v3h-1zM51 8h1v3h-1zM45 9h1v2h-1zM44 10h1v1h-1zM21 19h9v1h-9zM17 27h2v2h-2zM5 32h2v4h-2zM35 32h2v4h-2zM7 33h28v3h-28zM37 35h14v1h-14z"/><path class="p-f" d="M7 7h28v2h-28zM7 9h2v5h-2zM33 9h2v24h-2zM8 14h1v19h-1zM7 15h1v18h-1zM20 15h11v1h-11zM20 16h1v13h-1zM30 16h1v13h-1zM37 22h6v1h-6zM45 22h2v1h-2zM37 23h1v12h-1zM50 24h1v11h-1zM39 25h5v1h-5zM39 26h1v4h-1zM43 26h1v4h-1zM46 26h3v1h-3zM21 28h9v1h-9zM40 29h3v1h-3zM9 31h24v2h-24zM38 34h5v1h-5zM45 34h5v1h-5z"/><path class="p-s" d="M44 7h1v1h-1zM9 9h24v1h-24zM9 10h1v21h-1zM32 10h1v21h-1zM11 11h4v1h-4zM10 13h22v2h-22zM10 15h1v16h-1zM14 15h6v7h-6zM31 15h1v16h-1zM12 16h1v1h-1zM22 17h3v1h-3zM12 18h1v4h-1zM50 19h1v1h-1zM11 20h1v2h-1zM13 20h1v2h-1zM47 20h1v1h-1zM49 20h1v1h-1zM48 21h1v1h-1zM17 22h3v5h-3zM43 22h2v3h-2zM11 23h6v1h-6zM15 24h2v3h-2zM11 25h4v2h-4zM44 25h1v10h-1zM42 26h1v2h-1zM13 27h1v4h-1zM16 27h1v4h-1zM19 27h1v4h-1zM40 27h2v1h-2zM11 29h2v2h-2zM14 29h2v2h-2zM17 29h2v2h-2zM20 29h11v2h-11zM43 30h1v5h-1z"/><path class="p-g" d="M42 8h1v2h-1zM52 8h1v3h-1zM43 11h9v1h-9zM11 22h6v1h-6zM11 24h4v1h-4zM40 28h3v1h-3zM46 28h2v1h-2z"/><path class="p-a" d="M10 10h22v1h-22zM10 11h1v2h-1zM15 11h17v2h-17zM11 12h4v1h-4zM11 15h3v1h-3zM11 16h1v4h-1zM13 16h1v4h-1zM12 17h1v1h-1zM48 17h3v2h-3zM47 18h1v2h-1zM51 18h1v5h-1zM46 19h1v3h-1zM48 19h2v1h-2zM48 20h1v1h-1zM50 20h1v4h-1zM52 20h1v2h-1zM47 21h1v2h-1zM49 21h1v3h-1zM48 22h1v2h-1zM21 25h9v3h-9zM40 26h2v1h-2zM11 27h2v2h-2z"/><path class="p-b" d="M36 12h1v1h-1zM6 13h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM53 18h1v1h-1zM52 19h1v1h-1zM21 20h9v5h-9zM14 27h2v2h-2zM5 31h2v1h-2zM35 31h2v1h-2z"/><path class="p-k" d="M38 23h5v2h-5zM45 23h3v3h-3zM48 24h2v2h-2zM38 25h1v9h-1zM45 26h1v8h-1zM49 26h1v8h-1zM46 27h3v1h-3zM48 28h1v6h-1zM46 29h2v5h-2zM39 30h4v4h-4z"/></svg></div>
+      <div class="asset-feature-caption"><span>Theme package</span><span>No remote fonts or images</span></div>
+    </div>
+    <div class="asset-feature-copy">
+      <h3>Tokens and local CSS, not a remote asset bundle.</h3>
+      <p>The theme package inlines its styles and optional code. It has no remote font or image field, so a theme that needs a CDN is not portable and not offline-safe.</p>
+      <ul class="asset-feature-list">
+        <li><strong>Fonts:</strong> a system stack or an OS-bundled face; no Google Fonts or remote <code>@font-face</code>.</li>
+        <li><strong>Images:</strong> gradients, patterns and token-driven surfaces; <code>preview.png</code> is gallery metadata, not a runtime background.</li>
+        <li><strong>Code:</strong> presentation only; no <code>fetch</code>, XHR, WebSocket or remote scripts.</li>
+      </ul>
+      <a class="rwds-link" href="/docs/themes/packages/#self-contained">Read the packaging check <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+    </div>
+  </div>
+</section>
+
 <section class="docs-section-body">
   <div class="callout-next">
     <div>
@@ -148,6 +176,69 @@
     <li><strong>Code</strong><span>Optional theme code is sandboxed by default; full shell access needs explicit trust.</span></li>
     <li><strong>Limits</strong><span>No public theme marketplace is available today.</span></li>
   </ul>
+</section>
+
+<section class="docs-section-body rules-section" id="dos-and-donts">
+  <div class="rules-head">
+    <div class="rules-head-copy">
+      <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="18" width="4" height="4"/><rect x="8" y="22" width="4" height="4"/><rect x="12" y="18" width="4" height="4"/><rect x="16" y="14" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="24" y="6" width="4" height="4"/></g></svg> Dos and don’ts</span>
+      <h2>Rules for themes.</h2>
+      <p>A theme changes semantic tokens, not component structure. It should survive a new component, a new mode and a different screen without knowing which app is on screen — and it should render without the network.</p>
+    </div>
+    <div class="rules-head-scene"><svg class="pixel-scene" width="360" height="270" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v1h-46zM5 4h14v1h-14zM23 4h15v3h-15zM3 5h4v26h-4zM8 5h1v1h-1zM10 5h9v2h-9zM52 5h1v10h-1zM7 6h1v25h-1zM9 6h1v1h-1zM8 7h1v22h-1zM33 7h5v22h-5zM38 14h1v9h-1zM39 15h12v1h-12zM39 16h11v1h-11zM52 16h1v17h-1zM39 17h10v1h-10zM51 17h1v6h-1zM39 18h9v1h-9zM50 18h1v5h-1zM39 19h8v1h-8zM49 19h1v4h-1zM39 20h7v2h-7zM48 20h1v3h-1zM11 22h4v2h-4zM39 22h6v1h-6zM47 22h1v1h-1zM15 23h1v1h-1zM39 24h1v1h-1zM50 24h1v1h-1zM34 29h4v2h-4zM44 29h2v2h-2zM48 29h2v2h-2zM3 31h2v5h-2zM51 33h1v3h-1zM52 34h1v2h-1zM5 36h2v2h-2zM36 36h15v2h-15zM7 37h3v1h-3zM11 37h21v1h-21zM33 37h3v1h-3z"/><path class="p-g" d="M19 4h1v3h-1zM22 4h1v3h-1zM51 5h1v10h-1zM20 6h2v1h-2zM39 14h12v1h-12zM46 20h2v2h-2zM7 36h3v1h-3zM11 36h21v1h-21zM33 36h3v1h-3z"/><path class="p-f" d="M20 4h2v2h-2zM38 4h1v10h-1zM50 4h1v10h-1zM9 7h24v2h-24zM42 7h2v1h-2zM41 8h1v4h-1zM44 8h1v4h-1zM9 9h2v21h-2zM31 9h2v21h-2zM42 9h2v1h-2zM39 13h2v1h-2zM49 13h1v1h-1zM15 19h1v4h-1zM38 23h7v1h-7zM47 23h5v1h-5zM38 24h1v9h-1zM51 24h1v9h-1zM11 27h20v3h-20zM8 29h1v2h-1zM33 29h1v2h-1zM12 31h1v2h-1zM21 31h2v5h-2zM30 31h1v2h-1zM39 32h12v1h-12zM11 33h1v3h-1zM31 33h1v3h-1zM10 36h1v2h-1zM32 36h1v2h-1z"/><path class="p-a" d="M39 4h11v1h-11zM47 8h2v1h-2zM41 13h2v1h-2zM12 16h7v2h-7zM13 18h5v1h-5zM45 22h2v2h-2zM11 24h20v3h-20zM40 25h2v2h-2z"/><path class="p-b" d="M7 5h1v1h-1zM9 5h1v1h-1zM8 6h1v1h-1zM47 10h2v1h-2zM43 13h2v1h-2zM13 15h5v1h-5zM11 18h2v2h-2zM18 18h2v6h-2zM53 18h1v1h-1zM54 19h1v1h-1zM16 20h2v4h-2zM11 21h4v1h-4zM20 21h11v3h-11zM44 25h2v2h-2zM5 31h7v1h-7zM13 31h8v1h-8zM23 31h7v1h-7zM31 31h7v1h-7zM39 31h1v1h-1zM50 31h1v1h-1zM5 32h1v1h-1zM53 32h1v1h-1zM6 33h1v1h-1zM52 33h1v1h-1zM5 34h1v1h-1zM36 34h1v1h-1zM37 35h1v1h-1z"/><path class="p-s" d="M39 5h11v2h-11zM39 7h3v1h-3zM44 7h6v1h-6zM39 8h2v5h-2zM42 8h2v1h-2zM45 8h2v5h-2zM49 8h1v5h-1zM47 9h2v1h-2zM42 10h2v3h-2zM15 11h2v2h-2zM47 11h2v1h-2zM14 12h1v1h-1zM17 12h1v1h-1zM41 12h1v1h-1zM44 12h1v1h-1zM40 24h10v1h-10zM39 25h1v6h-1zM42 25h2v7h-2zM46 25h2v7h-2zM50 25h1v6h-1zM40 27h2v2h-2zM44 27h2v2h-2zM48 27h2v2h-2zM40 31h2v1h-2zM44 31h2v1h-2zM48 31h2v1h-2z"/><path class="p-l" d="M11 9h20v2h-20zM11 11h4v1h-4zM17 11h8v1h-8zM29 11h2v10h-2zM11 12h3v3h-3zM18 12h7v4h-7zM14 13h4v2h-4zM45 13h2v1h-2zM25 14h4v7h-4zM11 15h2v1h-2zM11 16h1v2h-1zM19 16h6v2h-6zM20 18h5v3h-5zM13 19h2v2h-2zM16 19h2v1h-2zM11 20h2v1h-2zM40 29h2v2h-2zM6 32h6v1h-6zM13 32h8v4h-8zM23 32h7v4h-7zM31 32h7v1h-7zM5 33h1v1h-1zM7 33h4v3h-4zM12 33h1v3h-1zM30 33h1v3h-1zM32 33h19v1h-19zM6 34h1v2h-1zM32 34h4v2h-4zM37 34h14v1h-14zM5 35h1v1h-1zM36 35h1v1h-1zM38 35h13v1h-13z"/><path class="p-w" d="M25 11h4v1h-4zM25 12h1v2h-1zM28 12h1v2h-1zM47 12h2v2h-2zM26 13h2v1h-2zM51 15h1v1h-1zM50 16h1v1h-1zM49 17h1v1h-1zM48 18h1v1h-1zM47 19h1v1h-1zM48 25h2v2h-2zM9 30h24v1h-24z"/><path class="p-k" d="M26 12h2v1h-2zM52 15h1v1h-1zM51 16h1v1h-1zM50 17h1v1h-1zM49 18h1v1h-1zM48 19h1v1h-1z"/></svg></div>
+  </div>
+  <div class="rules-columns">
+    <div class="rules-column do">
+      <div class="rules-column-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="18" width="4" height="4"/><rect x="8" y="22" width="4" height="4"/><rect x="12" y="18" width="4" height="4"/><rect x="16" y="14" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="24" y="6" width="4" height="4"/></g></svg><span>Do</span><small>7</small></div>
+      <article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="8" width="22" height="16"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="8" y="5" width="16" height="4"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="9" y="23" width="12" height="4"/><rect class="p-s" fill="var(--surface)" x="14" y="12" width="5" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="10" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="17" y="8" width="4" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="22" y="16" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="11" y="18" width="4" height="4"/></svg></span>
+  <p>Start from the semantic token set and keep the light and dark roles paired.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="12" y="3" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="12" y="25" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="3" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="25" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="7" y="7" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="21" y="7" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="7" y="21" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="21" y="21" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="10" y="10" width="12" height="12"/><rect class="p-s" fill="var(--surface)" x="14" y="14" width="4" height="4"/></svg></span>
+  <p>Use parameters for user choices such as accent, density or radius; keep layout structure in the components.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="12" y="4" width="8" height="4"/><rect class="p-f" fill="var(--foreground)" x="8" y="8" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="20" y="8" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="4" y="12" width="4" height="8"/><rect class="p-f" fill="var(--foreground)" x="24" y="12" width="4" height="8"/><rect class="p-f" fill="var(--foreground)" x="8" y="20" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="20" y="20" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="12" y="24" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="8" y="12" width="8" height="8"/><rect class="p-s" fill="var(--surface)" x="16" y="12" width="8" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="16" y="12" width="2" height="8"/></svg></span>
+  <p>Test every bundled mode, both color schemes and a 390px viewport.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="10" width="22" height="17"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="5" width="16" height="6"/><rect class="p-f" fill="var(--foreground)" x="8" y="22" width="16" height="3"/><rect class="p-s" fill="var(--surface)" x="14" y="6" width="4" height="5"/><rect class="p-s" fill="var(--surface)" x="14" y="17" width="4" height="5"/><rect class="p-f" fill="var(--foreground)" x="5" y="14" width="22" height="3"/></svg></span>
+  <p>Ship tokens, assets and the manifest together, and bump the version when any of them changes.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="4" y="18" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="8" y="22" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="12" y="18" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="16" y="14" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="10" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="24" y="6" width="4" height="4"/></svg></span>
+  <p>Give every parameter a safe default so the theme still renders when a value is missing.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="7" y="4" width="18" height="24"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="14" height="20"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="10" width="10" height="2"/><rect class="p-f" fill="var(--foreground)" x="11" y="15" width="10" height="2"/><rect class="p-f" fill="var(--foreground)" x="11" y="20" width="7" height="2"/></svg></span>
+  <p>Keep the theme self-contained: system fonts, tokens and local CSS.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="10" y="7" width="12" height="4"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="6" y="11" width="20" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="19" width="16" height="4"/><rect class="p-f" fill="var(--foreground)" x="4" y="24" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="8" y="20" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="12" y="16" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="16" y="12" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="20" y="8" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="24" y="4" width="4" height="4"/></svg></span>
+  <p>Test with the network disconnected and keep <code>preview.png</code> out of runtime CSS.</p>
+</article>
+    </div>
+    <div class="rules-column dont">
+      <div class="rules-column-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="7" y="7" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="19" y="19" width="4" height="4"/><rect x="23" y="23" width="4" height="4"/><rect x="23" y="7" width="4" height="4"/><rect x="19" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="11" y="19" width="4" height="4"/><rect x="7" y="23" width="4" height="4"/></g></svg><span>Don’t</span><small>7</small></div>
+      <article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="8" width="22" height="16"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="8" y="5" width="16" height="4"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="9" y="23" width="12" height="4"/><rect class="p-s" fill="var(--surface)" x="14" y="12" width="5" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="10" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="17" y="8" width="4" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="22" y="16" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="11" y="18" width="4" height="4"/></svg></span>
+  <p>Hard-code raw colors outside the token set, or override component internals with theme CSS.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>
+  <p>Depend on a specific app, store catalogue or page being present.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="14" y="4" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="10" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="18" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="12" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="22" y="12" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="4" y="16" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="24" y="16" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="4" y="28" width="24" height="4"/><rect class="p-f" fill="var(--foreground)" x="14" y="10" width="4" height="10"/><rect class="p-f" fill="var(--foreground)" x="14" y="22" width="4" height="4"/></svg></span>
+  <p>Edit the synced RWDS files in place instead of extending them.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="12" y="3" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="12" y="25" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="3" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="25" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="7" y="7" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="21" y="7" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="7" y="21" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="21" y="21" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="10" y="10" width="12" height="12"/><rect class="p-s" fill="var(--surface)" x="14" y="14" width="4" height="4"/></svg></span>
+  <p>Use a parameter to change information architecture or hide required controls.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="10" width="22" height="17"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="5" width="16" height="6"/><rect class="p-f" fill="var(--foreground)" x="8" y="22" width="16" height="3"/><rect class="p-s" fill="var(--surface)" x="14" y="6" width="4" height="5"/><rect class="p-s" fill="var(--surface)" x="14" y="17" width="4" height="5"/><rect class="p-f" fill="var(--foreground)" x="5" y="14" width="22" height="3"/></svg></span>
+  <p>Publish a theme package without its assets or with a version that did not change.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="10" y="7" width="12" height="4"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="6" y="11" width="20" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="19" width="16" height="4"/><rect class="p-f" fill="var(--foreground)" x="4" y="24" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="8" y="20" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="12" y="16" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="16" y="12" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="20" y="8" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="24" y="4" width="4" height="4"/></svg></span>
+  <p>Use remote <code>@import</code>, fonts, wallpapers or images.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="14" y="4" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="4" y="22" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="24" y="22" width="4" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="14" width="16" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="8" width="4" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="18" width="4" height="6"/><rect class="p-b" fill="var(--accent-secondary)" x="20" y="18" width="4" height="6"/></svg></span>
+  <p>Fetch data from theme code or make rendering depend on a network call.</p>
+</article>
+    </div>
+  </div>
 </section></main></div>
   <footer class="footer">
     <div class="footer-inner">
@@ -156,11 +247,11 @@
         <p>An independent open-source platform for local apps and home services. Built in public.</p>
       </div>
       <div class="footer-cols">
-        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a></div>
-        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
-        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a></div>
-        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell & UI</a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/docs/dos-and-donts/">Dos & don’ts</a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
@@ -172,6 +263,6 @@
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=98f96ef97a1e" defer></script>
+  <script src="/assets/site.js?v=56991dcd2ff6" defer></script>
 </body>
 </html>

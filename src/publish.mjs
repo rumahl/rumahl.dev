@@ -11,7 +11,7 @@ export const publish = {
 <p class="eyebrow">Stores · publishing</p>
 <h1>Publish an app.</h1>
 <p class="doc-lead">A store publishes two things: a signed package document and a catalogue entry. The package carries the trust; the index carries the discovery and front-page metadata.</p>
-<div class="doc-meta"><span>10 min read</span><span>Updated 24 November 2026</span><span>Store package + index</span></div>
+<div class="doc-meta"><span>11 min read</span><span>Updated 25 November 2026</span><span>Store package + index</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="prepare">1. Prepare the signed package</h2>
@@ -85,6 +85,7 @@ ${callout('note', 'No arbitrary storefront code', 'A source cannot inject JavaSc
   <li>Manifest and index use the same app ID and version.</li>
   <li>No secret, keystore or private source map is inside the payload.</li>
   <li>Every permission is used and explained; optional permissions are handled when denied.</li>
+  <li>If the app needs an external service or account, the listing states the feature and what still works without it.</li>
   <li>Icon and screenshots are real, same-origin and show the actual app.</li>
   <li>A local install, launch, denial path and uninstall are tested.</li>
   <li>The listing does not imply review, certification or availability the platform does not provide.</li>

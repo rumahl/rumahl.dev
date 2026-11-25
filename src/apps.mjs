@@ -1,4 +1,5 @@
-import {callout, icon, pixelIcon} from './ui.mjs';
+import {rulesSection} from './rules.mjs';
+import {callout, icon, pixelIcon, pixelScene} from './ui.mjs';
 
 function card(href, iconName, label, title, body, action) {
   return `<a class="rwds-card content-card docs-start-card" href="${href}">
@@ -9,6 +10,32 @@ function card(href, iconName, label, title, body, action) {
     <b>${action} ${icon('arrow-right')}</b>
   </a>`;
 }
+
+const appRules = {
+  scene: 'apps',
+  title: 'Rules for apps.',
+  lead: 'An app is a guest. It owns its interface, but the platform owns identity, data and the decision to launch. These rules keep the package honest and the app useful when the network is not.',
+  dos: [
+    {icon: 'package', text: 'Sign the exact manifest bytes and authenticate every payload file with SHA-256.'},
+    {icon: 'shield', text: 'Request the smallest permission set; handle denial as a normal state, not an error.'},
+    {icon: 'plug', text: 'Use the bridge for platform data, secrets and network access instead of reaching around it.'},
+    {icon: 'browser', text: 'Test import, launch, denial, update and uninstall against a clean profile.'},
+    {icon: 'platform', text: 'State the runtime kind honestly: <code>web</code> is available, <code>container</code> is contract-only, and native apps are not installable.'},
+    {icon: 'file', text: 'Bundle CSS, JavaScript, fonts, icons, images and default copy; render from relative paths.'},
+    {icon: 'account', text: 'Label an external account or service, the feature it powers and what still works without it.'},
+    {icon: 'check', text: 'Keep local features usable when an optional service or account is unavailable.'},
+  ],
+  donts: [
+    {icon: 'warning', text: 'Ship a host directory or an unsigned manifest and expect the platform to infer trust.'},
+    {icon: 'lock', text: 'Read or relay the shell session from inside an app frame.'},
+    {icon: 'settings', text: 'Ask for a broad permission because it makes the demo shorter.'},
+    {icon: 'link', text: 'Depend on another app’s internal URL or storage instead of a declared capability.'},
+    {icon: 'warning', text: 'Hide a failed verification step or leave the developer listener reachable beyond loopback.'},
+    {icon: 'platform', text: 'Promise native installation or a complete container launch path that the checkout does not have.'},
+    {icon: 'cloudOff', text: 'Load UI assets from a CDN or hotlink fonts, icons and images.'},
+    {icon: 'account', text: 'Hide an account requirement or block local features behind a sign-in wall.'},
+  ],
+};
 
 export const apps = {
   title: 'Apps — rumahl.dev',
@@ -31,6 +58,7 @@ export const apps = {
       <span class="rwds-tag" data-tone="accent">Web · available</span>
       <span class="rwds-tag">Bridge v1</span>
       <span class="rwds-tag">Signed packages</span>
+      <span class="rwds-tag">Local assets first</span>
     </div>
   </div>
   <div class="pixel-panel">
@@ -56,6 +84,33 @@ export const apps = {
     ${card('/docs/app-packages/', 'package', 'Contract', 'App packages & manifest', 'Every field, limit, entrypoint, permission and digest.', 'Read the package contract')}
     ${card('/docs/app-hosting/', 'platform', 'Runtime', 'Hosting & bridge', 'Catalog, launch authority, leases, isolation and the bridge.', 'Read the hosting contract')}
     ${card('/docs/app-lifecycle/', 'terminal', 'Operations', 'Lifecycle & data', 'Install journal, databases, secrets and uninstall order.', 'Read the lifecycle')}
+  </div>
+</section>
+
+<section class="docs-section-body" id="local-assets">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">Local assets first</span>
+      <h2>Package the interface, not a stack of CDNs.</h2>
+      <p>An app should render from its signed package. Fonts, icons, styles, images and scripts that can live in the package should live there; the network is for data and services that are genuinely remote.</p>
+    </div>
+    <a class="rwds-link" href="/docs/app-packages/#local-assets">Read the asset rules ${icon('arrow-right')}</a>
+  </div>
+  <div class="asset-feature">
+    <div class="asset-feature-visual">
+      <div class="asset-feature-scene">${pixelScene('localApp', 520)}</div>
+      <div class="asset-feature-caption"><span>Signed package</span><span>No remote UI assets</span></div>
+    </div>
+    <div class="asset-feature-copy">
+      <h3>If the network is down, the interface still works.</h3>
+      <p>Bundle CSS, JavaScript, fonts, icons, images and default copy. Use the brokered network only for live data, a user-connected service or an external account that is genuinely part of the feature.</p>
+      <ul class="asset-feature-list">
+        <li><strong>Bundle what you can.</strong> A relative path inside the package is easier to verify, cache and launch offline.</li>
+        <li><strong>Keep remote content essential.</strong> No CDN for a UI kit, no Google Fonts, no hotlinked images or analytics.</li>
+        <li><strong>Label what stays remote.</strong> Name the service or account, the feature it powers and what still works without it.</li>
+      </ul>
+      <a class="rwds-link" href="/docs/app-packages/#external-services">Read the disclosure rules ${icon('arrow-right')}</a>
+    </div>
   </div>
 </section>
 
@@ -90,6 +145,8 @@ export const apps = {
     ${card('/docs/versioning/', 'reference', 'Compatibility', 'Versions & compatibility', 'Package, store, bridge and API versions in one table.', 'Read versions')}
   </div>
 </section>
+
+${rulesSection(appRules)}
 
 <section class="docs-section-body">
   <div class="callout-next">

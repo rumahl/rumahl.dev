@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/apps/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=98f96ef97a1e" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=98f96ef97a1e" />
-  <link rel="stylesheet" href="/assets/site.css?v=98f96ef97a1e" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/site.css?v=56991dcd2ff6" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -78,6 +78,7 @@
       <span class="rwds-tag" data-tone="accent">Web · available</span>
       <span class="rwds-tag">Bridge v1</span>
       <span class="rwds-tag">Signed packages</span>
+      <span class="rwds-tag">Local assets first</span>
     </div>
   </div>
   <div class="pixel-panel">
@@ -127,6 +128,33 @@
     <p>Install journal, databases, secrets and uninstall order.</p>
     <b>Read the lifecycle <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
   </a>
+  </div>
+</section>
+
+<section class="docs-section-body" id="local-assets">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">Local assets first</span>
+      <h2>Package the interface, not a stack of CDNs.</h2>
+      <p>An app should render from its signed package. Fonts, icons, styles, images and scripts that can live in the package should live there; the network is for data and services that are genuinely remote.</p>
+    </div>
+    <a class="rwds-link" href="/docs/app-packages/#local-assets">Read the asset rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+  </div>
+  <div class="asset-feature">
+    <div class="asset-feature-visual">
+      <div class="asset-feature-scene"><svg class="pixel-scene" width="520" height="390" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-w" d="M51 1h2v1h-2zM50 2h2v1h-2zM49 3h2v1h-2zM48 4h2v1h-2zM47 5h2v1h-2zM46 6h2v1h-2zM25 7h1v1h-1zM45 7h2v1h-2zM44 8h2v1h-2zM43 9h2v1h-2zM42 10h2v1h-2zM41 11h2v1h-2zM40 12h2v1h-2zM18 18h1v3h-1zM21 18h1v3h-1z"/><path class="p-p" d="M5 3h44v1h-44zM5 4h43v1h-43zM50 4h1v2h-1zM3 5h18v2h-18zM29 5h18v1h-18zM49 5h1v1h-1zM51 5h2v2h-2zM29 6h15v1h-15zM3 7h8v4h-8zM19 7h2v10h-2zM29 7h2v11h-2zM39 7h3v4h-3zM3 11h3v1h-3zM7 11h4v1h-4zM39 11h2v1h-2zM52 11h1v9h-1zM3 12h2v24h-2zM6 12h1v19h-1zM8 12h3v7h-3zM39 12h1v19h-1zM42 12h10v19h-10zM5 13h1v18h-1zM7 13h1v18h-1zM21 13h8v4h-8zM40 13h2v18h-2zM11 15h8v2h-8zM31 15h8v3h-8zM11 17h5v2h-5zM24 17h5v2h-5zM19 18h1v17h-1zM29 18h1v1h-1zM33 18h6v1h-6zM34 19h5v1h-5zM35 20h4v11h-4zM8 21h11v1h-11zM21 21h7v1h-7zM52 21h1v15h-1zM8 22h1v9h-1zM34 23h1v8h-1zM33 24h1v7h-1zM31 25h2v6h-2zM51 31h1v5h-1zM5 36h46v2h-46z"/><path class="p-f" d="M21 5h8v1h-8zM21 6h1v7h-1zM28 6h1v7h-1zM11 7h8v1h-8zM31 7h8v1h-8zM11 8h1v7h-1zM18 8h1v7h-1zM31 8h1v7h-1zM38 8h1v7h-1zM22 12h6v1h-6zM12 14h6v1h-6zM32 14h6v1h-6zM16 17h8v1h-8zM16 18h2v3h-2zM22 18h2v3h-2zM8 19h8v2h-8zM24 19h5v1h-5zM24 20h4v1h-4zM9 22h10v1h-10zM21 22h7v1h-7zM9 23h1v12h-1zM12 25h6v1h-6zM30 25h1v10h-1zM12 26h4v1h-4zM17 26h1v5h-1zM12 27h1v4h-1zM15 30h2v1h-2zM10 34h9v1h-9zM21 34h9v1h-9z"/><path class="p-s" d="M22 6h6v1h-6zM22 7h3v1h-3zM26 7h2v1h-2zM44 7h1v1h-1zM12 8h6v1h-6zM22 8h1v4h-1zM27 8h1v4h-1zM36 8h2v6h-2zM12 9h1v5h-1zM15 9h3v1h-3zM32 9h4v1h-4zM14 10h1v1h-1zM16 10h2v4h-2zM35 10h1v2h-1zM23 11h4v1h-4zM32 11h3v1h-3zM14 12h1v2h-1zM32 13h1v1h-1zM35 13h1v1h-1zM20 18h1v17h-1zM32 20h1v1h-1zM29 21h1v1h-1zM31 21h1v1h-1zM30 22h1v1h-1zM16 26h1v2h-1zM13 27h3v1h-3zM13 29h4v1h-4z"/><path class="p-l" d="M44 6h2v1h-2zM48 6h3v5h-3zM42 7h2v1h-2zM47 7h1v4h-1zM51 7h2v1h-2zM23 8h4v2h-4zM43 8h1v1h-1zM46 8h1v3h-1zM51 8h1v3h-1zM45 9h1v2h-1zM44 10h1v1h-1zM5 32h4v4h-4zM31 32h20v4h-20zM9 35h22v1h-22z"/><path class="p-a" d="M32 8h4v1h-4zM13 9h2v1h-2zM13 10h1v4h-1zM15 10h1v4h-1zM23 10h4v1h-4zM14 11h1v1h-1zM30 18h3v2h-3zM29 19h1v2h-1zM33 19h1v5h-1zM28 20h1v3h-1zM30 20h2v1h-2zM34 20h1v3h-1zM30 21h1v1h-1zM32 21h1v4h-1zM29 22h1v2h-1zM31 22h1v3h-1zM30 23h1v2h-1z"/><path class="p-g" d="M42 8h1v2h-1zM52 8h1v3h-1zM32 10h3v1h-3zM43 11h9v1h-9zM32 12h4v1h-4zM13 28h4v1h-4zM13 30h2v1h-2z"/><path class="p-b" d="M6 11h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM33 13h2v1h-2zM52 20h1v1h-1zM53 21h1v1h-1zM5 31h4v1h-4zM31 31h20v1h-20z"/><path class="p-k" d="M10 23h9v2h-9zM21 23h8v11h-8zM29 24h1v10h-1zM10 25h2v9h-2zM18 25h1v9h-1zM12 31h6v3h-6z"/></svg></div>
+      <div class="asset-feature-caption"><span>Signed package</span><span>No remote UI assets</span></div>
+    </div>
+    <div class="asset-feature-copy">
+      <h3>If the network is down, the interface still works.</h3>
+      <p>Bundle CSS, JavaScript, fonts, icons, images and default copy. Use the brokered network only for live data, a user-connected service or an external account that is genuinely part of the feature.</p>
+      <ul class="asset-feature-list">
+        <li><strong>Bundle what you can.</strong> A relative path inside the package is easier to verify, cache and launch offline.</li>
+        <li><strong>Keep remote content essential.</strong> No CDN for a UI kit, no Google Fonts, no hotlinked images or analytics.</li>
+        <li><strong>Label what stays remote.</strong> Name the service or account, the feature it powers and what still works without it.</li>
+      </ul>
+      <a class="rwds-link" href="/docs/app-packages/#external-services">Read the disclosure rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+    </div>
   </div>
 </section>
 
@@ -210,6 +238,75 @@
   </div>
 </section>
 
+<section class="docs-section-body rules-section" id="dos-and-donts">
+  <div class="rules-head">
+    <div class="rules-head-copy">
+      <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="18" width="4" height="4"/><rect x="8" y="22" width="4" height="4"/><rect x="12" y="18" width="4" height="4"/><rect x="16" y="14" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="24" y="6" width="4" height="4"/></g></svg> Dos and don’ts</span>
+      <h2>Rules for apps.</h2>
+      <p>An app is a guest. It owns its interface, but the platform owns identity, data and the decision to launch. These rules keep the package honest and the app useful when the network is not.</p>
+    </div>
+    <div class="rules-head-scene"><svg class="pixel-scene" width="360" height="270" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-b" d="M39 2h1v1h-1zM38 3h1v1h-1zM40 3h1v1h-1zM53 4h1v1h-1zM52 5h1v1h-1zM54 5h1v1h-1zM42 11h3v3h-3zM5 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM16 15h2v1h-2zM16 17h2v1h-2zM29 18h4v3h-4zM16 19h2v1h-2zM16 21h2v1h-2zM4 23h2v2h-2zM6 24h1v1h-1zM8 24h2v2h-2zM5 31h17v1h-17zM27 31h24v1h-24z"/><path class="p-p" d="M5 3h33v3h-33zM39 3h1v28h-1zM41 3h10v3h-10zM38 4h1v27h-1zM40 4h1v2h-1zM3 5h2v10h-2zM51 5h1v2h-1zM5 6h1v8h-1zM13 6h25v4h-25zM52 6h1v30h-1zM37 10h1v21h-1zM6 12h6v3h-6zM20 13h14v1h-14zM20 14h1v1h-1zM26 14h8v1h-8zM3 15h1v21h-1zM5 15h1v8h-1zM7 15h5v6h-5zM4 16h1v7h-1zM6 16h1v5h-1zM40 19h1v12h-1zM41 20h11v3h-11zM9 21h3v3h-3zM41 23h7v1h-7zM49 23h3v5h-3zM7 24h1v3h-1zM10 24h2v7h-2zM29 24h4v2h-4zM41 24h6v1h-6zM48 24h1v3h-1zM4 25h2v2h-2zM41 25h5v2h-5zM47 25h1v2h-1zM8 26h2v1h-2zM29 26h3v1h-3zM46 26h1v1h-1zM4 27h1v9h-1zM9 27h1v4h-1zM41 27h4v4h-4zM50 28h2v3h-2zM12 30h10v1h-10zM27 30h10v1h-10zM49 30h1v1h-1zM51 31h1v5h-1zM5 36h5v2h-5zM12 36h31v2h-31zM45 36h6v2h-6zM10 37h2v1h-2zM43 37h2v1h-2z"/><path class="p-f" d="M6 6h7v1h-7zM40 6h11v1h-11zM6 7h1v5h-1zM12 7h1v23h-1zM40 7h1v12h-1zM50 7h1v12h-1zM13 10h24v2h-24zM7 11h5v1h-5zM46 11h4v1h-4zM13 12h1v18h-1zM35 12h2v18h-2zM21 17h6v1h-6zM28 17h6v1h-6zM21 18h1v4h-1zM26 18h1v4h-1zM28 18h1v4h-1zM33 18h1v4h-1zM41 18h9v1h-9zM22 21h4v1h-4zM29 21h4v1h-4zM21 23h6v1h-6zM28 23h6v1h-6zM21 24h1v6h-1zM26 24h1v6h-1zM28 24h1v6h-1zM33 24h1v6h-1zM6 25h1v2h-1zM32 26h1v4h-1zM22 27h4v3h-4zM29 27h3v3h-3zM34 27h1v3h-1zM14 28h7v2h-7zM27 28h1v2h-1z"/><path class="p-s" d="M7 7h5v1h-5zM7 8h1v3h-1zM11 8h1v3h-1zM41 9h9v2h-9zM8 10h3v1h-3zM41 11h1v7h-1zM45 11h1v5h-1zM14 12h21v1h-21zM46 12h4v1h-4zM14 13h1v15h-1zM19 13h1v15h-1zM34 13h1v14h-1zM49 13h1v5h-1zM42 14h3v2h-3zM46 14h3v2h-3zM20 15h14v2h-14zM20 17h1v11h-1zM27 17h1v11h-1zM42 17h7v1h-7zM21 22h6v1h-6zM28 22h6v1h-6zM15 27h4v1h-4z"/><path class="p-a" d="M41 7h9v2h-9zM8 8h3v2h-3zM22 18h4v3h-4zM6 21h3v3h-3z"/><path class="p-g" d="M51 7h1v13h-1zM46 13h3v1h-3zM21 14h5v1h-5zM42 16h7v1h-7zM41 19h10v1h-10zM48 23h1v1h-1zM47 24h1v1h-1zM46 25h1v1h-1z"/><path class="p-l" d="M15 13h4v2h-4zM15 15h1v12h-1zM18 15h1v12h-1zM16 16h2v1h-2zM16 18h2v1h-2zM16 20h2v1h-2zM16 22h2v5h-2zM22 24h4v3h-4zM5 32h2v4h-2zM49 32h2v4h-2zM7 33h3v3h-3zM12 33h31v3h-31zM45 33h4v3h-4z"/><path class="p-w" d="M5 27h4v4h-4zM45 27h4v4h-4zM49 28h1v2h-1z"/><path class="p-d" d="M22 30h5v3h-5zM7 32h15v1h-15zM27 32h22v1h-22zM10 33h2v4h-2zM43 33h2v4h-2z"/></svg></div>
+  </div>
+  <div class="rules-columns">
+    <div class="rules-column do">
+      <div class="rules-column-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="18" width="4" height="4"/><rect x="8" y="22" width="4" height="4"/><rect x="12" y="18" width="4" height="4"/><rect x="16" y="14" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="24" y="6" width="4" height="4"/></g></svg><span>Do</span><small>8</small></div>
+      <article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="10" width="22" height="17"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="5" width="16" height="6"/><rect class="p-f" fill="var(--foreground)" x="8" y="22" width="16" height="3"/><rect class="p-s" fill="var(--surface)" x="14" y="6" width="4" height="5"/><rect class="p-s" fill="var(--surface)" x="14" y="17" width="4" height="5"/><rect class="p-f" fill="var(--foreground)" x="5" y="14" width="22" height="3"/></svg></span>
+  <p>Sign the exact manifest bytes and authenticate every payload file with SHA-256.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="8" y="4" width="16" height="4"/><rect class="p-a" fill="var(--accent)" x="5" y="8" width="22" height="7"/><rect class="p-a" fill="var(--accent)" x="6" y="15" width="20" height="6"/><rect class="p-a" fill="var(--accent)" x="9" y="21" width="14" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="25" width="6" height="3"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="9" y="9" width="14" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="13" width="4" height="4"/></svg></span>
+  <p>Request the smallest permission set; handle denial as a normal state, not an error.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="10" y="4" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="18" y="4" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="8" y="12" width="16" height="12"/><rect class="p-a" fill="var(--accent)" x="12" y="24" width="8" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="12" y="14" width="8" height="4"/></svg></span>
+  <p>Use the bridge for platform data, secrets and network access instead of reaching around it.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="4" y="5" width="24" height="22"/><rect class="p-s" fill="var(--surface)" x="6" y="7" width="20" height="18"/><rect class="p-a" fill="var(--accent)" x="6" y="7" width="20" height="4"/><rect class="p-s" fill="var(--surface)" x="8" y="8" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="12" y="8" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="9" y="14" width="14" height="3"/><rect class="p-f" fill="var(--foreground)" x="9" y="19" width="10" height="2"/></svg></span>
+  <p>Test import, launch, denial, update and uninstall against a clean profile.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="3" y="4" width="26" height="7"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="22" height="3"/><rect class="p-b" fill="var(--accent-secondary)" x="5" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="3" y="13" width="26" height="7"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="5" y="15" width="22" height="3"/><rect class="p-s" fill="var(--surface)" x="23" y="15" width="2" height="2"/><rect class="p-f" fill="var(--foreground)" x="3" y="22" width="26" height="6"/><rect class="p-s" fill="var(--surface)" x="5" y="24" width="22" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="6" width="2" height="2"/></svg></span>
+  <p>State the runtime kind honestly: <code>web</code> is available, <code>container</code> is contract-only, and native apps are not installable.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="7" y="4" width="18" height="24"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="14" height="20"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="10" width="10" height="2"/><rect class="p-f" fill="var(--foreground)" x="11" y="15" width="10" height="2"/><rect class="p-f" fill="var(--foreground)" x="11" y="20" width="7" height="2"/></svg></span>
+  <p>Bundle CSS, JavaScript, fonts, icons, images and default copy; render from relative paths.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="12" y="4" width="8" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="9" y="12" width="14" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="16" width="20" height="10"/><rect class="p-s" fill="var(--surface)" x="14" y="16" width="4" height="3"/></svg></span>
+  <p>Label an external account or service, the feature it powers and what still works without it.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="4" y="18" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="8" y="22" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="12" y="18" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="16" y="14" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="10" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="24" y="6" width="4" height="4"/></svg></span>
+  <p>Keep local features usable when an optional service or account is unavailable.</p>
+</article>
+    </div>
+    <div class="rules-column dont">
+      <div class="rules-column-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="7" y="7" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="19" y="19" width="4" height="4"/><rect x="23" y="23" width="4" height="4"/><rect x="23" y="7" width="4" height="4"/><rect x="19" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="11" y="19" width="4" height="4"/><rect x="7" y="23" width="4" height="4"/></g></svg><span>Don’t</span><small>8</small></div>
+      <article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="14" y="4" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="10" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="18" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="12" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="22" y="12" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="4" y="16" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="24" y="16" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="4" y="28" width="24" height="4"/><rect class="p-f" fill="var(--foreground)" x="14" y="10" width="4" height="10"/><rect class="p-f" fill="var(--foreground)" x="14" y="22" width="4" height="4"/></svg></span>
+  <p>Ship a host directory or an unsigned manifest and expect the platform to infer trust.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="10" y="4" width="12" height="4"/><rect class="p-a" fill="var(--accent)" x="8" y="8" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="20" y="8" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="6" y="16" width="20" height="12"/><rect class="p-s" fill="var(--surface)" x="14" y="19" width="4" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="23" width="4" height="3"/></svg></span>
+  <p>Read or relay the shell session from inside an app frame.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="12" y="3" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="12" y="25" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="3" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="25" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="7" y="7" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="21" y="7" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="7" y="21" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="21" y="21" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="10" y="10" width="12" height="12"/><rect class="p-s" fill="var(--surface)" x="14" y="14" width="4" height="4"/></svg></span>
+  <p>Ask for a broad permission because it makes the demo shorter.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="6" y="10" width="10" height="4"/><rect class="p-a" fill="var(--accent)" x="4" y="14" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="6" y="22" width="10" height="4"/><rect class="p-a" fill="var(--accent)" x="16" y="10" width="10" height="4"/><rect class="p-a" fill="var(--accent)" x="24" y="14" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="16" y="22" width="10" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="12" y="14" width="8" height="4"/></svg></span>
+  <p>Depend on another app’s internal URL or storage instead of a declared capability.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="14" y="4" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="10" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="18" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="12" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="22" y="12" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="4" y="16" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="24" y="16" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="4" y="28" width="24" height="4"/><rect class="p-f" fill="var(--foreground)" x="14" y="10" width="4" height="10"/><rect class="p-f" fill="var(--foreground)" x="14" y="22" width="4" height="4"/></svg></span>
+  <p>Hide a failed verification step or leave the developer listener reachable beyond loopback.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="3" y="4" width="26" height="7"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="22" height="3"/><rect class="p-b" fill="var(--accent-secondary)" x="5" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="3" y="13" width="26" height="7"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="5" y="15" width="22" height="3"/><rect class="p-s" fill="var(--surface)" x="23" y="15" width="2" height="2"/><rect class="p-f" fill="var(--foreground)" x="3" y="22" width="26" height="6"/><rect class="p-s" fill="var(--surface)" x="5" y="24" width="22" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="6" width="2" height="2"/></svg></span>
+  <p>Promise native installation or a complete container launch path that the checkout does not have.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="10" y="7" width="12" height="4"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="6" y="11" width="20" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="19" width="16" height="4"/><rect class="p-f" fill="var(--foreground)" x="4" y="24" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="8" y="20" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="12" y="16" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="16" y="12" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="20" y="8" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="24" y="4" width="4" height="4"/></svg></span>
+  <p>Load UI assets from a CDN or hotlink fonts, icons and images.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="12" y="4" width="8" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="9" y="12" width="14" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="16" width="20" height="10"/><rect class="p-s" fill="var(--surface)" x="14" y="16" width="4" height="3"/></svg></span>
+  <p>Hide an account requirement or block local features behind a sign-in wall.</p>
+</article>
+    </div>
+  </div>
+</section>
+
 <section class="docs-section-body">
   <div class="callout-next">
     <div>
@@ -227,11 +324,11 @@
         <p>An independent open-source platform for local apps and home services. Built in public.</p>
       </div>
       <div class="footer-cols">
-        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a></div>
-        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
-        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a></div>
-        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell & UI</a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/docs/dos-and-donts/">Dos & don’ts</a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
@@ -243,6 +340,6 @@
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=98f96ef97a1e" defer></script>
+  <script src="/assets/site.js?v=56991dcd2ff6" defer></script>
 </body>
 </html>

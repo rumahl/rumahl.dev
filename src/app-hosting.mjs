@@ -11,7 +11,7 @@ export const appHosting = {
 <p class="eyebrow">Apps · runtime</p>
 <h1>Hosting, leases and the bridge.</h1>
 <p class="doc-lead">Installed apps are not trusted shell code. The platform authorizes a launch for a live account, gives the window a short-lived lease and exposes only declared bridge methods.</p>
-<div class="doc-meta"><span>9 min read</span><span>Updated 24 November 2026</span><span>rumahl.bridge.v1</span></div>
+<div class="doc-meta"><span>10 min read</span><span>Updated 25 November 2026</span><span>rumahl.bridge.v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="catalog">Catalog and launch authority</h2>
@@ -76,6 +76,7 @@ rumahl.provide('com.example.notes.search', async (invocation) => {
 
 <h2 id="settings">Settings and brokered network</h2>
 <p>Apps that declare <code>com.rumahl.os.settings</code> persist manifest values bound to the installation. Apps that declare <code>com.rumahl.os.network</code> ask the platform to perform an HTTP(S) request to an origin the user approved for that installation.</p>
+${callout('note', 'The network broker is for data, not for the interface', 'CSS, JavaScript, fonts, icons and images belong in the signed package. Use <code>com.rumahl.os.network</code> for live data or a user-connected service, not for the UI shell.')}
 <ul>
   <li>Settings: <code>GET/PUT /api/v1/shell/apps/{id}/settings</code>.</li>
   <li>Consent and file access: <code>/apps/{id}/grants</code> and <code>/apps/{id}/files/content</code>.</li>

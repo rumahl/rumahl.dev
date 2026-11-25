@@ -1,6 +1,6 @@
 # rumahl.dev — full documentation
 
-> Generated from the same source as the human documentation. Landing pages and navigation indexes are omitted here; use llms.txt for the page index.
+> Generated from the same source as the human documentation. The docs start page and navigation index are omitted here; area landing pages are included because they carry the area rules. Use llms.txt for the page index.
 
 Canonical site: https://rumahl.dev/
 Documentation: https://rumahl.dev/docs/
@@ -8,203 +8,6 @@ Agent guide: https://rumahl.dev/docs/agents/
 Compact index: https://rumahl.dev/llms.txt
 
 # Start here
-
-## Dos and don’ts
-
-URL: https://rumahl.dev/docs/dos-and-donts/
-
-Practical rules for building apps, publishing stores, authoring themes and working with the rumahl OS platform.
-
-The platform is small enough to learn in an afternoon. Most failures come from skipping a boundary, not from missing features. These are the rules that keep an app installable, a store trustworthy and a theme portable.
-
-
-
-Each area has its own contract. The lists below describe what the current checkout actually enforces, and which habits make the next release easier. They are guidelines, not a certification: rumahl does not run a formal app certification program.
-
-> **Signed is not certified**
-> A valid signature proves who published a package and that the bytes were not changed. It does not mean the app was reviewed, endorsed or tested by rumahl. Say “signed”, not “certified”.
-
-
- [Apps](#apps)
- [Themes](#themes)
- [Stores](#stores)
- [Platform](#platform)
- [Checklist](#checklist)
-
-
-
-
-
-
- Apps · the largest area
-
-
-## Build an app that can be trusted at launch.
-
-
-
-An app is a guest. It owns its interface, but the platform owns identity, data, permissions and the decision to launch. The package is the only thing the platform trusts, and only after verification.
-
-
-
-
-
- Do
-
-- Sign the exact manifest bytes and authenticate every payload file with SHA-256.
-- Request the smallest permission set the app can ship with, then grow it only when a feature needs it.
-- Use the bridge for platform data, secrets and network access instead of reaching around it.
-- Handle denial as a normal state. A denied permission is not an error; it is a choice the user is allowed to make.
-- Test import, launch, denial, update and uninstall against a clean profile.
-- State the runtime kind honestly: `web` is available, `container` is contract-only, and native apps are not installable.
-
-
- Don’t
-
-- Ship a host directory or an unsigned manifest and expect the platform to infer trust.
-- Read or relay the shell session from inside an app frame.
-- Ask for a broad permission because it makes the demo shorter.
-- Depend on another app’s internal URL or storage instead of a declared capability.
-- Hide a failed verification step or leave the developer listener reachable beyond loopback.
-- Promise native installation or a complete container launch path that the checkout does not have.
-
-
-
-
-
-
-
-
- Themes · shape the operating system
-
-
-## Change the look without breaking the contract.
-
-
-
-A theme changes semantic tokens, not component structure. It should survive a new component, a new mode and a different screen without knowing which app is on screen.
-
-
-
-
-
- Do
-
-- Start from the semantic token set and keep the light and dark roles paired.
-- Use parameters for user choices such as accent, density or radius; keep layout structure in the components.
-- Test every bundled mode, both color schemes and a 390px viewport.
-- Ship tokens, assets and the manifest together, and bump the version when any of them changes.
-- Give every parameter a safe default so the theme still renders when a value is missing.
-
-
- Don’t
-
-- Hard-code raw colors outside the token set, or override component internals with theme CSS.
-- Depend on a specific app, store catalogue or page being present.
-- Edit the synced RWDS files in place instead of extending them.
-- Use a parameter to change information architecture or hide required controls.
-- Publish a theme package without its assets or with a version that did not change.
-
-
-
-
-
-
-
-
- Stores · publish and distribute
-
-
-## Make discovery honest and installation boring.
-
-
-
-Every store uses the same OS Store frontend for install and updates. A custom storefront may help people discover packages, but it does not replace the OS Store or its rules.
-
-
-
-
-
- Do
-
-- Serve signed packages with clear source metadata, versions and compatibility notes.
-- Run the publisher preflight before every release and fix what it reports.
-- Keep one common OS Store frontend for installation, updates and removal.
-- State limits, support expectations and the current runtime status in the listing.
-- Link to the exact package and version a user is about to install.
-
-
- Don’t
-
-- Present a signed package as reviewed, certified or endorsed by rumahl.
-- Build a storefront that replaces installation, checkout or update handling inside the OS.
-- Mirror packages you do not control or cannot verify.
-- Hide a failed preflight, an unsigned artifact or a missing compatibility note.
-- Use a custom storefront to bypass the store guidelines that apply to every source.
-
-
-
-
-
-
-
-
- Platform · architecture, security and data
-
-
-## Treat the live state as the only authority.
-
-
-
-The platform is local-first, but local does not mean unguarded. Identity, installations, grants and secrets are checked against live state every time an operation crosses a boundary.
-
-
-
-
-
- Do
-
-- Authorize from the live account, installation and grants at launch and at each capability call.
-- Keep data on the machine unless a user explicitly connects an external service.
-- Use short-lived leases and re-check them instead of caching a decision forever.
-- Document available, contract-only and blocked states explicitly.
-- Keep the developer listener on loopback and use SSH forwarding for remote work.
-
-
- Don’t
-
-- Trust a manifest path, a cached grant or a claim made by the client.
-- Expose the developer server as the public OS interface.
-- Bypass the platform by calling an app service directly.
-- Store secrets in a theme, a storefront or a client-side bundle.
-- Promise production stability for a development checkout.
-
-
-
-
-## The short checklist.
-
-If a release feels risky, these are the checks that usually find the problem first.
-
-
-
-| Before you ship | What good looks like |
-| --- | --- |
-| Package | Signed manifest, every payload file verified, limits inside policy. |
-| Permissions | Minimum scopes, denial handled, no session access from the frame. |
-| Launch | Import, launch and a fresh account tested on a clean profile. |
-| Theme | Light and dark modes, every parameter default, 390px checked. |
-| Store | Preflight passes, version and compatibility stated, no certification claim. |
-| Platform | Live grants checked, secrets local, listener on loopback only. |
-
-
-
-> **When the rules and the code disagree**
-> The code wins, and the documentation is the bug. Open an issue or send a patch instead of documenting a workaround as the contract.
-
-Ready to apply this? Start with [Local setup](/docs/quickstart/), then [build your first app](/docs/build-an-app/). For area-specific rules, read the [store guidelines](/docs/store-guidelines/), the [theme authoring guide](/docs/themes/authoring/) and the [permissions model](/docs/permissions/).
-
----
 
 ## Agent documentation
 
@@ -327,21 +130,71 @@ Product, documentation and site changes. This page tracks the developer site and
 
 
 
- 6 entries
+ 8 entries
 
 
 
 
  25 Nov 2026 Latest
 
+ Docs Apps Stores Themes Platform
+
+
+## Dos and don’ts moved into each area
+
+
+
+The central rules page is gone. Apps, Stores, Themes and Platform now carry their own rules, with a pixel graphic for every point and a clear Do / Don’t split.
+
+
+
+- Each area landing page has a Dos and don’ts section with its own illustration.
+
+- Every rule is a card with a pixel graphic; Do is green and Don’t is red.
+
+- Home, the docs overview, the footer and the changelog link to the area sections instead of a central page.
+
+ [Apps rules](/docs/apps/#dos-and-donts)[Themes rules](/docs/themes/#dos-and-donts)[Stores rules](/docs/stores/#dos-and-donts)[Platform rules](/docs/platform/#dos-and-donts)
+
+
+
+
+ 25 Nov 2026
+
+ Docs Apps Themes
+
+
+## Local assets first, and honest external dependencies
+
+
+
+Apps and themes are now documented as self-contained by default, with examples for bundling assets and a disclosure format for external services and accounts.
+
+
+
+- Apps bundle CSS, JavaScript, fonts, icons and images; the UI no longer depends on a CDN.
+
+- Apps with an external account or service must label the feature and state what still works without it.
+
+- Themes use system fonts, tokens and local CSS; no remote fonts, images, styles or network calls.
+
+- Added pixel illustrations for local app assets, self-contained themes and account-gated features.
+
+ [Asset rules](/docs/app-packages/#local-assets)[Theme rules](/docs/themes/authoring/#self-contained)[Apps rules](/docs/apps/#dos-and-donts)
+
+
+
+
+ 25 Nov 2026
+
  Site Docs
 
 
-## Pixel illustrations, a larger overview and a dos and don’ts page
+## Pixel illustrations and a larger overview
 
 
 
-The start page and the documentation overview now use detailed pixel illustrations for every area, and a new guidelines page states the rules for each topic.
+The start page and the documentation overview now use detailed pixel illustrations for every area, and the rules moved into the area pages.
 
 
 
@@ -349,11 +202,11 @@ The start page and the documentation overview now use detailed pixel illustratio
 
 - The overview explains the four page types and the start page adds a local-first section and a release checklist.
 
-- [Dos and don’ts](/docs/dos-and-donts/) covers apps, themes, stores and the platform with a full illustration per topic.
+- The area pages now carry their own rules, with a full illustration per topic.
 
 - The illustrations are inline SVG, so they adapt to light and dark mode without raster assets.
 
- [Open the overview](/docs/)[Read the rules](/docs/dos-and-donts/)[Start page](/)
+ [Open the overview](/docs/)[Read the rules](/docs/apps/#dos-and-donts)[Start page](/)
 
 
 
@@ -517,12 +370,16 @@ Read `CONTRIBUTING.md`, `AI_POLICY.md` and `ARCHITECTURE.md` at your checked-out
 
 ## Set up
 
+
+
 **shell**
 
 ```
 pnpm --dir frontend install --frozen-lockfile
 pnpm --dir frontend dev
 ```
+
+
 
 Use Linux or WSL2, the pinned Rust toolchain, Node 22.12+ or Node 24, pnpm 11.19.0 and OpenSSL. The developer server runs the real Rust platform and the React shell. See [local setup](/docs/quickstart/).
 
@@ -544,6 +401,8 @@ Use Linux or WSL2, the pinned Rust toolchain, Node 22.12+ or Node 24, pnpm 11.19
 
 ## Run the checks
 
+
+
 **shell**
 
 ```
@@ -561,6 +420,8 @@ pnpm --dir frontend build
 # Licensing
 reuse lint
 ```
+
+
 
 Use the integration and image checks in [testing and release](/docs/testing/) when the change crosses those boundaries. State any check you could not run and why.
 
@@ -596,6 +457,291 @@ Report suspected vulnerabilities through the private security process at [rumahl
 ---
 
 # Apps
+
+## Apps
+
+URL: https://rumahl.dev/docs/apps/
+
+Build, package, host and connect apps for rumahl OS: signed web packages, the bridge, permissions, settings and local services.
+
+Apps
+
+
+
+Package a web app, sign it, connect the bridge and use explicit permissions, APIs and SDKs. Apps run as isolated guests; the platform stays the host.
+
+
+ [Start building](/docs/build-an-app/)
+ [App packages](/docs/app-packages/)
+
+
+ Web · available
+ Bridge v1
+ Signed packages
+ Local assets first
+
+
+
+
+ apps / web runtime
+
+
+
+
+
+
+
+
+
+> **New to rumahl apps?**
+> Start with Local setup, then follow Build your first app. You do not need to read the API or bridge reference before your first package works.
+
+
+
+ Build and host
+
+
+## From a folder to a running app.
+
+
+
+The web runtime is the supported end-to-end path today: signed package, isolated iframe, short-lived lease and the bridge.
+
+
+
+
+ [Tutorial ### Build your first app From an empty folder to a signed, launchable web app. Start the tutorial](/docs/build-an-app/)
+ [Contract ### App packages & manifest Every field, limit, entrypoint, permission and digest. Read the package contract](/docs/app-packages/)
+ [Runtime ### Hosting & bridge Catalog, launch authority, leases, isolation and the bridge. Read the hosting contract](/docs/app-hosting/)
+ [Operations ### Lifecycle & data Install journal, databases, secrets and uninstall order. Read the lifecycle](/docs/app-lifecycle/)
+
+
+
+
+
+
+ Local assets first
+
+
+## Package the interface, not a stack of CDNs.
+
+
+
+An app should render from its signed package. Fonts, icons, styles, images and scripts that can live in the package should live there; the network is for data and services that are genuinely remote.
+
+
+ [Read the asset rules](/docs/app-packages/#local-assets)
+
+
+
+
+ Signed package No remote UI assets
+
+
+
+
+### If the network is down, the interface still works.
+
+
+
+Bundle CSS, JavaScript, fonts, icons, images and default copy. Use the brokered network only for live data, a user-connected service or an external account that is genuinely part of the feature.
+
+
+
+- **Bundle what you can.** A relative path inside the package is easier to verify, cache and launch offline.
+
+- **Keep remote content essential.** No CDN for a UI kit, no Google Fonts, no hotlinked images or analytics.
+
+- **Label what stays remote.** Name the service or account, the feature it powers and what still works without it.
+
+ [Read the disclosure rules](/docs/app-packages/#external-services)
+
+
+
+
+
+
+
+ Connect and secure
+
+
+## Give the app only what it needs.
+
+
+
+Permissions, settings, brokered network access and capabilities keep the app inside a known boundary.
+
+
+
+
+ [Platform ### Permissions & capabilities Scopes, grants, consent and app-to-app calls through the platform. Read the model](/docs/permissions/)
+ [Integration ### Connect a service Connectors, OIDC, settings and user-approved network origins. Read the integration model](/docs/integrations/)
+ [Status ### Runtime kinds What web, container and native apps can do today. Check runtime support](/docs/runtime-kinds/)
+ [Reference ### Bridge SDK Handshake, methods, settings, network and providers. Open the SDK reference](/docs/bridge-reference/)
+
+
+
+
+
+
+ API & SDK
+
+
+## Build against the platform.
+
+
+
+Apps is also the home of the HTTP API, bridge SDK and versioned contracts.
+
+
+
+
+ [HTTP ### API reference All 72 routes, grouped by resource and authorization boundary. Open the API reference](/docs/api/)
+ [HTTP ### HTTP API guide Sessions, limits, request/response examples and status codes. Read the API guide](/docs/api-guide/)
+ [Toolkit ### SDKs & tools Workspace packages, bridge client, contracts and the package CLI. Open the toolkit](/docs/sdks/)
+ [Compatibility ### Versions & compatibility Package, store, bridge and API versions in one table. Read versions](/docs/versioning/)
+
+
+
+
+
+
+ Dos and don’ts
+
+
+## Rules for apps.
+
+
+
+An app is a guest. It owns its interface, but the platform owns identity, data and the decision to launch. These rules keep the package honest and the app useful when the network is not.
+
+
+
+
+
+
+ Do 8
+
+
+
+
+Sign the exact manifest bytes and authenticate every payload file with SHA-256.
+
+
+
+
+
+Request the smallest permission set; handle denial as a normal state, not an error.
+
+
+
+
+
+Use the bridge for platform data, secrets and network access instead of reaching around it.
+
+
+
+
+
+Test import, launch, denial, update and uninstall against a clean profile.
+
+
+
+
+
+State the runtime kind honestly: `web` is available, `container` is contract-only, and native apps are not installable.
+
+
+
+
+
+Bundle CSS, JavaScript, fonts, icons, images and default copy; render from relative paths.
+
+
+
+
+
+Label an external account or service, the feature it powers and what still works without it.
+
+
+
+
+
+Keep local features usable when an optional service or account is unavailable.
+
+
+
+
+ Don’t 8
+
+
+
+
+Ship a host directory or an unsigned manifest and expect the platform to infer trust.
+
+
+
+
+
+Read or relay the shell session from inside an app frame.
+
+
+
+
+
+Ask for a broad permission because it makes the demo shorter.
+
+
+
+
+
+Depend on another app’s internal URL or storage instead of a declared capability.
+
+
+
+
+
+Hide a failed verification step or leave the developer listener reachable beyond loopback.
+
+
+
+
+
+Promise native installation or a complete container launch path that the checkout does not have.
+
+
+
+
+
+Load UI assets from a CDN or hotlink fonts, icons and images.
+
+
+
+
+
+Hide an account requirement or block local features behind a sign-in wall.
+
+
+
+
+
+
+
+
+
+ Next
+
+
+## Ready to distribute?
+
+
+
+Stores publish the signed packages you build here. The OS Store frontend stays the same for every source.
+
+
+ [Go to Stores](/docs/stores/)
+
+---
 
 ## Local setup
 
@@ -646,6 +792,8 @@ The developer server is for development and testing. It is not a production inst
 
 If the tools above are already installed, these are the commands. The detailed steps below explain what each one does.
 
+
+
 **shell**
 
 ```
@@ -658,9 +806,13 @@ pnpm --dir frontend dev
 # open https://localhost:8443 and sign in
 ```
 
+
+
 ## Check out the repository
 
 All commands below run from the root of the rumahl repository, not the documentation project.
+
+
 
 **shell**
 
@@ -674,7 +826,11 @@ rustc --version
 openssl version
 ```
 
+
+
 ## Install dependencies
+
+
 
 **shell**
 
@@ -682,15 +838,21 @@ openssl version
 pnpm --dir frontend install --frozen-lockfile
 ```
 
+
+
 Use the repository lockfile. The frontend workspace owns the shell, the bridge client and the UI package.
 
 ## Start the developer server
+
+
 
 **shell**
 
 ```
 pnpm --dir frontend dev
 ```
+
+
 
 The first run builds the Rust platform and can take longer than later starts. Wait for the HTTPS origin in the terminal. The default is `https://localhost:8443`.
 
@@ -708,11 +870,15 @@ The development server creates a short-lived localhost certificate under `.rumah
 
 The first start creates a local developer account and writes its credentials to `.rumahl-dev/credentials.json`. These are local development credentials, not your GitHub account.
 
+
+
 **shell**
 
 ```
 cat .rumahl-dev/credentials.json
 ```
+
+
 
 Use the account name and password from that file. There is no universal default password and no public registration endpoint.
 
@@ -859,19 +1025,350 @@ The shell asks the platform to launch the app. Rust re-reads the live account, s
 
 Start with a clean directory outside the shell source. The name of the folder is not the app identity; the manifest decides that.
 
+
+
 **shell**
 
 ```
 mkdir -p notes-app/dist/notes
 cd notes-app
-cat > dist/notes/index.html
+cat > dist/notes/index.html <<'HTML'
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notes</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="notes">
+      <header><h1>Notes</h1><p>Local notes, one window.</p></header>
+      <ul id="notes"></ul>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
+HTML
+
+cat > dist/notes/style.css <<'CSS'
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui, sans-serif;
+  background: #f6f8f5;
+  color: #18201c;
+}
+.notes { max-width: 38rem; margin: 3rem auto; padding: 0 1.25rem; }
+.notes ul { padding-left: 1.1rem; }
+CSS
+```
 
 
 
+Keep every URL relative. The app is served under a lease path, not at the host root, and navigation must not assume a fixed mount point. The tutorial keeps the package at `dist/notes/` so the signing command and the manifest refer to the same root.
 
- Notes
+## 2. Write the manifest
 
-- Notes Local notes, one window. HTML cat > dist/notes/style.css Keep every URL relative. The app is served under a lease path, not at the host root, and navigation must not assume a fixed mount point. The tutorial keeps the package at `dist/notes/` so the signing command and the manifest refer to the same root. ## 2. Write the manifest The manifest is the contract. It declares the app identity, runtime, entrypoint, lifecycle, requested permissions and the settings the app can persist. **dist/notes/package.json** ``` { "formatVersion": 1, "publisherId": "com.example", "app": { "appId": "com.example.notes", "version": "0.1.0", "displayName": "Notes", "runtime": { "kind": "web", "entrypoints": [ { "id": "main", "kind": "web-asset", "path": "index.html" } ] }, "lifecycle": "on-demand", "permissions": [ { "id": "com.rumahl.os.window", "scope": "user-own", "required": true, "reason": "Control its own window" } ], "providedCapabilities": ["com.example.notes.search"], "settings": [ { "key": "notes.title", "title": "Window title", "type": "text", "required": false } ] }, "files": [ { "path": "index.html", "size": 512, "sha256": " " }, { "path": "style.css", "size": 420, "sha256": " " }, { "path": "main.js", "size": 1300, "sha256": " " } ] } ``` > **The digest values are not placeholders in a real package** > The signing and verification CLI computes and checks the exact bytes. Generate the final manifest from your build rather than hand-editing digests. ### What each field means | Field | Why it exists | | --- | --- | | formatVersion | Allows the package format to evolve without ambiguity. | | publisherId | Stable publisher identity used by the trust store. | | appId | Stable app identity. A new installation ID does not silently inherit old data. | | runtime.kind | Selects the hosting and isolation model. This tutorial uses web. | | entrypoints | Declares which paths the host may publish and serve. | | permissions | Requests a capability; it does not grant it. | | providedCapabilities | Names the operations this app can serve to other apps. | ## 3. Add the app logic The app must not fetch the shell API with a session cookie it does not have. It talks through the bridge, and the platform decides what the app is allowed to do. **dist/notes/main.js** ``` import { connectRumahlBridge } from "@rumahl/bridge-client"; const rumahl = connectRumahlBridge(); await rumahl.ready(); const notes = [ { id: '1', title: 'Buy oats', body: 'The good ones, not the dust.' }, { id: '2', title: 'Water the monstera', body: 'Every second Tuesday.' } ]; // Publish a capability. The platform decides whether a caller may invoke it. rumahl.provide('com.example.notes.search', async (invocation) => { const query = String(invocation.resource?.key?? '').toLowerCase(); return notes.filter((note) => `${note.title} ${note.body}`.toLowerCase().includes(query)).map((note) => ({ id: note.id, title: note.title })); }); ``` The client is framework-agnostic and safe outside rumahl OS: when there is no parent shell, `available` is `false` and calls reject. It performs the `hello`/`welcome` handshake before exposing typed helpers. Keep the return shape of a capability stable and document it with the app. A caller receives the result through the platform, not through a direct app-to-app channel. ## 4. Sign and verify Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets. **shell** ``` cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \ --key-id example-1 \ --publisher com.example \ --keystore keys/example.json cargo run -p rumahl-app-packages --bin rumahl-package -- sign \ --package dist/notes \ --manifest dist/notes/package.json \ --keystore keys/example.json cargo run -p rumahl-app-packages --bin rumahl-package -- verify \ --package dist/notes \ --trust-store trust.json ``` A successful verify proves the manifest bytes and every listed payload file are intact. It does not prove the app is safe, useful or compatible with the current OS build. ## 5. Import the package Use a live shell session and the exact shell origin. The import endpoint is a mutating request and requires the same-origin check. **POST /api/v1/shell/apps/import** ``` { "importVersion": 1, "files": [ { "path": "package.json", "content": " " }, { "path": "package.sig.json", "content": " " }, { "path": "index.html", "content": " " }, { "path": "main.js", "content": " " } ], "device": " ", "installOrigin": "store" } ``` The import endpoint accepts a JSON envelope, not a raw archive. The shell sends the same verified files it received from a package document; the Rust importer checks the signature and every digest again. The request body is capped at 32 MiB. The successful response contains the installation identity. Keep that value: launch, settings and data routes are scoped to the installation, not just the app ID. > **Import is not installation consent** > The importer verifies the package. It does not grant network origins, file access or every capability the app declares. Those are separate consent decisions. ## 6. Launch and connect The shell obtains the session-filtered catalog and asks the platform to launch one installation. **HTTP** ``` GET /api/v1/shell/apps POST /api/v1/shell/apps/{id}/launch { "installationId": "6f18…a2" } ``` The response includes a frame URL, a lease and a renewal interval. The lease expires quickly and is renewed while the window remains open. Losing renewal should close the frame and offer Retry, not reuse a stale URL. **bridge** ``` // Inside the hosted app, the bridge is the only route to the shell. // Methods are declared and capability-gated. rumahl.provide('com.example.notes.search', async (invocation) => { return searchNotes(invocation); }); ``` ## 7. Settings and local network access Two resources make an app genuinely useful without giving it a socket: own settings and a brokered HTTP(S) request. ### Settings Declare `com.rumahl.os.settings` and a settings schema in the manifest. The platform stores values per installation. A `secret` value is write-only and encrypted at rest; the app never receives it back. **manifest excerpt** ``` "permissions": [ { "id": "com.rumahl.os.settings", "scope": "app-private", "required": true }, { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true } ], "settings": [ { "key": "ha.url", "title": "Home Assistant address", "type": "text", "required": true }, { "key": "ha.token", "title": "Access token", "type": "secret", "required": true } ] ``` ### Network consent The app never receives a cookie jar or a secret in plaintext. It asks the platform to make the request after the user approves the exact origin for that installation. **HTTP** ``` GET /api/v1/shell/apps/{id}/network/consent PUT /api/v1/shell/apps/{id}/network/consent POST /api/v1/shell/apps/{id}/network/request # a denied request returns 403 with a reason { "reason": "approval-required", "origin": "http://homeassistant.local:8123" } ``` > **Consent is per installation, user and origin** > A durable grant can expire and can be revoked. A session grant is cleared when the browser session ends. Revocation takes effect on the next request. ## 8. Expose and invoke a capability A capability is an operation, not a permission. First-party and third-party apps use the same contract. **bridge** ``` const rumahl = connectRumahlBridge(); await rumahl.ready(); // Provider: register a handler inside the hosted app. rumahl.provide('com.example.notes.search', async (invocation) => { return searchNotes(invocation); }); // Caller: the shell authorizes and delivers it through the platform. const result = await rumahl.invokeCapability('com.example.notes.search', { namespace: 'com.example.notes', kind: 'query', key: 'monstera' }); ``` Callers use the declared bridge method `os.capabilities.invoke` through `invokeCapability`. The shell delivers the request to the provider through the platform; apps never open a direct channel to each other. The exact authorization is repeated by Rust. A caller that saw a button in the UI still needs a live account, installation and grant. A disabled UI state is not an authorization decision. ## 9. Test the boundaries Test the app in the same order the platform checks it. A successful page load is the weakest possible signal. | Check | Expected result | | --- | --- | | Launch without permission | Denied, not a rendered app with a hidden button | | Wrong or expired lease | Frame rejected; renewal or retry required | | Unknown bridge method | Refused, never silently executed | | Settings secret read | Never returned as plaintext | | Network request without consent | 403 with approval-required | | Uninstall | Grants and consents are revoked; data follows the retention policy | | A second account | Sees only its own catalog, grants and settings | > **Test denial** > A review that only demonstrates the happy path has not tested the platform boundary. Add at least one denial case for every permission you request. ## 10. Publish checklist The manifest contains no unknown fields and no secrets.
+The manifest is the contract. It declares the app identity, runtime, entrypoint, lifecycle, requested permissions and the settings the app can persist.
+
+
+
+**dist/notes/package.json**
+
+```
+{
+  "formatVersion": 1,
+  "publisherId": "com.example",
+  "app": {
+    "appId": "com.example.notes",
+    "version": "0.1.0",
+    "displayName": "Notes",
+    "runtime": {
+      "kind": "web",
+      "entrypoints": [
+        { "id": "main", "kind": "web-asset", "path": "index.html" }
+      ]
+    },
+    "lifecycle": "on-demand",
+    "permissions": [
+      {
+        "id": "com.rumahl.os.window",
+        "scope": "user-own",
+        "required": true,
+        "reason": "Control its own window"
+      }
+    ],
+    "providedCapabilities": ["com.example.notes.search"],
+    "settings": [
+      {
+        "key": "notes.title",
+        "title": "Window title",
+        "type": "text",
+        "required": false
+      }
+    ]
+  },
+  "files": [
+    { "path": "index.html", "size": 512, "sha256": "<hex digest>" },
+    { "path": "style.css", "size": 420, "sha256": "<hex digest>" },
+    { "path": "main.js", "size": 1300, "sha256": "<hex digest>" }
+  ]
+}
+```
+
+
+
+> **The digest values are not placeholders in a real package**
+> The signing and verification CLI computes and checks the exact bytes. Generate the final manifest from your build rather than hand-editing digests.
+
+### What each field means
+
+
+
+| Field | Why it exists |
+| --- | --- |
+| formatVersion | Allows the package format to evolve without ambiguity. |
+| publisherId | Stable publisher identity used by the trust store. |
+| appId | Stable app identity. A new installation ID does not silently inherit old data. |
+| runtime.kind | Selects the hosting and isolation model. This tutorial uses web. |
+| entrypoints | Declares which paths the host may publish and serve. |
+| permissions | Requests a capability; it does not grant it. |
+| providedCapabilities | Names the operations this app can serve to other apps. |
+
+
+
+## 3. Add the app logic
+
+The app must not fetch the shell API with a session cookie it does not have. It talks through the bridge, and the platform decides what the app is allowed to do.
+
+
+
+**dist/notes/main.js**
+
+```
+import { connectRumahlBridge } from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+await rumahl.ready();
+
+const notes = [
+  { id: '1', title: 'Buy oats', body: 'The good ones, not the dust.' },
+  { id: '2', title: 'Water the monstera', body: 'Every second Tuesday.' }
+];
+
+// Publish a capability. The platform decides whether a caller may invoke it.
+rumahl.provide('com.example.notes.search', async (invocation) => {
+  const query = String(invocation.resource?.key ?? '').toLowerCase();
+  return notes
+    .filter((note) => `${note.title} ${note.body}`.toLowerCase().includes(query))
+    .map((note) => ({ id: note.id, title: note.title }));
+});
+```
+
+
+
+The client is framework-agnostic and safe outside rumahl OS: when there is no parent shell, `available` is `false` and calls reject. It performs the `hello`/`welcome` handshake before exposing typed helpers.
+
+Keep the return shape of a capability stable and document it with the app. A caller receives the result through the platform, not through a direct app-to-app channel.
+
+## 4. Sign and verify
+
+Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets.
+
+
+
+**shell**
+
+```
+cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \
+  --key-id example-1 \
+  --publisher com.example \
+  --keystore keys/example.json
+
+cargo run -p rumahl-app-packages --bin rumahl-package -- sign \
+  --package dist/notes \
+  --manifest dist/notes/package.json \
+  --keystore keys/example.json
+
+cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
+  --package dist/notes \
+  --trust-store trust.json
+```
+
+
+
+A successful verify proves the manifest bytes and every listed payload file are intact. It does not prove the app is safe, useful or compatible with the current OS build.
+
+## 5. Import the package
+
+Use a live shell session and the exact shell origin. The import endpoint is a mutating request and requires the same-origin check.
+
+
+
+**POST /api/v1/shell/apps/import**
+
+```
+{
+  "importVersion": 1,
+  "files": [
+    { "path": "package.json", "content": "<base64>" },
+    { "path": "package.sig.json", "content": "<base64>" },
+    { "path": "index.html", "content": "<base64>" },
+    { "path": "main.js", "content": "<base64>" }
+  ],
+  "device": "<device-id>",
+  "installOrigin": "store"
+}
+```
+
+
+
+The import endpoint accepts a JSON envelope, not a raw archive. The shell sends the same verified files it received from a package document; the Rust importer checks the signature and every digest again. The request body is capped at 32 MiB.
+
+The successful response contains the installation identity. Keep that value: launch, settings and data routes are scoped to the installation, not just the app ID.
+
+> **Import is not installation consent**
+> The importer verifies the package. It does not grant network origins, file access or every capability the app declares. Those are separate consent decisions.
+
+## 6. Launch and connect
+
+The shell obtains the session-filtered catalog and asks the platform to launch one installation.
+
+
+
+**HTTP**
+
+```
+GET  /api/v1/shell/apps
+POST /api/v1/shell/apps/{id}/launch
+
+{
+  "installationId": "6f18…a2"
+}
+```
+
+
+
+The response includes a frame URL, a lease and a renewal interval. The lease expires quickly and is renewed while the window remains open. Losing renewal should close the frame and offer Retry, not reuse a stale URL.
+
+
+
+**bridge**
+
+```
+// Inside the hosted app, the bridge is the only route to the shell.
+// Methods are declared and capability-gated.
+rumahl.provide('com.example.notes.search', async (invocation) => {
+  return searchNotes(invocation);
+});
+```
+
+
+
+## 7. Settings and local network access
+
+Two resources make an app genuinely useful without giving it a socket: own settings and a brokered HTTP(S) request.
+
+### Settings
+
+Declare `com.rumahl.os.settings` and a settings schema in the manifest. The platform stores values per installation. A `secret` value is write-only and encrypted at rest; the app never receives it back.
+
+
+
+**manifest excerpt**
+
+```
+"permissions": [
+  { "id": "com.rumahl.os.settings", "scope": "app-private", "required": true },
+  { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true }
+],
+"settings": [
+  { "key": "ha.url", "title": "Home Assistant address", "type": "text", "required": true },
+  { "key": "ha.token", "title": "Access token", "type": "secret", "required": true }
+]
+```
+
+
+
+### Network consent
+
+The app never receives a cookie jar or a secret in plaintext. It asks the platform to make the request after the user approves the exact origin for that installation.
+
+
+
+**HTTP**
+
+```
+GET  /api/v1/shell/apps/{id}/network/consent
+PUT  /api/v1/shell/apps/{id}/network/consent
+POST /api/v1/shell/apps/{id}/network/request
+
+# a denied request returns 403 with a reason
+{ "reason": "approval-required", "origin": "http://homeassistant.local:8123" }
+```
+
+
+
+> **Consent is per installation, user and origin**
+> A durable grant can expire and can be revoked. A session grant is cleared when the browser session ends. Revocation takes effect on the next request.
+
+## 8. Expose and invoke a capability
+
+A capability is an operation, not a permission. First-party and third-party apps use the same contract.
+
+
+
+**bridge**
+
+```
+const rumahl = connectRumahlBridge();
+await rumahl.ready();
+
+// Provider: register a handler inside the hosted app.
+rumahl.provide('com.example.notes.search', async (invocation) => {
+  return searchNotes(invocation);
+});
+
+// Caller: the shell authorizes and delivers it through the platform.
+const result = await rumahl.invokeCapability('com.example.notes.search', {
+  namespace: 'com.example.notes',
+  kind: 'query',
+  key: 'monstera'
+});
+```
+
+
+
+Callers use the declared bridge method `os.capabilities.invoke` through `invokeCapability`. The shell delivers the request to the provider through the platform; apps never open a direct channel to each other.
+
+The exact authorization is repeated by Rust. A caller that saw a button in the UI still needs a live account, installation and grant. A disabled UI state is not an authorization decision.
+
+## 9. Test the boundaries
+
+Test the app in the same order the platform checks it. A successful page load is the weakest possible signal.
+
+
+
+| Check | Expected result |
+| --- | --- |
+| Launch without permission | Denied, not a rendered app with a hidden button |
+| Wrong or expired lease | Frame rejected; renewal or retry required |
+| Unknown bridge method | Refused, never silently executed |
+| Settings secret read | Never returned as plaintext |
+| Network request without consent | 403 with approval-required |
+| Uninstall | Grants and consents are revoked; data follows the retention policy |
+| A second account | Sees only its own catalog, grants and settings |
+
+
+
+> **Test denial**
+> A review that only demonstrates the happy path has not tested the platform boundary. Add at least one denial case for every permission you request.
+
+## 10. Publish checklist
+
+
+
+- The manifest contains no unknown fields and no secrets.
 
 - The signature verifies against the intended publisher trust store.
 
@@ -937,6 +1434,117 @@ The complete field-by-field reference is below; the end-to-end build and signing
 > **Public assets only**
 > The published web tree must contain public assets only. Never put keystores, credentials, source maps with secrets or local databases inside the installed payload.
 
+## Bundle what the app can serve locally
+
+The installed package is the app’s asset root. A web app should render its own interface from that tree: HTML, CSS, JavaScript, fonts, icons, images and default copy. A CDN request is not part of the installation and can change or disappear after the package was signed.
+
+
+
+| Asset | Bundle it | Avoid |
+| --- | --- | --- |
+| CSS and JavaScript | Local files such as./ui.css,./app.js or local chunks | CDN links, remote @import or a third-party script tag |
+| Fonts | Bundled WOFF2 with @font-face, or a system stack | Google Fonts, a remote font stylesheet or a hotlinked font file |
+| Icons and images | Local SVG, PNG, WebP or AVIF under./media/ | Remote icon sets, hotlinked screenshots or image CDNs |
+| Default copy and data | Bundled JSON or constants required to render the first screen | A remote config fetch before the app can start |
+| Live data | Brokered network with explicit origin consent | Using the network for the app shell, fonts or analytics |
+
+
+
+
+
+**don't: remote UI assets**
+
+```
+<!-- Don't: third-party requests before the app can render -->
+<link rel="stylesheet" href="https://cdn.example/ui.css">
+<style>
+  @import url("https://fonts.example/inter.css");
+</style>
+<script src="https://cdn.example/chart.js"></script>
+<img src="https://cdn.example/hero.png" alt="">
+```
+
+
+
+
+
+**do: signed package assets**
+
+```
+<!-- Do: every asset ships in the signed package -->
+<link rel="stylesheet" href="./ui.css">
+<style>
+  @font-face {
+    font-family: "Inter";
+    src: url("./fonts/inter.woff2") format("woff2");
+    font-display: swap;
+  }
+</style>
+<script src="./chart.js" defer></script>
+<img src="./media/hero.png" alt="Notes overview">
+```
+
+
+
+> **Relative paths stay inside the package**
+> An absolute URL is a network dependency. Use paths relative to the app asset root and include every referenced file in files[] with its digest.
+
+Bundling also keeps the release deterministic: the signature covers the bytes the user runs, the app starts offline and there is no silent third-party update between signing and launch.
+
+### Label external services and accounts
+
+Some apps genuinely need a remote service, a server address or an account. That is allowed; hiding it is not. The listing summary or description and the app must say which feature needs the dependency and what remains possible without it.
+
+
+
+ Local features Account-gated features
+
+
+
+| Disclose | What to write |
+| --- | --- |
+| Service or provider | Name the service and whether the user supplies the server URL. |
+| Feature | List every feature that needs it: sync, sharing, live data or device control. |
+| Works without | List the local features that still work: editing, search, export or settings. |
+| Does not work | State the exact limits: no sync, no sharing, no multi-device access. |
+| Account | Say whether an account is required, optional or only needed for one feature. |
+| Data destination | Say what leaves the device and which server receives it. |
+
+
+
+
+
+**listing disclosure**
+
+```
+Notes
+
+Local notes, search and export work without an account.
+
+Requires: Nextcloud account and server URL for two-way sync and sharing.
+Without it: notes stay on this device; sync, sharing and multi-device access are unavailable.
+```
+
+
+
+Use the same three lines in the listing and in the app. Do not replace them with a vague “cloud features” claim.
+
+
+
+| Feature | Without the external account |
+| --- | --- |
+| Local note editing and search | Works |
+| Export to a local file | Works |
+| Two-way sync | Requires Nextcloud |
+| Sharing and multi-device access | Requires Nextcloud |
+
+
+
+> **Use listing text and the app UI, not an unknown manifest field**
+> The manifest parser rejects unknown fields. There is no documented manifest field for an external account. Put the disclosure in the existing listing summary or description and in the app before sign-in; keep the package manifest valid.
+
+In the app, show the same disclosure before the first sign-in or connection attempt and keep the local path usable. Do not put a sign-in wall in front of features that work without an account.
+
 ## Runtime kinds
 
 
@@ -975,19 +1583,23 @@ This guide uses the web runtime. Container apps have a separate runtime and netw
 
 A permission request declares what the app needs. The platform decides whether it is granted. A capability is a named operation an app provides to other apps. Requesting a capability is not a grant; providing one is not a contribution.
 
+
+
 **manifest excerpt**
 
 ```
 "permissions": [
- { "id": "com.rumahl.os.window", "scope": "user-own", "required": true },
- { "id": "com.rumahl.os.settings", "scope": "app-private", "required": true },
- { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true }
+  { "id": "com.rumahl.os.window", "scope": "user-own", "required": true },
+  { "id": "com.rumahl.os.settings", "scope": "app-private", "required": true },
+  { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true }
 ],
 "settings": [
- { "key": "server.url", "title": "Server address", "type": "text", "required": true },
- { "key": "server.token", "title": "Access token", "type": "secret", "required": true }
+  { "key": "server.url", "title": "Server address", "type": "text", "required": true },
+  { "key": "server.token", "title": "Access token", "type": "secret", "required": true }
 ]
 ```
+
+
 
 A `secret` is a write-only setting kind. It is encrypted at rest; the read shape reports only that the secret is configured. Plain values are validated against the manifest kind.
 
@@ -996,23 +1608,27 @@ A `secret` is a write-only setting kind. It is encrypted at rest; the read shape
 
 ## Sign and verify
 
+
+
 **shell**
 
 ```
 cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \
- --key-id example-1 \
- --publisher com.example \
- --keystore keys/example.json
+  --key-id example-1 \
+  --publisher com.example \
+  --keystore keys/example.json
 
 cargo run -p rumahl-app-packages --bin rumahl-package -- sign \
- --package dist/notes \
- --manifest dist/notes/package.json \
- --keystore keys/example.json
+  --package dist/notes \
+  --manifest dist/notes/package.json \
+  --keystore keys/example.json
 
 cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
- --package dist/notes \
- --trust-store trust.json
+  --package dist/notes \
+  --trust-store trust.json
 ```
+
+
 
 Keep the private key out of the package and the repository. Verification is a build and import gate; it is not a claim that the app’s behaviour is safe.
 
@@ -1113,6 +1729,8 @@ Installed apps reach the shell only through `window.postMessage` using `rumahl.b
 
 
 
+
+
 **hosted app**
 
 ```
@@ -1123,12 +1741,14 @@ await rumahl.ready();
 
 // Providers register one handler per declared capability.
 rumahl.provide('com.example.notes.search', async (invocation) => {
- const query = String(invocation.resource?.key ?? '').toLowerCase();
- return notes
- .filter((note) => note.title.toLowerCase().includes(query))
- .map((note) => ({ id: note.id, title: note.title }));
+  const query = String(invocation.resource?.key ?? '').toLowerCase();
+  return notes
+    .filter((note) => note.title.toLowerCase().includes(query))
+    .map((note) => ({ id: note.id, title: note.title }));
 });
 ```
+
+
 
 The app-side bridge client ships with the shell contracts. It binds messages to the current frame and refuses methods the app did not declare. The same client exposes settings, network, theme and window helpers.
 
@@ -1150,6 +1770,9 @@ The capability registry is derived from installed apps. The platform grants each
 ## Settings and brokered network
 
 Apps that declare `com.rumahl.os.settings` persist manifest values bound to the installation. Apps that declare `com.rumahl.os.network` ask the platform to perform an HTTP(S) request to an origin the user approved for that installation.
+
+> **The network broker is for data, not for the interface**
+> CSS, JavaScript, fonts, icons and images belong in the signed package. Use com.rumahl.os.network for live data or a user-connected service, not for the UI shell.
 
 
 
@@ -1202,6 +1825,8 @@ The platform snapshot, app databases, runtime preparation, OIDC registration and
 
 ## Install order
 
+
+
 **install**
 
 ```
@@ -1212,9 +1837,13 @@ activate runtime instance
 store platform snapshot
 ```
 
+
+
 App code cannot start before its declared runtime secrets exist. A provider call that may have happened but was not confirmed stays `applying`; it is not retried blindly.
 
 ## Uninstall order
+
+
 
 **uninstall**
 
@@ -1227,6 +1856,8 @@ remove prepared runtime
 retain app databases
 store removed platform snapshot
 ```
+
+
 
 An interrupted uninstall resumes forward. Databases are moved into inaccessible retained storage; physical deletion is a separate purge policy that is not implemented yet.
 
@@ -1252,14 +1883,18 @@ An interrupted uninstall resumes forward. Databases are moved into inaccessible 
 
 Databases are optional and declared by logical names. The host path, engine, credentials and connection details belong to the provider, never the manifest.
 
+
+
 **manifest**
 
 ```
 "databases": [
- { "id": "primary" },
- { "id": "search-index" }
+  { "id": "primary" },
+  { "id": "search-index" }
 ]
 ```
+
+
 
 
 
@@ -1327,19 +1962,23 @@ The manifest has three runtime kinds, but they are not equally usable today. Thi
 
 This is the supported path for the current developer build. The app is published under the installation asset root and served from an isolated app origin. The iframe uses `sandbox="allow-scripts"` without `allow-same-origin`.
 
+
+
 **manifest excerpt**
 
 ```
 {
- "runtime": {
- "kind": "web",
- "entrypoints": [
- { "id": "main", "kind": "web-asset", "path": "index.html" }
- ]
- },
- "lifecycle": "on-demand"
+  "runtime": {
+    "kind": "web",
+    "entrypoints": [
+      { "id": "main", "kind": "web-asset", "path": "index.html" }
+    ]
+  },
+  "lifecycle": "on-demand"
 }
 ```
+
+
 
 Start with [Build your first app](/docs/build-an-app/). It covers signing, import, launch, settings, capability delivery and denial tests.
 
@@ -1347,31 +1986,35 @@ Start with [Build your first app](/docs/build-an-app/). It covers signing, impor
 
 The package format and core runtime contracts describe a container artifact plus an endpoint. A container can have an `always-on` lifecycle; a web app cannot. OIDC clients for containers are confidential, not public.
 
+
+
 **manifest excerpt**
 
 ```
 {
- "runtime": {
- "kind": "container",
- "entrypoints": [
- {
- "id": "service",
- "kind": "container-artifact",
- "path": "runtime/server.oci"
- },
- {
- "id": "main",
- "kind": "endpoint",
- "endpoint": "web"
- }
- ]
- },
- "lifecycle": "always-on",
- "connectors": [
- { "target": "nextcloud", "entrypoint": "service" }
- ]
+  "runtime": {
+    "kind": "container",
+    "entrypoints": [
+      {
+        "id": "service",
+        "kind": "container-artifact",
+        "path": "runtime/server.oci"
+      },
+      {
+        "id": "main",
+        "kind": "endpoint",
+        "endpoint": "web"
+      }
+    ]
+  },
+  "lifecycle": "always-on",
+  "connectors": [
+    { "target": "nextcloud", "entrypoint": "service" }
+  ]
 }
 ```
+
+
 
 A connector must reference a container-artifact entrypoint in the same app. A connector bundle is not an arbitrary executable attached to a web manifest.
 
@@ -1406,15 +2049,19 @@ A connector must reference a container-artifact entrypoint in the same app. A co
 
 Native apps are defined in core with an endpoint, but installation is rejected by the validator. The required native runtime trust policy is not available. There is no supported way to install, launch or distribute a native app from this documentation today.
 
+
+
 **validator result**
 
 ```
 validator:
- RuntimeKind::Native
- → NativeRuntimeUnsupported
- "native runtime installation requires a trust policy
- that is not available"
+  RuntimeKind::Native
+    → NativeRuntimeUnsupported
+  "native runtime installation requires a trust policy
+   that is not available"
 ```
+
+
 
 A native package can be useful as a design and contract exercise, but do not present it as installable. A native trust policy needs an explicit decision about identity, signing, capabilities and host access before any install path is added.
 
@@ -1471,13 +2118,17 @@ Installation level never grants permissions. A native app and a connected app us
 
 A connector bundle targets an external service such as Nextcloud, Plex or Home Assistant. The OS installs the bundle, registers the app as an OIDC relying party for that service and exposes the chosen capabilities through the platform.
 
+
+
 **manifest excerpt**
 
 ```
 "connectors": [
- { "target": "nextcloud", "entrypoint": "main" }
+  { "target": "nextcloud", "entrypoint": "main" }
 ]
 ```
+
+
 
 > **No frozen universal connector API yet**
 > The broader connector specification for arbitrary NAS and smart-home providers is product direction. Provider support varies; the documentation describes current implementation boundaries.
@@ -1486,17 +2137,21 @@ A connector bundle targets an external service such as Nextcloud, Plex or Home A
 
 An integration app often needs to reach a LAN service, but it must not receive a socket or a cookie jar. The platform performs the HTTP(S) request after the user approves the exact origin for that installation.
 
+
+
 **manifest excerpt**
 
 ```
 "permissions": [
- { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true }
+  { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true }
 ],
 "settings": [
- { "key": "ha.url", "title": "Home Assistant address", "type": "text", "required": true },
- { "key": "ha.token", "title": "Access token", "type": "secret", "required": true }
+  { "key": "ha.url", "title": "Home Assistant address", "type": "text", "required": true },
+  { "key": "ha.token", "title": "Access token", "type": "secret", "required": true }
 ]
 ```
+
+
 
 
 
@@ -1620,17 +2275,21 @@ Permissions in the OS-owned `rumahl.` namespace are a fixed contract. Third-part
 
 ## Declare permissions
 
+
+
 **manifest excerpt**
 
 ```
 "permissions": [
- { "id": "com.rumahl.os.window", "scope": "user-own", "required": true, "reason": "Control its own window" },
- { "id": "com.rumahl.os.settings", "scope": "app-private", "required": true },
- { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true },
- { "id": "com.rumahl.os.capabilities", "scope": "user-own", "required": true },
- { "id": "rumahl.files.read", "scope": "user-selected", "required": false }
+  { "id": "com.rumahl.os.window", "scope": "user-own", "required": true, "reason": "Control its own window" },
+  { "id": "com.rumahl.os.settings", "scope": "app-private", "required": true },
+  { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true },
+  { "id": "com.rumahl.os.capabilities", "scope": "user-own", "required": true },
+  { "id": "rumahl.files.read", "scope": "user-selected", "required": false }
 ]
 ```
+
+
 
 A required permission must be resolved for installation to continue. An optional permission can remain ungranted; the app must handle the denial.
 
@@ -1704,6 +2363,8 @@ For a running web provider, the shell delivers `provider.invoke` to its frame an
 
 
 
+
+
 **bridge client**
 
 ```
@@ -1714,16 +2375,18 @@ await rumahl.ready();
 
 // Provider: declare a handler for a capability in the signed manifest.
 rumahl.provide("com.example.notes.search", async (invocation) => {
- return searchNotes(invocation);
+  return searchNotes(invocation);
 });
 
 // Caller: ask the platform, never the provider window.
 const result = await rumahl.invokeCapability("com.example.notes.search", {
- namespace: "com.example.notes",
- kind: "query",
- key: "monstera"
+  namespace: "com.example.notes",
+  kind: "query",
+  key: "monstera"
 });
 ```
+
+
 
 > **A capability can return a browser delivery**
 > If the authorized provider is a running web app, the platform returns a browser-delivery instruction and the shell finishes the request in that frame. The caller does not need the provider’s iframe reference.
@@ -1770,19 +2433,23 @@ Every documented rumahl OS route in one place: shell state, files, apps, consent
 
 A shell action and an app bridge call both end at the same platform boundary. The browser sends a same-origin request with the session cookie; the gateway checks Host, Origin and CSRF; Rust revalidates the live account, session, installation and grants before the operation runs.
 
+
+
 **request flow**
 
 ```
 shell action / app bridge
- ↓
+        ↓
 same-origin request + session cookie
- ↓
+        ↓
 gateway: Host, Origin, CSRF
- ↓
+        ↓
 Rust: account, session, installation, grants
- ↓
+        ↓
 domain operation or denial
 ```
+
+
 
 A rendered control is never proof of permission. Hiding a button is not authorization.
 
@@ -1922,6 +2589,8 @@ The conventions behind every route: how a request is authenticated, which checks
 
 Routes are relative to the running instance. Development uses `https://localhost:8443`; production uses the device’s HTTPS hostname. There is no public shared API host.
 
+
+
 **shell**
 
 ```
@@ -1931,6 +2600,8 @@ export RUMAHL=https://localhost:8443
 # inspect the current shell session
 curl --cookie session.txt "$RUMAHL/api/v1/shell/snapshot"
 ```
+
+
 
 Response documents carry a version field where the shape is public: `catalogVersion`, `launchVersion`, `importVersion`, `settingsVersion`, `networkVersion` and `capabilityVersion`. Treat an unknown version as unsupported.
 
@@ -1955,6 +2626,8 @@ Response documents carry a version field where the shape is public: `catalogVers
 
 ## Request headers
 
+
+
 **request shape**
 
 ```
@@ -1972,68 +2645,86 @@ Content-Type: application/json
 {"installationId":"0199…"}
 ```
 
+
+
 Mutating routes expect `Content-Type: application/json` unless documented otherwise. The launch route returns `415` for a missing or wrong content type, `403` for a wrong origin and `400` for an unexpected body key.
 
 ## Example: read the app catalog
+
+
 
 **shell**
 
 ```
 curl --cookie session.txt \
- "$RUMAHL/api/v1/shell/apps"
+  "$RUMAHL/api/v1/shell/apps"
 ```
+
+
+
+
 
 **catalog response**
 
 ```
 {
- "catalogVersion": 1,
- "apps": [
- {
- "id": "com.example.notes",
- "installationId": "0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f",
- "title": "Notes",
- "version": "1.4.0",
- "launchable": true,
- "capabilities": [
- "com.rumahl.os.info",
- "com.rumahl.os.theme",
- "com.rumahl.os.settings"
- ],
- "runtime": "web",
- "lifecycle": "on-demand",
- "connectors": []
- }
- ]
+  "catalogVersion": 1,
+  "apps": [
+    {
+      "id": "com.example.notes",
+      "installationId": "0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f",
+      "title": "Notes",
+      "version": "1.4.0",
+      "launchable": true,
+      "capabilities": [
+        "com.rumahl.os.info",
+        "com.rumahl.os.theme",
+        "com.rumahl.os.settings"
+      ],
+      "runtime": "web",
+      "lifecycle": "on-demand",
+      "connectors": []
+    }
+  ]
 }
 ```
+
+
 
 The catalog is filtered by the live account. Installation alone does not mean launchable: `launchable` also depends on published assets and the runtime.
 
 ## Example: launch an app
 
+
+
 **shell**
 
 ```
 curl --cookie session.txt \
- -H "Origin: $RUMAHL" \
- -H "Content-Type: application/json" \
- -d '{"installationId":"0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f"}' \
- "$RUMAHL/api/v1/shell/apps/com.example.notes/launch"
+  -H "Origin: $RUMAHL" \
+  -H "Content-Type: application/json" \
+  -d '{"installationId":"0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f"}' \
+  "$RUMAHL/api/v1/shell/apps/com.example.notes/launch"
 ```
+
+
+
+
 
 **launch response**
 
 ```
 {
- "launchVersion": 1,
- "id": "com.example.notes",
- "installationId": "0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f",
- "lease": "6f6a1c2d3e4f…",
- "frameUrl": "https://0199….apps.localhost/launch/…/index.html",
- "renewAfterSeconds": 30
+  "launchVersion": 1,
+  "id": "com.example.notes",
+  "installationId": "0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f",
+  "lease": "6f6a1c2d3e4f…",
+  "frameUrl": "https://0199….apps.localhost/launch/…/index.html",
+  "renewAfterSeconds": 30
 }
 ```
+
+
 
 
 
@@ -2052,134 +2743,166 @@ Renew by sending the same body with the existing `lease`. A missing or unauthori
 
 ## Example: import a signed package
 
+
+
 **import request (shape)**
 
 ```
 {
- "importVersion": 1,
- "files": [
- { "path": "package.json", "content": " " },
- { "path": "package.sig.json", "content": " " },
- { "path": "frontend/index.html", "content": " " }
- ],
- "device": "0199…",
- "installOrigin": "store"
+  "importVersion": 1,
+  "files": [
+    { "path": "package.json", "content": "<base64>" },
+    { "path": "package.sig.json", "content": "<base64>" },
+    { "path": "frontend/index.html", "content": "<base64>" }
+  ],
+  "device": "0199…",
+  "installOrigin": "store"
 }
 ```
+
+
+
+
 
 **import response**
 
 ```
 {
- "importVersion": 1,
- "id": "com.example.notes",
- "installationId": "0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f",
- "title": "Notes",
- "version": "1.4.0"
+  "importVersion": 1,
+  "id": "com.example.notes",
+  "installationId": "0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f",
+  "title": "Notes",
+  "version": "1.4.0"
 }
 ```
+
+
 
 The importer verifies the detached Ed25519 signature and every SHA-256 digest before publishing assets. A package that fails verification is rejected; a policy denial returns `403 {"error":"denied"}`. The request body is capped at 32 MiB.
 
 ## Example: read and write app settings
 
+
+
 **shell**
 
 ```
 curl --cookie session.txt \
- "$RUMAHL/api/v1/shell/apps/com.example.notes/settings?installationId=0199…"
+  "$RUMAHL/api/v1/shell/apps/com.example.notes/settings?installationId=0199…"
 
 curl --cookie session.txt -X PUT \
- -H "Origin: $RUMAHL" -H "Content-Type: application/json" \
- -d '{"values":{"server.url":"https://nas.local","server.token":"secret"}}' \
- "$RUMAHL/api/v1/shell/apps/com.example.notes/settings?installationId=0199…"
+  -H "Origin: $RUMAHL" -H "Content-Type: application/json" \
+  -d '{"values":{"server.url":"https://nas.local","server.token":"secret"}}' \
+  "$RUMAHL/api/v1/shell/apps/com.example.notes/settings?installationId=0199…"
 ```
+
+
+
+
 
 **settings response**
 
 ```
 {
- "settingsVersion": 1,
- "id": "com.example.notes",
- "installationId": "0199…",
- "manifest": [
- {
- "key": "server.url",
- "title": "Server address",
- "description": null,
- "type": "text",
- "required": true,
- "options": []
- },
- {
- "key": "server.token",
- "title": "Access token",
- "description": null,
- "type": "secret",
- "required": true,
- "options": []
- }
- ],
- "values": { "server.url": "https://nas.local" },
- "secrets": ["server.token"],
- "extended": null
+  "settingsVersion": 1,
+  "id": "com.example.notes",
+  "installationId": "0199…",
+  "manifest": [
+    {
+      "key": "server.url",
+      "title": "Server address",
+      "description": null,
+      "type": "text",
+      "required": true,
+      "options": []
+    },
+    {
+      "key": "server.token",
+      "title": "Access token",
+      "description": null,
+      "type": "secret",
+      "required": true,
+      "options": []
+    }
+  ],
+  "values": { "server.url": "https://nas.local" },
+  "secrets": ["server.token"],
+  "extended": null
 }
 ```
+
+
 
 Secret plaintext is never returned. A write is validated against the manifest kind, a secret is sealed with the platform field cipher and a required value must be present after the write.
 
 ## Example: invoke a capability
 
+
+
 **shell**
 
 ```
 curl --cookie session.txt -X POST \
- -H "Origin: $RUMAHL" -H "Content-Type: application/json" \
- -d '{"capability":"com.example.notes.search","resource":{"namespace":"com.example.notes","kind":"query","key":"monstera"}}' \
- "$RUMAHL/api/v1/shell/capabilities/invoke"
+  -H "Origin: $RUMAHL" -H "Content-Type: application/json" \
+  -d '{"capability":"com.example.notes.search","resource":{"namespace":"com.example.notes","kind":"query","key":"monstera"}}' \
+  "$RUMAHL/api/v1/shell/capabilities/invoke"
 ```
+
+
+
+
 
 **invoke response**
 
 ```
 {
- "capabilityVersion": 1,
- "outcome": "invoked",
- "result": [{ "id": "2", "title": "Water the monstera" }],
- "browser": {
- "appId": "com.example.notes",
- "installationId": "0199…"
- }
+  "capabilityVersion": 1,
+  "outcome": "invoked",
+  "result": [{ "id": "2", "title": "Water the monstera" }],
+  "browser": {
+    "appId": "com.example.notes",
+    "installationId": "0199…"
+  }
 }
 ```
+
+
 
 For a running web provider, `browser` tells the shell which frame receives the `provider.invoke` request. A denied call returns an outcome of `denied`; a missing permission or unknown capability is a denial, not an empty result.
 
 ## Example: fetch a store index
 
+
+
 **shell**
 
 ```
 curl --cookie session.txt \
- "$RUMAHL/api/v1/shell/store/fetch?url=https%3A%2F%2Fstore.example%2Findex.json"
+  "$RUMAHL/api/v1/shell/store/fetch?url=https%3A%2F%2Fstore.example%2Findex.json"
 ```
+
+
+
+
 
 **index response (shape)**
 
 ```
 {
- "storeVersion": 1,
- "name": "Example Store",
- "apps": [
- {
- "id": "com.example.notes",
- "title": "Notes",
- "version": "1.4.0",
- "packageUrl": "https://store.example/packages/notes.package.json"
- }
- ]
+  "storeVersion": 1,
+  "name": "Example Store",
+  "apps": [
+    {
+      "id": "com.example.notes",
+      "title": "Notes",
+      "version": "1.4.0",
+      "packageUrl": "https://store.example/packages/notes.package.json"
+    }
+  ]
 }
 ```
+
+
 
 
 
@@ -2277,35 +3000,41 @@ The typed client for an app running inside rumahl OS. It performs the handshake,
 
 `@rumahl/bridge-client` is a workspace package in the rumahl repository. It is not published to npm today. Inside the frontend workspace, import it directly. A standalone app should vendor the client or copy the protocol from `@rumahl/contracts/bridge`.
 
+
+
 **app/bridge.ts**
 
 ```
 import {
- connectRumahlBridge,
- applyRumahlTheme,
- RumahlBridgeError
+  connectRumahlBridge,
+  applyRumahlTheme,
+  RumahlBridgeError
 } from "@rumahl/bridge-client";
 
 import type {
- BridgeAppInfo,
- BridgeTheme,
- BridgeSettings,
- BridgeNetworkRequest,
- BridgeCapabilityResult
+  BridgeAppInfo,
+  BridgeTheme,
+  BridgeSettings,
+  BridgeNetworkRequest,
+  BridgeCapabilityResult
 } from "@rumahl/bridge-client";
 ```
+
+
 
 > **Safe outside the shell**
 > When the page is opened in a normal browser, available is false and every call rejects with not-embedded. Use that to provide a standalone preview without branching your whole app.
 
 ## Connect and dispose
 
+
+
 **app/connect.ts**
 
 ```
 const rumahl = connectRumahlBridge({
- timeoutMs: 5000,
- handshakeRetryMs: 600
+  timeoutMs: 5000,
+  handshakeRetryMs: 600
 });
 
 // The shell must acknowledge the handshake before app identity is known.
@@ -2313,7 +3042,7 @@ const welcome = await rumahl.ready();
 // { appId: "com.example.notes", methods: ["os.info", "os.theme.get", ...] }
 
 if (!rumahl.available) {
- // Standalone browser preview.
+  // Standalone browser preview.
 }
 
 rumahl.appId; // string | null
@@ -2321,6 +3050,8 @@ rumahl.appId; // string | null
 // Remove listeners and reject every pending call.
 window.addEventListener("pagehide", () => rumahl.dispose(), {once: true});
 ```
+
+
 
 
 
@@ -2338,6 +3069,8 @@ window.addEventListener("pagehide", () => rumahl.dispose(), {once: true});
 
 The client speaks `rumahl.bridge.v1` over `postMessage`. The app is an opaque-origin iframe, so the shell binds the channel to the concrete parent window rather than trusting an origin string.
 
+
+
 **wire messages**
 
 ```
@@ -2346,30 +3079,32 @@ The client speaks `rumahl.bridge.v1` over `postMessage`. The app is an opaque-or
 
 // shell → app
 {
- "bridge": "rumahl.bridge.v1",
- "kind": "welcome",
- "version": 1,
- "appId": "com.example.notes",
- "methods": ["os.info", "os.theme.get", "os.notification"]
+  "bridge": "rumahl.bridge.v1",
+  "kind": "welcome",
+  "version": 1,
+  "appId": "com.example.notes",
+  "methods": ["os.info", "os.theme.get", "os.notification"]
 }
 
 // app → shell
 {
- "bridge": "rumahl.bridge.v1",
- "kind": "request",
- "id": "m3k2-1",
- "method": "os.theme.get"
+  "bridge": "rumahl.bridge.v1",
+  "kind": "request",
+  "id": "m3k2-1",
+  "method": "os.theme.get"
 }
 
 // shell → app
 {
- "bridge": "rumahl.bridge.v1",
- "kind": "response",
- "id": "m3k2-1",
- "ok": true,
- "result": { "scheme": "dark", "accent": "#6cc79b", "reducedMotion": false, "palette": { } }
+  "bridge": "rumahl.bridge.v1",
+  "kind": "response",
+  "id": "m3k2-1",
+  "ok": true,
+  "result": { "scheme": "dark", "accent": "#6cc79b", "reducedMotion": false, "palette": { } }
 }
 ```
+
+
 
 Requests time out after 5 seconds by default. A response with `ok: false` carries `{code, message}` and is converted to a `RumahlBridgeError`.
 
@@ -2398,25 +3133,35 @@ An app can also subscribe to events such as `os.theme.changed` and `os.notificat
 
 ## App and account information
 
+
+
 **app/info.ts**
 
 ```
 const info = await rumahl.info();
 ```
 
+
+
+
+
 **BridgeAppInfo**
 
 ```
 {
- "app": { "id": "com.example.notes", "title": "Notes", "version": "1.4.0" },
- "account": { "displayName": "Ada" },
- "mode": "desktop"
+  "app": { "id": "com.example.notes", "title": "Notes", "version": "1.4.0" },
+  "account": { "displayName": "Ada" },
+  "mode": "desktop"
 }
 ```
+
+
 
 `mode` is `desktop`, `launcher` or `mobile`. Do not use it as an authorization signal; it only describes the current presentation.
 
 ## Theme
+
+
 
 **app/theme.ts**
 
@@ -2424,64 +3169,78 @@ const info = await rumahl.info();
 const theme = await rumahl.theme();
 
 const stop = rumahl.watchTheme((next) => {
- applyRumahlTheme(next);
+  applyRumahlTheme(next);
 });
 ```
+
+
+
+
 
 **BridgeTheme**
 
 ```
 {
- "scheme": "dark",
- "accent": "#6cc79b",
- "reducedMotion": false,
- "palette": {
- "background": "#0f1512",
- "surface": "#161f1a",
- "text": "#eef4f0",
- "textMuted": "#a9bab0",
- "border": "#30443a",
- "accent": "#6cc79b",
- "onAccent": "#0f1512"
- }
+  "scheme": "dark",
+  "accent": "#6cc79b",
+  "reducedMotion": false,
+  "palette": {
+    "background": "#0f1512",
+    "surface": "#161f1a",
+    "text": "#eef4f0",
+    "textMuted": "#a9bab0",
+    "border": "#30443a",
+    "accent": "#6cc79b",
+    "onAccent": "#0f1512"
+  }
 }
 ```
 
+
+
 `applyRumahlTheme(theme, root)` sets `--rumahl-background`, `--rumahl-surface`, `--rumahl-text`, `--rumahl-text-muted`, `--rumahl-border`, `--rumahl-accent` and `--rumahl-on-accent`. It also sets `color-scheme`, `data-rumahl-theme` and `data-rumahl-reduced-motion`.
+
+
 
 **app/theme.css**
 
 ```
 .panel {
- background: var(--rumahl-surface);
- color: var(--rumahl-text);
- border: 1px solid var(--rumahl-border);
+  background: var(--rumahl-surface);
+  color: var(--rumahl-text);
+  border: 1px solid var(--rumahl-border);
 }
 
 .primary {
- background: var(--rumahl-accent);
- color: var(--rumahl-on-accent);
+  background: var(--rumahl-accent);
+  color: var(--rumahl-on-accent);
 }
 ```
 
+
+
 ## Notifications
+
+
 
 **app/notify.ts**
 
 ```
 await rumahl.notify({
- title: "Backup complete",
- message: "42 files copied to the NAS.",
- description: "Last run took 18 seconds.",
- variant: "success",
- progress: 1,
- duration: 5000,
- buttons: [
- { id: "open", label: "Open folder" },
- { id: "dismiss", label: "Dismiss" }
- ]
+  title: "Backup complete",
+  message: "42 files copied to the NAS.",
+  description: "Last run took 18 seconds.",
+  variant: "success",
+  progress: 1,
+  duration: 5000,
+  buttons: [
+    { id: "open", label: "Open folder" },
+    { id: "dismiss", label: "Dismiss" }
+  ]
 });
 ```
+
+
 
 
 
@@ -2497,28 +3256,38 @@ await rumahl.notify({
 
 
 
+
+
 **app/notification-events.ts**
 
 ```
 rumahl.on("os.notification.action", (payload) => {
- const action = payload as { notificationId: string; actionId: string };
- if (action.actionId === "open") openBackupFolder();
+  const action = payload as { notificationId: string; actionId: string };
+  if (action.actionId === "open") openBackupFolder();
 });
 ```
+
+
 
 ## Settings and secrets
 
 An app reads and writes only its own manifest-declared settings. Secret values are write-only: the read shape tells you which keys are configured, never their plaintext.
 
+
+
 **manifest excerpt**
 
 ```
 "settings": [
- { "key": "server.url", "title": "Server address", "type": "text", "required": true },
- { "key": "server.token", "title": "Access token", "type": "secret", "required": true },
- { "key": "sync.interval", "title": "Sync interval", "type": "number" }
+  { "key": "server.url", "title": "Server address", "type": "text", "required": true },
+  { "key": "server.token", "title": "Access token", "type": "secret", "required": true },
+  { "key": "sync.interval", "title": "Sync interval", "type": "number" }
 ]
 ```
+
+
+
+
 
 **app/settings.ts**
 
@@ -2527,16 +3296,18 @@ const current = await rumahl.settings();
 // { values: { "server.url": "https://nas.local" }, secrets: ["server.token"] }
 
 await rumahl.setSettings({
- values: {
- "server.url": "https://nas.local",
- "server.token": "new-token", // sealed by the platform
- "sync.interval": 300
- }
+  values: {
+    "server.url": "https://nas.local",
+    "server.token": "new-token", // sealed by the platform
+    "sync.interval": 300
+  }
 });
 
 // null clears an optional value.
 await rumahl.setSettings({values: {"sync.interval": null}});
 ```
+
+
 
 
 
@@ -2554,34 +3325,42 @@ await rumahl.setSettings({values: {"sync.interval": null}});
 
 The app never receives a socket or a cookie jar. The OS sends the request to an origin the user approved for this installation, attaches an optional secret server-side and returns a bounded response.
 
+
+
 **app/network.ts**
 
 ```
 const response = await rumahl.requestNetwork({
- url: "https://homeassistant.local:8123/api/states",
- method: "GET",
- headers: {Accept: "application/json"},
- secret: "server.token", // attached as Authorization: Bearer …
- maxBytes: 512 * 1024
+  url: "https://homeassistant.local:8123/api/states",
+  method: "GET",
+  headers: {Accept: "application/json"},
+  secret: "server.token", // attached as Authorization: Bearer …
+  maxBytes: 512 * 1024
 });
 
 if (response.status === 401) {
- await showTokenPrompt();
+  await showTokenPrompt();
 }
 
 const states = JSON.parse(response.body);
 ```
 
+
+
+
+
 **BridgeNetworkResponse**
 
 ```
 {
- "status": 200,
- "headers": { "content-type": "application/json" },
- "body": "[…]",
- "truncated": false
+  "status": 200,
+  "headers": { "content-type": "application/json" },
+  "body": "[…]",
+  "truncated": false
 }
 ```
+
+
 
 
 
@@ -2607,47 +3386,59 @@ const states = JSON.parse(response.body);
 
 ### Provide a capability
 
+
+
 **app/provider.ts**
 
 ```
 const unregister = rumahl.provide(
- "com.example.notes.search",
- async (invocation) => {
- const key = invocation.resource?.key ?? "";
- return notes
- .filter((note) => note.title.toLowerCase().includes(key.toLowerCase()))
- .map((note) => ({id: note.id, title: note.title}));
- }
+  "com.example.notes.search",
+  async (invocation) => {
+    const key = invocation.resource?.key ?? "";
+    return notes
+      .filter((note) => note.title.toLowerCase().includes(key.toLowerCase()))
+      .map((note) => ({id: note.id, title: note.title}));
+  }
 );
 
 // Later:
 unregister();
 ```
 
+
+
 ### Invoke another app
+
+
 
 **app/caller.ts**
 
 ```
 const outcome = await rumahl.invokeCapability(
- "com.example.notes.search",
- {namespace: "com.example.notes", kind: "query", key: "monstera"}
+  "com.example.notes.search",
+  {namespace: "com.example.notes", kind: "query", key: "monstera"}
 );
 
 if (outcome.outcome === "invoked") {
- console.log(outcome.result);
+  console.log(outcome.result);
 }
 ```
+
+
+
+
 
 **BridgeCapabilityResult**
 
 ```
 {
- "capability": "com.example.notes.search",
- "outcome": "invoked",
- "result": [{ "id": "2", "title": "Water the monstera" }]
+  "capability": "com.example.notes.search",
+  "outcome": "invoked",
+  "result": [{ "id": "2", "title": "Water the monstera" }]
 }
 ```
+
+
 
 The HTTP route behind `os.capabilities.invoke` returns `capabilityVersion`, `outcome`, `result` and, for a running web provider, a `browser` delivery instruction. The shell then delivers `provider.invoke` to the provider frame. Apps never open a direct channel to each other.
 
@@ -2668,22 +3459,26 @@ The HTTP route behind `os.capabilities.invoke` returns `capabilityVersion`, `out
 
 
 
+
+
 **app/errors.ts**
 
 ```
 import {RumahlBridgeError} from "@rumahl/bridge-client";
 
 try {
- await rumahl.requestNetwork({url: "https://nas.local/api"});
+  await rumahl.requestNetwork({url: "https://nas.local/api"});
 } catch (error) {
- if (error instanceof RumahlBridgeError && error.code === "denied") {
- // The origin is not approved for this installation.
- showConsentHelp();
- } else {
- throw error;
- }
+  if (error instanceof RumahlBridgeError && error.code === "denied") {
+    // The origin is not approved for this installation.
+    showConsentHelp();
+  } else {
+    throw error;
+  }
 }
 ```
+
+
 
 > **Do not fake authorization**
 > A disabled button, a hidden menu item or a query parameter is not a permission check. The platform rechecks the live installation, account and grants on every call.
@@ -2692,36 +3487,40 @@ try {
 
 Run the app as a normal page for UI tests, then use a parent-frame harness to exercise the protocol. A harness can answer `hello` with `welcome`, record requests and return deterministic responses.
 
+
+
 **test/harness.ts**
 
 ```
 // A minimal parent-frame harness for unit tests.
 window.addEventListener("message", (event) => {
- const message = event.data;
- if (message?.kind === "hello") {
- event.source?.postMessage({
- bridge: "rumahl.bridge.v1",
- kind: "welcome",
- version: 1,
- appId: "com.example.test",
- methods: ["os.info", "os.theme.get", "os.settings.get"]
- }, "*");
- }
- if (message?.kind === "request" && message.method === "os.info") {
- event.source?.postMessage({
- bridge: "rumahl.bridge.v1",
- kind: "response",
- id: message.id,
- ok: true,
- result: {
- app: {id: "com.example.test", title: "Test", version: "1.0.0"},
- account: {displayName: "Test"},
- mode: "desktop"
- }
- }, "*");
- }
+  const message = event.data;
+  if (message?.kind === "hello") {
+    event.source?.postMessage({
+      bridge: "rumahl.bridge.v1",
+      kind: "welcome",
+      version: 1,
+      appId: "com.example.test",
+      methods: ["os.info", "os.theme.get", "os.settings.get"]
+    }, "*");
+  }
+  if (message?.kind === "request" && message.method === "os.info") {
+    event.source?.postMessage({
+      bridge: "rumahl.bridge.v1",
+      kind: "response",
+      id: message.id,
+      ok: true,
+      result: {
+        app: {id: "com.example.test", title: "Test", version: "1.0.0"},
+        account: {displayName: "Test"},
+        mode: "desktop"
+      }
+    }, "*");
+  }
 });
 ```
+
+
 
 Also test the non-embedded case, a denied request, a timeout, a provider that throws and disposal during a pending call.
 
@@ -2771,6 +3570,8 @@ The platform is developed as a workspace, not a set of published npm packages. T
 
 `@rumahl/bridge-client` is framework-agnostic. It performs the `hello`/`welcome` handshake, binds messages to the parent frame and exposes typed helpers. Outside the shell, `available` is false and calls reject.
 
+
+
 **bridge.ts**
 
 ```
@@ -2787,6 +3588,8 @@ await rumahl.notify({ message: "Synced", variant: "success" });
 rumahl.watchTheme((next) => applyTheme(next));
 rumahl.window.minimize();
 ```
+
+
 
 
 
@@ -2807,25 +3610,31 @@ rumahl.window.minimize();
 
 `@rumahl/contracts/bridge` owns the protocol version, the complete method union, capability ids and message types. Use it instead of copying string literals into an app.
 
+
+
 **contracts.ts**
 
 ```
 import {
- RUMAHL_BRIDGE,
- BRIDGE_METHODS,
- BRIDGE_CAPABILITIES
+  RUMAHL_BRIDGE,
+  BRIDGE_METHODS,
+  BRIDGE_CAPABILITIES
 } from "@rumahl/contracts/bridge";
 
-RUMAHL_BRIDGE; // "rumahl.bridge.v1"
-BRIDGE_METHODS; // the complete v1 method surface
+RUMAHL_BRIDGE;             // "rumahl.bridge.v1"
+BRIDGE_METHODS;             // the complete v1 method surface
 BRIDGE_CAPABILITIES.window; // "com.rumahl.os.window"
 ```
+
+
 
 The protocol is versioned. New methods are additive; a caller should still check the app’s declared capabilities and handle a refusal.
 
 ## RUI components and themes
 
 `@rumahl/ui` is the OS design system. It is not RWDS. Import styles once, wrap the app in `ThemeProvider` and use tokens rather than local colors.
+
+
 
 **App.tsx**
 
@@ -2836,31 +3645,37 @@ import "@rumahl/ui/default-theme.css";
 import "@rumahl/ui/components/controls.css";
 
 export function App() {
- return (
-
- Save
-
- );
+  return (
+    <ThemeProvider>
+      <Button variant="primary">Save</Button>
+    </ThemeProvider>
+  );
 }
 ```
+
+
 
 See [Create a theme](/docs/themes/authoring/) for the complete token and package workflow.
 
 ## Package CLI
 
+
+
 **shell**
 
 ```
 cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \
- --key-id example-1 --publisher com.example --keystore keys/example.json
+  --key-id example-1 --publisher com.example --keystore keys/example.json
 
 cargo run -p rumahl-app-packages --bin rumahl-package -- sign \
- --package dist/notes --manifest dist/notes/package.json \
- --keystore keys/example.json
+  --package dist/notes --manifest dist/notes/package.json \
+  --keystore keys/example.json
 
 cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
- --package dist/notes --trust-store trust.json
+  --package dist/notes --trust-store trust.json
 ```
+
+
 
 ## Platform APIs
 
@@ -2937,20 +3752,26 @@ The operating system version is not a protocol version. A new OS release can add
 
 Do not infer bridge support from the OS version. Use the welcome message and the declared permissions.
 
+
+
 **app/feature-detect.ts**
 
 ```
 const welcome = await rumahl.ready();
 
 if (!welcome.methods.includes("os.net.request")) {
- // This installation or shell does not expose brokered network access.
- showUnsupported("Network access is not available in this shell.");
+  // This installation or shell does not expose brokered network access.
+  showUnsupported("Network access is not available in this shell.");
 }
 
 const capabilities = new Set(welcome.methods);
 ```
 
+
+
 For HTTP responses, check the version field before reading the rest of the document:
+
+
 
 **catalog-check.ts**
 
@@ -2959,9 +3780,11 @@ const response = await fetch("/api/v1/shell/apps");
 const catalog = await response.json();
 
 if (catalog.catalogVersion !== 1) {
- throw new Error(`Unsupported catalog version: ${catalog.catalogVersion}`);
+  throw new Error(`Unsupported catalog version: ${catalog.catalogVersion}`);
 }
 ```
+
+
 
 ## App identity and versions
 
@@ -3023,6 +3846,202 @@ An update is identified by the installation and the publisher. A package with th
 
 # Stores
 
+## Stores
+
+URL: https://rumahl.dev/docs/stores/
+
+Build a store source, add a custom storefront, publish signed apps and understand the shared OS Store frontend and trust rules.
+
+Stores
+
+
+
+API-only sources, API sources with their own storefront, and Git repositories. Inside rumahl OS, every source uses the same Store frontend.
+
+
+ [Build a store](/docs/store/)
+ [Store guidelines](/docs/store-guidelines/)
+
+
+ Three store types
+ One OS frontend
+ Signed packages
+
+
+
+
+ store / signed packages
+
+
+
+
+
+
+
+
+
+ The rule that matters
+
+
+## One frontend inside rumahl OS.
+
+
+
+Every configured source is browsed, searched and installed through the common Store app. A custom storefront is an additional website outside the shell, not a replacement for the OS Store.
+
+
+ [Read the guidelines](/docs/store-guidelines/)
+
+
+
+
+
+
+ Sources
+
+
+## Choose the store type.
+
+
+
+All three publish the same signed packages. The difference is where the catalogue lives and whether you add a website.
+
+
+
+
+ [API-only ### Build a store source An HTTPS store.json index and signed package URLs. No custom storefront. Build the source](/docs/store/)
+ [Custom storefront ### Build a custom storefront An external website for discovery on the same signed packages. Build a storefront](/docs/storefront/)
+ [Repository ### A complete store source A full repository with signing, index, storefront and deployment. Open the example](/docs/store-example/)
+ [Catalogue ### Store metadata Featured apps, categories, ratings and artwork on the common Store frontend. Read the metadata contract](/docs/store/#front-page)
+
+
+
+
+
+
+ Publish and trust
+
+
+## Make the listing honest.
+
+
+
+The package carries the signature. The index carries discovery. Neither one is a certification.
+
+
+
+
+ [Publishing ### Publish an app Package document, catalogue entry, updates and removal. Publish an app](/docs/publish/)
+ [Release ### Review & release A repeatable publisher preflight, QA and rollback path. Review a release](/docs/review/)
+ [Trust ### Certification & trust What signatures, publisher identity and source trust prove. Read the trust model](/docs/certification/)
+ [Policy ### Store guidelines The rules for sources, custom storefronts and metadata. Read the rules](/docs/store-guidelines/)
+
+
+
+
+
+
+ Dos and don’ts
+
+
+## Rules for stores.
+
+
+
+Every store uses the same OS Store frontend for install and updates. A custom storefront may help people discover packages, but it does not replace the OS Store or its rules.
+
+
+
+
+
+
+ Do 5
+
+
+
+
+Serve signed packages with clear source metadata, versions and compatibility notes.
+
+
+
+
+
+Run the publisher preflight before every release and fix what it reports.
+
+
+
+
+
+Keep one common OS Store frontend for installation, updates and removal.
+
+
+
+
+
+State limits, support expectations and the current runtime status in the listing.
+
+
+
+
+
+Link to the exact package and version a user is about to install.
+
+
+
+
+ Don’t 5
+
+
+
+
+Present a signed package as reviewed, certified or endorsed by rumahl.
+
+
+
+
+
+Build a storefront that replaces installation, checkout or update handling inside the OS.
+
+
+
+
+
+Mirror packages you do not control or cannot verify.
+
+
+
+
+
+Hide a failed preflight, an unsigned artifact or a missing compatibility note.
+
+
+
+
+
+Use a custom storefront to bypass the store guidelines that apply to every source.
+
+
+
+
+
+
+
+
+
+ Next
+
+
+## Need to build the app first?
+
+
+
+Apps covers the package, bridge and permission model that a store distributes.
+
+
+ [Go to Apps](/docs/apps/)
+
+---
+
 ## Build your own store
 
 URL: https://rumahl.dev/docs/store/
@@ -3076,11 +4095,17 @@ The shell fetches the index through `GET /api/v1/shell/store/fetch?url=…`. It 
 
 
 
+
+
 **Settings → Store sources**
 
 ```
 https://store.example/index.json
 ```
+
+
+
+
 
 
 
@@ -3098,36 +4123,42 @@ https://raw.githubusercontent.com/owner/repo/main/catalog/store.json
 
 
 
+
+
 A GitHub source resolves the repository, ref and optional directory to a raw `store.json`. Only GitHub is recognized today; other Git hosts are not accepted by the source parser.
 
 A GitHub repository without `store.json` can still be a single-app source. The shell reads `manifest.json` for identity and `store-package.json` for the signed package, which is useful for a repository that ships exactly one app. For a catalogue, publish `store.json`.
+
+
 
 **index.json**
 
 ```
 {
- "storeVersion": 1,
- "name": "Example Store",
- "description": "Small local-first apps for the home.",
- "apps": [
- {
- "id": "com.example.notes",
- "title": "Notes",
- "version": "1.0.0",
- "summary": "A local-first notes app.",
- "publisher": "Example",
- "packageUrl": "https://store.example/packages/notes.package.json",
- "category": "Productivity",
- "rating": 4.8,
- "downloads": 18400,
- "featured": true,
- "permissions": ["Read personal files", "Show notifications"],
- "iconUrl": "https://store.example/media/notes-icon.png",
- "screenshots": ["https://store.example/media/notes-screen.png"]
- }
- ]
+  "storeVersion": 1,
+  "name": "Example Store",
+  "description": "Small local-first apps for the home.",
+  "apps": [
+    {
+      "id": "com.example.notes",
+      "title": "Notes",
+      "version": "1.0.0",
+      "summary": "A local-first notes app.",
+      "publisher": "Example",
+      "packageUrl": "https://store.example/packages/notes.package.json",
+      "category": "Productivity",
+      "rating": 4.8,
+      "downloads": 18400,
+      "featured": true,
+      "permissions": ["Read personal files", "Show notifications"],
+      "iconUrl": "https://store.example/media/notes-icon.png",
+      "screenshots": ["https://store.example/media/notes-screen.png"]
+    }
+  ]
 }
 ```
+
+
 
 A relative `packageUrl` resolves against the index URL. It must still resolve to HTTPS. App IDs must be valid rumahl app IDs.
 
@@ -3221,12 +4252,16 @@ A confirmed certificate is pinned per OS account and host in `$RUMAHL_STATE_DIR/
 
 The repository includes a development example store:
 
+
+
 **shell**
 
 ```
 scripts/dev-example-store.sh
 # builds and signs example apps, then starts a local HTTPS store
 ```
+
+
 
 
 
@@ -3317,16 +4352,20 @@ A custom storefront can also be the start page of a normal browser. It still can
 
 ## A simple architecture
 
+
+
 **static storefront**
 
 ```
 store.example
-├── index.html your storefront
-├── app.js fetches and renders the catalogue
-├── catalog/store.json the same index used by rumahl OS
+├── index.html              your storefront
+├── app.js                  fetches and renders the catalogue
+├── catalog/store.json      the same index used by rumahl OS
 ├── packages/notes.package.json
 └── media/notes-icon.png
 ```
+
+
 
 
 
@@ -3347,33 +4386,39 @@ If your website is on a different origin from the index, serve CORS headers that
 
 The index is deliberately small and source-owned. Required fields fail the catalogue when missing; optional fields can be omitted.
 
+
+
 **storefront/index.ts**
 
 ```
 type StoreIndex = {
- storeVersion: 1;
- name: string;
- description?: string;
- apps: StoreApp[];
+  storeVersion: 1;
+  name: string;
+  description?: string;
+  apps: StoreApp[];
 };
 
 type StoreApp = {
- id: string;
- title: string;
- version: string;
- summary?: string;
- publisher?: string;
- packageUrl: string;
- category?: string;
- categories?: string[];
- rating?: number;
- downloads?: number;
- featured?: boolean;
- permissions?: string[];
- iconUrl?: string;
- screenshots?: string[];
+  id: string;
+  title: string;
+  version: string;
+  summary?: string;
+  publisher?: string;
+  packageUrl: string;
+  category?: string;
+  categories?: string[];
+  rating?: number;
+  downloads?: number;
+  featured?: boolean;
+  permissions?: string[];
+  iconUrl?: string;
+  screenshots?: string[];
 };
 ```
+
+
+
+
 
 **storefront/store.js**
 
@@ -3381,15 +4426,17 @@ type StoreApp = {
 const INDEX_URL = "/catalog/store.json";
 
 export async function loadStore() {
- const response = await fetch(INDEX_URL, {headers: {accept: "application/json"}});
- if (!response.ok) throw new Error(`Store index returned ${response.status}`);
- const value = await response.json();
- if (value?.storeVersion !== 1 || !Array.isArray(value.apps)) {
- throw new Error("Unsupported store index");
- }
- return value;
+  const response = await fetch(INDEX_URL, {headers: {accept: "application/json"}});
+  if (!response.ok) throw new Error(`Store index returned ${response.status}`);
+  const value = await response.json();
+  if (value?.storeVersion !== 1 || !Array.isArray(value.apps)) {
+    throw new Error("Unsupported store index");
+  }
+  return value;
 }
 ```
+
+
 
 > **Treat the index as untrusted data**
 > Never insert catalogue strings with innerHTML. Use textContent or a templating layer that escapes by default. The index is data, not markup.
@@ -3397,6 +4444,8 @@ export async function loadStore() {
 ## Render a catalogue
 
 A useful storefront answers four questions quickly: what is this app, who publishes it, what does it need, and how do I get it in rumahl OS.
+
+
 
 **storefront/render.js**
 
@@ -3406,38 +4455,40 @@ import {loadStore} from "./store.js";
 const grid = document.querySelector("[data-apps]");
 
 function card(app) {
- const article = document.createElement("article");
- article.className = "app-card";
+  const article = document.createElement("article");
+  article.className = "app-card";
 
- const title = document.createElement("h2");
- title.textContent = app.title;
+  const title = document.createElement("h2");
+  title.textContent = app.title;
 
- const summary = document.createElement("p");
- summary.textContent = app.summary ?? "No summary provided.";
+  const summary = document.createElement("p");
+  summary.textContent = app.summary ?? "No summary provided.";
 
- const meta = document.createElement("p");
- meta.className = "meta";
- meta.textContent = [app.publisher, app.category, app.version]
- .filter(Boolean)
- .join(" · ");
+  const meta = document.createElement("p");
+  meta.className = "meta";
+  meta.textContent = [app.publisher, app.category, app.version]
+    .filter(Boolean)
+    .join(" · ");
 
- const permissions = document.createElement("p");
- permissions.className = "permissions";
- permissions.textContent = app.permissions?.length
- ? `Requests: ${app.permissions.join(", ")}`
- : "No permissions listed by the source.";
+  const permissions = document.createElement("p");
+  permissions.className = "permissions";
+  permissions.textContent = app.permissions?.length
+    ? `Requests: ${app.permissions.join(", ")}`
+    : "No permissions listed by the source.";
 
- const link = document.createElement("a");
- link.href = `/app/?id=${encodeURIComponent(app.id)}`;
- link.textContent = "View app";
+  const link = document.createElement("a");
+  link.href = `/app/?id=${encodeURIComponent(app.id)}`;
+  link.textContent = "View app";
 
- article.append(title, summary, meta, permissions, link);
- return article;
+  article.append(title, summary, meta, permissions, link);
+  return article;
 }
 
 const store = await loadStore();
 grid.replaceChildren(...store.apps.map(card));
 ```
+
+
 
 Use the signed manifest as the authority for permissions and version. If the index omits an app or cannot be fetched, show the failure instead of silently using stale data.
 
@@ -3456,28 +4507,23 @@ There is no install API and no documented custom URL scheme for adding a source.
 - Open the Store, choose the source and install the signed package.
 
 
+
+
 **storefront/source.html**
 
 ```
-
-
-
-## Add this store to rumahl OS
-
-
-
-Open Settings → Store sources, then add this URL.
-
-
- `https://store.example/catalog/store.json`
- Copy source URL
-
-
-
-Installation happens in the Store. This website cannot install apps directly.
-
-
+<section class="source-url" aria-labelledby="source-heading">
+  <h2 id="source-heading">Add this store to rumahl OS</h2>
+  <p>Open Settings → Store sources, then add this URL.</p>
+  <div class="source-row">
+    <code id="store-url">https://store.example/catalog/store.json</code>
+    <button type="button" data-copy-source>Copy source URL</button>
+  </div>
+  <p class="hint">Installation happens in the Store. This website cannot install apps directly.</p>
+</section>
 ```
+
+
 
 > **The external website is not the installer**
 > The package document is transport for the signed package. Opening it in a browser does not install anything, and it must not be presented as a download-and-run installer.
@@ -3497,6 +4543,8 @@ Installation happens in the Store. This website cannot install apps directly.
 - If an app is removed from the index, return a clear not-found state.
 
 
+
+
 **storefront/detail.js**
 
 ```
@@ -3506,12 +4554,14 @@ const store = await loadStore();
 const app = store.apps.find((entry) => entry.id === id);
 
 if (!app) {
- document.querySelector("[data-app]").textContent =
- "This app is not in the current catalogue.";
+  document.querySelector("[data-app]").textContent =
+    "This app is not in the current catalogue.";
 } else {
- renderApp(app);
+  renderApp(app);
 }
 ```
+
+
 
 ## Follow the store guidelines
 
@@ -3675,6 +4725,8 @@ A custom storefront does not create a fourth store type and does not change the 
 
 - Do not use “verified”, “certified”, “reviewed” or a checkmark badge unless the claim is defined and true. rumahl currently has no app certification program.
 
+- If the app needs an external service or account, name the feature and state what works without it. Do not hide the dependency behind a sign-in wall or a vague “cloud” claim.
+
 
 > **A signature is not an endorsement**
 > A valid package signature proves the publisher key and the bytes. It does not prove safety, quality or review. A store listing must not imply otherwise.
@@ -3782,6 +4834,8 @@ A custom storefront is allowed. It must remain a storefront, not a parallel oper
 - Report a security issue with a documented contact and a response process.
 
 
+
+
 **baseline headers**
 
 ```
@@ -3790,6 +4844,8 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains
 Referrer-Policy: strict-origin-when-cross-origin
 X-Content-Type-Options: nosniff
 ```
+
+
 
 ## Artwork and screenshots
 
@@ -3892,87 +4948,101 @@ One repository that produces signed packages, a valid `store.json`, a custom sto
 
 ## What you will build
 
+
+
 **repository**
 
 ```
 my-store/
 ├── apps/
-│ └── notes/
-│ ├── manifest.json
-│ └── frontend/
-│ ├── index.html
-│ └── main.js
-├── keys/ # never commit the private keystore
+│   └── notes/
+│       ├── manifest.json
+│       └── frontend/
+│           ├── index.html
+│           └── main.js
+├── keys/                  # never commit the private keystore
 ├── scripts/
-│ ├── package.mjs # signed directory -> package document
-│ └── index.mjs # catalogue entry generation
+│   ├── package.mjs        # signed directory -> package document
+│   └── index.mjs          # catalogue entry generation
 ├── site/
-│ ├── index.html # your custom storefront (optional)
-│ ├── app.js
-│ ├── store.json
-│ ├── packages/
-│ │ └── notes.package.json
-│ └── media/
-│ ├── notes-icon.png
-│ └── notes-screen.png
-└── trust.json # development verification only
+│   ├── index.html         # your custom storefront (optional)
+│   ├── app.js
+│   ├── store.json
+│   ├── packages/
+│   │   └── notes.package.json
+│   └── media/
+│       ├── notes-icon.png
+│       └── notes-screen.png
+└── trust.json             # development verification only
 ```
+
+
 
 The same `site/` directory is both an HTTPS source and a custom storefront. Inside rumahl OS, only `store.json` and the signed packages matter; the website is an additional discovery surface.
 
 ## 1. The app manifest
 
+
+
 **apps/notes/manifest.json**
 
 ```
 {
- "formatVersion": 1,
- "publisherId": "com.example",
- "app": {
- "appId": "com.example.notes",
- "version": "1.0.0",
- "displayName": "Notes",
- "runtime": {
- "kind": "web",
- "entrypoints": [
- { "id": "main", "kind": "web-asset", "path": "frontend/index.html" }
- ]
- },
- "lifecycle": "on-demand",
- "permissions": [
- { "id": "com.rumahl.os.window", "scope": "user-own", "required": true },
- { "id": "com.rumahl.os.theme", "scope": "user-own", "required": true }
- ],
- "settings": []
- }
+  "formatVersion": 1,
+  "publisherId": "com.example",
+  "app": {
+    "appId": "com.example.notes",
+    "version": "1.0.0",
+    "displayName": "Notes",
+    "runtime": {
+      "kind": "web",
+      "entrypoints": [
+        { "id": "main", "kind": "web-asset", "path": "frontend/index.html" }
+      ]
+    },
+    "lifecycle": "on-demand",
+    "permissions": [
+      { "id": "com.rumahl.os.window", "scope": "user-own", "required": true },
+      { "id": "com.rumahl.os.theme", "scope": "user-own", "required": true }
+    ],
+    "settings": []
+  }
 }
 ```
+
+
 
 The exact bytes of this file are what the signature covers. The importer validates the schema, entrypoints, permissions and every payload digest.
 
 ## 2. Sign the package
 
+
+
 **shell**
 
 ```
 cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \
- --key-id example-1 --publisher com.example \
- --keystore keys/example.json --trust-store trust.json
+  --key-id example-1 --publisher com.example \
+  --keystore keys/example.json --trust-store trust.json
 
 cargo run -p rumahl-app-packages --bin rumahl-package -- sign \
- --package build/notes \
- --manifest apps/notes/manifest.json \
- --keystore keys/example.json
+  --package build/notes \
+  --manifest apps/notes/manifest.json \
+  --keystore keys/example.json
 
 cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
- --package build/notes --trust-store trust.json
+  --package build/notes --trust-store trust.json
 ```
+
+
 
 The signed directory now contains `package.json`, `package.sig.json` and the payload. Keep `keys/example.json` out of the repository and out of CI logs.
 
 ## 3. Build the package document
 
 A package URL returns a JSON envelope with base64 file contents. The shell sends the same files through the authenticated import endpoint; the Rust importer still verifies the signature.
+
+
 
 **scripts/package.mjs**
 
@@ -3981,36 +5051,40 @@ import {readdir, readFile, writeFile, mkdir} from "node:fs/promises";
 import {join, relative} from "node:path";
 
 async function filesUnder(root, current = root) {
- const entries = await readdir(current, {withFileTypes: true});
- const files = [];
- for (const entry of entries) {
- const path = join(current, entry.name);
- if (entry.isDirectory()) files.push(...await filesUnder(root, path));
- else files.push(path);
- }
- return files;
+  const entries = await readdir(current, {withFileTypes: true});
+  const files = [];
+  for (const entry of entries) {
+    const path = join(current, entry.name);
+    if (entry.isDirectory()) files.push(...await filesUnder(root, path));
+    else files.push(path);
+  }
+  return files;
 }
 
 export async function packageDocument(packageDir, output) {
- const files = [];
- for (const path of (await filesUnder(packageDir)).sort()) {
- files.push({
- path: relative(packageDir, path).split("\\").join("/"),
- content: (await readFile(path)).toString("base64")
- });
- }
- await mkdir(join(output, "packages"), {recursive: true});
- await writeFile(
- join(output, "packages", "notes.package.json"),
- JSON.stringify({packageVersion: 1, files})
- );
+  const files = [];
+  for (const path of (await filesUnder(packageDir)).sort()) {
+    files.push({
+      path: relative(packageDir, path).split("\\").join("/"),
+      content: (await readFile(path)).toString("base64")
+    });
+  }
+  await mkdir(join(output, "packages"), {recursive: true});
+  await writeFile(
+    join(output, "packages", "notes.package.json"),
+    JSON.stringify({packageVersion: 1, files})
+  );
 }
 ```
+
+
 
 > **Paths are part of the package**
 > Keep every path exactly as it appears in the signed manifest. Do not rename, rewrite or normalise files while building the package document.
 
 ## 4. Generate the index
+
+
 
 **scripts/index.mjs**
 
@@ -4018,27 +5092,29 @@ export async function packageDocument(packageDir, output) {
 import {writeFile} from "node:fs/promises";
 
 const store = {
- storeVersion: 1,
- name: "Example Store",
- description: "Small local-first apps for the home.",
- apps: [
- {
- id: "com.example.notes",
- title: "Notes",
- version: "1.0.0",
- summary: "A local-first notes app.",
- publisher: "Example",
- packageUrl: "packages/notes.package.json",
- category: "Productivity",
- iconUrl: "media/notes-icon.png",
- screenshots: ["media/notes-screen.png"],
- permissions: ["Control its own window", "Follow the OS theme"]
- }
- ]
+  storeVersion: 1,
+  name: "Example Store",
+  description: "Small local-first apps for the home.",
+  apps: [
+    {
+      id: "com.example.notes",
+      title: "Notes",
+      version: "1.0.0",
+      summary: "A local-first notes app.",
+      publisher: "Example",
+      packageUrl: "packages/notes.package.json",
+      category: "Productivity",
+      iconUrl: "media/notes-icon.png",
+      screenshots: ["media/notes-screen.png"],
+      permissions: ["Control its own window", "Follow the OS theme"]
+    }
+  ]
 };
 
 await writeFile("site/store.json", JSON.stringify(store, null, 2) + "\n");
 ```
+
+
 
 `packageUrl` is relative to the index URL, so the same index works on HTTPS and on a GitHub raw URL. Optional fields are omitted when you do not have real values.
 
@@ -4060,50 +5136,54 @@ await writeFile("site/store.json", JSON.stringify(store, null, 2) + "\n");
 
 For a GitHub source, relative package URLs resolve against the raw index URL. Keep the `packages/` and `media/` directories next to `store.json`.
 
+
+
 **github-pages.yml**
 
 ```
 name: Publish store
 
 on:
- push:
- tags: ["v*"]
+  push:
+    tags: ["v*"]
 
 permissions:
- contents: read
- pages: write
- id-token: write
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
- publish:
- runs-on: ubuntu-latest
- steps:
- - uses: actions/checkout@v4
- - uses: dtolnay/rust-toolchain@stable
- - name: Restore signing key
- run: |
- mkdir -p keys
- echo "$RUMAHL_KEYSTORE" | base64 -d > keys/example.json
- chmod 600 keys/example.json
- env:
- RUMAHL_KEYSTORE: ${{ secrets.RUMAHL_KEYSTORE }}
- - name: Build package CLI
- run: cargo build --locked -p rumahl-app-packages --bin rumahl-package
- - name: Sign and package
- run: |
- mkdir -p build/notes
- cp -R apps/notes/frontend build/notes/frontend
- target/debug/rumahl-package sign \
- --package build/notes \
- --manifest apps/notes/manifest.json \
- --keystore keys/example.json
- node scripts/package.mjs
- node scripts/index.mjs
- - uses: actions/upload-pages-artifact@v3
- with:
- path: site
- - uses: actions/deploy-pages@v4
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Restore signing key
+        run: |
+          mkdir -p keys
+          echo "$RUMAHL_KEYSTORE" | base64 -d > keys/example.json
+          chmod 600 keys/example.json
+        env:
+          RUMAHL_KEYSTORE: ${{ secrets.RUMAHL_KEYSTORE }}
+      - name: Build package CLI
+        run: cargo build --locked -p rumahl-app-packages --bin rumahl-package
+      - name: Sign and package
+        run: |
+          mkdir -p build/notes
+          cp -R apps/notes/frontend build/notes/frontend
+          target/debug/rumahl-package sign \
+            --package build/notes \
+            --manifest apps/notes/manifest.json \
+            --keystore keys/example.json
+          node scripts/package.mjs
+          node scripts/index.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
 ```
+
+
 
 Store the keystore as an encrypted repository secret. A leaked signing key lets an attacker publish as your publisher identity; rotate the key and treat the old identity as compromised.
 
@@ -4124,12 +5204,16 @@ Store the keystore as an encrypted repository secret. A leaked signing key lets 
 - Disable the source and confirm the catalogue disappears from the Store navigation.
 
 
+
+
 **shell**
 
 ```
 scripts/dev-example-store.sh
 # builds and signs example apps, serves the site, and mirrors a GitHub source tree
 ```
+
+
 
 ## 7. Add the custom storefront
 
@@ -4206,19 +5290,23 @@ Start with a verified package directory containing `package.json`, `package.sig.
 
 A source package URL returns a JSON envelope with base64 file contents. The shell validates the envelope, then sends the files through the authenticated import endpoint. The Rust importer verifies the signature and every digest.
 
+
+
 **notes.package.json**
 
 ```
 {
- "packageVersion": 1,
- "files": [
- { "path": "package.json", "content": " " },
- { "path": "package.sig.json", "content": " " },
- { "path": "frontend/index.html", "content": " " },
- { "path": "frontend/main.js", "content": " " }
- ]
+  "packageVersion": 1,
+  "files": [
+    { "path": "package.json", "content": "<base64>" },
+    { "path": "package.sig.json", "content": "<base64>" },
+    { "path": "frontend/index.html", "content": "<base64>" },
+    { "path": "frontend/main.js", "content": "<base64>" }
+  ]
 }
 ```
+
+
 
 Keep the paths exactly as they appear in the package manifest. The package document is transport, not a second manifest; do not rename or rewrite files during packaging.
 
@@ -4226,25 +5314,29 @@ Keep the paths exactly as they appear in the package manifest. The package docum
 
 The source index points at the package document and supplies display metadata. Required fields fail the index when missing; optional metadata is ignored when invalid.
 
+
+
 **index entry**
 
 ```
 {
- "id": "com.example.notes",
- "title": "Notes",
- "version": "1.0.0",
- "summary": "A local-first notes app.",
- "publisher": "Example",
- "packageUrl": "https://store.example/packages/notes.package.json",
- "category": "Productivity",
- "rating": 4.8,
- "downloads": 18400,
- "featured": true,
- "permissions": ["Read personal files", "Show notifications"],
- "iconUrl": "https://store.example/media/notes-icon.png",
- "screenshots": ["https://store.example/media/notes-screen.png"]
+  "id": "com.example.notes",
+  "title": "Notes",
+  "version": "1.0.0",
+  "summary": "A local-first notes app.",
+  "publisher": "Example",
+  "packageUrl": "https://store.example/packages/notes.package.json",
+  "category": "Productivity",
+  "rating": 4.8,
+  "downloads": 18400,
+  "featured": true,
+  "permissions": ["Read personal files", "Show notifications"],
+  "iconUrl": "https://store.example/media/notes-icon.png",
+  "screenshots": ["https://store.example/media/notes-screen.png"]
 }
 ```
+
+
 
 
 
@@ -4294,6 +5386,8 @@ The front page is assembled from source metadata, not custom source HTML. Set `f
 - No secret, keystore or private source map is inside the payload.
 
 - Every permission is used and explained; optional permissions are handled when denied.
+
+- If the app needs an external service or account, the listing states the feature and what still works without it.
 
 - Icon and screenshots are real, same-origin and show the actual app.
 
@@ -4349,17 +5443,21 @@ A repeatable preflight before a package reaches a store. This is not a certifica
 
 Run the same checks the importer will run, against the same trust store the target device uses.
 
+
+
 **shell**
 
 ```
 rumahl-package verify \
- --package dist/notes \
- --trust-store trust.json
+  --package dist/notes \
+  --trust-store trust.json
 
 # Confirm the package is deterministic and the manifest is unchanged.
 sha256sum dist/notes/package.json
 find dist/notes -type f -print0 | sort -z | xargs -0 sha256sum
 ```
+
+
 
 
 
@@ -4399,24 +5497,28 @@ Store the verification output with the release record. It is evidence for the ex
 - Capability handlers validate the resource and return bounded results.
 
 
+
+
 **permission justification**
 
 ```
 "permissions": [
- {
- "id": "com.rumahl.os.network",
- "scope": "user-selected",
- "required": true,
- "reason": "Reach the NAS address the user configures"
- },
- {
- "id": "rumahl.files.read",
- "scope": "user-selected",
- "required": false,
- "reason": "Attach a note from a file the user picks"
- }
+  {
+    "id": "com.rumahl.os.network",
+    "scope": "user-selected",
+    "required": true,
+    "reason": "Reach the NAS address the user configures"
+  },
+  {
+    "id": "rumahl.files.read",
+    "scope": "user-selected",
+    "required": false,
+    "reason": "Attach a note from a file the user picks"
+  }
 ]
 ```
+
+
 
 ## 3. Manual QA matrix
 
@@ -4477,6 +5579,7 @@ Run the matrix against the signed package, not a development build with differen
 | Version | Matches the signed manifest |
 | Rating / downloads | Real measurements or omitted |
 | Permissions | Matches the manifest or omitted |
+| External dependency | Service or account named; affected feature and limits stated |
 | Screenshots | Show the real app; no invented features |
 | Featured | An editorial choice, not a paid ranking |
 | Badges | No “certified”, “verified” or “reviewed by rumahl” claim |
@@ -4504,18 +5607,22 @@ For a custom storefront, also review identity, accessibility, privacy, support a
 - Announce security-relevant changes and the supported version.
 
 
+
+
 **release layout**
 
 ```
 release/
 ├── 1.4.0/
-│ ├── notes.package.json
-│ ├── package.json
-│ ├── package.sig.json
-│ └── verify.txt
-├── 1.3.0/ # kept for rollback
-└── index.json # points at the current version
+│   ├── notes.package.json
+│   ├── package.json
+│   ├── package.sig.json
+│   └── verify.txt
+├── 1.3.0/          # kept for rollback
+└── index.json      # points at the current version
 ```
+
+
 
 ## 7. Incident response
 
@@ -4646,18 +5753,22 @@ rumahl verifies packages and shows source provenance. It does not yet have an ap
 
 Package signatures are checked against the device’s configured trust store. A development image may use a development trust store; that is not a release certification. A store source is a separate trust decision: the source certificate is pinned per OS account and host, and a changed certificate asks again.
 
+
+
 **trust model**
 
 ```
 score:
- package signature verified
- payload hashes verified
- publisher identity verified against trust store
- source TLS pinned per account + host
- install journal verified before snapshot
- app behavior / security NOT certified
- publisher review NOT implemented
+  package signature          verified
+  payload hashes             verified
+  publisher identity         verified against trust store
+  source TLS                 pinned per account + host
+  install journal            verified before snapshot
+  app behavior / security    NOT certified
+  publisher review           NOT implemented
 ```
+
+
 
 ## Trust vocabulary
 
@@ -4713,6 +5824,253 @@ For now, use the package and source checks in [Publish an app](/docs/publish/) a
 
 # Themes
 
+## Themes
+
+URL: https://rumahl.dev/docs/themes/
+
+Author, package and install RUI themes for rumahl OS: the data contract, token roles, ports, parameters and safe code.
+
+Themes
+
+
+
+A theme is data, not a fork of the shell. It supplies semantic tokens, appearance modes and optional presentation; components read the tokens, so one package can restyle the whole OS.
+
+
+ [Create a theme](/docs/themes/authoring/)
+ [Tokens & parameters](/docs/themes/tokens/)
+
+
+ RUI · not RWDS
+ Light & dark
+ Sandboxed code
+ No remote assets
+
+
+
+
+ themes / appearance
+
+
+
+
+
+
+
+
+
+ The contract
+
+
+## One theme, every surface.
+
+
+
+RUI themes change colour, material, shape, motion and typography by writing semantic token values. Components never need to know which theme is active.
+
+
+
+
+ [Authoring ### Create a theme Start from Iris or Ground, define tokens and add user-facing parameters. Start authoring](/docs/themes/authoring/)
+ [Contract ### Tokens & parameters Colour, material, shape, motion, typography and parameter kinds. Read the token reference](/docs/themes/tokens/)
+ [Packaging ### Package & install theme.json, ZIP layout, validation, trust and uninstall. Read packaging](/docs/themes/packages/)
+ [Runtime ### How themes are applied The shell projects semantic tokens onto the document root. Read the shell contract](/docs/shell-ui/)
+
+
+
+
+
+
+ Self-contained by default
+
+
+## A theme must render without the network.
+
+
+
+A theme is visual data. Remote fonts, images, styles or scripts are dependencies, not theme assets. Use tokens, local CSS and system resources; keep the preview image for the gallery, not the runtime.
+
+
+ [Read the theme rules](/docs/themes/authoring/#self-contained)
+
+
+
+
+ Theme package No remote fonts or images
+
+
+
+
+### Tokens and local CSS, not a remote asset bundle.
+
+
+
+The theme package inlines its styles and optional code. It has no remote font or image field, so a theme that needs a CDN is not portable and not offline-safe.
+
+
+
+- **Fonts:** a system stack or an OS-bundled face; no Google Fonts or remote `@font-face`.
+
+- **Images:** gradients, patterns and token-driven surfaces; `preview.png` is gallery metadata, not a runtime background.
+
+- **Code:** presentation only; no `fetch`, XHR, WebSocket or remote scripts.
+
+ [Read the packaging check](/docs/themes/packages/#self-contained)
+
+
+
+
+
+
+
+ Before you start
+
+
+## Themes are RUI, not RWDS.
+
+
+
+RUI is the operating-system design system. Websites, docs and editorial surfaces use RWDS. Do not ship an RUI theme as a website theme, and do not mix the two token families.
+
+
+ [Create a theme](/docs/themes/authoring/)
+
+
+
+
+
+
+ Current state
+
+
+## Local packages, not a marketplace.
+
+
+
+Local installation and validation exist. A public theme marketplace and general third-party distribution are not the same thing as a local package.
+
+
+
+
+
+- **Package** theme.json, or a ZIP with theme.json at the root or one directory deep.
+
+- **Modes** Light, dark or both; the shell falls back to a supported mode.
+
+- **Code** Optional theme code is sandboxed by default; full shell access needs explicit trust.
+
+- **Limits** No public theme marketplace is available today.
+
+
+
+
+
+
+ Dos and don’ts
+
+
+## Rules for themes.
+
+
+
+A theme changes semantic tokens, not component structure. It should survive a new component, a new mode and a different screen without knowing which app is on screen — and it should render without the network.
+
+
+
+
+
+
+ Do 7
+
+
+
+
+Start from the semantic token set and keep the light and dark roles paired.
+
+
+
+
+
+Use parameters for user choices such as accent, density or radius; keep layout structure in the components.
+
+
+
+
+
+Test every bundled mode, both color schemes and a 390px viewport.
+
+
+
+
+
+Ship tokens, assets and the manifest together, and bump the version when any of them changes.
+
+
+
+
+
+Give every parameter a safe default so the theme still renders when a value is missing.
+
+
+
+
+
+Keep the theme self-contained: system fonts, tokens and local CSS.
+
+
+
+
+
+Test with the network disconnected and keep `preview.png` out of runtime CSS.
+
+
+
+
+ Don’t 7
+
+
+
+
+Hard-code raw colors outside the token set, or override component internals with theme CSS.
+
+
+
+
+
+Depend on a specific app, store catalogue or page being present.
+
+
+
+
+
+Edit the synced RWDS files in place instead of extending them.
+
+
+
+
+
+Use a parameter to change information architecture or hide required controls.
+
+
+
+
+
+Publish a theme package without its assets or with a version that did not change.
+
+
+
+
+
+Use remote `@import`, fonts, wallpapers or images.
+
+
+
+
+
+Fetch data from theme code or make rendering depend on a network call.
+
+---
+
 ## Create a theme
 
 URL: https://rumahl.dev/docs/themes/authoring/
@@ -4749,31 +6107,35 @@ RUI is the operating-system design system. A theme is a resolved set of token va
 
 Use the public SDK when the theme lives in the RUI workspace. Omitted tokens fall back to the default base, so a theme is always complete.
 
+
+
 **theme.ts**
 
 ```
 import { defineTheme, registerTheme } from "@rumahl/ui/sdk";
 
 export const ocean = registerTheme(defineTheme({
- id: "com.example.ocean",
- name: "Ocean",
- description: "A cool, low-contrast theme for dim rooms.",
- modes: ["light", "dark"],
- base: "iris",
- tokens: {
- "color.accent": "#0b6ea8",
- "color.accent.strong": "#3b9ad1",
- "color.canvas.background": "#071a24",
- "color.panel.background": "#0d2733",
- "color.text.primary": "#eaf4f9",
- "color.text.muted": "#9ab4c2",
- "color.outline": "#ffffff24",
- "shape.radius.window": "16px",
- "material.opacity": "0.72",
- "typography.display": "\"Fraunces Variable\", Georgia, serif"
- }
+  id: "com.example.ocean",
+  name: "Ocean",
+  description: "A cool, low-contrast theme for dim rooms.",
+  modes: ["light", "dark"],
+  base: "iris",
+  tokens: {
+    "color.accent": "#0b6ea8",
+    "color.accent.strong": "#3b9ad1",
+    "color.canvas.background": "#071a24",
+    "color.panel.background": "#0d2733",
+    "color.text.primary": "#eaf4f9",
+    "color.text.muted": "#9ab4c2",
+    "color.outline": "#ffffff24",
+    "shape.radius.window": "16px",
+    "material.opacity": "0.72",
+    "typography.display": "\"Fraunces Variable\", Georgia, serif"
+  }
 }));
 ```
+
+
 
 Use `base: "ground"` only when the theme owns its presentation and should not inherit Iris chrome. For most themes, start with Iris and change tokens.
 
@@ -4802,79 +6164,144 @@ The complete token family and parameter reference is in [Theme tokens and parame
 
 The OS installs a `theme.json` file or a ZIP with `theme.json` at its root (or one directory deep). A ZIP can name sibling `styles.css`, `code.js` and a preview image; their contents are inlined into the installed theme.
 
+
+
 **package layout**
 
 ```
 ocean/
- theme.json
- styles.css # optional
- code.js # optional
- preview.png # optional
+  theme.json
+  styles.css      # optional
+  code.js         # optional
+  preview.png     # optional
 
 ```
+
+
+
+
 
 **theme.json**
 
 ```
 {
- "id": "com.example.ocean",
- "name": "Ocean",
- "description": "A cool theme for dim rooms.",
- "version": "0.1.0",
- "author": "com.example",
- "modes": ["light", "dark"],
- "variants": {
- "shellLayout": "dock",
- "launcherLayout": "springboard",
- "windowChrome": "standard"
- },
- "tokens": {
- "color.accent": "#0b6ea8",
- "color.canvas.background": "#071a24",
- "color.panel.background": "#0d2733",
- "color.text.primary": "#eaf4f9",
- "shape.radius.window": "16px"
- },
- "css": "styles.css"
+  "id": "com.example.ocean",
+  "name": "Ocean",
+  "description": "A cool theme for dim rooms.",
+  "version": "0.1.0",
+  "author": "com.example",
+  "modes": ["light", "dark"],
+  "variants": {
+    "shellLayout": "dock",
+    "launcherLayout": "springboard",
+    "windowChrome": "standard"
+  },
+  "tokens": {
+    "color.accent": "#0b6ea8",
+    "color.canvas.background": "#071a24",
+    "color.panel.background": "#0d2733",
+    "color.text.primary": "#eaf4f9",
+    "shape.radius.window": "16px"
+  },
+  "css": "styles.css"
 }
 ```
+
+
 
 > **CSS is presentation only**
 > The installed stylesheet is applied CSP-safely. It cannot replace a component contract or grant a capability. Theme code is a separate, explicit trust decision.
 
-## 4. Add tunable parameters
+## 4. Keep the theme self-contained
+
+A theme must render with the network disconnected. Remote fonts, images, stylesheets and scripts are not theme assets; they are dependencies that can fail, track the user or change after installation. The package already inlines `styles.css` and optional code.
+
+
+
+| Resource | Do | Don’t |
+| --- | --- | --- |
+| Fonts | A system stack or an OS-bundled face | Google Fonts, remote @font-face or @import |
+| Images and wallpaper | Gradients, patterns and token-driven surfaces | Remote background images, hotlinked wallpaper or a CDN |
+| CSS | Local styles.css inlined by the package | url(https://…) or a remote @import |
+| Code | Presentation-only theme lifecycle code | fetch, XHR, WebSocket or a remote script |
+| Icons | Built-in RUI artwork or tokens | A remote icon font or icon CDN |
+| Preview | preview.png for the gallery only | Using the preview as a runtime background |
+
+
+
+
+
+**don't: remote resources**
+
+```
+@import url("https://fonts.googleapis.com/css2?family=Fraunces");
+.hero {
+  background-image: url("https://cdn.example/wallpaper.jpg");
+}
+```
+
+
+
+
+
+**do: system fonts and local CSS**
+
+```
+/* Token values come from theme.json; the stylesheet stays local. */
+.surface {
+  font-family: var(--rumahl-ui-typography-ui);
+  background-image:
+    linear-gradient(135deg, #0d273300, #0d273366),
+    repeating-linear-gradient(90deg, #ffffff08 0 2px, transparent 2px 8px);
+}
+```
+
+
+
+> **No remote asset field in a theme package**
+> A package names theme.json, styles.css, code.js and preview.png; their contents are inlined. There is no remote font, image or stylesheet field. If a resource is not packaged or provided by the OS, it is not part of the theme.
+
+`preview.png` is gallery metadata. Do not reference it as a runtime background; use tokens, gradients and CSS patterns instead.
+
+If a visual idea seems to require a remote resource, it is not essential to the theme contract. Use a local fallback, a system asset or a token. A theme that cannot render offline is not ready to install.
+
+## 5. Add tunable parameters
 
 A parameter points at one token and asks the shell to render a control. Ranges are clamped; choices are discrete; colours can seed derived roles.
+
+
 
 **theme.json excerpt**
 
 ```
 "parameters": [
- {
- "kind": "range",
- "id": "corner",
- "token": "shape.radius.window",
- "min": 0,
- "max": 24,
- "step": 1,
- "label": { "en": "Window corners", "de": "Fensterecken" }
- },
- {
- "kind": "choice",
- "id": "material",
- "token": "material.blur",
- "options": [
- { "value": "6px", "label": { "en": "Calm" } },
- { "value": "36px", "label": { "en": "Deep glass" } }
- ],
- "label": { "en": "Glass depth" }
- }
+  {
+    "kind": "range",
+    "id": "corner",
+    "token": "shape.radius.window",
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "label": { "en": "Window corners", "de": "Fensterecken" }
+  },
+  {
+    "kind": "choice",
+    "id": "material",
+    "token": "material.blur",
+    "options": [
+      { "value": "6px", "label": { "en": "Calm" } },
+      { "value": "36px", "label": { "en": "Deep glass" } }
+    ],
+    "label": { "en": "Glass depth" }
+  }
 ]
 ```
 
+
+
 Parameters that reference an unknown token are rejected. A theme can ship its own labels in English and German. See [Tokens and parameters](/docs/themes/tokens/) for the complete kinds and rules.
 
-## 5. Test and install
+## 6. Test and install
 
 
 
@@ -4907,6 +6334,8 @@ Parameters that reference an unknown token are rejected. A theme can ship its ow
 - Long labels and German strings do not clip controls.
 
 - The theme does not depend on a particular wallpaper.
+
+- The theme renders with the network disconnected: no remote font, image, CSS or code request.
 
 - Every parameter writes only its declared token.
 
@@ -4995,69 +6424,77 @@ A parameter points at one token and asks the shell to render a control. The shel
 
 
 
+
+
 **theme.json parameters**
 
 ```
 "parameters": [
- {
- "kind": "range",
- "id": "corner",
- "token": "shape.radius.window",
- "min": 0,
- "max": 24,
- "step": 1,
- "unit": "px",
- "label": { "en": "Window corners", "de": "Fensterecken" }
- },
- {
- "kind": "color",
- "id": "accent",
- "token": "color.accent",
- "seed": true,
- "label": { "en": "Accent" }
- },
- {
- "kind": "choice",
- "id": "material",
- "token": "material.blur",
- "options": [
- { "value": "6px", "label": { "en": "Calm" } },
- { "value": "36px", "label": { "en": "Deep glass" } }
- ],
- "label": { "en": "Glass depth" }
- }
+  {
+    "kind": "range",
+    "id": "corner",
+    "token": "shape.radius.window",
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "unit": "px",
+    "label": { "en": "Window corners", "de": "Fensterecken" }
+  },
+  {
+    "kind": "color",
+    "id": "accent",
+    "token": "color.accent",
+    "seed": true,
+    "label": { "en": "Accent" }
+  },
+  {
+    "kind": "choice",
+    "id": "material",
+    "token": "material.blur",
+    "options": [
+      { "value": "6px", "label": { "en": "Calm" } },
+      { "value": "36px", "label": { "en": "Deep glass" } }
+    ],
+    "label": { "en": "Glass depth" }
+  }
 ]
 ```
+
+
 
 > **Unknown tokens are rejected**
 > A parameter that points at an unknown token fails validation. A parameter may write only its declared token.
 
 ## A complete token set
 
+
+
 **theme tokens**
 
 ```
 {
- "id": "com.example.ocean",
- "name": "Ocean",
- "modes": ["light", "dark"],
- "base": "iris",
- "tokens": {
- "color.accent": "#0b6ea8",
- "color.accent.strong": "#3b9ad1",
- "color.on.accent": "#ffffff",
- "color.canvas.background": "#071a24",
- "color.panel.background": "#0d2733",
- "color.text.primary": "#eaf4f9",
- "color.text.muted": "#9ab4c2",
- "color.outline": "#ffffff24",
- "shape.radius.window": "16px",
- "material.opacity": "0.72",
- "material.blur": "18px",
- "typography.display": "\"Fraunces Variable\", Georgia, serif"
- }
+  "id": "com.example.ocean",
+  "name": "Ocean",
+  "modes": ["light", "dark"],
+  "base": "iris",
+  "tokens": {
+    "color.accent": "#0b6ea8",
+    "color.accent.strong": "#3b9ad1",
+    "color.on.accent": "#ffffff",
+    "color.canvas.background": "#071a24",
+    "color.panel.background": "#0d2733",
+    "color.text.primary": "#eaf4f9",
+    "color.text.muted": "#9ab4c2",
+    "color.outline": "#ffffff24",
+    "shape.radius.window": "16px",
+    "material.opacity": "0.72",
+    "material.blur": "18px",
+    "typography.display": "\"Fraunces Variable\", Georgia, serif"
+  }
 }
 ```
+
+
 
 Omitted tokens fall back to the base, so a theme is always complete. That fallback is a floor, not a reason to omit the roles that define the theme.
 
@@ -5106,16 +6543,20 @@ A theme package is a JSON document or a ZIP with `theme.json` at its root. Styli
 
 The OS accepts a single `.json` file or a `.zip` with `theme.json` at the root or one directory deep. A ZIP may name sibling `styles.css`, `code.js` and a preview image; their contents are inlined into the installed theme.
 
+
+
 **package layout**
 
 ```
 ocean/
- theme.json
- styles.css # optional
- code.js # optional
- preview.png # optional
+  theme.json
+  styles.css      # optional
+  code.js         # optional
+  preview.png     # optional
 
 ```
+
+
 
 
 
@@ -5128,35 +6569,46 @@ ocean/
 
 
 
+## Self-contained package
+
+A theme package is self-contained by design. The files in the package are inlined; there is no remote asset field. A theme that loads a remote font, image or stylesheet is not portable and not offline-safe.
+
+> **No remote assets in a theme package**
+> A package inlines theme.json, styles.css, code.js and preview.png. It has no field for a remote font, image or stylesheet. A remote @import, url(https://…) or fetch() makes the theme dependent on a third party; remove it before install.
+
 ## theme.json
+
+
 
 **theme.json**
 
 ```
 {
- "id": "com.example.ocean",
- "name": "Ocean",
- "description": "A cool theme for dim rooms.",
- "version": "0.1.0",
- "author": "com.example",
- "modes": ["light", "dark"],
- "base": "iris",
- "variants": {
- "shellLayout": "dock",
- "launcherLayout": "springboard",
- "windowChrome": "standard"
- },
- "tokens": {
- "color.accent": "#0b6ea8",
- "color.canvas.background": "#071a24",
- "color.panel.background": "#0d2733",
- "color.text.primary": "#eaf4f9",
- "shape.radius.window": "16px"
- },
- "parameters": [],
- "css": "styles.css"
+  "id": "com.example.ocean",
+  "name": "Ocean",
+  "description": "A cool theme for dim rooms.",
+  "version": "0.1.0",
+  "author": "com.example",
+  "modes": ["light", "dark"],
+  "base": "iris",
+  "variants": {
+    "shellLayout": "dock",
+    "launcherLayout": "springboard",
+    "windowChrome": "standard"
+  },
+  "tokens": {
+    "color.accent": "#0b6ea8",
+    "color.canvas.background": "#071a24",
+    "color.panel.background": "#0d2733",
+    "color.text.primary": "#eaf4f9",
+    "shape.radius.window": "16px"
+  },
+  "parameters": [],
+  "css": "styles.css"
 }
 ```
+
+
 
 Omitted tokens fall back to the selected base. Use a stable `id`; the name is display metadata, not identity.
 
@@ -5205,6 +6657,7 @@ A theme that declares no runtime is treated as a shell-code theme for legacy com
 | Invalid mode | Mode not in light / dark | Declare supported modes only |
 | Preview missing | No sibling preview image | Optional; omit or add a real preview |
 | Theme looks incomplete | Required base roles omitted | Start from the base and override the roles that define the theme |
+| Remote URL or network call | Theme depends on a remote font, image or request | Remove it; use system resources, tokens or local CSS |
 | Code does not run | Runtime not declared or trust not granted | Review the code and grant trust explicitly |
 
 
@@ -5228,6 +6681,185 @@ Local installation and validation exist. A public theme marketplace and general 
 ---
 
 # Platform
+
+## Platform
+
+URL: https://rumahl.dev/docs/platform/
+
+The rumahl OS platform: architecture, local identity, themes, secrets, storage, shell contracts and release checks.
+
+Platform
+
+
+
+Architecture, local identity, appearance, data and the contracts that keep the OS boundary intact. Every operation has an identity; resources are logical references.
+
+
+ [Read the architecture](/docs/architecture/)
+ [Identity & OIDC](/docs/identity/)
+
+
+ Local-first
+ OIDC provider
+ Encrypted at rest
+
+
+
+
+ platform / contracts
+
+
+
+
+
+
+
+
+
+ Core contracts
+
+
+## How the system fits together.
+
+
+
+The shell is a client of the platform, not a privileged shortcut. These pages define the boundaries between them.
+
+
+
+
+ [Model ### Architecture Invariants, repository boundaries and the request path. Read the architecture](/docs/architecture/)
+ [Identity ### Identity & OIDC Local accounts, sessions, PKCE and the OpenID Provider. Read identity](/docs/identity/)
+ [Appearance ### Themes Tokens, modes, parameters and portable theme packages. Create a theme](/docs/themes/)
+ [Shell ### Shell & UI Routes, snapshots, surfaces and the custom front page. Read the shell contract](/docs/shell-ui/)
+
+
+
+
+
+
+ Data and operations
+
+
+## Keep data and updates inside the boundary.
+
+
+
+Secrets are write-only, storage is addressed through resources and updates must agree with the runtime and the journal.
+
+
+
+
+ [Security ### Secrets & storage Write-only secrets, encryption at rest and runtime delivery. Read the secret model](/docs/secrets/)
+ [Operations ### Storage & updates Volumes, schema safety and the current update boundary. Read storage](/docs/storage-updates/)
+ [Quality ### Testing & release Unit, bridge, browser and image checks before shipping. Open the check matrix](/docs/testing/)
+ [Diagnostics ### Troubleshooting Import, launch, bridge, store and consent failures. Troubleshoot](/docs/troubleshooting/)
+
+
+
+
+
+
+ Dos and don’ts
+
+
+## Rules for the platform.
+
+
+
+The platform is local-first, but local does not mean unguarded. Identity, installations, grants and secrets are checked against live state every time an operation crosses a boundary.
+
+
+
+
+
+
+ Do 5
+
+
+
+
+Authorize from the live account, installation and grants at launch and at each capability call.
+
+
+
+
+
+Keep data on the machine unless a user explicitly connects an external service.
+
+
+
+
+
+Use short-lived leases and re-check them instead of caching a decision forever.
+
+
+
+
+
+Document available, contract-only and blocked states explicitly.
+
+
+
+
+
+Keep the developer listener on loopback and use SSH forwarding for remote work.
+
+
+
+
+ Don’t 5
+
+
+
+
+Trust a manifest path, a cached grant or a claim made by the client.
+
+
+
+
+
+Expose the developer server as the public OS interface.
+
+
+
+
+
+Bypass the platform by calling an app service directly.
+
+
+
+
+
+Store secrets in a theme, a storefront or a client-side bundle.
+
+
+
+
+
+Promise production stability for a development checkout.
+
+
+
+
+
+
+
+
+
+ Next
+
+
+## Build on the platform.
+
+
+
+Apps consume the platform contracts; the Apps area has the package, API and bridge guides.
+
+
+ [Go to Apps](/docs/apps/)
+
+---
 
 ## Architecture
 
@@ -5267,23 +6899,27 @@ rumahl OS is a local-first platform, not a collection of privileged scripts. A s
 
 ## Request path
 
+
+
 **flow**
 
 ```
 OS shell / app window
- │ same-origin request or bridge call
- ▼
+        │  same-origin request or bridge call
+        ▼
 platform-web / platform-api
- │ Host, Origin, CSRF, session
- ▼
+        │  Host, Origin, CSRF, session
+        ▼
 platform-service
- │ account, installation, grants, policy
- ▼
+        │  account, installation, grants, policy
+        ▼
 domain core
- │ identity, resources, lifecycle
- ▼
+        │  identity, resources, lifecycle
+        ▼
 persistence / host adapter
 ```
+
+
 
 The frontend and installed apps never perform privileged host operations. A request passes through platform contracts so identity, permissions, resource ownership and policy can be enforced before work leaves the domain.
 
@@ -5389,45 +7025,55 @@ rumahl OS is a standards-compliant OpenID Provider for installed applications. P
 
 The discovery document advertises Authorization Code only, PKCE `S256`, pairwise subjects, EdDSA ID tokens and the `openid`, `profile` and `email` scopes. There is no implicit flow, password grant or refresh-token grant in the current provider.
 
+
+
 **discovery (shape)**
 
 ```
 {
- "issuer": "https://localhost:8443",
- "authorization_endpoint": "https://localhost:8443/oauth2/authorize",
- "token_endpoint": "https://localhost:8443/oauth2/token",
- "userinfo_endpoint": "https://localhost:8443/oauth2/userinfo",
- "jwks_uri": "https://localhost:8443/oauth2/jwks",
- "response_types_supported": ["code"],
- "grant_types_supported": ["authorization_code"],
- "subject_types_supported": ["pairwise"],
- "id_token_signing_alg_values_supported": ["EdDSA"],
- "code_challenge_methods_supported": ["S256"],
- "token_endpoint_auth_methods_supported": ["client_secret_basic", "none"],
- "scopes_supported": ["openid", "profile", "email"]
+  "issuer": "https://localhost:8443",
+  "authorization_endpoint": "https://localhost:8443/oauth2/authorize",
+  "token_endpoint": "https://localhost:8443/oauth2/token",
+  "userinfo_endpoint": "https://localhost:8443/oauth2/userinfo",
+  "jwks_uri": "https://localhost:8443/oauth2/jwks",
+  "response_types_supported": ["code"],
+  "grant_types_supported": ["authorization_code"],
+  "subject_types_supported": ["pairwise"],
+  "id_token_signing_alg_values_supported": ["EdDSA"],
+  "code_challenge_methods_supported": ["S256"],
+  "token_endpoint_auth_methods_supported": ["client_secret_basic", "none"],
+  "scopes_supported": ["openid", "profile", "email"]
 }
 ```
+
+
 
 ## Authorization Code + PKCE
 
 Generate a high-entropy verifier, send its SHA-256 challenge, then present the verifier at the token endpoint. Never put a client secret or a token in a URL.
 
+
+
 **authorization request**
 
 ```
 GET /oauth2/authorize?
- response_type=code&
- client_id=com.example.notes&
- redirect_uri=https%3A%2F%2Fnotes.example%2Fcallback&
- scope=openid%20profile&
- state= &
- nonce= &
- code_challenge= &
- code_challenge_method=S256 HTTP/1.1
+  response_type=code&
+  client_id=com.example.notes&
+  redirect_uri=https%3A%2F%2Fnotes.example%2Fcallback&
+  scope=openid%20profile&
+  state=<random-state>&
+  nonce=<random-nonce>&
+  code_challenge=<BASE64URL(SHA256(verifier))>&
+  code_challenge_method=S256 HTTP/1.1
 Host: localhost:8443
 ```
 
+
+
 The provider shows a local consent page. The user approves or denies the requested scopes for the live local account and session. Approval is a same-origin form post, not a JSON API.
+
+
 
 **token exchange**
 
@@ -5437,43 +7083,110 @@ Host: localhost:8443
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=authorization_code&
-code= &
+code=<authorization-code>&
 redirect_uri=https%3A%2F%2Fnotes.example%2Fcallback&
 client_id=com.example.notes&
-code_verifier=
+code_verifier=<original-verifier>
 ```
+
+
+
+
 
 **token response**
 
 ```
 {
- "access_token": "…",
- "id_token": "…",
- "token_type": "Bearer",
- "expires_in": 900,
- "scope": "openid profile"
+  "access_token": "…",
+  "id_token": "…",
+  "token_type": "Bearer",
+  "expires_in": 900,
+  "scope": "openid profile"
 }
 ```
+
+
 
 Access tokens and ID tokens expire after 15 minutes. The current provider does not issue refresh tokens; re-run the authorization flow when a token expires. The `id_token` is signed with EdDSA and uses a pairwise subject per client.
 
 ## UserInfo and claims
+
+
 
 **userinfo request**
 
 ```
 GET /oauth2/userinfo HTTP/1.1
 Host: localhost:8443
-Authorization: Bearer
+Authorization: Bearer <access-token>
 ```
+
+
+
+
 
 **userinfo response (shape)**
 
 ```
 {
- "sub": "
+  "sub": "<pairwise-subject>",
+  "name": "Ada",
+  "email": "ada@example.invalid",
+  "email_verified": true
+}
+```
 
-", "name": "Ada", "email": "ada@example.invalid", "email_verified": true } ``` | Claim | Scope | Notes | | --- | --- | --- | | sub | openid | Pairwise subject; stable for this client, not global across clients | | name | profile | Display name when available | | email | email | Email when available | | email_verified | email | Whether the account marked the address verified | | auth_time | openid | ID token claim for the authentication time | | nonce | openid | Echoed into the ID token for replay protection | ## Protocol errors | Error | Meaning | | --- | --- | | invalid_request | Missing or malformed parameter | | invalid_client | Unknown client or failed client authentication | | invalid_grant | Bad, expired or already-used authorization code; wrong redirect or verifier | | unsupported_response_type | Only code is supported | | invalid_scope | A scope the client is not allowed to request | | access_denied | The user denied consent | ## Flow rules - Use Authorization Code with PKCE for installed applications. - No resource-owner password grant, implicit flow or refresh-token grant is exposed. - Consent is explicit and revocable. A new scope is a new decision. - Uninstalling an app revokes its authorization codes, consents, access tokens and client registration. - Local accounts and OIDC sessions are separate from the website account or GitHub account. > **OIDC is optional** > An app can use local settings, capabilities and data without OIDC. A web app that does not need an external identity should not ask for it. ## Sessions and revocation A session is a live authorization input, not a permanent identity. Rust revalidates the live account, session, installation and grants at launch and on renewal. An explicit grant for a removed installation cannot authorize its replacement.
+
+
+
+
+| Claim | Scope | Notes |
+| --- | --- | --- |
+| sub | openid | Pairwise subject; stable for this client, not global across clients |
+| name | profile | Display name when available |
+| email | email | Email when available |
+| email_verified | email | Whether the account marked the address verified |
+| auth_time | openid | ID token claim for the authentication time |
+| nonce | openid | Echoed into the ID token for replay protection |
+
+
+
+## Protocol errors
+
+
+
+| Error | Meaning |
+| --- | --- |
+| invalid_request | Missing or malformed parameter |
+| invalid_client | Unknown client or failed client authentication |
+| invalid_grant | Bad, expired or already-used authorization code; wrong redirect or verifier |
+| unsupported_response_type | Only code is supported |
+| invalid_scope | A scope the client is not allowed to request |
+| access_denied | The user denied consent |
+
+
+
+## Flow rules
+
+
+
+- Use Authorization Code with PKCE for installed applications.
+
+- No resource-owner password grant, implicit flow or refresh-token grant is exposed.
+
+- Consent is explicit and revocable. A new scope is a new decision.
+
+- Uninstalling an app revokes its authorization codes, consents, access tokens and client registration.
+
+- Local accounts and OIDC sessions are separate from the website account or GitHub account.
+
+
+> **OIDC is optional**
+> An app can use local settings, capabilities and data without OIDC. A web app that does not need an external identity should not ask for it.
+
+## Sessions and revocation
+
+A session is a live authorization input, not a permanent identity. Rust revalidates the live account, session, installation and grants at launch and on renewal. An explicit grant for a removed installation cannot authorize its replacement.
 
 The shell should fail closed on a revoked session: close the frame, clear private in-memory state and offer a new login. Do not replay a stale lease or reuse a cached private response.
 
@@ -5516,32 +7229,40 @@ A secret is not a string in a manifest. It is a write-only value sealed at rest,
 
 On a host with a TPM, the field cipher is sealed by the TPM. Development and TPM-less hosts use a random 32-byte key in the state directory with owner-only permissions. The key never enters SQLite, logs or a browser bundle.
 
+
+
 **secret lifecycle**
 
 ```
 manifest setting: type "secret"
- ↓
+        ↓
 platform validates and seals the value
- ↓
+        ↓
 storage: app_setting(installation_id, key)
- ↓
+        ↓
 runtime request: decrypt server-side
- ↓
+        ↓
 attach to the authorized operation
- ↓
+        ↓
 return the result, never the secret
 ```
 
+
+
 ## Secret settings
+
+
 
 **manifest excerpt**
 
 ```
 "settings": [
- { "key": "ha.url", "title": "Home Assistant address", "type": "text" },
- { "key": "ha.token", "title": "Access token", "type": "secret", "required": true }
+  { "key": "ha.url", "title": "Home Assistant address", "type": "text" },
+  { "key": "ha.token", "title": "Access token", "type": "secret", "required": true }
 ]
 ```
+
+
 
 A secret must not declare `options`. An empty secret clears the stored value. A required value must be present after a write, otherwise the request is denied.
 
@@ -5557,6 +7278,8 @@ A secret must not declare `options`. An empty secret clears the stored value. A 
 
 
 
+
+
 **read settings**
 
 ```
@@ -5567,17 +7290,21 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
- "settingsVersion": 1,
- "id": "com.example.notes",
- "installationId": "0199…",
- "manifest": [
- { "key": "ha.url", "title": "Home Assistant address", "type": "text", "required": false },
- { "key": "ha.token", "title": "Access token", "type": "secret", "required": true }
- ],
- "values": { "ha.url": "http://homeassistant.local:8123" },
- "secrets": ["ha.token"]
+  "settingsVersion": 1,
+  "id": "com.example.notes",
+  "installationId": "0199…",
+  "manifest": [
+    { "key": "ha.url", "title": "Home Assistant address", "type": "text", "required": false },
+    { "key": "ha.token", "title": "Access token", "type": "secret", "required": true }
+  ],
+  "values": { "ha.url": "http://homeassistant.local:8123" },
+  "secrets": ["ha.token"]
 }
 ```
+
+
+
+
 
 **replace a secret**
 
@@ -5588,6 +7315,8 @@ Content-Type: application/json
 
 { "values": { "ha.token": "new-token" } }
 ```
+
+
 
 > **Write-only means write-only**
 > Do not design an app screen that reads a stored token back. Show “configured” and provide a replace action. The API returns configuration state, not the secret.
@@ -5688,16 +7417,20 @@ The state volume is not a public web root. App hosts serve only their own publis
 
 An app update needs more than replacing files: provider snapshot, schema migration, health check and rollback must agree. The platform must not advertise a new version before the updated runtime passes its health check.
 
+
+
 **update contract**
 
 ```
 stage update
- → provider snapshot
- → migrate
- → start updated runtime
- → health check
- → commit or rollback runtime + data together
+  → provider snapshot
+  → migrate
+  → start updated runtime
+  → health check
+  → commit or rollback runtime + data together
 ```
+
+
 
 ## Backups and recovery
 
@@ -5778,20 +7511,24 @@ The shell front page is owned by the shell. It is not a user-supplied HTML slot.
 
 An installed app runs in an isolated iframe. The shell owns the frame host, the launch lease and the bridge channel. The app owns only its own document and uses declared bridge methods for information, theme, settings, notifications, windows and capabilities.
 
+
+
 **bridge boundary**
 
 ```
 shell frame host
- │ postMessage · rumahl.bridge.v1
- ▼
+   │  postMessage · rumahl.bridge.v1
+   ▼
 app iframe (opaque origin)
- │ declared methods only
- ▼
+   │  declared methods only
+   ▼
 platform authorization
- │
- ▼
+   │
+   ▼
 capability / settings / notification result
 ```
+
+
 
 > **No direct app-to-app calls**
 > Apps must not open a direct channel to another app. A capability call goes through the platform, which knows the caller, installation and current grants.
@@ -5839,6 +7576,8 @@ A green unit test does not prove that an image boots or that a permission is enf
 
 ## Frontend checks
 
+
+
 **shell**
 
 ```
@@ -5848,9 +7587,13 @@ pnpm --dir frontend test
 pnpm --dir frontend build
 ```
 
+
+
 Run the checks from the repository root. A change to shared contracts can pass a component test and still break the SSR or client boundary; run both the unit suite and the production build.
 
 ## Rust checks
+
+
 
 **shell**
 
@@ -5860,9 +7603,13 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
 ```
 
+
+
 Dependency changes must respect `deny.toml`. Do not add a wildcard requirement or a dependency outside the license allowlist.
 
 ## Integration and browser checks
+
+
 
 **shell**
 
@@ -5872,6 +7619,8 @@ python3 tests/e2e/development/check.py --browser
 python3 tests/e2e/shell/check.py
 python3 -m unittest discover -s platform-buildroot/recovery -p "test_*.py" -v
 ```
+
+
 
 
 
@@ -5967,18 +7716,22 @@ Most failures are one of five boundaries: package verification, launch authoriza
 
 
 
+
+
 **shell**
 
 ```
 # Verify exactly what the platform will verify.
 rumahl-package verify \
- --package dist/notes \
- --trust-store trust.json
+  --package dist/notes \
+  --trust-store trust.json
 
 # Inspect the signed manifest bytes.
 sha256sum dist/notes/package.json
 cat dist/notes/package.sig.json
 ```
+
+
 
 Do not edit `package.json` after signing. Re-signing changes the signature envelope and requires the private key; never put the key in the package.
 
@@ -5999,18 +7752,22 @@ Do not edit `package.json` after signing. Re-signing changes the signature envel
 
 The shell only launches `RuntimeKind::Web` with a web-asset entrypoint. Assets must be published under the installation root. An unpublished app appears in the catalog as not launchable.
 
+
+
 **expected launch response**
 
 ```
 {
- "launchVersion": 1,
- "id": "com.example.notes",
- "installationId": "0199…",
- "lease": "…",
- "frameUrl": "https://0199….apps.localhost/launch/…/index.html",
- "renewAfterSeconds": 30
+  "launchVersion": 1,
+  "id": "com.example.notes",
+  "installationId": "0199…",
+  "lease": "…",
+  "frameUrl": "https://0199….apps.localhost/launch/…/index.html",
+  "renewAfterSeconds": 30
 }
 ```
+
+
 
 ## Bridge calls fail
 
@@ -6027,16 +7784,20 @@ The shell only launches `RuntimeKind::Web` with a web-asset entrypoint. Assets m
 
 
 
+
+
 **debug handshake**
 
 ```
 const rumahl = connectRumahlBridge();
 if (!rumahl.available) {
- // This is a standalone preview.
+  // This is a standalone preview.
 }
 const welcome = await rumahl.ready();
 console.log(welcome.appId, welcome.methods);
 ```
+
+
 
 A method is refused if the signed manifest did not declare its capability. The shell does not fall back to a broad baseline for a modern manifest.
 
@@ -6059,17 +7820,21 @@ A method is refused if the signed manifest did not declare its capability. The s
 
 
 
+
+
 **source resolution**
 
 ```
 GitHub source
- github:owner/repo
- github:owner/repo@main/catalog
- https://github.com/owner/repo/tree/main/catalog
+  github:owner/repo
+  github:owner/repo@main/catalog
+  https://github.com/owner/repo/tree/main/catalog
 
 Resolves to
- https://raw.githubusercontent.com/owner/repo/main/catalog/store.json
+  https://raw.githubusercontent.com/owner/repo/main/catalog/store.json
 ```
+
+
 
 Only GitHub is recognized by the current source parser. Another Git host is not a supported GitHub source; use an HTTPS index instead.
 

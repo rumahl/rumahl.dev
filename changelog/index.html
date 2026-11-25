@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/changelog/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=98f96ef97a1e" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=98f96ef97a1e" />
-  <link rel="stylesheet" href="/assets/site.css?v=98f96ef97a1e" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/site.css?v=56991dcd2ff6" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="changelog">
@@ -59,23 +59,54 @@
     <button type="button" data-changelog-filter="stores">Stores</button>
     <button type="button" data-changelog-filter="themes">Themes</button>
     <button type="button" data-changelog-filter="platform">Platform</button>
-    <span class="changelog-count" data-changelog-count>6 entries</span>
+    <span class="changelog-count" data-changelog-count>8 entries</span>
   </div>
 
   <div class="changelog-list">
-    <article class="changelog-item" id="2026-11-25-pixel-overview" data-categories="site docs">
+    <article class="changelog-item" id="2026-11-25-rules-per-area" data-categories="docs apps stores themes platform">
       <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time><span class="changelog-badge">Latest</span></div>
       <div class="changelog-card">
+        <div class="changelog-tags"><span>Docs</span><span>Apps</span><span>Stores</span><span>Themes</span><span>Platform</span></div>
+        <h2>Dos and don’ts moved into each area</h2>
+        <p>The central rules page is gone. Apps, Stores, Themes and Platform now carry their own rules, with a pixel graphic for every point and a clear Do / Don’t split.</p>
+        <ul>
+          <li>Each area landing page has a Dos and don’ts section with its own illustration.</li>
+          <li>Every rule is a card with a pixel graphic; Do is green and Don’t is red.</li>
+          <li>Home, the docs overview, the footer and the changelog link to the area sections instead of a central page.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/apps/#dos-and-donts">Apps rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/themes/#dos-and-donts">Themes rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/stores/#dos-and-donts">Stores rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/platform/#dos-and-donts">Platform rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+      </div>
+    </article>
+
+    <article class="changelog-item" id="2026-11-25-local-assets" data-categories="docs apps themes">
+      <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Docs</span><span>Apps</span><span>Themes</span></div>
+        <h2>Local assets first, and honest external dependencies</h2>
+        <p>Apps and themes are now documented as self-contained by default, with examples for bundling assets and a disclosure format for external services and accounts.</p>
+        <ul>
+          <li>Apps bundle CSS, JavaScript, fonts, icons and images; the UI no longer depends on a CDN.</li>
+          <li>Apps with an external account or service must label the feature and state what still works without it.</li>
+          <li>Themes use system fonts, tokens and local CSS; no remote fonts, images, styles or network calls.</li>
+          <li>Added pixel illustrations for local app assets, self-contained themes and account-gated features.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/app-packages/#local-assets">Asset rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/themes/authoring/#self-contained">Theme rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/apps/#dos-and-donts">Apps rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+      </div>
+    </article>
+
+    <article class="changelog-item" id="2026-11-25-pixel-overview" data-categories="site docs">
+      <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time></div>
+      <div class="changelog-card">
         <div class="changelog-tags"><span>Site</span><span>Docs</span></div>
-        <h2>Pixel illustrations, a larger overview and a dos and don’ts page</h2>
-        <p>The start page and the documentation overview now use detailed pixel illustrations for every area, and a new guidelines page states the rules for each topic.</p>
+        <h2>Pixel illustrations and a larger overview</h2>
+        <p>The start page and the documentation overview now use detailed pixel illustrations for every area, and the rules moved into the area pages.</p>
         <ul>
           <li>Area tiles and home path cards show full pixel illustrations instead of abstract icon scenes.</li>
           <li>The overview explains the four page types and the start page adds a local-first section and a release checklist.</li>
-          <li><a href="/docs/dos-and-donts/">Dos and don’ts</a> covers apps, themes, stores and the platform with a full illustration per topic.</li>
+          <li>The area pages now carry their own rules, with a full illustration per topic.</li>
           <li>The illustrations are inline SVG, so they adapt to light and dark mode without raster assets.</li>
         </ul>
-        <div class="changelog-links"><a href="/docs/">Open the overview <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/dos-and-donts/">Read the rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/">Start page <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+        <div class="changelog-links"><a href="/docs/">Open the overview <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/apps/#dos-and-donts">Read the rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/">Start page <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
       </div>
     </article>
 
@@ -167,11 +198,11 @@
         <p>An independent open-source platform for local apps and home services. Built in public.</p>
       </div>
       <div class="footer-cols">
-        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a></div>
-        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
-        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a></div>
-        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell & UI</a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/docs/dos-and-donts/">Dos & don’ts</a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
@@ -183,6 +214,6 @@
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=98f96ef97a1e" defer></script>
+  <script src="/assets/site.js?v=56991dcd2ff6" defer></script>
 </body>
 </html>

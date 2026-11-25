@@ -1,4 +1,4 @@
-import {callout, code, table} from './ui.mjs';
+import {callout, code, pixelScene, table} from './ui.mjs';
 
 export const appPackages = {
   title: 'App packages and manifest — rumahl.dev',
@@ -11,7 +11,7 @@ export const appPackages = {
 <p class="eyebrow">Apps · package contract</p>
 <h1>App packages and manifest.</h1>
 <p class="doc-lead">An app is a signed directory package. The manifest is the contract; the signature covers the exact manifest bytes and every payload file is authenticated.</p>
-<div class="doc-meta"><span>10 min read</span><span>Updated 24 November 2026</span><span>Package format v1</span></div>
+<div class="doc-meta"><span>14 min read</span><span>Updated 25 November 2026</span><span>Package format v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="boundary">The package boundary</h2>
@@ -26,6 +26,66 @@ ${table(['Limit', 'Value'], [
   ['Unknown fields', 'Rejected'],
 ])}
 ${callout('warning', 'Public assets only', 'The published web tree must contain public assets only. Never put keystores, credentials, source maps with secrets or local databases inside the installed payload.')}
+
+<h2 id="local-assets">Bundle what the app can serve locally</h2>
+<p>The installed package is the app’s asset root. A web app should render its own interface from that tree: HTML, CSS, JavaScript, fonts, icons, images and default copy. A CDN request is not part of the installation and can change or disappear after the package was signed.</p>
+${table(['Asset', 'Bundle it', 'Avoid'], [
+  ['CSS and JavaScript', 'Local files such as <code>./ui.css</code>, <code>./app.js</code> or local chunks', 'CDN links, remote <code>@import</code> or a third-party script tag'],
+  ['Fonts', 'Bundled WOFF2 with <code>@font-face</code>, or a system stack', 'Google Fonts, a remote font stylesheet or a hotlinked font file'],
+  ['Icons and images', 'Local SVG, PNG, WebP or AVIF under <code>./media/</code>', 'Remote icon sets, hotlinked screenshots or image CDNs'],
+  ['Default copy and data', 'Bundled JSON or constants required to render the first screen', 'A remote config fetch before the app can start'],
+  ['Live data', 'Brokered network with explicit origin consent', 'Using the network for the app shell, fonts or analytics'],
+])}
+${code('html', `<!-- Don't: third-party requests before the app can render -->
+<link rel="stylesheet" href="https://cdn.example/ui.css">
+<style>
+  @import url("https://fonts.example/inter.css");
+</style>
+<script src="https://cdn.example/chart.js"></script>
+<img src="https://cdn.example/hero.png" alt="">`, "don't: remote UI assets")}
+${code('html', `<!-- Do: every asset ships in the signed package -->
+<link rel="stylesheet" href="./ui.css">
+<style>
+  @font-face {
+    font-family: "Inter";
+    src: url("./fonts/inter.woff2") format("woff2");
+    font-display: swap;
+  }
+</style>
+<script src="./chart.js" defer></script>
+<img src="./media/hero.png" alt="Notes overview">`, 'do: signed package assets')}
+${callout('note', 'Relative paths stay inside the package', 'An absolute URL is a network dependency. Use paths relative to the app asset root and include every referenced file in <code>files[]</code> with its digest.')}
+<p>Bundling also keeps the release deterministic: the signature covers the bytes the user runs, the app starts offline and there is no silent third-party update between signing and launch.</p>
+
+<h3 id="external-services">Label external services and accounts</h3>
+<p>Some apps genuinely need a remote service, a server address or an account. That is allowed; hiding it is not. The listing summary or description and the app must say which feature needs the dependency and what remains possible without it.</p>
+<figure class="doc-illustration">
+  ${pixelScene('externalAccount', 420)}
+  <figcaption><span>Local features</span><span>Account-gated features</span></figcaption>
+</figure>
+${table(['Disclose', 'What to write'], [
+  ['Service or provider', 'Name the service and whether the user supplies the server URL.'],
+  ['Feature', 'List every feature that needs it: sync, sharing, live data or device control.'],
+  ['Works without', 'List the local features that still work: editing, search, export or settings.'],
+  ['Does not work', 'State the exact limits: no sync, no sharing, no multi-device access.'],
+  ['Account', 'Say whether an account is required, optional or only needed for one feature.'],
+  ['Data destination', 'Say what leaves the device and which server receives it.'],
+])}
+${code('text', `Notes
+
+Local notes, search and export work without an account.
+
+Requires: Nextcloud account and server URL for two-way sync and sharing.
+Without it: notes stay on this device; sync, sharing and multi-device access are unavailable.`, 'listing disclosure')}
+<p>Use the same three lines in the listing and in the app. Do not replace them with a vague “cloud features” claim.</p>
+${table(['Feature', 'Without the external account'], [
+  ['Local note editing and search', 'Works'],
+  ['Export to a local file', 'Works'],
+  ['Two-way sync', 'Requires Nextcloud'],
+  ['Sharing and multi-device access', 'Requires Nextcloud'],
+])}
+${callout('warning', 'Use listing text and the app UI, not an unknown manifest field', 'The manifest parser rejects unknown fields. There is no documented manifest field for an external account. Put the disclosure in the existing listing summary or description and in the app before sign-in; keep the package manifest valid.')}
+<p>In the app, show the same disclosure before the first sign-in or connection attempt and keep the local path usable. Do not put a sign-in wall in front of features that work without an account.</p>
 
 <h2 id="runtime">Runtime kinds</h2>
 ${table(['Kind', 'Entrypoint', 'Current behaviour'], [

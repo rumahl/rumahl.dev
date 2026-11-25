@@ -1,3 +1,4 @@
+import {rulesSection} from './rules.mjs';
 import {icon, pixelIcon} from './ui.mjs';
 
 function card(href, iconName, label, title, body, action) {
@@ -9,6 +10,26 @@ function card(href, iconName, label, title, body, action) {
     <b>${action} ${icon('arrow-right')}</b>
   </a>`;
 }
+
+const storeRules = {
+  scene: 'stores',
+  title: 'Rules for stores.',
+  lead: 'Every store uses the same OS Store frontend for install and updates. A custom storefront may help people discover packages, but it does not replace the OS Store or its rules.',
+  dos: [
+    {icon: 'package', text: 'Serve signed packages with clear source metadata, versions and compatibility notes.'},
+    {icon: 'check', text: 'Run the publisher preflight before every release and fix what it reports.'},
+    {icon: 'store', text: 'Keep one common OS Store frontend for installation, updates and removal.'},
+    {icon: 'info', text: 'State limits, support expectations and the current runtime status in the listing.'},
+    {icon: 'update', text: 'Link to the exact package and version a user is about to install.'},
+  ],
+  donts: [
+    {icon: 'warning', text: 'Present a signed package as reviewed, certified or endorsed by rumahl.'},
+    {icon: 'store', text: 'Build a storefront that replaces installation, checkout or update handling inside the OS.'},
+    {icon: 'network', text: 'Mirror packages you do not control or cannot verify.'},
+    {icon: 'warning', text: 'Hide a failed preflight, an unsigned artifact or a missing compatibility note.'},
+    {icon: 'reference', text: 'Use a custom storefront to bypass the store guidelines that apply to every source.'},
+  ],
+};
 
 export const stores = {
   title: 'Stores — rumahl.dev',
@@ -84,6 +105,8 @@ export const stores = {
     ${card('/docs/store-guidelines/', 'terminal', 'Policy', 'Store guidelines', 'The rules for sources, custom storefronts and metadata.', 'Read the rules')}
   </div>
 </section>
+
+${rulesSection(storeRules)}
 
 <section class="docs-section-body">
   <div class="callout-next">

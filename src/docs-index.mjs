@@ -40,7 +40,7 @@ https://localhost:8443`, 'start in four commands')}
       <span class="content-eyebrow">New to rumahl?</span>
       <h2>Start with three steps.</h2>
       <p>rumahl OS is a local-first platform for apps and home services. You do not need to learn the whole platform first: get the developer server running, build one small app, then choose an area.</p>
-      <p>Before a release, check the <a href="/docs/dos-and-donts/">Dos and don’ts</a> for apps, stores, themes and the platform.</p>
+      <p>Before a release, check each area’s Dos and don’ts: <a href="/docs/apps/#dos-and-donts">Apps</a>, <a href="/docs/themes/#dos-and-donts">Themes</a>, <a href="/docs/stores/#dos-and-donts">Stores</a> and <a href="/docs/platform/#dos-and-donts">Platform</a>.</p>
     </div>
   </div>
   <div class="content-grid docs-onboarding">
@@ -267,7 +267,7 @@ https://localhost:8443`, 'start in four commands')}
     <div>
       <span class="content-eyebrow">All documentation</span>
       <h2>Every page in the library.</h2>
-      <p>38 documentation pages plus the changelog.</p>
+      <p>37 documentation pages plus the changelog.</p>
     </div>
   </div>
   <div class="docs-all-grid">
@@ -275,7 +275,6 @@ https://localhost:8443`, 'start in four commands')}
       <h3>Get started</h3>
       <ul>
         <li><a href="/docs/">Documentation</a></li>
-        <li><a href="/docs/dos-and-donts/">Dos and don’ts</a></li>
         <li><a href="/docs/agents/">Agent documentation</a></li>
         <li><a href="/changelog/">Changelog</a></li>
         <li><a href="/docs/contributing/">Contributing</a></li>

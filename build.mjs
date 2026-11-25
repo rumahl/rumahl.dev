@@ -40,11 +40,10 @@ import {apiExamples} from './src/api-guide.mjs';
 import {troubleshooting} from './src/troubleshooting.mjs';
 import {versioning} from './src/versioning.mjs';
 import {changelog} from './src/changelog.mjs';
-import {dosDonts} from './src/dos-donts.mjs';
 import {notFound} from './src/not-found.mjs';
 
 const out = new URL('.', import.meta.url).pathname;
-const docs = [docsIndex, dosDonts, agents, apps, stores, themes, platform, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
+const docs = [docsIndex, agents, apps, stores, themes, platform, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);
@@ -67,7 +66,7 @@ const search = [
     title: doc.title.replace(' — rumahl.dev', ''),
     description: doc.description,
     href: doc.slug === 'overview' ? '/docs/' : doc.slug === 'changelog' ? '/changelog/' : `/docs/${doc.slug}/`,
-    group: doc.slug === 'overview' ? 'Docs' : doc.slug === 'changelog' ? 'Changelog' : doc.slug === 'dos-and-donts' ? 'Start here' : doc.slug === 'api' ? 'Reference' : doc.slug === 'build-an-app' ? 'Tutorial' : 'Guide',
+    group: doc.slug === 'overview' ? 'Docs' : doc.slug === 'changelog' ? 'Changelog' : doc.slug === 'api' ? 'Reference' : doc.slug === 'build-an-app' ? 'Tutorial' : 'Guide',
     keywords: strip(doc.content).slice(0, 1600),
   })),
 ];
@@ -96,10 +95,13 @@ function htmlToMarkdown(html) {
   out = out.replace(/<div class="doc-meta">[\s\S]*?<\/div>/g, '');
   out = out.replace(/<h1[^>]*>[\s\S]*?<\/h1>/g, '');
   out = out.replace(/<hr class="doc-divider" \/>/g, '');
+  const codeBlocks = [];
   out = out.replace(/<figure class="code"[^>]*>([\s\S]*?)<\/figure>/g, (_, inner) => {
     const caption = inner.match(/<figcaption>[\s\S]*?<span>([\s\S]*?)<\/span>/)?.[1] ?? 'code';
     const body = inner.match(/<pre><code[^>]*>([\s\S]*?)<\/code><\/pre>/)?.[1] ?? '';
-    return `\n\n**${stripTags(caption)}**\n\n\`\`\`\n${decodeEntities(body)}\n\`\`\`\n\n`;
+    const block = `\n\n**${stripTags(caption)}**\n\n\`\`\`\n${decodeEntities(body)}\n\`\`\`\n\n`;
+    codeBlocks.push(block);
+    return `\n\n@@CODEBLOCK_${codeBlocks.length - 1}@@\n\n`;
   });
   out = out.replace(/<table[^>]*>([\s\S]*?)<\/table>/g, (_, inner) => {
     const rows = [...inner.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)]
@@ -125,12 +127,13 @@ function htmlToMarkdown(html) {
   out = out.replace(/<br\s*\/?>/g, '\n');
   out = out.replace(/<[^>]+>/g, ' ');
   out = decodeEntities(out);
-  return out.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').replace(/^\s+|\s+$/g, '');
+  out = out.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').replace(/^\s+|\s+$/g, '');
+  return out.replace(/@@CODEBLOCK_(\d+)@@/g, (_, index) => codeBlocks[Number(index)] ?? '');
 }
 
 const docsByActive = new Map(docs.map((doc) => [doc.active, doc]));
 const docHref = (doc) => doc.slug === 'overview' ? '/docs/' : doc.slug === 'changelog' ? '/changelog/' : `/docs/${doc.slug}/`;
-const startDocs = ['overview', 'dos-and-donts', 'agents', 'changelog', 'contributing'].map((slug) => docsByActive.get(slug)).filter(Boolean);
+const startDocs = ['overview', 'agents', 'changelog', 'contributing'].map((slug) => docsByActive.get(slug)).filter(Boolean);
 const startSlugs = new Set(startDocs.map((doc) => doc.active));
 const groupedPages = [
   {label: 'Start here', docs: startDocs},
@@ -172,11 +175,11 @@ const pageIndex = groupedPages.filter((group) => group.docs.length).map((group) 
 await write('docs/ai.md', `${agentsMarkdown}\n\n${pageIndex}\n\n## Full text\n\n- [llms-full.txt](https://rumahl.dev/llms-full.txt)\n`);
 
 const fullGroups = groupedPages
-  .map((group) => ({...group, docs: group.docs.filter((doc) => doc.active !== 'overview' && doc.layout !== 'section')}))
+  .map((group) => ({...group, docs: group.docs.filter((doc) => doc.active !== 'overview')}))
   .filter((group) => group.docs.length);
 const full = `# rumahl.dev — full documentation
 
-> Generated from the same source as the human documentation. Landing pages and navigation indexes are omitted here; use llms.txt for the page index.
+> Generated from the same source as the human documentation. The docs start page and navigation index are omitted here; area landing pages are included because they carry the area rules. Use llms.txt for the page index.
 
 Canonical site: https://rumahl.dev/
 Documentation: https://rumahl.dev/docs/

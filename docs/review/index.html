@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/review/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=98f96ef97a1e" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=98f96ef97a1e" />
-  <link rel="stylesheet" href="/assets/site.css?v=98f96ef97a1e" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/site.css?v=56991dcd2ff6" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -65,7 +65,7 @@
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="3" y="4" width="26" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="7" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="15" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="4" width="4" height="7"/><rect class="p-f" fill="var(--foreground)" x="5" y="11" width="22" height="17"/><rect class="p-s" fill="var(--surface)" x="7" y="13" width="18" height="13"/><rect class="p-a" fill="var(--accent)" x="8" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="18" width="6" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="19" width="4" height="2"/></svg></span>Stores · release</p>
 <h1>Review and release.</h1>
 <p class="doc-lead">A repeatable preflight before a package reaches a store. This is not a certification program; it is the work a publisher can do today to make a package safe to install and honest to list.</p>
-<div class="doc-meta"><span>9 min read</span><span>Updated 24 November 2026</span><span>Publisher preflight</span></div>
+<div class="doc-meta"><span>10 min read</span><span>Updated 25 November 2026</span><span>Publisher preflight</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="status">What review means today</h2>
@@ -134,7 +134,7 @@ find dist/notes -type f -print0 | sort -z | xargs -0 sha256sum</code></pre>
 <aside class="rwds-callout" data-tone="warning"><strong>A capability is an authorization boundary</strong><p>Validate the caller’s resource, return only what the operation needs and never expose a broader file or network primitive through a capability.</p></aside>
 
 <h2 id="listing">5. Listing review</h2>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Review</th></tr></thead><tbody><tr><td>Title</td><td>Matches the manifest display name; no claim beyond the package</td></tr><tr><td>Summary</td><td>Describes the actual app in plain language</td></tr><tr><td>Publisher</td><td>The real publisher identity, not a rumahl mark</td></tr><tr><td>Version</td><td>Matches the signed manifest</td></tr><tr><td>Rating / downloads</td><td>Real measurements or omitted</td></tr><tr><td>Permissions</td><td>Matches the manifest or omitted</td></tr><tr><td>Screenshots</td><td>Show the real app; no invented features</td></tr><tr><td>Featured</td><td>An editorial choice, not a paid ranking</td></tr><tr><td>Badges</td><td>No “certified”, “verified” or “reviewed by rumahl” claim</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Review</th></tr></thead><tbody><tr><td>Title</td><td>Matches the manifest display name; no claim beyond the package</td></tr><tr><td>Summary</td><td>Describes the actual app in plain language</td></tr><tr><td>Publisher</td><td>The real publisher identity, not a rumahl mark</td></tr><tr><td>Version</td><td>Matches the signed manifest</td></tr><tr><td>Rating / downloads</td><td>Real measurements or omitted</td></tr><tr><td>Permissions</td><td>Matches the manifest or omitted</td></tr><tr><td>External dependency</td><td>Service or account named; affected feature and limits stated</td></tr><tr><td>Screenshots</td><td>Show the real app; no invented features</td></tr><tr><td>Featured</td><td>An editorial choice, not a paid ranking</td></tr><tr><td>Badges</td><td>No “certified”, “verified” or “reviewed by rumahl” claim</td></tr></tbody></table></div>
 <p>For a custom storefront, also review identity, accessibility, privacy, support and the absence of an unsigned install path. See the <a href="/docs/store-guidelines/">Store guidelines</a>.</p>
 
 <h2 id="release">6. Release and rollback</h2>
@@ -222,11 +222,11 @@ find dist/notes -type f -print0 | sort -z | xargs -0 sha256sum</code></pre>
         <p>An independent open-source platform for local apps and home services. Built in public.</p>
       </div>
       <div class="footer-cols">
-        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a></div>
-        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
-        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a></div>
-        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell & UI</a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/docs/dos-and-donts/">Dos & don’ts</a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
@@ -238,6 +238,6 @@ find dist/notes -type f -print0 | sort -z | xargs -0 sha256sum</code></pre>
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=98f96ef97a1e" defer></script>
+  <script src="/assets/site.js?v=56991dcd2ff6" defer></script>
 </body>
 </html>

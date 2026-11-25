@@ -11,7 +11,7 @@ export const themeAuthoring = {
 <p class="eyebrow">Themes · authoring</p>
 <h1>Create a theme for the OS.</h1>
 <p class="doc-lead">A RUI theme is data, not a fork of the shell. It supplies semantic tokens, appearance modes and optional safe presentation; components read the tokens, so one theme can restyle the whole OS.</p>
-<div class="doc-meta"><span>12 min read</span><span>Updated 25 November 2026</span><span>RUI · theme package</span></div>
+<div class="doc-meta"><span>15 min read</span><span>Updated 25 November 2026</span><span>RUI · theme package</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="what-is-a-theme">What a theme is</h2>
@@ -98,7 +98,32 @@ ${code('json', `{
 }`, 'theme.json')}
 ${callout('note', 'CSS is presentation only', 'The installed stylesheet is applied CSP-safely. It cannot replace a component contract or grant a capability. Theme code is a separate, explicit trust decision.')}
 
-<h2 id="parameters">4. Add tunable parameters</h2>
+<h2 id="self-contained">4. Keep the theme self-contained</h2>
+<p>A theme must render with the network disconnected. Remote fonts, images, stylesheets and scripts are not theme assets; they are dependencies that can fail, track the user or change after installation. The package already inlines <code>styles.css</code> and optional code.</p>
+${table(['Resource', 'Do', 'Don’t'], [
+  ['Fonts', 'A system stack or an OS-bundled face', 'Google Fonts, remote <code>@font-face</code> or <code>@import</code>'],
+  ['Images and wallpaper', 'Gradients, patterns and token-driven surfaces', 'Remote background images, hotlinked wallpaper or a CDN'],
+  ['CSS', 'Local <code>styles.css</code> inlined by the package', '<code>url(https://…)</code> or a remote <code>@import</code>'],
+  ['Code', 'Presentation-only theme lifecycle code', '<code>fetch</code>, XHR, WebSocket or a remote script'],
+  ['Icons', 'Built-in RUI artwork or tokens', 'A remote icon font or icon CDN'],
+  ['Preview', '<code>preview.png</code> for the gallery only', 'Using the preview as a runtime background'],
+])}
+${code('css', `@import url("https://fonts.googleapis.com/css2?family=Fraunces");
+.hero {
+  background-image: url("https://cdn.example/wallpaper.jpg");
+}`, "don't: remote resources")}
+${code('css', `/* Token values come from theme.json; the stylesheet stays local. */
+.surface {
+  font-family: var(--rumahl-ui-typography-ui);
+  background-image:
+    linear-gradient(135deg, #0d273300, #0d273366),
+    repeating-linear-gradient(90deg, #ffffff08 0 2px, transparent 2px 8px);
+}`, 'do: system fonts and local CSS')}
+${callout('important', 'No remote asset field in a theme package', 'A package names <code>theme.json</code>, <code>styles.css</code>, <code>code.js</code> and <code>preview.png</code>; their contents are inlined. There is no remote font, image or stylesheet field. If a resource is not packaged or provided by the OS, it is not part of the theme.')}
+<p><code>preview.png</code> is gallery metadata. Do not reference it as a runtime background; use tokens, gradients and CSS patterns instead.</p>
+<p>If a visual idea seems to require a remote resource, it is not essential to the theme contract. Use a local fallback, a system asset or a token. A theme that cannot render offline is not ready to install.</p>
+
+<h2 id="parameters">5. Add tunable parameters</h2>
 <p>A parameter points at one token and asks the shell to render a control. Ranges are clamped; choices are discrete; colours can seed derived roles.</p>
 ${code('json', `"parameters": [
   {
@@ -123,7 +148,7 @@ ${code('json', `"parameters": [
 ]`, 'theme.json excerpt')}
 <p>Parameters that reference an unknown token are rejected. A theme can ship its own labels in English and German. See <a href="/docs/themes/tokens/">Tokens and parameters</a> for the complete kinds and rules.</p>
 
-<h2 id="install">5. Test and install</h2>
+<h2 id="install">6. Test and install</h2>
 <ol>
   <li>Open <strong>Settings → Display → Themes</strong>.</li>
   <li>Choose <strong>Install theme</strong> and select the <code>.json</code> or <code>.zip</code> package.</li>
@@ -141,6 +166,7 @@ ${callout('warning', 'No code injection from a data theme', 'A JSON theme cannot
   <li>Reduced motion removes decorative motion without hiding content.</li>
   <li>Long labels and German strings do not clip controls.</li>
   <li>The theme does not depend on a particular wallpaper.</li>
+  <li>The theme renders with the network disconnected: no remote font, image, CSS or code request.</li>
   <li>Every parameter writes only its declared token.</li>
   <li>Uninstall restores the previous theme and preferences.</li>
 </ul>

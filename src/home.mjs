@@ -174,14 +174,14 @@ POST /api/v1/shell/apps/{id}/launch
     <div class="home-rules-copy">
       <span class="content-eyebrow">Dos and don’ts</span>
       <h2>Most failures are boundary <span class="gradient-text">mistakes.</span></h2>
-      <p>A short, explicit list for apps, stores, themes and the platform. Read it before a release, not after a failed import.</p>
+      <p>Each area has its own rules. They live with the chapter they belong to, so you can read them before a release instead of searching a central list.</p>
       <div class="home-rules-lists">
         <div class="home-rules-list">
           <strong>${icon('check')} Do</strong>
           <ul>
             <li>Sign the exact manifest bytes.</li>
-            <li>Request the smallest permission set.</li>
-            <li>Test denial, update and uninstall.</li>
+            <li>Bundle UI assets in the package.</li>
+            <li>Label external accounts and their limits.</li>
           </ul>
         </div>
         <div class="home-rules-list home-rules-dont">
@@ -189,11 +189,16 @@ POST /api/v1/shell/apps/{id}/launch
           <ul>
             <li>Trust a manifest path or cached grant.</li>
             <li>Relay the shell session into an app.</li>
-            <li>Call it certified because it is signed.</li>
+            <li>Load the UI from a CDN.</li>
           </ul>
         </div>
       </div>
-      <a class="rwds-button" data-variant="secondary" href="/docs/dos-and-donts/">Open Dos and don’ts ${icon('arrow-right')}</a>
+      <div class="home-rules-links">
+        <a class="rwds-link" href="/docs/apps/#dos-and-donts">Apps rules ${icon('arrow-right')}</a>
+        <a class="rwds-link" href="/docs/themes/#dos-and-donts">Themes rules ${icon('arrow-right')}</a>
+        <a class="rwds-link" href="/docs/stores/#dos-and-donts">Stores rules ${icon('arrow-right')}</a>
+        <a class="rwds-link" href="/docs/platform/#dos-and-donts">Platform rules ${icon('arrow-right')}</a>
+      </div>
     </div>
   </div>
 </section>

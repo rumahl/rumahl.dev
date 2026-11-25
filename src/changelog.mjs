@@ -30,23 +30,54 @@ export const changelog = {
     <button type="button" data-changelog-filter="stores">Stores</button>
     <button type="button" data-changelog-filter="themes">Themes</button>
     <button type="button" data-changelog-filter="platform">Platform</button>
-    <span class="changelog-count" data-changelog-count>6 entries</span>
+    <span class="changelog-count" data-changelog-count>8 entries</span>
   </div>
 
   <div class="changelog-list">
-    <article class="changelog-item" id="2026-11-25-pixel-overview" data-categories="site docs">
+    <article class="changelog-item" id="2026-11-25-rules-per-area" data-categories="docs apps stores themes platform">
       <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time><span class="changelog-badge">Latest</span></div>
       <div class="changelog-card">
+        <div class="changelog-tags"><span>Docs</span><span>Apps</span><span>Stores</span><span>Themes</span><span>Platform</span></div>
+        <h2>Dos and don’ts moved into each area</h2>
+        <p>The central rules page is gone. Apps, Stores, Themes and Platform now carry their own rules, with a pixel graphic for every point and a clear Do / Don’t split.</p>
+        <ul>
+          <li>Each area landing page has a Dos and don’ts section with its own illustration.</li>
+          <li>Every rule is a card with a pixel graphic; Do is green and Don’t is red.</li>
+          <li>Home, the docs overview, the footer and the changelog link to the area sections instead of a central page.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/apps/#dos-and-donts">Apps rules ${icon('arrow-right')}</a><a href="/docs/themes/#dos-and-donts">Themes rules ${icon('arrow-right')}</a><a href="/docs/stores/#dos-and-donts">Stores rules ${icon('arrow-right')}</a><a href="/docs/platform/#dos-and-donts">Platform rules ${icon('arrow-right')}</a></div>
+      </div>
+    </article>
+
+    <article class="changelog-item" id="2026-11-25-local-assets" data-categories="docs apps themes">
+      <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Docs</span><span>Apps</span><span>Themes</span></div>
+        <h2>Local assets first, and honest external dependencies</h2>
+        <p>Apps and themes are now documented as self-contained by default, with examples for bundling assets and a disclosure format for external services and accounts.</p>
+        <ul>
+          <li>Apps bundle CSS, JavaScript, fonts, icons and images; the UI no longer depends on a CDN.</li>
+          <li>Apps with an external account or service must label the feature and state what still works without it.</li>
+          <li>Themes use system fonts, tokens and local CSS; no remote fonts, images, styles or network calls.</li>
+          <li>Added pixel illustrations for local app assets, self-contained themes and account-gated features.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/app-packages/#local-assets">Asset rules ${icon('arrow-right')}</a><a href="/docs/themes/authoring/#self-contained">Theme rules ${icon('arrow-right')}</a><a href="/docs/apps/#dos-and-donts">Apps rules ${icon('arrow-right')}</a></div>
+      </div>
+    </article>
+
+    <article class="changelog-item" id="2026-11-25-pixel-overview" data-categories="site docs">
+      <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time></div>
+      <div class="changelog-card">
         <div class="changelog-tags"><span>Site</span><span>Docs</span></div>
-        <h2>Pixel illustrations, a larger overview and a dos and don’ts page</h2>
-        <p>The start page and the documentation overview now use detailed pixel illustrations for every area, and a new guidelines page states the rules for each topic.</p>
+        <h2>Pixel illustrations and a larger overview</h2>
+        <p>The start page and the documentation overview now use detailed pixel illustrations for every area, and the rules moved into the area pages.</p>
         <ul>
           <li>Area tiles and home path cards show full pixel illustrations instead of abstract icon scenes.</li>
           <li>The overview explains the four page types and the start page adds a local-first section and a release checklist.</li>
-          <li><a href="/docs/dos-and-donts/">Dos and don’ts</a> covers apps, themes, stores and the platform with a full illustration per topic.</li>
+          <li>The area pages now carry their own rules, with a full illustration per topic.</li>
           <li>The illustrations are inline SVG, so they adapt to light and dark mode without raster assets.</li>
         </ul>
-        <div class="changelog-links"><a href="/docs/">Open the overview ${icon('arrow-right')}</a><a href="/docs/dos-and-donts/">Read the rules ${icon('arrow-right')}</a><a href="/">Start page ${icon('arrow-right')}</a></div>
+        <div class="changelog-links"><a href="/docs/">Open the overview ${icon('arrow-right')}</a><a href="/docs/apps/#dos-and-donts">Read the rules ${icon('arrow-right')}</a><a href="/">Start page ${icon('arrow-right')}</a></div>
       </div>
     </article>
 

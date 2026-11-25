@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/app-packages/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=98f96ef97a1e" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=98f96ef97a1e" />
-  <link rel="stylesheet" href="/assets/site.css?v=98f96ef97a1e" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=56991dcd2ff6" />
+  <link rel="stylesheet" href="/assets/site.css?v=56991dcd2ff6" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -71,7 +71,7 @@
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>Apps · package contract</p>
 <h1>App packages and manifest.</h1>
 <p class="doc-lead">An app is a signed directory package. The manifest is the contract; the signature covers the exact manifest bytes and every payload file is authenticated.</p>
-<div class="doc-meta"><span>10 min read</span><span>Updated 24 November 2026</span><span>Package format v1</span></div>
+<div class="doc-meta"><span>14 min read</span><span>Updated 25 November 2026</span><span>Package format v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="boundary">The package boundary</h2>
@@ -79,6 +79,57 @@
 <p>The complete field-by-field reference is below; the end-to-end build and signing flow is in <a href="/docs/build-an-app/">Build your first app</a>.</p>
 <div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Limit</th><th>Value</th></tr></thead><tbody><tr><td>Manifest filename</td><td><code>package.json</code></td></tr><tr><td>Manifest size</td><td>1 MiB</td></tr><tr><td>Payload files</td><td>2,048 maximum</td></tr><tr><td>Single file</td><td>64 MiB maximum</td></tr><tr><td>Total payload</td><td>256 MiB maximum</td></tr><tr><td>Unknown fields</td><td>Rejected</td></tr></tbody></table></div>
 <aside class="rwds-callout" data-tone="warning"><strong>Public assets only</strong><p>The published web tree must contain public assets only. Never put keystores, credentials, source maps with secrets or local databases inside the installed payload.</p></aside>
+
+<h2 id="local-assets">Bundle what the app can serve locally</h2>
+<p>The installed package is the app’s asset root. A web app should render its own interface from that tree: HTML, CSS, JavaScript, fonts, icons, images and default copy. A CDN request is not part of the installation and can change or disappear after the package was signed.</p>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Asset</th><th>Bundle it</th><th>Avoid</th></tr></thead><tbody><tr><td>CSS and JavaScript</td><td>Local files such as <code>./ui.css</code>, <code>./app.js</code> or local chunks</td><td>CDN links, remote <code>@import</code> or a third-party script tag</td></tr><tr><td>Fonts</td><td>Bundled WOFF2 with <code>@font-face</code>, or a system stack</td><td>Google Fonts, a remote font stylesheet or a hotlinked font file</td></tr><tr><td>Icons and images</td><td>Local SVG, PNG, WebP or AVIF under <code>./media/</code></td><td>Remote icon sets, hotlinked screenshots or image CDNs</td></tr><tr><td>Default copy and data</td><td>Bundled JSON or constants required to render the first screen</td><td>A remote config fetch before the app can start</td></tr><tr><td>Live data</td><td>Brokered network with explicit origin consent</td><td>Using the network for the app shell, fonts or analytics</td></tr></tbody></table></div>
+<figure class="code" data-code>
+    <figcaption><span>don't: remote UI assets</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="html">&lt;!-- Don't: third-party requests before the app can render --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.example/ui.css&quot;&gt;
+&lt;style&gt;
+  @import url(&quot;https://fonts.example/inter.css&quot;);
+&lt;/style&gt;
+&lt;script src=&quot;https://cdn.example/chart.js&quot;&gt;&lt;/script&gt;
+&lt;img src=&quot;https://cdn.example/hero.png&quot; alt=&quot;&quot;&gt;</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>do: signed package assets</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="html">&lt;!-- Do: every asset ships in the signed package --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;./ui.css&quot;&gt;
+&lt;style&gt;
+  @font-face {
+    font-family: &quot;Inter&quot;;
+    src: url(&quot;./fonts/inter.woff2&quot;) format(&quot;woff2&quot;);
+    font-display: swap;
+  }
+&lt;/style&gt;
+&lt;script src=&quot;./chart.js&quot; defer&gt;&lt;/script&gt;
+&lt;img src=&quot;./media/hero.png&quot; alt=&quot;Notes overview&quot;&gt;</code></pre>
+  </figure>
+<aside class="rwds-callout"><strong>Relative paths stay inside the package</strong><p>An absolute URL is a network dependency. Use paths relative to the app asset root and include every referenced file in <code>files[]</code> with its digest.</p></aside>
+<p>Bundling also keeps the release deterministic: the signature covers the bytes the user runs, the app starts offline and there is no silent third-party update between signing and launch.</p>
+
+<h3 id="external-services">Label external services and accounts</h3>
+<p>Some apps genuinely need a remote service, a server address or an account. That is allowed; hiding it is not. The listing summary or description and the app must say which feature needs the dependency and what remains possible without it.</p>
+<figure class="doc-illustration">
+  <svg class="pixel-scene" width="420" height="315" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v3h-46zM3 5h2v31h-2zM51 5h2v2h-2zM5 6h31v2h-31zM37 6h2v2h-2zM36 7h1v1h-1zM52 7h1v15h-1zM5 8h2v9h-2zM38 8h1v23h-1zM5 17h1v1h-1zM6 18h1v13h-1zM39 18h1v13h-1zM5 19h1v12h-1zM40 19h12v12h-12zM52 23h1v13h-1zM51 31h1v5h-1zM5 36h46v2h-46z"/><path class="p-b" d="M36 6h1v1h-1zM47 9h2v2h-2zM46 10h1v1h-1zM49 10h1v1h-1zM6 17h1v1h-1zM5 18h1v1h-1zM7 18h1v1h-1zM52 22h1v1h-1zM53 23h1v1h-1zM5 31h2v1h-2zM38 31h13v1h-13zM50 32h1v1h-1z"/><path class="p-f" d="M39 6h12v1h-12zM39 7h1v11h-1zM50 7h1v11h-1zM7 8h31v2h-31zM7 10h2v8h-2zM36 10h2v24h-2zM40 17h10v1h-10zM8 18h1v16h-1zM7 19h1v15h-1zM9 32h27v2h-27z"/><path class="p-s" d="M40 7h10v1h-10zM40 8h3v5h-3zM47 8h3v1h-3zM49 9h1v1h-1zM9 10h1v22h-1zM35 10h1v22h-1zM11 11h4v1h-4zM47 11h3v2h-3zM43 12h4v1h-4zM10 13h25v2h-25zM40 13h2v3h-2zM48 13h2v3h-2zM10 15h15v1h-15zM26 15h9v2h-9zM42 15h6v1h-6zM10 16h5v1h-5zM17 16h8v2h-8zM40 16h1v1h-1zM49 16h1v1h-1zM10 17h4v1h-4zM16 17h1v4h-1zM26 17h3v1h-3zM32 17h3v1h-3zM10 18h1v14h-1zM13 18h1v1h-1zM17 18h1v14h-1zM26 18h2v1h-2zM34 18h1v1h-1zM11 19h1v4h-1zM15 19h1v2h-1zM18 19h7v1h-7zM26 19h1v13h-1zM12 20h3v2h-3zM23 20h2v3h-2zM18 21h5v2h-5zM12 22h2v1h-2zM16 22h1v4h-1zM27 22h1v10h-1zM34 22h1v10h-1zM13 23h1v1h-1zM24 23h1v5h-1zM28 23h2v1h-2zM32 23h2v1h-2zM11 24h1v4h-1zM15 24h1v2h-1zM18 24h6v1h-6zM28 24h1v3h-1zM33 24h1v3h-1zM12 25h3v2h-3zM22 25h2v3h-2zM29 25h4v2h-4zM18 26h4v2h-4zM12 27h2v1h-2zM16 27h1v5h-1zM13 28h1v1h-1zM28 28h6v4h-6zM11 29h1v3h-1zM15 29h1v3h-1zM18 29h7v1h-7zM12 30h3v2h-3zM24 30h2v2h-2zM18 31h6v1h-6z"/><path class="p-g" d="M51 7h1v12h-1zM25 15h1v15h-1zM18 18h7v1h-7zM40 18h11v1h-11zM18 20h5v1h-5zM28 22h2v1h-2zM32 22h2v1h-2zM18 23h6v1h-6zM18 25h4v1h-4zM18 28h7v1h-7zM18 30h6v1h-6z"/><path class="p-a" d="M43 8h4v2h-4zM10 10h12v1h-12zM23 10h12v3h-12zM43 10h3v2h-3zM10 11h1v2h-1zM15 11h7v2h-7zM46 11h1v1h-1zM11 12h4v1h-4zM42 13h6v2h-6zM15 16h2v1h-2zM14 17h2v2h-2zM11 18h2v1h-2zM12 19h3v1h-3zM15 21h2v1h-2zM14 22h2v2h-2zM11 23h2v1h-2zM12 24h3v1h-3zM15 26h2v1h-2zM14 27h2v2h-2zM11 28h2v1h-2zM12 29h3v1h-3z"/><path class="p-l" d="M22 10h1v3h-1zM29 17h3v5h-3zM28 18h1v4h-1zM32 18h2v4h-2zM27 19h1v3h-1zM34 19h1v3h-1zM5 32h2v4h-2zM38 32h12v4h-12zM50 33h1v3h-1zM7 34h31v2h-31z"/><path class="p-w" d="M41 16h8v1h-8zM30 22h2v3h-2zM29 24h1v1h-1zM32 24h1v1h-1zM28 27h6v1h-6z"/></svg>
+  <figcaption><span>Local features</span><span>Account-gated features</span></figcaption>
+</figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Disclose</th><th>What to write</th></tr></thead><tbody><tr><td>Service or provider</td><td>Name the service and whether the user supplies the server URL.</td></tr><tr><td>Feature</td><td>List every feature that needs it: sync, sharing, live data or device control.</td></tr><tr><td>Works without</td><td>List the local features that still work: editing, search, export or settings.</td></tr><tr><td>Does not work</td><td>State the exact limits: no sync, no sharing, no multi-device access.</td></tr><tr><td>Account</td><td>Say whether an account is required, optional or only needed for one feature.</td></tr><tr><td>Data destination</td><td>Say what leaves the device and which server receives it.</td></tr></tbody></table></div>
+<figure class="code" data-code>
+    <figcaption><span>listing disclosure</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="text">Notes
+
+Local notes, search and export work without an account.
+
+Requires: Nextcloud account and server URL for two-way sync and sharing.
+Without it: notes stay on this device; sync, sharing and multi-device access are unavailable.</code></pre>
+  </figure>
+<p>Use the same three lines in the listing and in the app. Do not replace them with a vague “cloud features” claim.</p>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Feature</th><th>Without the external account</th></tr></thead><tbody><tr><td>Local note editing and search</td><td>Works</td></tr><tr><td>Export to a local file</td><td>Works</td></tr><tr><td>Two-way sync</td><td>Requires Nextcloud</td></tr><tr><td>Sharing and multi-device access</td><td>Requires Nextcloud</td></tr></tbody></table></div>
+<aside class="rwds-callout" data-tone="warning"><strong>Use listing text and the app UI, not an unknown manifest field</strong><p>The manifest parser rejects unknown fields. There is no documented manifest field for an external account. Put the disclosure in the existing listing summary or description and in the app before sign-in; keep the package manifest valid.</p></aside>
+<p>In the app, show the same disclosure before the first sign-in or connection attempt and keep the local path usable. Do not put a sign-in wall in front of features that work without an account.</p>
 
 <h2 id="runtime">Runtime kinds</h2>
 <div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Kind</th><th>Entrypoint</th><th>Current behaviour</th></tr></thead><tbody><tr><td><code>web</code></td><td><code>web-asset</code></td><td>Published under the installation asset root and hosted in a sandboxed iframe</td></tr><tr><td><code>container</code></td><td><code>container-artifact</code></td><td>Staged through the runtime supervisor; lifecycle <code>on-demand</code> or <code>always-on</code></td></tr><tr><td><code>native</code></td><td><code>endpoint</code></td><td>Defined in core; native runtime trust policy is not enabled yet</td></tr></tbody></table></div>
@@ -142,7 +193,7 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
     <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
   </div><nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-page-link previous" href="/docs/build-an-app/"><span>Previous</span><strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg> Build your first app</strong></a><a class="doc-page-link next" href="/docs/app-hosting/"><span>Next</span><strong>Hosting & bridge <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></strong></a></nav></article><aside class="toc" aria-label="On this page">
     <p class="toc-label">On this page</p>
-    <nav><a href="#boundary" data-toc-link="boundary" class="toc-level-2">The package boundary</a><a href="#runtime" data-toc-link="runtime" class="toc-level-2">Runtime kinds</a><a href="#manifest" data-toc-link="manifest" class="toc-level-2">Manifest fields</a><a href="#permissions" data-toc-link="permissions" class="toc-level-2">Permissions, capabilities and settings</a><a href="#sign" data-toc-link="sign" class="toc-level-2">Sign and verify</a><a href="#import" data-toc-link="import" class="toc-level-2">Import and uninstall</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <nav><a href="#boundary" data-toc-link="boundary" class="toc-level-2">The package boundary</a><a href="#local-assets" data-toc-link="local-assets" class="toc-level-2">Bundle what the app can serve locally</a><a href="#external-services" data-toc-link="external-services" class="toc-level-3">Label external services and accounts</a><a href="#runtime" data-toc-link="runtime" class="toc-level-2">Runtime kinds</a><a href="#manifest" data-toc-link="manifest" class="toc-level-2">Manifest fields</a><a href="#permissions" data-toc-link="permissions" class="toc-level-2">Permissions, capabilities and settings</a><a href="#sign" data-toc-link="sign" class="toc-level-2">Sign and verify</a><a href="#import" data-toc-link="import" class="toc-level-2">Import and uninstall</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
     <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg> Edit this page</a><button type="button" data-copy-link><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="10" width="10" height="4"/><rect x="4" y="14" width="4" height="8"/><rect x="6" y="22" width="10" height="4"/><rect x="16" y="10" width="10" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="16" y="22" width="10" height="4"/><rect x="12" y="14" width="8" height="4"/></g></svg> <span>Copy link</span></button></div>
   </aside></div></main>
         </div>
@@ -153,11 +204,11 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
         <p>An independent open-source platform for local apps and home services. Built in public.</p>
       </div>
       <div class="footer-cols">
-        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a></div>
-        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a></div>
-        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a></div>
-        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell & UI</a></div>
-        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/docs/dos-and-donts/">Dos & don’ts</a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
@@ -169,6 +220,6 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=98f96ef97a1e" defer></script>
+  <script src="/assets/site.js?v=56991dcd2ff6" defer></script>
 </body>
 </html>

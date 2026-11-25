@@ -11,7 +11,7 @@ export const review = {
 <p class="eyebrow">Stores · release</p>
 <h1>Review and release.</h1>
 <p class="doc-lead">A repeatable preflight before a package reaches a store. This is not a certification program; it is the work a publisher can do today to make a package safe to install and honest to list.</p>
-<div class="doc-meta"><span>9 min read</span><span>Updated 24 November 2026</span><span>Publisher preflight</span></div>
+<div class="doc-meta"><span>10 min read</span><span>Updated 25 November 2026</span><span>Publisher preflight</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="status">What review means today</h2>
@@ -111,6 +111,7 @@ ${table(['Field', 'Review'], [
   ['Version', 'Matches the signed manifest'],
   ['Rating / downloads', 'Real measurements or omitted'],
   ['Permissions', 'Matches the manifest or omitted'],
+  ['External dependency', 'Service or account named; affected feature and limits stated'],
   ['Screenshots', 'Show the real app; no invented features'],
   ['Featured', 'An editorial choice, not a paid ranking'],
   ['Badges', 'No “certified”, “verified” or “reviewed by rumahl” claim'],

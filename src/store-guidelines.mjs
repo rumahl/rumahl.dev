@@ -11,7 +11,7 @@ export const storeGuidelines = {
 <p class="eyebrow">Stores · policy</p>
 <h1>Store guidelines.</h1>
 <p class="doc-lead">A store is a source of signed packages and descriptive metadata. These rules apply to every source and to every custom storefront that presents it. They exist so a store can be independent without becoming a second platform.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 24 November 2026</span><span>All store types</span></div>
+<div class="doc-meta"><span>9 min read</span><span>Updated 25 November 2026</span><span>All store types</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="scope">What these guidelines cover</h2>
@@ -66,6 +66,7 @@ ${table(['Type', 'What you publish', 'What users see in rumahl OS'], [
   <li>Permissions shown in the index must match the signed manifest or be omitted. The manifest is authoritative.</li>
   <li>Screenshots and icons must show the actual app. Do not show a feature the package does not contain.</li>
   <li>Do not use “verified”, “certified”, “reviewed” or a checkmark badge unless the claim is defined and true. rumahl currently has no app certification program.</li>
+  <li>If the app needs an external service or account, name the feature and state what works without it. Do not hide the dependency behind a sign-in wall or a vague “cloud” claim.</li>
 </ul>
 ${callout('warning', 'A signature is not an endorsement', 'A valid package signature proves the publisher key and the bytes. It does not prove safety, quality or review. A store listing must not imply otherwise.')}
 

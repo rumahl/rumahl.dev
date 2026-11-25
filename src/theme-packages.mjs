@@ -11,7 +11,7 @@ export const themePackages = {
 <p class="eyebrow">Themes · packaging</p>
 <h1>Package and install a theme.</h1>
 <p class="doc-lead">A theme package is a JSON document or a ZIP with <code>theme.json</code> at its root. Styling is data; code is a separate trust decision.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 25 November 2026</span><span>RUI · package</span></div>
+<div class="doc-meta"><span>9 min read</span><span>Updated 25 November 2026</span><span>RUI · package</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="format">Package format</h2>
@@ -28,6 +28,9 @@ ${table(['File', 'Required', 'Purpose'], [
   ['<code>code.js</code>', 'No', 'Optional theme code; sandboxed by default'],
   ['<code>preview.png</code>', 'No', 'Real preview image shown in the gallery'],
 ])}
+<h2 id="self-contained">Self-contained package</h2>
+<p>A theme package is self-contained by design. The files in the package are inlined; there is no remote asset field. A theme that loads a remote font, image or stylesheet is not portable and not offline-safe.</p>
+${callout('warning', 'No remote assets in a theme package', 'A package inlines <code>theme.json</code>, <code>styles.css</code>, <code>code.js</code> and <code>preview.png</code>. It has no field for a remote font, image or stylesheet. A remote <code>@import</code>, <code>url(https://…)</code> or <code>fetch()</code> makes the theme dependent on a third party; remove it before install.')}
 
 <h2 id="manifest">theme.json</h2>
 ${code('json', `{
@@ -81,6 +84,7 @@ ${table(['Symptom', 'Likely cause', 'Fix'], [
   ['Invalid mode', 'Mode not in <code>light</code> / <code>dark</code>', 'Declare supported modes only'],
   ['Preview missing', 'No sibling preview image', 'Optional; omit or add a real preview'],
   ['Theme looks incomplete', 'Required base roles omitted', 'Start from the base and override the roles that define the theme'],
+  ['Remote URL or network call', 'Theme depends on a remote font, image or request', 'Remove it; use system resources, tokens or local CSS'],
   ['Code does not run', 'Runtime not declared or trust not granted', 'Review the code and grant trust explicitly'],
 ])}
 

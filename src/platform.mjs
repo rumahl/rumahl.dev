@@ -1,3 +1,4 @@
+import {rulesSection} from './rules.mjs';
 import {icon, pixelIcon} from './ui.mjs';
 
 function card(href, iconName, label, title, body, action) {
@@ -9,6 +10,26 @@ function card(href, iconName, label, title, body, action) {
     <b>${action} ${icon('arrow-right')}</b>
   </a>`;
 }
+
+const platformRules = {
+  scene: 'platform',
+  title: 'Rules for the platform.',
+  lead: 'The platform is local-first, but local does not mean unguarded. Identity, installations, grants and secrets are checked against live state every time an operation crosses a boundary.',
+  dos: [
+    {icon: 'shield', text: 'Authorize from the live account, installation and grants at launch and at each capability call.'},
+    {icon: 'server', text: 'Keep data on the machine unless a user explicitly connects an external service.'},
+    {icon: 'key', text: 'Use short-lived leases and re-check them instead of caching a decision forever.'},
+    {icon: 'book', text: 'Document available, contract-only and blocked states explicitly.'},
+    {icon: 'terminal', text: 'Keep the developer listener on loopback and use SSH forwarding for remote work.'},
+  ],
+  donts: [
+    {icon: 'lock', text: 'Trust a manifest path, a cached grant or a claim made by the client.'},
+    {icon: 'network', text: 'Expose the developer server as the public OS interface.'},
+    {icon: 'plug', text: 'Bypass the platform by calling an app service directly.'},
+    {icon: 'key', text: 'Store secrets in a theme, a storefront or a client-side bundle.'},
+    {icon: 'warning', text: 'Promise production stability for a development checkout.'},
+  ],
+};
 
 export const platform = {
   title: 'Platform — rumahl.dev',
@@ -73,6 +94,8 @@ export const platform = {
     ${card('/docs/troubleshooting/', 'apps', 'Diagnostics', 'Troubleshooting', 'Import, launch, bridge, store and consent failures.', 'Troubleshoot')}
   </div>
 </section>
+
+${rulesSection(platformRules)}
 
 <section class="docs-section-body">
   <div class="callout-next">

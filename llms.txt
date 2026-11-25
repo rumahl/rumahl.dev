@@ -10,7 +10,6 @@ Full documentation: https://rumahl.dev/llms-full.txt
 ## Start here
 
 - [Documentation](https://rumahl.dev/docs/): Developer documentation for rumahl OS: build apps, publish a store, author a theme, connect services and use the platform APIs.
-- [Dos and don’ts](https://rumahl.dev/docs/dos-and-donts/): Practical rules for building apps, publishing stores, authoring themes and working with the rumahl OS platform.
 - [Agent documentation](https://rumahl.dev/docs/agents/): A separate documentation surface for LLMs and AI agents: compact index, full text, grounding rules and current rumahl OS limits.
 - [Changelog](https://rumahl.dev/changelog/): Product, documentation and site changes for rumahl.dev and the rumahl developer platform.
 - [Contributing](https://rumahl.dev/docs/contributing/): How to prepare a focused change, run the checks, sign off commits and review documentation against the implementation.
