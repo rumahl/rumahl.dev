@@ -1,4 +1,4 @@
-import {mkdir, writeFile} from 'node:fs/promises';
+import {access, cp, mkdir, readFile, writeFile} from 'node:fs/promises';
 import {dirname, join, resolve} from 'node:path';
 import {page, navGroups} from './src/layout.mjs';
 import {home} from './src/home.mjs';
@@ -45,15 +45,25 @@ import {notFound} from './src/not-found.mjs';
 
 // `RUMAHL_OUT` lets Vercel build into a clean output directory while the
 // repository keeps the committed static pages for plain hosting.
+const root = new URL('.', import.meta.url).pathname;
 const out = process.env.RUMAHL_OUT
   ? resolve(process.env.RUMAHL_OUT)
-  : new URL('.', import.meta.url).pathname;
+  : root;
+
+// A clean output directory needs the static assets too: CSS, JS, fonts, the
+// favicon and the SVG marks live in assets/ and are not generated.
+await mkdir(out, {recursive: true});
+if (resolve(out) !== resolve(root)) {
+  await cp(join(root, 'assets'), join(out, 'assets'), {recursive: true});
+}
+const written = [];
 const docs = [docsIndex, agents, apps, stores, themes, platform, deviceSetup, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);
   await mkdir(dirname(file), {recursive: true});
   await writeFile(file, body, 'utf8');
+  written.push(relative);
   console.log('write', relative);
 }
 
@@ -199,3 +209,27 @@ await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((url) => `  <url><loc>https://rumahl.dev${url}</loc></url>`).join('\n')}
 </urlset>\n`);
 await write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: https://rumahl.dev/sitemap.xml\n');
+
+// A page that references a missing stylesheet or script is a broken release.
+// Check every `/assets/...` reference against the output directory.
+const referenced = new Set();
+for (const relative of written.filter((file) => file.endsWith('.html'))) {
+  const html = await readFile(join(out, relative), 'utf8');
+  for (const match of html.matchAll(/(?:href|src)="\/assets\/([^"?#]+)/g)) {
+    referenced.add(match[1]);
+  }
+}
+const missing = [];
+for (const name of referenced) {
+  try {
+    await access(join(out, 'assets', name));
+  } catch {
+    missing.push(name);
+  }
+}
+if (missing.length) {
+  console.error(`missing assets in ${out}: ${missing.join(', ')}`);
+  process.exitCode = 1;
+} else {
+  console.log(`assets ok (${referenced.size} referenced files)`);
+}
