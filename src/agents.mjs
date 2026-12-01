@@ -26,7 +26,7 @@ This is the documentation surface for LLMs and AI coding assistants. It is gener
 
 ## Current status
 
-rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed, but A/B system updates, Secure Boot, installer media, certification and a support promise are not released.
+rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, certification and a support promise are not released.
 
 ## Documentation areas
 
@@ -51,7 +51,7 @@ export const agents = {
 <p class="eyebrow">For LLMs</p>
 <h1>Agent documentation.</h1>
 <p class="doc-lead">A separate, model-readable documentation surface. Same source as the human docs, but generated as one corpus with explicit grounding rules.</p>
-<div class="doc-meta"><span>LLM guide</span><span>Updated 1 December 2026</span><span>Same source · separate format</span></div>
+<div class="doc-meta"><span>LLM guide</span><span>Updated 2 December 2026</span><span>Same source · separate format</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="read">Read it</h2>
@@ -76,7 +76,7 @@ ${callout('important', 'A separate contract, not a separate product', 'The agent
 </ul>
 
 <h2 id="status">Current status</h2>
-<p>rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed, but A/B system updates, Secure Boot, installer media, certification and a support promise are not released.</p>
+<p>rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, certification and a support promise are not released.</p>
 
 <h2 id="areas">Documentation areas</h2>
 ${table(['Area', 'What it covers'], [

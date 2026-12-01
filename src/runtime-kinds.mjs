@@ -11,14 +11,14 @@ export const runtimeKinds = {
 <p class="eyebrow">Apps · runtimes</p>
 <h1>Web, container, native — and how each one runs.</h1>
 <p class="doc-lead">All three runtimes ship with an install and launch path. They differ in isolation, launch surface and operational contract. This page states what ships for each runtime, then lists the platform programs that are still missing.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 1 December 2026</span><span>Current release</span></div>
+<div class="doc-meta"><span>8 min read</span><span>Updated 2 December 2026</span><span>Current release</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 ${callout('important', 'Status labels', '<strong>Web · available</strong> means a signed package, import, a sandboxed frame and the bridge. <strong>Container · available</strong> means a signed artifact, a staged image, a per-app network and an HTTP endpoint launched through the app-host proxy. <strong>Native · available</strong> means a signed executable staged by the supervisor and run in a bubblewrap sandbox under a default-deny policy. <strong>Themes · available</strong> means themes install locally and are distributed through the public store. <strong>Store · available</strong> means the public catalog at <code>store.rumahl.com</code>, with downloads and updates from <code>github.com/rumahl/apps</code>; apps and themes share it. <strong>Trust · revocation</strong> means publisher and key revocation exist; certification does not.')}
 
 <h2 id="status">Status at a glance</h2>
 ${table(['Runtime', 'Status', 'What that means'], [
-  ['<code>web</code>', '<strong>available</strong>', 'Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at <code>store.rumahl.com</code>; the production installer and support period are separate programs.'],
+  ['<code>web</code>', '<strong>available</strong>', 'Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at <code>store.rumahl.com</code>; the installer runs from the setup page, and a support period is a separate program.'],
   ['<code>container</code>', '<strong>available</strong>', 'Signed artifact, staged image, per-app Docker network, HTTP endpoint readiness and app-host proxy launch. A general non-HTTP action bridge is still missing.'],
   ['<code>native</code>', '<strong>available</strong>', 'Signed executable, admin opt-in, publisher allowlist, one-time consent, supervisor staging, bubblewrap sandbox and headless start/stop. Brokered capabilities and syscall hardening are still missing.'],
   ['Themes', '<strong>available</strong>', 'Theme packages install and run locally and are distributed through the same public store as apps. Certification and support rules are still missing.'],
@@ -29,13 +29,13 @@ ${table(['Runtime', 'Status', 'What that means'], [
 <h2 id="missing">What is still missing</h2>
 <p>These are the remaining gaps between the runtime contracts and a complete public app platform. Some are implementation work; others are product, policy or process decisions.</p>
 ${table(['Area', 'What is missing'], [
-  ['<strong>Web</strong>', 'Production installer and a long-term support/compatibility promise'],
+  ['<strong>Web</strong>', 'A long-term support/compatibility promise; the installer exists, a hardware support list does not'],
   ['<strong>Container</strong>', 'General action bridge for non-HTTP container apps'],
   ['<strong>Native</strong>', 'Seccomp/resource policy and brokered file, database, OIDC and channel contracts'],
   ['<strong>Themes</strong>', 'Theme certification and support rules'],
   ['<strong>Trust</strong>', 'Certification program, independent review authority, stable support promise, theme revocation'],
-  ['<strong>System updates</strong>', 'A/B slots, signed update bundles and rollback. The current image is reflashed; images without the privileged updater report updates as unsupported.'],
-  ['<strong>Installer</strong>', 'Production installer media, Secure Boot and a supported hardware list'],
+  ['<strong>System updates</strong>', 'Signed A/B bundles, per-slot kernels, a GRUB boot counter and automatic rollback are implemented. The bundle must be signed offline; hardware acceptance is pending.'],
+  ['<strong>Installer</strong>', 'The setup page installs the running image to a disk. Supported hardware list, Secure Boot enforcement and data encryption are still missing.'],
 ])}
 ${callout('warning', 'These are gaps, not roadmap commitments', 'The list describes what does not exist in this release. It is not a promise that every item will ship, or a support window for any runtime.')}
 

@@ -24,7 +24,7 @@ This is the documentation surface for LLMs and AI coding assistants. It is gener
 
 ## Current status
 
-rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed, but A/B system updates, Secure Boot, installer media, certification and a support promise are not released.
+rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, certification and a support promise are not released.
 
 ## Documentation areas
 
@@ -84,7 +84,7 @@ https://rumahl.dev/changelog/
 
 - [Platform](https://rumahl.dev/docs/platform/): The rumahl OS platform: architecture, local identity, themes, secrets, storage, shell contracts and release checks.
 - [Architecture](https://rumahl.dev/docs/architecture/): The platform invariants, repository boundaries and request path from the OS shell to the Rust domain core.
-- [Device setup and network](https://rumahl.dev/docs/device-setup/): Set up a rumahl OS device in the browser: the UEFI image, first boot, account, DHCP and static network, session lock, power actions and the update boundary.
+- [Device setup and network](https://rumahl.dev/docs/device-setup/): Set up a rumahl OS device in the browser: flash or install the image, account, DHCP, static and Wi-Fi networking, session lock, the default firewall, Secure Boot and A/B updates.
 - [Identity and OpenID Connect](https://rumahl.dev/docs/identity/): Local accounts, sessions, the OpenID Provider and consent for installed applications.
 - [Secrets and storage](https://rumahl.dev/docs/secrets/): How app secrets are sealed at rest, delivered to the runtime and kept out of logs, bundles and the frontend.
 - [Storage and updates](https://rumahl.dev/docs/storage-updates/): Volumes, private state, schema safety and the current boundary around system updates.

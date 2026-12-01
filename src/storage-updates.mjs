@@ -11,7 +11,7 @@ export const storageUpdates = {
 <p class="eyebrow">Platform · operations</p>
 <h1>Storage you can reason about.</h1>
 <p class="doc-lead">The state volume is private platform data. Apps address resources; the platform resolves paths and owns the update boundary.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 1 December 2026</span><span>Current boundary</span></div>
+<div class="doc-meta"><span>9 min read</span><span>Updated 2 December 2026</span><span>A/B updates · signed bundles</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="volumes">Volumes</h2>
@@ -36,13 +36,15 @@ ${callout('warning', 'App updates and OS updates are different programs', 'App u
 <h2 id="system-updates">System updates</h2>
 <p>The platform checks the fixed repository <a href="https://github.com/rumahl/rumahl">github.com/rumahl/rumahl</a>. Releases are selected by channel: stable releases are not pre-releases; beta includes pre-releases and <code>-beta</code>/<code>-rc</code> tags. The channel and stable auto-download are device settings.</p>
 <ul>
-  <li>The platform fetches the release list, verifies the artifact digest after download and keeps the file under the platform state directory.</li>
-  <li>Applying an update requires an administrator and calls <code>/usr/lib/rumahl/system-update</code>. The helper is part of the release image; the current development image does not include it.</li>
-  <li>Without the helper the settings page reports <strong>unsupported</strong> and hides the install control. It does not offer an install that can only fail.</li>
-  <li>A/B root slots, signed boot activation and rollback are still missing. Until they exist, an OS update is a reflash, not an in-place update.</li>
-  <li>Debug builds and images started with <code>RUMAHL_OS_CHANNEL=dev</code> never contact the release repository.</li>
+  <li>The platform fetches the release list, downloads the signed A/B bundle named <code>rumahl-update-&lt;version&gt;.tar.zst</code> and verifies its digest. The full disk image is a reflash artifact and is never applied in place.</li>
+  <li>A bundle is a zstd-compressed tar with a <code>manifest.json</code>, <code>rootfs.ext4</code> and <code>bzImage</code>. The manifest is signed with Ed25519 over the version and both payload digests.</li>
+  <li>Applying requires an administrator. The platform asks the root host-config broker; the privileged updater verifies the signature against <code>/etc/rumahl/system-update-keys.json</code>, verifies both digests, writes the inactive slot and its kernel, and arms the GRUB environment block.</li>
+  <li>GRUB boots the new slot once. <code>rumahl-boot-ok.service</code> marks a successful start; two unsuccessful starts switch back to the previous slot. The running slot is never written.</li>
+  <li>An unsigned bundle, an unknown key or a digest mismatch is rejected before any partition is written. CI only builds the bundle as <code>*.tar.zst.unsigned</code>; a maintainer signs it offline with <code>scripts/sign-system-update.sh</code>.</li>
+  <li>An image without A/B slots or the updater reports system updates as <strong>unsupported</strong> and disables install. Debug builds and <code>RUMAHL_OS_CHANNEL=dev</code> never contact the release repository.</li>
 </ul>
-<p>The release workflow builds the UEFI image on a <code>v*</code> tag, compresses it to <code>rumahl-os-&lt;version&gt;.img.zst</code>, publishes <code>SHA256SUMS</code> and creates the GitHub release. The installed version comes from <code>RUMAHL_OS_VERSION</code> in the image environment.</p>
+<p>The release workflow builds the UEFI image on a <code>v*</code> tag, compresses it to <code>rumahl-os-&lt;version&gt;.img.zst</code>, builds the unsigned update bundle, publishes <code>SHA256SUMS</code> and creates the GitHub release. The installed version comes from <code>RUMAHL_OS_VERSION</code> in the image environment.</p>
+${callout('warning', 'A/B is implemented, hardware acceptance is pending', 'The slot switch and rollback are covered by unit tests and the acceptance checklist. Do not promise production OTA until the real-hardware run is recorded.')}
 
 <h2 id="updates">App update boundary</h2>
 <p>An app update needs more than replacing files: provider snapshot, schema migration, health check and rollback must agree. The platform must not advertise a new version before the updated runtime passes its health check.</p>

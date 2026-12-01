@@ -27,13 +27,30 @@ export const changelog = {
 
 <section class="changelog-body">
   <div class="changelog-summary">
-    <span class="changelog-count" data-changelog-count>11 entries</span>
+    <span class="changelog-count" data-changelog-count>12 entries</span>
     <span class="changelog-summary-note">Filter in the sidebar</span>
   </div>
 
   <div class="changelog-list">
+    <article class="changelog-item" id="2026-12-02-wifi-firewall-ab" data-categories="platform docs">
+      <div class="changelog-meta"><time datetime="2026-12-02">2 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Platform</span><span>Docs</span></div>
+        <h2>Wi-Fi, a default firewall and A/B updates</h2>
+        <p>The device can join Wi-Fi during setup, the image ships a default-deny inbound policy, and system updates have two slots with signed bundles and rollback.</p>
+        <ul>
+          <li>Setup and Settings scan for Wi-Fi networks and join them through iwd; the root broker writes the profile with mode 0600.</li>
+          <li>nftables drops new inbound connections except HTTPS, app host ports, DHCP, mDNS and ICMP. Container ports publish on loopback only.</li>
+          <li>The setup wizard installs the running image to a disk: GPT with ESP, two 1536 MiB root slots and a fresh data partition.</li>
+          <li>System updates use a signed bundle, write the inactive slot and kernel, and roll back after two unsuccessful starts.</li>
+          <li>Secure Boot signing is an opt-in build step; the settings page reports the firmware and image state.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/device-setup/">Device setup ${icon('arrow-right')}</a><a href="/docs/storage-updates/">Storage & updates ${icon('arrow-right')}</a></div>
+      </div>
+    </article>
+
     <article class="changelog-item" id="2026-12-01-setup-store-release" data-categories="apps stores platform docs">
-      <div class="changelog-meta"><time datetime="2026-12-01">1 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-meta"><time datetime="2026-12-01">1 Dec 2026</time></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Apps</span><span>Stores</span><span>Platform</span><span>Docs</span></div>
         <h2>Browser setup, OS-owned stores and a release path</h2>

@@ -58,7 +58,7 @@ A separate, model-readable documentation surface. Same source as the human docs,
 
 ## Current status
 
-rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed, but A/B system updates, Secure Boot, installer media, certification and a support promise are not released.
+rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, certification and a support promise are not released.
 
 ## Documentation areas
 
@@ -128,13 +128,41 @@ Product, documentation and site changes. This page tracks the developer site, th
 
 
 
- 11 entries
+ 12 entries
  Filter in the sidebar
 
 
 
 
- 1 Dec 2026 Latest
+ 2 Dec 2026 Latest
+
+ Platform Docs
+
+
+## Wi-Fi, a default firewall and A/B updates
+
+
+
+The device can join Wi-Fi during setup, the image ships a default-deny inbound policy, and system updates have two slots with signed bundles and rollback.
+
+
+
+- Setup and Settings scan for Wi-Fi networks and join them through iwd; the root broker writes the profile with mode 0600.
+
+- nftables drops new inbound connections except HTTPS, app host ports, DHCP, mDNS and ICMP. Container ports publish on loopback only.
+
+- The setup wizard installs the running image to a disk: GPT with ESP, two 1536 MiB root slots and a fresh data partition.
+
+- System updates use a signed bundle, write the inactive slot and kernel, and roll back after two unsuccessful starts.
+
+- Secure Boot signing is an opt-in build step; the settings page reports the firmware and image state.
+
+ [Device setup](/docs/device-setup/)[Storage & updates](/docs/storage-updates/)
+
+
+
+
+ 1 Dec 2026
 
  Apps Stores Platform Docs
 
@@ -2044,7 +2072,7 @@ All three runtimes ship with an install and launch path. They differ in isolatio
 
 | Runtime | Status | What that means |
 | --- | --- | --- |
-| web | available | Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at store.rumahl.com; the production installer and support period are separate programs. |
+| web | available | Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at store.rumahl.com; the installer runs from the setup page, and a support period is a separate program. |
 | container | available | Signed artifact, staged image, per-app Docker network, HTTP endpoint readiness and app-host proxy launch. A general non-HTTP action bridge is still missing. |
 | native | available | Signed executable, admin opt-in, publisher allowlist, one-time consent, supervisor staging, bubblewrap sandbox and headless start/stop. Brokered capabilities and syscall hardening are still missing. |
 | Themes | available | Theme packages install and run locally and are distributed through the same public store as apps. Certification and support rules are still missing. |
@@ -2061,13 +2089,13 @@ These are the remaining gaps between the runtime contracts and a complete public
 
 | Area | What is missing |
 | --- | --- |
-| Web | Production installer and a long-term support/compatibility promise |
+| Web | A long-term support/compatibility promise; the installer exists, a hardware support list does not |
 | Container | General action bridge for non-HTTP container apps |
 | Native | Seccomp/resource policy and brokered file, database, OIDC and channel contracts |
 | Themes | Theme certification and support rules |
 | Trust | Certification program, independent review authority, stable support promise, theme revocation |
-| System updates | A/B slots, signed update bundles and rollback. The current image is reflashed; images without the privileged updater report updates as unsupported. |
-| Installer | Production installer media, Secure Boot and a supported hardware list |
+| System updates | Signed A/B bundles, per-slot kernels, a GRUB boot counter and automatic rollback are implemented. The bundle must be signed offline; hardware acceptance is pending. |
+| Installer | The setup page installs the running image to a disk. Supported hardware list, Secure Boot enforcement and data encryption are still missing. |
 
 
 
@@ -7498,9 +7526,9 @@ Callers do not select a host path. They name a resource and an operation. The re
 
 URL: https://rumahl.dev/docs/device-setup/
 
-Set up a rumahl OS device in the browser: the UEFI image, first boot, account, DHCP and static network, session lock, power actions and the update boundary.
+Set up a rumahl OS device in the browser: flash or install the image, account, DHCP, static and Wi-Fi networking, session lock, the default firewall, Secure Boot and A/B updates.
 
-A rumahl OS device boots into a browser setup, not a console wizard. This page covers the UEFI image, the three setup steps, automatic and static networking, the session lock and the current update boundary.
+A rumahl OS device boots into a browser setup, not a console wizard. This page covers the UEFI image and the installer, the three setup steps, automatic, static and Wi-Fi networking, the default firewall, Secure Boot and A/B system updates.
 
 
 
@@ -7524,8 +7552,7 @@ sudo platform-buildroot/image/flash.sh \
 
 `--grow` expands the data partition to fill the target. Back up anything on the device first; flashing erases it. Boot the device in UEFI mode. Secure Boot must be disabled for the current image because the boot chain is not signed.
 
-> **The system disk is not an installer**
-> The current release has no graphical installer, no A/B slots and no Secure Boot signing. It is a flashable image, not a general-purpose installation program.
+The same medium is also the installer. Boot it from USB, open the setup page on the device and choose **Install on this device** in the welcome step. The installer writes a GPT disk with an ESP, two root slots and a fresh data partition, copies the running image into both slots, installs GRUB and reboots into the internal disk. Every file on the selected disk is erased; the installer refuses the disk it is running from and any disk smaller than 8 GiB.
 
 ## 2. First boot and the setup URL
 
@@ -7557,7 +7584,7 @@ Create the first administrator. It becomes the device owner. The username must s
 
 ### Network
 
-The page reports the current DHCP or self-assigned address, gateway and DNS. Continue if the device is reachable; the address can be changed later in Settings.
+The page reports the current DHCP or self-assigned address, gateway and DNS. Choose **Scan for networks** to join a Wi-Fi network: pick an SSID, enter the WPA passphrase and the device connects before setup continues. The same controls are in Settings → System → Network.
 
 
  3
@@ -7578,6 +7605,7 @@ After **Create device**, the setup signs in automatically and opens the desktop 
 | --- | --- |
 | DHCP | Tried first. The device gets its address, gateway and DNS from the network. |
 | Self-assigned | If no DHCP server answers, systemd-networkd assigns a tested 169.254.0.0/16 link-local address so the setup page stays reachable. |
+| Wi-Fi (iwd) | Scan and join from the setup page or Settings. The root broker writes the iwd profile with mode 0600; passphrases are never stored by the platform. Only printable-ASCII SSIDs without =, / or \ are accepted. |
 | Static IPv4 | Set in Settings → System → Network. The platform validates the address, gateway, subnet and DNS and asks the privileged host-config broker to write the systemd-networkd configuration and reconfigure the interface. |
 
 
@@ -7597,26 +7625,58 @@ Static configuration is an administrator action. The platform service never writ
 
 ## 6. Updates and recovery
 
-System updates use the fixed repository `github.com/rumahl/rumahl`, with stable and beta channels. Applying an update requires an administrator and the privileged `/usr/lib/rumahl/system-update` helper.
+System updates come from `github.com/rumahl/rumahl` with stable and beta channels. Releases publish a signed A/B bundle; the platform downloads it, an administrator confirms, and the root updater writes the inactive slot and its kernel.
 
-> **No A/B rollback in this release**
-> The current image has no A/B slots or signed boot activation. If the image does not ship the updater helper, the settings page reports system updates as unsupported and the device is updated by reflashing. Do not promise in-place updates or a support window.
+ 1
 
-Backups and restore live in the recovery environment behind a separate broker. Host power and maintenance actions require an operator decision; a normal shell session does not grant them. See [Storage & updates](/docs/storage-updates/) for the app update contract.
+### Verify
+
+The bundle manifest carries an Ed25519 signature over the version and both payload digests. Unknown keys, a modified manifest or a digest mismatch are rejected before anything is written.
+
+
+ 2
+
+### Write the inactive slot
+
+The running slot is never touched. The update writes the new root filesystem and `bzImage` into the other slot and sets `next_entry` in the GRUB environment block.
+
+
+ 3
+
+### Boot and confirm
+
+GRUB boots the new slot once. `rumahl-boot-ok.service` marks the boot successful after the platform and nginx start. If the new slot does not get that far, the second start switches back to the previous slot automatically.
+
+
+
+The release workflow can only build the bundle as `rumahl-update- .tar.zst.unsigned`; the signing key never reaches CI. A maintainer signs it offline with `scripts/sign-system-update.sh` and attaches the signed name. A release without that asset offers no in-place update.
+
+> **A/B is implemented, hardware acceptance is pending**
+> The slot switch and rollback logic are in the image and covered by unit tests. Run the A/B items in the real-hardware acceptance checklist before relying on OTA in production.
+
+## 7. Default firewall
+
+The image loads an nftables policy at boot: every new inbound connection is dropped except loopback, established/related traffic, ICMP, DHCP, mDNS, HTTPS (443) and the per-installation app host ports. The privileged broker replaces the `app_ports` set whenever an app route is allocated or released. Container apps publish their declared ports on `127.0.0.1` only; LAN access goes through the authenticated nginx app host.
+
+Verify the policy on the device with `nft list ruleset` and a LAN port scan. nginx has an ordering dependency on `nftables.service`, so the HTTPS listener never starts before the policy is loaded.
+
+## 8. Secure Boot
+
+Secure Boot signing is opt-in. A build with `RUMAHL_SECURE_BOOT_KEY` and `RUMAHL_SECURE_BOOT_CERT` signs the GRUB EFI binary and both slot kernels with `sbsign` and publishes the certificate on the ESP. Enroll that certificate in the firmware `db` to boot with Secure Boot enabled.
+
+Settings → System → About reports the firmware state and whether the running image is unsigned, signed or enforcing. Without the key pair the image is unsigned and Secure Boot must stay disabled; GRUB does not enforce kernel signatures yet.
 
 ## What is still missing
 
 
 
-- A graphical installer and supported hardware list; the current image is flashed with `flash.sh`.
+- A supported hardware list and a graphical disk picker beyond the setup page; the installer runs from the flashed medium.
 
-- A/B system updates, signed update bundles, boot verification and rollback.
+- Secure Boot enforcement of kernel signatures and a TPM PCR policy.
 
-- Secure Boot signing and a TPM PCR policy.
+- Encryption of the data partition at rest.
 
-- Wi-Fi setup in the web wizard; the image can use a first-boot profile or `iwctl`.
-
-- A default inbound firewall. Run the device on a trusted network until the policy ships.
+- Hardware acceptance of the installer, A/B rollback and the firewall.
 
 
 ## Next
@@ -8071,18 +8131,23 @@ The platform checks the fixed repository [github.com/rumahl/rumahl](https://gith
 
 
 
-- The platform fetches the release list, verifies the artifact digest after download and keeps the file under the platform state directory.
+- The platform fetches the release list, downloads the signed A/B bundle named `rumahl-update- .tar.zst` and verifies its digest. The full disk image is a reflash artifact and is never applied in place.
 
-- Applying an update requires an administrator and calls `/usr/lib/rumahl/system-update`. The helper is part of the release image; the current development image does not include it.
+- A bundle is a zstd-compressed tar with a `manifest.json`, `rootfs.ext4` and `bzImage`. The manifest is signed with Ed25519 over the version and both payload digests.
 
-- Without the helper the settings page reports **unsupported** and hides the install control. It does not offer an install that can only fail.
+- Applying requires an administrator. The platform asks the root host-config broker; the privileged updater verifies the signature against `/etc/rumahl/system-update-keys.json`, verifies both digests, writes the inactive slot and its kernel, and arms the GRUB environment block.
 
-- A/B root slots, signed boot activation and rollback are still missing. Until they exist, an OS update is a reflash, not an in-place update.
+- GRUB boots the new slot once. `rumahl-boot-ok.service` marks a successful start; two unsuccessful starts switch back to the previous slot. The running slot is never written.
 
-- Debug builds and images started with `RUMAHL_OS_CHANNEL=dev` never contact the release repository.
+- An unsigned bundle, an unknown key or a digest mismatch is rejected before any partition is written. CI only builds the bundle as `*.tar.zst.unsigned`; a maintainer signs it offline with `scripts/sign-system-update.sh`.
+
+- An image without A/B slots or the updater reports system updates as **unsupported** and disables install. Debug builds and `RUMAHL_OS_CHANNEL=dev` never contact the release repository.
 
 
-The release workflow builds the UEFI image on a `v*` tag, compresses it to `rumahl-os- .img.zst`, publishes `SHA256SUMS` and creates the GitHub release. The installed version comes from `RUMAHL_OS_VERSION` in the image environment.
+The release workflow builds the UEFI image on a `v*` tag, compresses it to `rumahl-os- .img.zst`, builds the unsigned update bundle, publishes `SHA256SUMS` and creates the GitHub release. The installed version comes from `RUMAHL_OS_VERSION` in the image environment.
+
+> **A/B is implemented, hardware acceptance is pending**
+> The slot switch and rollback are covered by unit tests and the acceptance checklist. Do not promise production OTA until the real-hardware run is recorded.
 
 ## App update boundary
 
