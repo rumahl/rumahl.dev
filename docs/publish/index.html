@@ -71,7 +71,7 @@
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="prepare">1. Prepare the signed package</h2>
-<p>Start with a verified package directory containing <code>package.json</code>, <code>package.sig.json</code> and the payload files. The signing and verification steps are in <a href="/docs/build-an-app/">Build your first app</a>.</p>
+<p>Start with a verified package directory containing <code>package.json</code>, <code>package.sig.json</code> and the payload files. The signing and verification steps are in <a href="/docs/build-an-app/">Build your first app</a>. The key ID is a short label you choose for one Ed25519 key; create the key pair with <code>node scripts/new-signing-key.mjs --key-id example-1 --publisher com.example --out ~/keys/example-1.pem</code> in <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a> and register the printed public key in <code>trust/trust-store.json</code>. The device needs the same key in its image trust store; see <a href="https://github.com/rumahl/apps/blob/main/docs/signing-keys.md">signing keys</a>.</p>
 <ol>
   <li>Set a stable <code>publisherId</code> and <code>appId</code>.</li>
   <li>Declare only the permissions and capabilities the app uses.</li>

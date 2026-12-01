@@ -5772,7 +5772,7 @@ A store publishes two things: a signed package document and a catalogue entry. T
 
 ## 1. Prepare the signed package
 
-Start with a verified package directory containing `package.json`, `package.sig.json` and the payload files. The signing and verification steps are in [Build your first app](/docs/build-an-app/).
+Start with a verified package directory containing `package.json`, `package.sig.json` and the payload files. The signing and verification steps are in [Build your first app](/docs/build-an-app/). The key ID is a short label you choose for one Ed25519 key; create the key pair with `node scripts/new-signing-key.mjs --key-id example-1 --publisher com.example --out ~/keys/example-1.pem` in [github.com/rumahl/apps](https://github.com/rumahl/apps) and register the printed public key in `trust/trust-store.json`. The device needs the same key in its image trust store; see [signing keys](https://github.com/rumahl/apps/blob/main/docs/signing-keys.md).
 
 
 
