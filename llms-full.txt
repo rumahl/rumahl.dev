@@ -5903,7 +5903,25 @@ The updater cannot sign and never accepts a caller-supplied URL. A failed signat
 
 For the official store, a maintainer merges the submission after validation. New publisher keys and validator/workflow changes require a separate `security-approved` review.
 
-## 7. Publish checklist
+## 7. Submit to the public store
+
+The public catalog lives in [github.com/rumahl/apps](https://github.com/rumahl/apps); there is no separate submission repository. The store's [submit page](https://store.rumahl.com/submit/) opens an App submission issue.
+
+
+
+- **New app:** the issue becomes a checklist. One pull request adds `apps/ /listing.json`, a real icon and screenshots, the publisher key in `trust/trust-store.json` and the source repository in `store.config.json`.
+
+- **Listed app:** the submission workflow imports the signed release from the configured repository into a pull request, validates it and links the issue. A maintainer reviews and merges.
+
+- **After the listing:** a published signed release dispatches `app-release` and updates the catalog without a pull request. The storefront reads the new catalog at runtime and needs no deployment.
+
+- **Without the dispatch workflow:** open an issue for each version, or ask a maintainer to run `Repository updater` with the app id and version. Both use the same importer and validator.
+
+
+> **Automation verifies bytes, not behaviour**
+> The submission bot only imports and validates. A passing workflow is not certification, a security review or a support promise; a maintainer decides what enters the catalog.
+
+## 8. Publish checklist
 
 
 

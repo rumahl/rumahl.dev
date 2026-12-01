@@ -11,7 +11,7 @@ export const publish = {
 <p class="eyebrow">Stores · publishing</p>
 <h1>Publish an app.</h1>
 <p class="doc-lead">A store publishes two things: a signed package document and a catalogue entry. The package carries the trust; the index carries the discovery and front-page metadata. The public rumahl store is <code>store.rumahl.com</code>; package downloads and updates resolve to <code>github.com/rumahl/apps</code>. Apps and themes share the same store.</p>
-<div class="doc-meta"><span>12 min read</span><span>Updated 1 December 2026</span><span>Store package + index</span></div>
+<div class="doc-meta"><span>13 min read</span><span>Updated 2 December 2026</span><span>Store package · submission · updates</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="prepare">1. Prepare the signed package</h2>
@@ -92,7 +92,17 @@ ${callout('note', 'No arbitrary storefront code', 'A source cannot inject JavaSc
 <p>The updater cannot sign and never accepts a caller-supplied URL. A failed signature or a malformed archive leaves the repository unchanged. See <a href="https://github.com/rumahl/apps/blob/main/docs/release-automation.md">release automation</a> and the <a href="https://github.com/rumahl/apps/blob/main/docs/app-release-workflow.yml">app release workflow template</a>.</p>
 <p>For the official store, a maintainer merges the submission after validation. New publisher keys and validator/workflow changes require a separate <code>security-approved</code> review.</p>
 
-<h2 id="review">7. Publish checklist</h2>
+<h2 id="submission">7. Submit to the public store</h2>
+<p>The public catalog lives in <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a>; there is no separate submission repository. The store's <a href="https://store.rumahl.com/submit/">submit page</a> opens an App submission issue.</p>
+<ol>
+  <li><strong>New app:</strong> the issue becomes a checklist. One pull request adds <code>apps/&lt;id&gt;/listing.json</code>, a real icon and screenshots, the publisher key in <code>trust/trust-store.json</code> and the source repository in <code>store.config.json</code>.</li>
+  <li><strong>Listed app:</strong> the submission workflow imports the signed release from the configured repository into a pull request, validates it and links the issue. A maintainer reviews and merges.</li>
+  <li><strong>After the listing:</strong> a published signed release dispatches <code>app-release</code> and updates the catalog without a pull request. The storefront reads the new catalog at runtime and needs no deployment.</li>
+  <li><strong>Without the dispatch workflow:</strong> open an issue for each version, or ask a maintainer to run <code>Repository updater</code> with the app id and version. Both use the same importer and validator.</li>
+</ol>
+${callout('note', 'Automation verifies bytes, not behaviour', 'The submission bot only imports and validates. A passing workflow is not certification, a security review or a support promise; a maintainer decides what enters the catalog.')}
+
+<h2 id="review">8. Publish checklist</h2>
 <ul>
   <li>Package verifies against the intended trust store.</li>
   <li>Manifest and index use the same app ID and version.</li>
