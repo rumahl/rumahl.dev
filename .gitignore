@@ -2,3 +2,6 @@
 *.log
 shots/
 .taste-skill/
+
+# Vercel build output (RUMAHL_OUT=dist).
+/dist/
