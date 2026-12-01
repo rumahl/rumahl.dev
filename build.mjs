@@ -1,5 +1,5 @@
 import {mkdir, writeFile} from 'node:fs/promises';
-import {dirname, join} from 'node:path';
+import {dirname, join, resolve} from 'node:path';
 import {page, navGroups} from './src/layout.mjs';
 import {home} from './src/home.mjs';
 import {docsIndex} from './src/docs-index.mjs';
@@ -43,7 +43,11 @@ import {versioning} from './src/versioning.mjs';
 import {changelog} from './src/changelog.mjs';
 import {notFound} from './src/not-found.mjs';
 
-const out = new URL('.', import.meta.url).pathname;
+// `RUMAHL_OUT` lets Vercel build into a clean output directory while the
+// repository keeps the committed static pages for plain hosting.
+const out = process.env.RUMAHL_OUT
+  ? resolve(process.env.RUMAHL_OUT)
+  : new URL('.', import.meta.url).pathname;
 const docs = [docsIndex, agents, apps, stores, themes, platform, deviceSetup, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
 
 async function write(relative, body) {

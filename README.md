@@ -65,6 +65,9 @@ rules page.
 This is a fully static site. Run `node build.mjs`, then publish the repository
 root. There is no server runtime, environment variable or database.
 
+Vercel: import `rumahl/rumahl.dev`. `vercel.json` runs the build into `dist/`
+and keeps trailing slashes.
+
 Cloudflare Pages (or any static host):
 
 - Build command: `node build.mjs`
