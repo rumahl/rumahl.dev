@@ -16,10 +16,12 @@ export const docsIndex = {
       <button class="content-search" type="button" data-search-open>${icon('search')}<span>Search guides, APIs and contracts…</span><kbd>⌘K</kbd></button>
       <div class="page-tags">
         <a class="rwds-tag" data-tone="accent" href="/docs/build-an-app/">Web · available</a>
-        <a class="rwds-tag" data-tone="warning" href="/docs/runtime-kinds/">Container · contract only</a>
-        <a class="rwds-tag" href="/docs/runtime-kinds/">Native · not installable</a>
+        <a class="rwds-tag" data-tone="accent" href="/docs/runtime-kinds/#container">Container · available</a>
+        <a class="rwds-tag" data-tone="accent" href="/docs/runtime-kinds/#native">Native · available</a>
+        <a class="rwds-tag" data-tone="accent" href="/docs/store/">Store · store.rumahl.com</a>
         <a class="rwds-tag" data-tone="accent" href="/docs/themes/">Themes · available</a>
-        <a class="rwds-tag" data-tone="warning" href="/docs/runtime-kinds/#missing">Production install · not available</a>
+        <a class="rwds-tag" href="/docs/runtime-kinds/#trust">Trust · revocation</a>
+        <a class="rwds-tag" data-tone="warning" href="/docs/runtime-kinds/#missing">Certification · not yet</a>
       </div>
     </div>
     <div class="entry-art">${pixelScene('library', 576)}</div>
@@ -90,7 +92,7 @@ export const docsIndex = {
     <a class="rwds-card content-card" href="/docs/runtime-kinds/">
       <span class="content-area-label">Status</span>
       <h3>Check what exists</h3>
-      <p>Available, contract-only or blocked — stated explicitly.</p>
+      <p>Available, store-distributed or still missing — stated explicitly.</p>
       <b>Check runtime status ${icon('arrow-right')}</b>
     </a>
   </div>
@@ -106,7 +108,7 @@ export const docsIndex = {
       <div class="docs-tile-scene">${pixelScene('apps', 280)}</div>
       <span class="content-area-label">Apps</span>
       <h3>Build, host and connect apps</h3>
-      <p>Build a signed web package, run it in the shell and connect app features through the bridge.</p>
+      <p>Build signed web, container or native packages, run them in the shell and connect app features through the bridge.</p>
       <ul>
         <li><a href="/docs/apps/">Apps overview</a></li>
         <li><a href="/docs/build-an-app/">Build your first app</a></li>
@@ -123,7 +125,7 @@ export const docsIndex = {
       <div class="docs-tile-scene">${pixelScene('stores', 280)}</div>
       <span class="content-area-label">Stores</span>
       <h3>Publish and distribute</h3>
-      <p>Build a store source, add a custom storefront and publish signed packages that users can install.</p>
+      <p>Publish through the public store at store.rumahl.com, or build your own signed source, catalog and storefront.</p>
       <ul>
         <li><a href="/docs/stores/">Stores overview</a></li>
         <li><a href="/docs/store/">Build a store</a></li>
@@ -137,7 +139,7 @@ export const docsIndex = {
       <div class="docs-tile-scene">${pixelScene('themes', 280)}</div>
       <span class="content-area-label">Themes</span>
       <h3>Shape the operating system</h3>
-      <p>Author RUI themes, define semantic tokens, add parameters and package the result.</p>
+      <p>Author RUI themes, define semantic tokens, add parameters and distribute them through the same store as apps.</p>
       <ul>
         <li><a href="/docs/themes/">Themes overview</a></li>
         <li><a href="/docs/themes/authoring/">Create a theme</a></li>
@@ -156,6 +158,7 @@ export const docsIndex = {
         <li><a href="/docs/architecture/">Architecture</a></li>
         <li><a href="/docs/identity/">Identity & OIDC</a></li>
         <li><a href="/docs/secrets/">Secrets & storage</a></li>
+        <li><a href="/docs/device-setup/">Device setup & network</a></li>
         <li><a href="/docs/shell-ui/">Shell & UI</a></li>
       </ul>
       <a class="docs-tile-link" href="/docs/platform/">Explore Platform ${icon('arrow-right')}</a>
@@ -184,7 +187,7 @@ export const docsIndex = {
       <span class="docs-card-icon">${pixelIcon('store', 28)}</span>
       <span class="content-area-label">Stores</span>
       <h3>Build a store</h3>
-      <p>Three store types, the common OS Store frontend and the signed-package path.</p>
+      <p>The public store, custom sources, the common OS Store frontend and the signed-package path.</p>
       <b>Open the store guide ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card docs-start-card" href="/docs/storefront/">
@@ -212,7 +215,7 @@ export const docsIndex = {
       <span class="docs-card-icon">${pixelIcon('platform', 28)}</span>
       <span class="content-area-label">Apps</span>
       <h3>Runtime status</h3>
-      <p>What web, container and native apps can do today — and what is blocked.</p>
+      <p>What web, container and native apps can do today — and which programs are still missing.</p>
       <b>Check the matrix ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card docs-start-card" href="/docs/themes/">
@@ -261,7 +264,7 @@ export const docsIndex = {
     </div>
   </div>
   <div class="content-grid home-reference-grid">
-    <a class="rwds-card content-card home-reference" href="/docs/api/">${icon('code')}<span><strong>HTTP API</strong><small>All 72 routes in the current checkout</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/api/">${icon('code')}<span><strong>HTTP API</strong><small>All 72 routes in the current release</small></span>${icon('arrow-right')}</a>
     <a class="rwds-card content-card home-reference" href="/docs/api-guide/">${icon('terminal')}<span><strong>API guide</strong><small>Sessions, limits, examples and status codes</small></span>${icon('arrow-right')}</a>
     <a class="rwds-card content-card home-reference" href="/docs/app-packages/">${icon('package')}<span><strong>Package manifest</strong><small>Runtime kinds, settings, permissions and limits</small></span>${icon('arrow-right')}</a>
     <a class="rwds-card content-card home-reference" href="/docs/versioning/">${icon('layer')}<span><strong>Versions</strong><small>Package, store, bridge and API compatibility</small></span>${icon('arrow-right')}</a>
@@ -335,6 +338,7 @@ export const docsIndex = {
         <li><a href="/docs/architecture/">Architecture</a></li>
         <li><a href="/docs/identity/">Identity & OIDC</a></li>
         <li><a href="/docs/secrets/">Secrets & storage</a></li>
+        <li><a href="/docs/device-setup/">Device setup & network</a></li>
         <li><a href="/docs/storage-updates/">Storage & updates</a></li>
         <li><a href="/docs/shell-ui/">Shell & UI</a></li>
         <li><a href="/docs/testing/">Testing & release</a></li>

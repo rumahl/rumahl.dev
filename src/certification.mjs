@@ -11,7 +11,7 @@ export const certification = {
 <p class="eyebrow">Stores · trust</p>
 <h1>Certification and trust.</h1>
 <p class="doc-lead">rumahl verifies packages and shows source provenance. It does not yet have an app certification program, a verified-publisher badge or a behavioral review authority. This page separates what exists from what does not.</p>
-<div class="doc-meta"><span>6 min read</span><span>Updated 24 November 2026</span><span>No formal certification yet</span></div>
+<div class="doc-meta"><span>6 min read</span><span>Updated 26 November 2026</span><span>No formal certification yet</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="answers">Short answers</h2>
@@ -20,9 +20,10 @@ ${table(['Question', 'Current answer'], [
   ['Does a signature prove the app is safe?', '<strong>No.</strong> It proves the bytes and publisher key.'],
   ['Is there a verified-publisher badge?', '<strong>No.</strong> The Store does not invent one from metadata.'],
   ['Is there an app certification program?', '<strong>No.</strong> There is no certification schema or authority today.'],
+  ['Can a publisher or key be revoked?', '<strong>Yes.</strong> The trust store blocks install, update and launch; revoked apps can still be stopped and uninstalled.'],
   ['Can a store grant permissions?', '<strong>No.</strong> Only the platform and the user consent path can.'],
 ])}
-${callout('warning', 'Do not use the word “certified” for a signed package', 'A signed package is signed. A review is a review. A certification is a policy program with criteria, an authority and a revocation path. rumahl has not shipped that program.')}
+${callout('warning', 'Do not use the word “certified” for a signed package', 'A signed package is signed. A review is a review. A certification is a policy program with criteria, an authority and its own revocation process. Publisher and key revocation exist separately; the certification program does not.')}
 
 <h2 id="verified">What is verified today</h2>
 <ul>
@@ -31,19 +32,21 @@ ${callout('warning', 'Do not use the word “certified” for a signed package',
   <li>Package limits: manifest size, file count, per-file size and total payload.</li>
   <li>Manifest schema and unknown-field rejection.</li>
   <li>Publisher ID consistency for updates.</li>
+  <li>Publisher and signing-key revocation from the trust store.</li>
   <li>OS permission catalog validation and capability declarations.</li>
   <li>Source TLS trust and certificate fingerprint pinning.</li>
   <li>Install journal verification before the platform snapshot is published.</li>
 </ul>
 
 <h2 id="trust-store">Trust store and source trust</h2>
-<p>Package signatures are checked against the device’s configured trust store. A development image may use a development trust store; that is not a release certification. A store source is a separate trust decision: the source certificate is pinned per OS account and host, and a changed certificate asks again.</p>
+<p>Package signatures are checked against the device’s configured trust store. A development image may use a development trust store; that is not a release certification. A store source is a separate trust decision: the source certificate is pinned per OS account and host, and a changed certificate asks again. The public store at <code>store.rumahl.com</code> is the official distribution surface, but its listing is still metadata; the signed package remains the trust anchor.</p>
 ${code('text', `score:
   package signature          verified
   payload hashes             verified
   publisher identity         verified against trust store
   source TLS                 pinned per account + host
   install journal            verified before snapshot
+  publisher/key revocation   supported
   app behavior / security    NOT certified
   publisher review           NOT implemented`, 'trust model')}
 

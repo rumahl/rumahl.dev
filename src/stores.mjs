@@ -43,13 +43,14 @@ export const stores = {
   <div class="section-hero-copy">
     <span class="content-eyebrow">${icon('package')} Stores</span>
     <h1>Publish and <span class="gradient-text">distribute.</span></h1>
-    <p class="lead">Publish signed apps from an API source or a Git repository. You can also give an API source its own public storefront for discovery. Users browse, install and update apps through the shared Store inside rumahl OS.</p>
+    <p class="lead">The public rumahl store is <a href="https://store.rumahl.com/">store.rumahl.com</a>: a storefront and the catalog API at <code>/api/catalog</code> for apps and themes. Package downloads and updates resolve to <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a>. You can also publish from another API source or Git repository; users install and update through the shared Store inside rumahl OS.</p>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="/docs/store/">Build a store ${icon('arrow-right')}</a>
       <a class="rwds-button" data-variant="secondary" href="/docs/store-guidelines/">Store guidelines</a>
     </div>
     <div class="page-tags">
-      <span class="rwds-tag" data-tone="accent">Three store types</span>
+      <span class="rwds-tag" data-tone="accent">store.rumahl.com</span>
+      <span class="rwds-tag">Apps and themes</span>
       <span class="rwds-tag">One OS frontend</span>
       <span class="rwds-tag">Signed packages</span>
     </div>
@@ -73,10 +74,11 @@ export const stores = {
     <div>
       <span class="content-eyebrow">Sources</span>
       <h2>Choose the store type.</h2>
-      <p>Start with an HTTPS <code>store.json</code> index if you want to host a catalogue yourself. Add a public storefront if you need app detail pages or curated collections. For a repository-backed source, rumahl OS can read a catalogue or single-app metadata from GitHub.</p>
+      <p>The public store at <code>store.rumahl.com</code> is the default destination for apps and themes; its package downloads and updates come from <code>github.com/rumahl/apps</code>. You can also host an HTTPS <code>store.json</code> index, add a custom storefront or use a GitHub source.</p>
     </div>
   </div>
   <div class="content-grid docs-start-grid">
+    ${card('/docs/store/', 'store', 'Public store', 'store.rumahl.com', 'The public storefront and catalog API for apps and themes; packages live in github.com/rumahl/apps.', 'Read the store contract')}
     ${card('/docs/store/', 'store', 'API-only', 'Build a store source', 'An HTTPS store.json index and signed package URLs. No custom storefront.', 'Build the source')}
     ${card('/docs/storefront/', 'apps', 'Custom storefront', 'Build a custom storefront', 'An external website for discovery on the same signed packages.', 'Build a storefront')}
     ${card('/docs/store-example/', 'package', 'Repository', 'A complete store source', 'A full repository with signing, index, storefront and deployment.', 'Open the example')}

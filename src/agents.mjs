@@ -16,16 +16,17 @@ This is the documentation surface for LLMs and AI coding assistants. It is gener
 ## Grounding rules
 
 - Describe the current implementation, not an imagined roadmap.
-- Web apps are available. Container apps have a manifest and staging contract, but no complete shell launch path. Native apps are not installable.
+- Web, container and native apps are available. Container apps launch through an HTTP app-host proxy; native apps run headless in a bubblewrap sandbox under a default-deny policy. Apps and themes are distributed through the public store at store.rumahl.com; package downloads and updates come from github.com/rumahl/apps.
 - A signed package is not a certification, a review or an endorsement.
 - An app talks to the OS through the bridge. Apps do not call each other directly.
 - Use the exact route, bridge method, version or path when answering. Do not invent endpoints or fields.
-- Never claim a public app catalog, a stable update channel or a general self-service installer exists.
-- If a page labels something as contract-only or unavailable, repeat that limit in the answer.
+- Never claim a certification program, a support promise or a general self-service submission flow exists.
+- The public store is store.rumahl.com; its catalog API is at /api/catalog and is separate from github.com/rumahl/apps, which serves downloads and updates. Themes use the same store.
+- If a page labels something as unavailable, repeat that limit in the answer.
 
 ## Current status
 
-rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current checkout. Public hardware installation, a universal app catalog and stable updates are not released.
+rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed, but A/B system updates, Secure Boot, installer media, certification and a support promise are not released.
 
 ## Documentation areas
 
@@ -50,7 +51,7 @@ export const agents = {
 <p class="eyebrow">For LLMs</p>
 <h1>Agent documentation.</h1>
 <p class="doc-lead">A separate, model-readable documentation surface. Same source as the human docs, but generated as one corpus with explicit grounding rules.</p>
-<div class="doc-meta"><span>LLM guide</span><span>Updated 25 November 2026</span><span>Same source · separate format</span></div>
+<div class="doc-meta"><span>LLM guide</span><span>Updated 1 December 2026</span><span>Same source · separate format</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="read">Read it</h2>
@@ -65,16 +66,17 @@ ${callout('important', 'A separate contract, not a separate product', 'The agent
 <h2 id="grounding">Grounding rules</h2>
 <ul>
   <li>Describe the current implementation, not an imagined roadmap.</li>
-  <li>Web apps are available. Container apps have a manifest and staging contract, but no complete shell launch path. Native apps are not installable.</li>
+  <li>Web, container and native apps are available. Container apps launch through an HTTP app-host proxy; native apps run headless in a bubblewrap sandbox under a default-deny policy. Apps and themes are distributed through the public store at store.rumahl.com; package downloads and updates come from github.com/rumahl/apps.</li>
   <li>A signed package is not a certification, a review or an endorsement.</li>
   <li>An app talks to the OS through the bridge. Apps do not call each other directly.</li>
   <li>Use the exact route, bridge method, version or path when answering. Do not invent endpoints or fields.</li>
-  <li>Never claim a public app catalog, a stable update channel or a general self-service installer exists.</li>
-  <li>If a page labels something as contract-only or unavailable, repeat that limit in the answer.</li>
+  <li>Never claim a certification program, a support promise or a general self-service submission flow exists.</li>
+  <li>The public store is store.rumahl.com; its catalog API is at /api/catalog and is separate from github.com/rumahl/apps, which serves downloads and updates. Themes use the same store.</li>
+  <li>If a page labels something as unavailable, repeat that limit in the answer.</li>
 </ul>
 
 <h2 id="status">Current status</h2>
-<p>rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current checkout. Public hardware installation, a universal app catalog and stable updates are not released.</p>
+<p>rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed, but A/B system updates, Secure Boot, installer media, certification and a support promise are not released.</p>
 
 <h2 id="areas">Documentation areas</h2>
 ${table(['Area', 'What it covers'], [
@@ -88,7 +90,7 @@ ${table(['Area', 'What it covers'], [
 <ol>
   <li>Start with the current status and the boundary that applies.</li>
   <li>Quote the exact route, bridge method, version field or package path.</li>
-  <li>Separate what is implemented from what is contract-only or unavailable.</li>
+  <li>Separate implemented store/runtime support from missing certification and support programs.</li>
   <li>Link to the relevant human page for the full context.</li>
   <li>Never turn a signature, a source certificate or a local package into a certification claim.</li>
 </ol>

@@ -33,7 +33,7 @@ export const docsSections = {
   platform: {
     label: 'Platform',
     href: '/docs/platform/',
-    slugs: ['platform', 'architecture', 'identity', 'secrets', 'storage-updates', 'shell-ui', 'testing', 'troubleshooting'],
+    slugs: ['platform', 'architecture', 'device-setup', 'identity', 'secrets', 'storage-updates', 'shell-ui', 'testing', 'troubleshooting'],
   },
 };
 
@@ -91,6 +91,7 @@ export const navGroups = [
     links: [
       {href: '/docs/platform/', label: 'Platform overview', slug: 'platform'},
       {href: '/docs/architecture/', label: 'Architecture', slug: 'architecture'},
+      {href: '/docs/device-setup/', label: 'Device setup & network', slug: 'device-setup'},
       {href: '/docs/identity/', label: 'Identity & OIDC', slug: 'identity'},
       {href: '/docs/secrets/', label: 'Secrets & storage', slug: 'secrets'},
       {href: '/docs/storage-updates/', label: 'Storage & updates', slug: 'storage-updates'},
@@ -189,6 +190,7 @@ const areaGroups = {
       links: [
         {href: '/docs/platform/', label: 'Platform overview', slug: 'platform', icon: 'book'},
         {href: '/docs/architecture/', label: 'Architecture', slug: 'architecture', icon: 'layer'},
+        {href: '/docs/device-setup/', label: 'Device setup & network', slug: 'device-setup', icon: 'desktop'},
         {href: '/docs/shell-ui/', label: 'Shell & UI', slug: 'shell-ui', icon: 'code'},
       ],
     },
@@ -329,7 +331,7 @@ function footer() {
       </div>
       <div class="footer-cols">
         <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
-        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>

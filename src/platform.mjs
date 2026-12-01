@@ -19,7 +19,7 @@ const platformRules = {
     {icon: 'shield', text: 'Authorize from the live account, installation and grants at launch and at each capability call.'},
     {icon: 'server', text: 'Keep data on the machine unless a user explicitly connects an external service.'},
     {icon: 'key', text: 'Use short-lived leases and re-check them instead of caching a decision forever.'},
-    {icon: 'book', text: 'Document available, contract-only and blocked states explicitly.'},
+    {icon: 'book', text: 'Document available, local-only and missing states explicitly.'},
     {icon: 'terminal', text: 'Keep the developer listener on loopback and use SSH forwarding for remote work.'},
   ],
   donts: [

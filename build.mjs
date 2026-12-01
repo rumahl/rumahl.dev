@@ -7,6 +7,7 @@ import {agents, agentsMarkdown} from './src/agents.mjs';
 import {apps} from './src/apps.mjs';
 import {stores} from './src/stores.mjs';
 import {platform} from './src/platform.mjs';
+import {deviceSetup} from './src/device-setup.mjs';
 import {quickstart} from './src/quickstart.mjs';
 import {buildApp} from './src/build-app.mjs';
 import {appPackages} from './src/app-packages.mjs';
@@ -43,7 +44,7 @@ import {changelog} from './src/changelog.mjs';
 import {notFound} from './src/not-found.mjs';
 
 const out = new URL('.', import.meta.url).pathname;
-const docs = [docsIndex, agents, apps, stores, themes, platform, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
+const docs = [docsIndex, agents, apps, stores, themes, platform, deviceSetup, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);
@@ -167,7 +168,7 @@ ${groupedPages.filter((group) => group.docs.length).map((group) => `## ${group.l
 - [Full documentation](https://rumahl.dev/llms-full.txt): Every page in one text file.
 - [Sitemap](https://rumahl.dev/sitemap.xml): Canonical URLs.
 
-The project is in active development. No public signed hardware installer, general app catalog or stable update channel is available yet.
+The project is in active development. The public app catalog and storefront are live. A UEFI image can be flashed, but there is no production installer, A/B system update/rollback, Secure Boot or support promise yet.
 `;
 await write('llms.txt', compactIndex);
 

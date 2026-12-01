@@ -10,14 +10,14 @@ export const storefront = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/store/">Build a store</a><span>/</span><span>Custom storefront</span></div>
 <p class="eyebrow">Stores · storefront</p>
 <h1>Build a custom storefront.</h1>
-<p class="doc-lead">Build a public website where people can find your apps, read release details and copy your source URL. The site reads your store index, and users add the source in rumahl OS to install signed packages.</p>
-<div class="doc-meta"><span>9 min read</span><span>Updated 24 November 2026</span><span>External website · store.json</span></div>
+<p class="doc-lead">Build a public website where people can find your apps, read release details and copy your source URL. The official rumahl storefront is <code>store.rumahl.com</code>; this guide is for a custom source that keeps the same signed-package and OS Store rules.</p>
+<div class="doc-meta"><span>9 min read</span><span>Updated 26 November 2026</span><span>External website · store.json</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <p>If you still need an index, define your source and publish a catalogue with the <a href="/docs/store/">store source guide</a>.</p>
 <div class="guide-art">${pixelScene('catalog', 576)}</div>
 <h2 id="what">What a custom storefront is</h2>
-<p>It is a normal website hosted by the store. It reads the same public <code>store.json</code> index that rumahl OS reads inside the Store app. It can have a landing page, categories, editorial collections, search and app detail pages.</p>
+<p>It is a normal website hosted by the store. It reads the same public <code>store.json</code> index that rumahl OS reads inside the Store app. It can have a landing page, categories, editorial collections, search and app detail pages. It is not the public <code>store.rumahl.com</code> frontend and must not present itself as one.</p>
 <p>It is <strong>not</strong> a replacement for the OS Store and it is not embedded in the shell. When a user adds your source URL in rumahl OS, the common Store frontend presents your catalogue. Your website is a separate discovery surface.</p>
 <p>A custom storefront can also be the start page of a normal browser. It still cannot replace the shell front page or inject itself into rumahl OS. There is no documented new-tab or shell-homepage plugin API.</p>
 ${table(['You can', 'You cannot'], [
@@ -46,12 +46,43 @@ ${code('text', `store.example
 <p>If your website is on a different origin from the index, serve CORS headers that allow <code>GET</code>. If you cannot allow CORS, proxy the index through your own server and validate the response before rendering it.</p>
 
 <h2 id="index">Read the index</h2>
-<p>The index is deliberately small and source-owned. Required fields fail the catalogue when missing; optional fields can be omitted.</p>
+<p>The index is deliberately small and source-owned. Required fields fail the catalogue when missing; optional fields can be omitted. The optional <code>editorial</code> block lets the public storefront and the native RUI Store show the same hero, five featured apps and curated collections. A custom storefront may render it or derive its own layout.</p>
 ${code('ts', `type StoreIndex = {
   storeVersion: 1;
   name: string;
   description?: string;
+  editorial?: {
+    hero: {
+      eyebrow?: string;
+      title: string;
+      summary: string;
+      cta?: string;
+      target?: string;
+      image?: string;
+    };
+    featured?: string[];
+    popular?: string[];
+    recent?: string[];
+    feature?: {
+      eyebrow?: string;
+      title: string;
+      summary: string;
+      cta?: string;
+      target?: string;
+      appIds?: string[];
+    };
+    collections?: Array<{
+      id: string;
+      title: string;
+      summary: string;
+      category: string;
+      image?: string;
+    }>;
+  };
   apps: StoreApp[];
+  // Optional web-storefront example listings. Ignored by the OS installer.
+  showcase?: StoreApp[];
+  showcaseEditorial?: unknown;
 };
 
 type StoreApp = {
@@ -61,6 +92,7 @@ type StoreApp = {
   summary?: string;
   publisher?: string;
   packageUrl: string;
+  sourceUrl?: string;
   category?: string;
   categories?: string[];
   rating?: number;

@@ -72,13 +72,49 @@
 
 <section class="changelog-body">
   <div class="changelog-summary">
-    <span class="changelog-count" data-changelog-count>9 entries</span>
+    <span class="changelog-count" data-changelog-count>11 entries</span>
     <span class="changelog-summary-note">Filter in the sidebar</span>
   </div>
 
   <div class="changelog-list">
+    <article class="changelog-item" id="2026-12-01-setup-store-release" data-categories="apps stores platform docs">
+      <div class="changelog-meta"><time datetime="2026-12-01">1 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Apps</span><span>Stores</span><span>Platform</span><span>Docs</span></div>
+        <h2>Browser setup, OS-owned stores and a release path</h2>
+        <p>The first-device setup now runs in the browser, the store and its updates are owned by the platform, and tagged images have a reproducible release path.</p>
+        <ul>
+          <li>Three-step setup (account, network, device) with inline validation, automatic sign-in and a first-run welcome window.</li>
+          <li>Network step reports DHCP or a self-assigned 169.254 address; static IPv4, gateway and DNS are applied through the privileged host-config broker.</li>
+          <li>Session lock with password re-check, restart/shutdown for administrators, and a persistent get-started card on a fresh desktop.</li>
+          <li>Store sources, app auto-update policy and install jobs are OS state. The official store is the default, and installs continue when the Store window is closed.</li>
+          <li>System updates use the fixed release repository, stable/beta channels and admin-gated install. A/B activation and rollback do not exist yet; images without the updater report updates as unsupported.</li>
+          <li>Tagged builds publish the UEFI image, <code>SHA256SUMS</code> and a GitHub release. The official publisher keys are the default trust store and NTP is enabled.</li>
+          <li>The apps repository has validation, a signed-release updater, catalog regeneration and a health watchdog; the public storefront runs on Vercel.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/runtime-kinds/">Runtime kinds <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/store/">Stores <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/storage-updates/">Storage & updates <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/publish/#automation">Publish & release <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+      </div>
+    </article>
+
+    <article class="changelog-item" id="2026-11-25-runtime-availability" data-categories="apps platform docs">
+      <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Apps</span><span>Platform</span><span>Docs</span></div>
+        <h2>Runtimes and the public store are available</h2>
+        <p>The runtime matrix now describes what ships: web, container and native apps are installed and launched by the platform, trust revocation is part of the package boundary, and apps and themes share the public store at store.rumahl.com.</p>
+        <ul>
+          <li>Container apps launch through the app-host proxy, their own network and the readiness-checked HTTP endpoint.</li>
+          <li>Native apps are installed from signed artifacts and run headless in a bubblewrap sandbox under a default-deny policy.</li>
+          <li>The trust store can revoke publishers and signing keys; revoked apps cannot launch or start.</li>
+          <li>The public store is <code>store.rumahl.com</code>, with the storefront and catalog API separate from package downloads and updates in <code>github.com/rumahl/apps</code>. Apps and themes share the same store.</li>
+          <li>Certification and a long-term support promise remain separate work.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/runtime-kinds/">Runtime kinds <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/certification/">Certification and trust <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/review/">Review and release <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+      </div>
+    </article>
+
     <article class="changelog-item" id="2026-11-25-npm-and-sidenav" data-categories="site docs apps themes platform">
-      <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-meta"><time datetime="2026-11-25">25 Nov 2026</time></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Site</span><span>Docs</span><span>Apps</span><span>Themes</span><span>Platform</span></div>
         <h2>npm packages, a changelog sidebar and more pixel illustrations</h2>
@@ -88,7 +124,7 @@
           <li>Home, the docs overview and versioning explain what is published, how to install it and why the registry can differ from the local checkout.</li>
           <li>Changelog is in the main navigation and has a sidebar with category filters and docs links.</li>
           <li>New pixel scenes cover the workbench, notes, setup, request path, catalog, appearance, library, packages and changelog.</li>
-          <li>Runtime status now separates the web developer path, contract-only containers, non-installable native apps, available themes and the missing production pieces.</li>
+          <li>Runtime status now documents web, container and native apps as available runtimes, including container app-host launch, the native bubblewrap sandbox and publisher/key revocation. Public catalogs, certification and support programs remain separate work.</li>
         </ul>
         <div class="changelog-links"><a href="/docs/sdks/">Open SDKs & npm <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/versioning/#npm-packages">Package versions <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
       </div>
@@ -164,7 +200,7 @@
       <div class="changelog-card">
         <div class="changelog-tags"><span>Stores</span><span>Docs</span></div>
         <h2>Storefronts, publishing and trust</h2>
-        <p>Store documentation now covers the three store types, the shared OS Store frontend, custom storefronts and the publisher preflight.</p>
+        <p>Store documentation now covers the public store, custom sources, the shared OS Store frontend, storefronts and the publisher preflight.</p>
         <ul>
           <li>Added API-only stores, API stores with a custom storefront and GitHub repositories.</li>
           <li>Added the complete store example and Store guidelines.</li>
@@ -230,7 +266,7 @@
       </div>
       <div class="footer-cols">
         <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
-        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>

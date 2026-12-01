@@ -73,7 +73,7 @@
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>Apps · tutorial</p>
 <h1>Build your first app.</h1>
 <p class="doc-lead">Build a small Notes app that runs in the rumahl shell. You’ll sign and import a web package, use the bridge to expose search to other apps and check what happens when the user denies access.</p>
-<div class="doc-meta"><span>25 min</span><span>Updated 24 November 2026</span><span>Web runtime</span></div>
+<div class="doc-meta"><span>25 min</span><span>Updated 26 November 2026</span><span>Web runtime</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <p>Before starting, open the shell and sign in with the test account from the <a href="/docs/quickstart/">local setup guide</a>.</p>
@@ -357,9 +357,10 @@ const result = await rumahl.invokeCapability('com.example.notes.search', {
   <li>Settings are validated against the manifest; required values are handled.</li>
   <li>Network origins are narrow, explicit and revocable.</li>
   <li>At least one denial path is tested for each permission.</li>
-  <li>The current status is honest: a public app catalog and general self-service install are not released.</li>
+  <li>The public store is <code>store.rumahl.com</code>; package downloads and updates resolve to <code>github.com/rumahl/apps</code>.</li>
+  <li>A certification program, a support promise and staged rollback policy are not released.</li>
 </ul>
-<aside class="rwds-callout" data-tone="warning"><strong>The catalog is still in development</strong><p>Signed packages and the capability/bridge foundations exist for development. A polished public catalog, universal self-service installation and update execution are not released. Do not promise a consumer install flow from this guide.</p></aside>
+<aside class="rwds-callout" data-tone="warning"><strong>The store is available; the support program is not</strong><p>Signed packages, the install journal, container launch, native sandboxing, revocation and the public store exist. Certification, a long-term support promise, universal self-service submission and staged rollback policy are not released. Do not promise a support window or certification from this guide.</p></aside>
 
 <h2 id="next">Where to go next</h2>
 <ul>
@@ -389,7 +390,7 @@ const result = await rumahl.invokeCapability('com.example.notes.search', {
       </div>
       <div class="footer-cols">
         <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
-        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>

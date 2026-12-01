@@ -11,7 +11,7 @@ export const home = {
     <div class="page-header-copy">
       <span class="content-eyebrow">${icon('terminal')} rumahl developers</span>
       <h1>Build for <span class="gradient-text">rumahl OS.</span></h1>
-      <p class="lead">Build apps for a home server, distribute signed packages through the OS Store or create a theme for the shell. These guides take you from running rumahl locally to integrating with its platform APIs.</p>
+      <p class="lead">Build apps for a home server, distribute signed packages through store.rumahl.com or create a theme for the shell. These guides take you from running rumahl locally to integrating with its platform APIs.</p>
       <div class="page-actions">
         <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Build your first app</a>
         <a class="rwds-button" data-variant="secondary" href="/docs/">Browse the docs</a>
@@ -36,21 +36,21 @@ export const home = {
       <div class="home-card-scene">${pixelScene('apps', 320)}</div>
       <span class="content-area-label">Apps</span>
       <h3>Build, host and connect apps</h3>
-      <p>Bundle a web app as a signed package, launch it in the shell and use the bridge to access platform features with explicit permissions.</p>
+      <p>Bundle a web, container or native app as a signed package, launch it through the platform runtime and use the bridge where the runtime supports it.</p>
       <b>Explore Apps ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/stores/">
       <div class="home-card-scene">${pixelScene('stores', 320)}</div>
       <span class="content-area-label">Stores</span>
       <h3>Publish and distribute</h3>
-      <p>Publish a catalogue of signed packages. Build a storefront for discovery and let users install and update apps through the OS Store.</p>
+      <p>Publish through store.rumahl.com, where the public storefront and catalog API meet packages in github.com/rumahl/apps. Custom signed sources still work.</p>
       <b>Explore Stores ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/themes/">
       <div class="home-card-scene">${pixelScene('themes', 320)}</div>
       <span class="content-area-label">Themes</span>
       <h3>Design a theme for the shell</h3>
-      <p>Use RUI tokens to define colour, typography and appearance modes. Bundle the theme for installation on a local device.</p>
+      <p>Use RUI tokens to define colour, typography and appearance modes. Distribute the theme through the same public store as apps.</p>
       <b>Explore Themes ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card home-path" href="/docs/platform/">

@@ -73,7 +73,7 @@
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>Reference · compatibility</p>
 <h1>Versions and compatibility.</h1>
 <p class="doc-lead">rumahl versions its contracts independently of the operating system release. A package format, a store index and a bridge protocol are separate promises; do not infer one from another.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 25 November 2026</span><span>Current contract versions</span></div>
+<div class="doc-meta"><span>8 min read</span><span>Updated 1 December 2026</span><span>Current contract versions</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="surfaces">Versioned surfaces</h2>
@@ -94,7 +94,7 @@
   <li>An app update keeps its app ID but may raise the app version; the publisher identity must remain stable.</li>
   <li>A changed publisher is a different trust identity, not an update of the old app.</li>
 </ul>
-<aside class="rwds-callout" data-tone="warning"><strong>No stable support window yet</strong><p>The project is in active development. There is no long-term support promise, no published deprecation calendar and no stable update channel. Pin to the versions you tested and verify again against the checkout you deploy.</p></aside>
+<aside class="rwds-callout" data-tone="warning"><strong>No stable support window yet</strong><p>The project is in active development. There is no long-term support promise and no published deprecation calendar. System updates have stable and beta channels, but no A/B rollback; pin the app and SDK versions you tested and verify them against the checkout you deploy.</p></aside>
 
 <h2 id="detect">Feature detection</h2>
 <p>Do not infer bridge support from the OS version. Use the welcome message and the declared permissions.</p>
@@ -169,7 +169,7 @@ if (catalog.catalogVersion !== 1) {
       </div>
       <div class="footer-cols">
         <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
-        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>

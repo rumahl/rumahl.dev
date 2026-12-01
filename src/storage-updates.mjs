@@ -11,7 +11,7 @@ export const storageUpdates = {
 <p class="eyebrow">Platform · operations</p>
 <h1>Storage you can reason about.</h1>
 <p class="doc-lead">The state volume is private platform data. Apps address resources; the platform resolves paths and owns the update boundary.</p>
-<div class="doc-meta"><span>6 min read</span><span>Updated 24 November 2026</span><span>Current boundary</span></div>
+<div class="doc-meta"><span>8 min read</span><span>Updated 1 December 2026</span><span>Current boundary</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="volumes">Volumes</h2>
@@ -31,9 +31,20 @@ ${table(['Area', 'Purpose'], [
   <li>Apps cannot choose a host path, DSN or database engine.</li>
   <li>Uninstall retains data in an inaccessible state until an explicit purge policy exists.</li>
 </ul>
-${callout('warning', 'Do not present updates as complete', 'A stable update channel, signed boot activation and user-facing rollback are still implementation milestones. The current developer image is not a production update path.')}
+${callout('warning', 'App updates and OS updates are different programs', 'App updates use the OS-owned install journal and keep app data. OS updates have a fixed release source but no A/B activation or rollback yet; an image that does not ship the privileged updater reports system updates as unsupported and must be reflashed.')}
 
-<h2 id="updates">Update boundary</h2>
+<h2 id="system-updates">System updates</h2>
+<p>The platform checks the fixed repository <a href="https://github.com/rumahl/rumahl">github.com/rumahl/rumahl</a>. Releases are selected by channel: stable releases are not pre-releases; beta includes pre-releases and <code>-beta</code>/<code>-rc</code> tags. The channel and stable auto-download are device settings.</p>
+<ul>
+  <li>The platform fetches the release list, verifies the artifact digest after download and keeps the file under the platform state directory.</li>
+  <li>Applying an update requires an administrator and calls <code>/usr/lib/rumahl/system-update</code>. The helper is part of the release image; the current development image does not include it.</li>
+  <li>Without the helper the settings page reports <strong>unsupported</strong> and hides the install control. It does not offer an install that can only fail.</li>
+  <li>A/B root slots, signed boot activation and rollback are still missing. Until they exist, an OS update is a reflash, not an in-place update.</li>
+  <li>Debug builds and images started with <code>RUMAHL_OS_CHANNEL=dev</code> never contact the release repository.</li>
+</ul>
+<p>The release workflow builds the UEFI image on a <code>v*</code> tag, compresses it to <code>rumahl-os-&lt;version&gt;.img.zst</code>, publishes <code>SHA256SUMS</code> and creates the GitHub release. The installed version comes from <code>RUMAHL_OS_VERSION</code> in the image environment.</p>
+
+<h2 id="updates">App update boundary</h2>
 <p>An app update needs more than replacing files: provider snapshot, schema migration, health check and rollback must agree. The platform must not advertise a new version before the updated runtime passes its health check.</p>
 ${code('text', `stage update
   → provider snapshot

@@ -11,7 +11,7 @@ export const appHosting = {
 <p class="eyebrow">Apps · runtime</p>
 <h1>Hosting, leases and the bridge.</h1>
 <p class="doc-lead">Installed apps are not trusted shell code. The platform authorizes a launch for a live account, gives the window a short-lived lease and exposes only declared bridge methods.</p>
-<div class="doc-meta"><span>10 min read</span><span>Updated 25 November 2026</span><span>rumahl.bridge.v1</span></div>
+<div class="doc-meta"><span>10 min read</span><span>Updated 26 November 2026</span><span>rumahl.bridge.v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="catalog">Catalog and launch authority</h2>
@@ -23,9 +23,9 @@ ${table(['Route', 'Purpose'], [
   ['<code>POST /api/v1/shell/apps/import</code>', 'Import a verified package'],
   ['<code>POST /api/v1/shell/capabilities/invoke</code>', 'Invoke a declared capability through the platform'],
 ])}
-<p>A launch response carries a frame URL, a lease and a renewal interval. The shell refreshes the catalog on snapshot revisions and at a regular interval, failing closed on errors.</p>
+<p>A launch response carries a frame URL, a lease and a renewal interval. The shell refreshes the catalog on snapshot revisions and at a regular interval, failing closed on errors. Web and container apps launch through the frame route. Native apps are headless and use the runtime route to start and stop their sandbox instead.</p>
 
-<h2 id="isolation">Isolation</h2>
+<h2 id="isolation">Web isolation and leases</h2>
 <ul>
   <li>Each installation uses <code>&lt;installation-uuid&gt;.&lt;RUMAHL_APP_HOST_SUFFIX&gt;</code>, normally <code>apps.&lt;shell-host&gt;</code>.</li>
   <li>Assets are served under <code>/launch/&lt;256-bit-random-lease&gt;/&lt;manifest-path&gt;</code>.</li>
@@ -37,7 +37,7 @@ ${table(['Route', 'Purpose'], [
 ${callout('warning', 'A lease is not a platform token', 'It authorizes asset transport for one frame, one session and one installation. It cannot be reused as a shell credential or a file path.')}
 
 <h2 id="bridge">The bridge protocol</h2>
-<p>Installed apps reach the shell only through <code>window.postMessage</code> using <code>rumahl.bridge.v1</code>. The channel is bound to the frame’s <code>contentWindow</code>; <code>event.origin</code> is <code>"null"</code> for a sandboxed app.</p>
+<p>Web apps reach the shell only through <code>window.postMessage</code> using <code>rumahl.bridge.v1</code>. The channel is bound to the frame’s <code>contentWindow</code>; <code>event.origin</code> is <code>"null"</code> for a sandboxed app. Container apps are served on their installation host through the app-host proxy and do not receive a general action bridge. Native apps are headless and have no bridge channel in this release.</p>
 ${table(['Method', 'Purpose'], [
   ['<code>os.info</code>', 'Bounded shell and app information'],
   ['<code>os.theme.get / os.theme.changed</code>', 'Read and follow the semantic OS palette'],
@@ -86,9 +86,11 @@ ${callout('note', 'The network broker is for data, not for the interface', 'CSS,
 </ul>
 ${callout('important', 'The app never gets the secret', 'A secret setting is decrypted server-side for an approved request. The app receives the response, not the cookie jar, the socket or the plaintext credential.')}
 
-<h2 id="boundary">Publication boundary</h2>
-<p>Only web runtimes with a main web-asset entrypoint are launchable in this slice. Assets must be published under <code>$RUMAHL_STATE_DIR/app-assets/&lt;installation-uuid&gt;/&lt;manifest-path&gt;</code> and must contain public assets only.</p>
-${callout('warning', 'Not every runtime is ready', 'Container web proxies, OIDC app login, native app backends and a general action bridge still need separate authorization contracts. The generic web-app network broker is limited to the declared capability, explicit origin consent and documented transport rules.')}
+<h2 id="boundary">Runtime publication boundary</h2>
+<p><strong>Web:</strong> assets are published under <code>$RUMAHL_STATE_DIR/app-assets/&lt;installation-uuid&gt;/&lt;manifest-path&gt;</code> and contain public assets only. The iframe is sandboxed without same-origin access.</p>
+<p><strong>Container:</strong> the signed image archive is staged by the runtime supervisor, the container runs on a per-installation network without a published host port, and the root broker points nginx at the container’s private address. The app host sets a <code>__Host-</code> launch cookie and redirects to the declared endpoint; shell cookies and credentials are not forwarded.</p>
+<p><strong>Native:</strong> the signed executable is staged by the supervisor and runs headless in a bubblewrap sandbox. There is no frame, no app-host route and no bridge. The app gets only its private <code>/data</code> directory and an isolated network unless the manifest requests egress.</p>
+${callout('warning', 'The bridge is a web contract, not a universal app API', 'Container apps are reached through HTTP and the app-host proxy. Native apps have no bridge, app database, OIDC client, runtime secret or channel in this release. Do not describe those contracts as available.')}
 
 <h2 id="next">Next</h2>
 <ul>

@@ -37,7 +37,7 @@ const themeRules = {
 
 export const themes = {
   title: 'Themes — rumahl.dev',
-  description: 'Author, package and install RUI themes for rumahl OS: the data contract, token roles, ports, parameters and safe code.',
+  description: 'Author, package and distribute RUI themes for rumahl OS: the data contract, token roles, parameters, safe code and the public store.',
   slug: 'themes',
   active: 'themes',
   canonical: '/docs/themes/',
@@ -47,7 +47,7 @@ export const themes = {
   <div class="section-hero-copy">
     <span class="content-eyebrow">${icon('theme')} Themes</span>
     <h1>Themes for rumahl <span class="gradient-text">OS.</span></h1>
-    <p class="lead">Define the colours, shapes and typography of rumahl OS with RUI tokens. Build light and dark modes, expose settings such as accent colour and package everything the shell needs to render the theme offline.</p>
+    <p class="lead">Define the colours, shapes and typography of rumahl OS with RUI tokens. Build light and dark modes, expose settings such as accent colour and package everything the shell needs to render the theme offline. Distribute themes through the same <a href="https://store.rumahl.com/">public store</a> as apps.</p>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="/docs/themes/authoring/">Create a theme ${icon('arrow-right')}</a>
       <a class="rwds-button" data-variant="secondary" href="/docs/themes/tokens/">Tokens & parameters</a>
@@ -57,6 +57,7 @@ export const themes = {
       <span class="rwds-tag">Light & dark</span>
       <span class="rwds-tag">Sandboxed code</span>
       <span class="rwds-tag">No remote assets</span>
+      <span class="rwds-tag">store.rumahl.com</span>
     </div>
   </div>
   <div class="entry-art">${pixelScene('appearance', 576)}</div>
@@ -120,15 +121,16 @@ export const themes = {
   <div class="content-head">
     <div>
       <span class="content-eyebrow">Current state</span>
-      <h2>Local packages, not a marketplace.</h2>
-      <p>Local installation and validation exist. A public theme marketplace and general third-party distribution are not the same thing as a local package.</p>
+      <h2>Local packages and the public store.</h2>
+      <p>Themes install and validate locally, and are distributed through the same public store as apps at <code>store.rumahl.com</code>. Package downloads and updates resolve to <code>github.com/rumahl/apps</code>; local install remains for development, offline use and private themes.</p>
     </div>
   </div>
   <ul class="theme-facts">
     <li><strong>Package</strong><span>theme.json, or a ZIP with theme.json at the root or one directory deep.</span></li>
     <li><strong>Modes</strong><span>Light, dark or both; the shell falls back to a supported mode.</span></li>
     <li><strong>Code</strong><span>Optional theme code is sandboxed by default; full shell access needs explicit trust.</span></li>
-    <li><strong>Limits</strong><span>No public theme marketplace is available today.</span></li>
+    <li><strong>Distribution</strong><span>The public store at store.rumahl.com; downloads and updates from github.com/rumahl/apps.</span></li>
+    <li><strong>Limits</strong><span>No theme certification or support promise yet.</span></li>
   </ul>
 </section>
 

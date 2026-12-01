@@ -11,12 +11,13 @@ export const storeGuidelines = {
 <p class="eyebrow">Stores · policy</p>
 <h1>Store guidelines.</h1>
 <p class="doc-lead">A store is a source of signed packages and descriptive metadata. These rules apply to every source and to every custom storefront that presents it. They exist so a store can be independent without becoming a second platform.</p>
-<div class="doc-meta"><span>9 min read</span><span>Updated 25 November 2026</span><span>All store types</span></div>
+<div class="doc-meta"><span>9 min read</span><span>Updated 26 November 2026</span><span>All store types</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="scope">What these guidelines cover</h2>
 <p>These guidelines apply to:</p>
 <ul>
+  <li>The public store at <code>store.rumahl.com</code> and its catalog API.</li>
   <li>An HTTPS store index and its package documents.</li>
   <li>A GitHub repository used as a store.</li>
   <li>A custom storefront website that presents the same catalogue.</li>
@@ -25,7 +26,7 @@ export const storeGuidelines = {
 <p>They do not replace package signature verification, the permission model or the rumahl OS terms. A store cannot grant itself an exception to any platform check.</p>
 
 <h2 id="one-frontend">One storefront inside rumahl OS</h2>
-${callout('important', 'The OS Store is the common frontend', 'Every configured source is browsed, searched and installed through the same Store app. A custom storefront is an additional website outside the shell. It is not embedded in the OS Store and it does not replace the Store UI.')}
+${callout('important', 'The OS Store is the common frontend', 'Every configured source is browsed, searched and installed through the same Store app. The public storefront is <code>store.rumahl.com</code>; a custom storefront is an additional website outside the shell. It is not embedded in the OS Store and it does not replace the Store UI.')}
 <p>This is a product guarantee, not a limitation you can opt out of. A source controls its catalogue and metadata. rumahl OS controls the Store frontend, the package verification, the install journal and the permission prompts.</p>
 ${table(['Surface', 'Who owns it', 'May be customised?'], [
   ['Store window, navigation, search and app detail page', 'rumahl OS', 'No. Shared by every source.'],
@@ -35,13 +36,14 @@ ${table(['Surface', 'Who owns it', 'May be customised?'], [
   ['Install consent, journal and grants', 'rumahl OS', 'No.'],
 ])}
 
-<h2 id="types">The three store types</h2>
+<h2 id="types">Store types</h2>
 ${table(['Type', 'What you publish', 'What users see in rumahl OS'], [
+  ['Public rumahl store', 'The catalog and storefront at <code>store.rumahl.com</code>; app and theme packages in <code>github.com/rumahl/apps</code>.', 'The public catalogue inside the common Store frontend.'],
   ['API-only', 'An HTTPS index and signed package URLs. No website of your own.', 'Your catalogue inside the common Store frontend.'],
   ['API + custom storefront', 'The same index and packages, plus an external discovery website.', 'The same common Store frontend. The external website is separate.'],
   ['Git repository', 'A GitHub repository containing <code>store.json</code> and package documents.', 'The same common Store frontend, resolved from the raw GitHub URL.'],
 ])}
-<p>A custom storefront does not create a fourth store type and does not change the install path. It is an additional presentation layer for a source that already follows the index contract.</p>
+<p>A custom storefront does not change the install path. It is an additional presentation layer for a source that already follows the index contract. The public store’s downloads and updates come from <code>github.com/rumahl/apps</code>; its storefront/API implementation is a separate repository.</p>
 
 <h2 id="source-requirements">Requirements for every source</h2>
 <h3 id="https">HTTPS and stable URLs</h3>

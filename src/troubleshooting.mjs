@@ -11,7 +11,7 @@ export const troubleshooting = {
 <p class="eyebrow">Platform · diagnostics</p>
 <h1>Troubleshooting.</h1>
 <p class="doc-lead">Most failures are one of five boundaries: package verification, launch authorization, asset publishing, the bridge channel or user consent. Find the boundary before changing code.</p>
-<div class="doc-meta"><span>10 min read</span><span>Updated 24 November 2026</span><span>Import · launch · bridge · store</span></div>
+<div class="doc-meta"><span>10 min read</span><span>Updated 26 November 2026</span><span>Import · launch · bridge · store</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="first">First checks</h2>
@@ -31,9 +31,12 @@ ${table(['Symptom', 'Likely cause', 'Fix'], [
   ['File digest mismatch', 'A payload file changed after the manifest was written', 'Regenerate the manifest and sign again'],
   ['Package too large', 'Over 2,048 files, 64 MiB per file or 256 MiB total', 'Reduce the payload'],
   ['Manifest too large', 'Over 1 MiB', 'Move data out of the manifest'],
-  ['Native runtime rejected', '<code>NativeRuntimeUnsupported</code>; no native trust policy', 'Ship a web app today; native is not installable'],
-  ['Container app staged but not launchable', 'No complete shell launch path or proxy contract', 'Treat container as a contract preview, not an end-to-end runtime'],
+  ['Native package rejected', '<code>NativeTrustDenied</code>, <code>NativePublisherNotAllowed</code> or a foreign ABI', 'Enable native execution, allow the publisher and build the artifact for the host ABI'],
+  ['Native app installs but does not start', 'Executable not staged, bwrap unavailable or the sandbox failed at startup', 'Check the runtime supervisor log, the staged artifact and the host kernel namespace configuration'],
+  ['Native app has no window', 'Native apps are headless by design', 'Open the app management page and use Start/Stop; native apps have no iframe or bridge'],
+  ['Container app is not launchable', 'No declared HTTP endpoint, failed readiness or no app-host proxy', 'Declare the endpoint and health path, then check the runtime supervisor, broker and container state'],
   ['Publisher update rejected', 'Publisher identity changed', 'Use the same publisher key for an update'],
+  ['Installed app cannot launch', 'Publisher or signing key was revoked', 'Stop the running process if needed and uninstall; revocation is loaded at startup'],
 ])}
 ${code('bash', `# Verify exactly what the platform will verify.
 rumahl-package verify \\
@@ -54,7 +57,7 @@ ${table(['Response', 'Meaning', 'Fix'], [
   ['Frame disappears after 90 seconds', 'Lease renewal stopped', 'Keep the window open and renew every 30 seconds'],
   ['Works in preview, fails in the shell', 'Absolute URLs or an unsupported browser API', 'Use relative asset URLs and the bridge'],
 ])}
-<p>The shell only launches <code>RuntimeKind::Web</code> with a web-asset entrypoint. Assets must be published under the installation root. An unpublished app appears in the catalog as not launchable.</p>
+<p>Web and container apps launch through the frame route; web assets must be published under the installation root, and a container must expose a ready HTTP endpoint. Native apps are headless and use the runtime route instead of a frame. A missing asset, failed readiness check or missing runtime keeps the app not launchable or stopped.</p>
 ${code('json', `{
   "launchVersion": 1,
   "id": "com.example.notes",

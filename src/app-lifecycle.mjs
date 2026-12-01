@@ -11,7 +11,7 @@ export const appLifecycle = {
 <p class="eyebrow">Apps · lifecycle</p>
 <h1>Install, data and removal.</h1>
 <p class="doc-lead">Installing an app crosses persistence, runtime, identity and secrets boundaries that cannot share one transaction. rumahl records ordered steps and can resume or compensate after a crash.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 24 November 2026</span><span>Operation journal</span></div>
+<div class="doc-meta"><span>8 min read</span><span>Updated 1 December 2026</span><span>Operation journal</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="journal">Why a journal</h2>
@@ -55,16 +55,16 @@ ${code('json', `"databases": [
 <ul>
   <li>Every active database is addressed by <code>(installationId, appDatabaseId)</code>.</li>
   <li>An app can declare at most eight databases.</li>
-  <li>SQLite is the first local provider; PostgreSQL and native delivery remain separate adapters.</li>
+  <li>SQLite is the first local provider. PostgreSQL remains a separate adapter; native apps have no database delivery contract in this release.</li>
   <li>A new installation never inherits an old installation’s database.</li>
   <li>Uninstall removes the binding; retained data is not silently reattached on reinstall.</li>
 </ul>
 
 <h2 id="oidc">OIDC registration</h2>
-<p>An app may register as an OIDC relying party during installation. The journal treats registration as one more participant: a failed install compensates the client, and uninstall revokes it. OIDC is optional and is not required for a local web app.</p>
+<p>A web or container app may register as an OIDC relying party during installation. The journal treats registration as one more participant: a failed install compensates the client, and uninstall revokes it. OIDC is optional and is not required for a local web app. Native apps have no OIDC client contract and the validator rejects a native OIDC declaration.</p>
 
 <h2 id="status">Current status</h2>
-${callout('note', 'Update execution is not connected yet', 'The installation and uninstall journal exists. Update execution with migration, health check, backup and rollback policy is still a design and implementation milestone. Do not document updates as complete.')}
+${callout('note', 'App updates are OS-owned; staged rollout is not', 'The OS checks enabled store sources, applies the all-apps or selected-app auto-update policy and runs updates as resumable platform jobs. App data is kept. Staged rollout, health-gated rollback and a public support window are still missing; do not promise a support period.')}
 
 <h2 id="next">Next</h2>
 <ul>

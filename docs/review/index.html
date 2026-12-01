@@ -67,7 +67,7 @@
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="3" y="4" width="26" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="7" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="15" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="4" width="4" height="7"/><rect class="p-f" fill="var(--foreground)" x="5" y="11" width="22" height="17"/><rect class="p-s" fill="var(--surface)" x="7" y="13" width="18" height="13"/><rect class="p-a" fill="var(--accent)" x="8" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="18" width="6" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="19" width="4" height="2"/></svg></span>Stores · release</p>
 <h1>Review and release.</h1>
 <p class="doc-lead">A repeatable preflight before a package reaches a store. This is not a certification program; it is the work a publisher can do today to make a package safe to install and honest to list.</p>
-<div class="doc-meta"><span>10 min read</span><span>Updated 25 November 2026</span><span>Publisher preflight</span></div>
+<div class="doc-meta"><span>10 min read</span><span>Updated 26 November 2026</span><span>Publisher preflight</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="status">What review means today</h2>
@@ -163,11 +163,12 @@ find dist/notes -type f -print0 | sort -z | xargs -0 sha256sum</code></pre>
 
 <h2 id="incident">7. Incident response</h2>
 <ul>
-  <li>Remove the affected version from the index and point to a fixed version.</li>
+  <li>Remove the affected version from the public catalog at <code>store.rumahl.com</code> and the package source in <code>github.com/rumahl/apps</code>, then point to a fixed version.</li>
   <li>Do not reuse the compromised version number or signature key.</li>
   <li>Publish a clear notice: what happened, who is affected and what to do.</li>
   <li>Ask users to uninstall if the app cannot be made safe.</li>
   <li>Rotate publisher keys if the private key may have leaked; a new key is a new publisher identity for update purposes.</li>
+  <li>Revoke the publisher or signing key in the device trust store. After the platform restart, installs and updates are blocked and installed apps cannot launch or start.</li>
   <li>Keep the install journal and verification evidence for the investigation.</li>
 </ul>
 
@@ -225,7 +226,7 @@ find dist/notes -type f -print0 | sort -z | xargs -0 sha256sum</code></pre>
       </div>
       <div class="footer-cols">
         <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
-        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>

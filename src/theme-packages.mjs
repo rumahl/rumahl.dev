@@ -11,7 +11,7 @@ export const themePackages = {
 <p class="eyebrow">Themes · packaging</p>
 <h1>Package and install a theme.</h1>
 <p class="doc-lead">A theme package is a JSON document or a ZIP with <code>theme.json</code> at its root. Styling is data; code is a separate trust decision.</p>
-<div class="doc-meta"><span>9 min read</span><span>Updated 25 November 2026</span><span>RUI · package</span></div>
+<div class="doc-meta"><span>9 min read</span><span>Updated 26 November 2026</span><span>RUI · package</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="format">Package format</h2>
@@ -88,8 +88,10 @@ ${table(['Symptom', 'Likely cause', 'Fix'], [
   ['Code does not run', 'Runtime not declared or trust not granted', 'Review the code and grant trust explicitly'],
 ])}
 
+<h2 id="distribution">Public distribution</h2>
+<p>The public store at <code>store.rumahl.com</code> lists themes in the same catalog as apps. Package downloads and updates resolve to <code>github.com/rumahl/apps</code>. Local installation remains for development, offline use and private themes.</p>
 <h2 id="limits">Current limits</h2>
-<p>Local installation and validation exist. A public theme marketplace and general third-party distribution are not the same thing as a local package; do not describe an unlaunched store as available. Uninstall removes the installed theme and its settings; export is available for local packages.</p>
+<p>Theme certification, a support promise and theme-wide revocation rules are still missing. Uninstall removes the installed theme and its settings; export is available for local packages.</p>
 
 <h2 id="next">Next</h2>
 <ul>

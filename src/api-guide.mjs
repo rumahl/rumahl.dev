@@ -17,11 +17,11 @@ export const apiExamples = {
 <p class="eyebrow">Reference · HTTP</p>
 <h1>HTTP API guide.</h1>
 <p class="doc-lead">The conventions behind every route: how a request is authenticated, which checks run before the handler, the limits on each body and the shapes returned by the app, settings, capability and store endpoints.</p>
-<div class="doc-meta"><span>14 min read</span><span>Updated 24 November 2026</span><span>72 routes · 5 detailed examples</span></div>
+<div class="doc-meta"><span>16 min read</span><span>Updated 1 December 2026</span><span>101 routes · 5 detailed examples</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="base">Base URL and versions</h2>
-<p>Routes are relative to the running instance. Development uses <code>https://localhost:8443</code>; production uses the device’s HTTPS hostname. There is no public shared API host.</p>
+<p>Routes are relative to the running instance. Development uses <code>https://localhost:8443</code>; production uses the device’s HTTPS hostname. There is no public shared shell API host; the public store API is a separate service at <code>store.rumahl.com</code>.</p>
 ${code('bash', `# development
 export RUMAHL=https://localhost:8443
 
@@ -68,6 +68,7 @@ ${code('json', `{
       "title": "Notes",
       "version": "1.4.0",
       "launchable": true,
+      "revoked": false,
       "capabilities": [
         "com.rumahl.os.info",
         "com.rumahl.os.theme",
@@ -79,7 +80,7 @@ ${code('json', `{
     }
   ]
 }`, 'catalog response')}
-<p>The catalog is filtered by the live account. Installation alone does not mean launchable: <code>launchable</code> also depends on published assets and the runtime.</p>
+<p>The catalog is filtered by the live account. Installation alone does not mean launchable: <code>launchable</code> also depends on published assets and the runtime. A <code>revoked</code> app stays visible but cannot launch or start. Native apps are headless, so their catalog entry is not launched through the frame route; use the runtime route to start and stop the sandbox.</p>
 
 <h2 id="launch">Example: launch an app</h2>
 ${code('bash', `curl --cookie session.txt \\
@@ -221,7 +222,15 @@ ${table(['Route', 'Body limit'], [
   ['<code>POST /api/v1/shell/report</code>', '4 KiB'],
   ['<code>DELETE /api/v1/shell/apps/{id}</code>', '2 KiB'],
   ['<code>GET/PUT /api/v1/shell/apps/{id}/settings</code>', '256 KiB'],
+  ['<code>POST /api/v1/shell/apps/preview</code>', '32 MiB'],
+  ['<code>POST /api/v1/shell/apps/install</code>', '32 MiB'],
   ['<code>POST /api/v1/shell/apps/import</code>', '32 MiB'],
+  ['<code>POST /api/v1/shell/reauthenticate</code>', '2 KiB'],
+  ['<code>PUT /api/v1/shell/network</code>', '4 KiB'],
+  ['<code>PUT /api/v1/shell/store/sources</code>', '32 KiB'],
+  ['<code>PUT /api/v1/shell/store/updates</code>', '64 KiB'],
+  ['<code>PUT /api/v1/shell/system-updates</code>', '4 KiB'],
+  ['<code>POST /api/v1/shell/system-updates/*</code>', '2 KiB'],
 ])}
 
 <h2 id="routes">Route catalog</h2>
@@ -246,11 +255,32 @@ ${group('Store', 'Sources are untrusted catalogue providers. The shell fetches t
   ['GET', '/api/v1/shell/store/fetch', 'Fetch a store index or package document'],
   ['GET', '/api/v1/shell/store/image', 'Proxy and validate source artwork'],
   ['POST', '/api/v1/shell/store/trust', 'Write the source certificate trust file'],
+  ['GET/PUT', '/api/v1/shell/store/sources', 'Read or save the OS-owned source list'],
+  ['GET/PUT', '/api/v1/shell/store/updates', 'Read or save the app auto-update policy'],
+  ['GET', '/api/v1/shell/store/updates/state', 'Last check and pending app updates'],
+  ['POST', '/api/v1/shell/store/updates/check', 'Run an app update check'],
+])}
+${group('Install jobs', 'Install and preview jobs run in the platform. The shell starts a job, polls it and confirms once consent is known; a reload reconnects through <code>/installs</code>.', [
+  ['POST', '/api/v1/shell/apps/preview', 'Validate a package without installing it'],
+  ['POST', '/api/v1/shell/apps/install', 'Start an OS-owned install or update'],
+  ['GET', '/api/v1/shell/apps/installs', 'List active jobs'],
+  ['GET', '/api/v1/shell/apps/install/{job}', 'Job progress and consent preview'],
+  ['POST', '/api/v1/shell/apps/install/{job}/confirm', 'Confirm a parked install'],
+  ['POST', '/api/v1/shell/apps/install/{job}/cancel', 'Cancel a queued or parked job'],
+])}
+${group('System updates', 'Fixed release repository, stable/beta channels and optional stable auto-download. Applying requires an administrator and the privileged updater.', [
+  ['GET/PUT', '/api/v1/shell/system-updates', 'State, channel and auto-download policy'],
+  ['POST', '/api/v1/shell/system-updates/check', 'Check releases now'],
+  ['POST', '/api/v1/shell/system-updates/download', 'Download the selected release'],
+  ['POST', '/api/v1/shell/system-updates/install', 'Apply a downloaded release'],
+])}
+${group('Network', 'The platform validates static IPv4, gateway and DNS and asks the root host-config broker to apply them.', [
+  ['GET/PUT', '/api/v1/shell/network', 'Observed network or a new static configuration'],
 ])}
 
 <h2 id="next">Next</h2>
 <ul>
-  <li><a href="/docs/api/">API reference</a> — every route in the current checkout.</li>
+  <li><a href="/docs/api/">API reference</a> — every route in the current release.</li>
   <li><a href="/docs/bridge-reference/">Bridge SDK reference</a> — the app-side contract.</li>
   <li><a href="/docs/permissions/">Permissions</a> — grants, scopes and consent.</li>
   <li><a href="/docs/troubleshooting/">Troubleshooting</a> — status codes and diagnostics.</li>

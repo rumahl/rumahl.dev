@@ -10,8 +10,8 @@ export const publish = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Publish an app</span></div>
 <p class="eyebrow">Stores · publishing</p>
 <h1>Publish an app.</h1>
-<p class="doc-lead">A store publishes two things: a signed package document and a catalogue entry. The package carries the trust; the index carries the discovery and front-page metadata.</p>
-<div class="doc-meta"><span>11 min read</span><span>Updated 25 November 2026</span><span>Store package + index</span></div>
+<p class="doc-lead">A store publishes two things: a signed package document and a catalogue entry. The package carries the trust; the index carries the discovery and front-page metadata. The public rumahl store is <code>store.rumahl.com</code>; package downloads and updates resolve to <code>github.com/rumahl/apps</code>. Apps and themes share the same store.</p>
+<div class="doc-meta"><span>12 min read</span><span>Updated 1 December 2026</span><span>Store package + index</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="prepare">1. Prepare the signed package</h2>
@@ -24,6 +24,7 @@ export const publish = {
   <li>Test install and launch from a local source, not only from a directory import.</li>
 </ol>
 ${callout('important', 'Publisher identity is not a certification', 'A matching publisher ID proves which key signed the package. It does not prove the app is safe, reviewed or certified. Do not label a package “verified” beyond what the signature actually states.')}
+${callout('note', 'Two repositories, two jobs', 'The public storefront and catalog API live at <code>store.rumahl.com</code>. The app and theme packages live at <code>github.com/rumahl/apps</code>. The store implementation is a separate repository at <code>github.com/rumahl/store.rumahl.com</code>. Do not mirror package bytes into the storefront repository.')}
 
 <h2 id="package-document">2. Build the store package document</h2>
 <p>A source package URL returns a JSON envelope with base64 file contents. The shell validates the envelope, then sends the files through the authenticated import endpoint. The Rust importer verifies the signature and every digest.</p>
@@ -79,7 +80,19 @@ ${callout('note', 'No arbitrary storefront code', 'A source cannot inject JavaSc
   <li>Removing a source makes its catalogue unreachable; it does not revoke already installed packages.</li>
 </ul>
 
-<h2 id="review">6. Publish checklist</h2>
+<h2 id="automation">6. Release automation</h2>
+<p>The official store imports signed releases from each app's own repository. The app repository is the build and signing boundary; <code>rumahl/apps</code> is the catalogue and package store.</p>
+<ol>
+  <li>Build and sign the release offline. Keep the private signing key outside CI.</li>
+  <li>Attach <code>release.tar.gz</code> to a draft GitHub release. It contains <code>package.json</code>, <code>package.sig.json</code> and the payload files at its root.</li>
+  <li>Publish the release. A workflow in the app repository dispatches <code>app-release</code> to <code>rumahl/apps</code> with a GitHub App token, not a personal access token.</li>
+  <li>The repository updater checks the app against <code>store.config.json:apps</code>, downloads the fixed asset through the GitHub API, rejects traversal and links, validates the signature and commits the release.</li>
+  <li>The catalog workflow regenerates <code>store.json</code> and the package documents. The Vercel storefront reads the catalog at runtime; it is not rebuilt.</li>
+</ol>
+<p>The updater cannot sign and never accepts a caller-supplied URL. A failed signature or a malformed archive leaves the repository unchanged. See <a href="https://github.com/rumahl/apps/blob/main/docs/release-automation.md">release automation</a> and the <a href="https://github.com/rumahl/apps/blob/main/docs/app-release-workflow.yml">app release workflow template</a>.</p>
+<p>For the official store, a maintainer merges the submission after validation. New publisher keys and validator/workflow changes require a separate <code>security-approved</code> review.</p>
+
+<h2 id="review">7. Publish checklist</h2>
 <ul>
   <li>Package verifies against the intended trust store.</li>
   <li>Manifest and index use the same app ID and version.</li>

@@ -11,7 +11,7 @@ export const buildApp = {
 <p class="eyebrow">Apps · tutorial</p>
 <h1>Build your first app.</h1>
 <p class="doc-lead">Build a small Notes app that runs in the rumahl shell. You’ll sign and import a web package, use the bridge to expose search to other apps and check what happens when the user denies access.</p>
-<div class="doc-meta"><span>25 min</span><span>Updated 24 November 2026</span><span>Web runtime</span></div>
+<div class="doc-meta"><span>25 min</span><span>Updated 26 November 2026</span><span>Web runtime</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <p>Before starting, open the shell and sign in with the test account from the <a href="/docs/quickstart/">local setup guide</a>.</p>
@@ -288,9 +288,10 @@ ${callout('note', 'Test denial', 'A review that only demonstrates the happy path
   <li>Settings are validated against the manifest; required values are handled.</li>
   <li>Network origins are narrow, explicit and revocable.</li>
   <li>At least one denial path is tested for each permission.</li>
-  <li>The current status is honest: a public app catalog and general self-service install are not released.</li>
+  <li>The public store is <code>store.rumahl.com</code>; package downloads and updates resolve to <code>github.com/rumahl/apps</code>.</li>
+  <li>A certification program, a support promise and staged rollback policy are not released.</li>
 </ul>
-${callout('warning', 'The catalog is still in development', 'Signed packages and the capability/bridge foundations exist for development. A polished public catalog, universal self-service installation and update execution are not released. Do not promise a consumer install flow from this guide.')}
+${callout('warning', 'The store is available; the support program is not', 'Signed packages, the install journal, container launch, native sandboxing, revocation and the public store exist. Certification, a long-term support promise, universal self-service submission and staged rollback policy are not released. Do not promise a support window or certification from this guide.')}
 
 <h2 id="next">Where to go next</h2>
 <ul>

@@ -67,12 +67,12 @@
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="3" y="4" width="26" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="7" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="15" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="4" width="4" height="7"/><rect class="p-f" fill="var(--foreground)" x="5" y="11" width="22" height="17"/><rect class="p-s" fill="var(--surface)" x="7" y="13" width="18" height="13"/><rect class="p-a" fill="var(--accent)" x="8" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="18" width="6" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="19" width="4" height="2"/></svg></span>Stores · trust</p>
 <h1>Certification and trust.</h1>
 <p class="doc-lead">rumahl verifies packages and shows source provenance. It does not yet have an app certification program, a verified-publisher badge or a behavioral review authority. This page separates what exists from what does not.</p>
-<div class="doc-meta"><span>6 min read</span><span>Updated 24 November 2026</span><span>No formal certification yet</span></div>
+<div class="doc-meta"><span>6 min read</span><span>Updated 26 November 2026</span><span>No formal certification yet</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="answers">Short answers</h2>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Question</th><th>Current answer</th></tr></thead><tbody><tr><td>Is every package signature verified?</td><td><strong>Yes</strong>, server-side, before install.</td></tr><tr><td>Does a signature prove the app is safe?</td><td><strong>No.</strong> It proves the bytes and publisher key.</td></tr><tr><td>Is there a verified-publisher badge?</td><td><strong>No.</strong> The Store does not invent one from metadata.</td></tr><tr><td>Is there an app certification program?</td><td><strong>No.</strong> There is no certification schema or authority today.</td></tr><tr><td>Can a store grant permissions?</td><td><strong>No.</strong> Only the platform and the user consent path can.</td></tr></tbody></table></div>
-<aside class="rwds-callout" data-tone="warning"><strong>Do not use the word “certified” for a signed package</strong><p>A signed package is signed. A review is a review. A certification is a policy program with criteria, an authority and a revocation path. rumahl has not shipped that program.</p></aside>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Question</th><th>Current answer</th></tr></thead><tbody><tr><td>Is every package signature verified?</td><td><strong>Yes</strong>, server-side, before install.</td></tr><tr><td>Does a signature prove the app is safe?</td><td><strong>No.</strong> It proves the bytes and publisher key.</td></tr><tr><td>Is there a verified-publisher badge?</td><td><strong>No.</strong> The Store does not invent one from metadata.</td></tr><tr><td>Is there an app certification program?</td><td><strong>No.</strong> There is no certification schema or authority today.</td></tr><tr><td>Can a publisher or key be revoked?</td><td><strong>Yes.</strong> The trust store blocks install, update and launch; revoked apps can still be stopped and uninstalled.</td></tr><tr><td>Can a store grant permissions?</td><td><strong>No.</strong> Only the platform and the user consent path can.</td></tr></tbody></table></div>
+<aside class="rwds-callout" data-tone="warning"><strong>Do not use the word “certified” for a signed package</strong><p>A signed package is signed. A review is a review. A certification is a policy program with criteria, an authority and its own revocation process. Publisher and key revocation exist separately; the certification program does not.</p></aside>
 
 <h2 id="verified">What is verified today</h2>
 <ul>
@@ -81,13 +81,14 @@
   <li>Package limits: manifest size, file count, per-file size and total payload.</li>
   <li>Manifest schema and unknown-field rejection.</li>
   <li>Publisher ID consistency for updates.</li>
+  <li>Publisher and signing-key revocation from the trust store.</li>
   <li>OS permission catalog validation and capability declarations.</li>
   <li>Source TLS trust and certificate fingerprint pinning.</li>
   <li>Install journal verification before the platform snapshot is published.</li>
 </ul>
 
 <h2 id="trust-store">Trust store and source trust</h2>
-<p>Package signatures are checked against the device’s configured trust store. A development image may use a development trust store; that is not a release certification. A store source is a separate trust decision: the source certificate is pinned per OS account and host, and a changed certificate asks again.</p>
+<p>Package signatures are checked against the device’s configured trust store. A development image may use a development trust store; that is not a release certification. A store source is a separate trust decision: the source certificate is pinned per OS account and host, and a changed certificate asks again. The public store at <code>store.rumahl.com</code> is the official distribution surface, but its listing is still metadata; the signed package remains the trust anchor.</p>
 <figure class="code" data-code>
     <figcaption><span>trust model</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
     <pre><code data-lang="text">score:
@@ -96,6 +97,7 @@
   publisher identity         verified against trust store
   source TLS                 pinned per account + host
   install journal            verified before snapshot
+  publisher/key revocation   supported
   app behavior / security    NOT certified
   publisher review           NOT implemented</code></pre>
   </figure>
@@ -146,7 +148,7 @@
       </div>
       <div class="footer-cols">
         <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
-        <div><p>Stores</p><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>

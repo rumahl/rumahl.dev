@@ -11,7 +11,7 @@ export const storeExample = {
 <p class="eyebrow">Stores · tutorial</p>
 <h1>A complete store source.</h1>
 <p class="doc-lead">One repository that produces signed packages, a valid <code>store.json</code>, a custom storefront and a GitHub source. This is the smallest end-to-end shape that works in rumahl OS.</p>
-<div class="doc-meta"><span>12 min read</span><span>Updated 24 November 2026</span><span>Static hosting · GitHub</span></div>
+<div class="doc-meta"><span>12 min read</span><span>Updated 26 November 2026</span><span>Static hosting · GitHub</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="target">What you will build</h2>
@@ -36,7 +36,7 @@ ${code('text', `my-store/
 │       ├── notes-icon.png
 │       └── notes-screen.png
 └── trust.json             # development verification only`, 'repository')}
-<p>The same <code>site/</code> directory is both an HTTPS source and a custom storefront. Inside rumahl OS, only <code>store.json</code> and the signed packages matter; the website is an additional discovery surface.</p>
+<p>The same <code>site/</code> directory is both an HTTPS source and a custom storefront. Inside rumahl OS, only <code>store.json</code> and the signed packages matter; the website is an additional discovery surface. The public rumahl store is different: <code>store.rumahl.com</code> serves the public storefront and catalog API, while downloads and updates resolve to <code>github.com/rumahl/apps</code>.</p>
 
 <h2 id="manifest">1. The app manifest</h2>
 ${code('json', `{

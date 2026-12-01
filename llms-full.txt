@@ -41,7 +41,7 @@ A separate, model-readable documentation surface. Same source as the human docs,
 
 - Describe the current implementation, not an imagined roadmap.
 
-- Web apps are available. Container apps have a manifest and staging contract, but no complete shell launch path. Native apps are not installable.
+- Web, container and native apps are available. Container apps launch through an HTTP app-host proxy; native apps run headless in a bubblewrap sandbox under a default-deny policy. Apps and themes are distributed through the public store at store.rumahl.com; package downloads and updates come from github.com/rumahl/apps.
 
 - A signed package is not a certification, a review or an endorsement.
 
@@ -49,14 +49,16 @@ A separate, model-readable documentation surface. Same source as the human docs,
 
 - Use the exact route, bridge method, version or path when answering. Do not invent endpoints or fields.
 
-- Never claim a public app catalog, a stable update channel or a general self-service installer exists.
+- Never claim a certification program, a support promise or a general self-service submission flow exists.
 
-- If a page labels something as contract-only or unavailable, repeat that limit in the answer.
+- The public store is store.rumahl.com; its catalog API is at /api/catalog and is separate from github.com/rumahl/apps, which serves downloads and updates. Themes use the same store.
+
+- If a page labels something as unavailable, repeat that limit in the answer.
 
 
 ## Current status
 
-rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current checkout. Public hardware installation, a universal app catalog and stable updates are not released.
+rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed, but A/B system updates, Secure Boot, installer media, certification and a support promise are not released.
 
 ## Documentation areas
 
@@ -79,7 +81,7 @@ rumahl OS is in development. The developer server runs the real Rust platform an
 
 - Quote the exact route, bridge method, version field or package path.
 
-- Separate what is implemented from what is contract-only or unavailable.
+- Separate implemented store/runtime support from missing certification and support programs.
 
 - Link to the relevant human page for the full context.
 
@@ -126,13 +128,73 @@ Product, documentation and site changes. This page tracks the developer site, th
 
 
 
- 9 entries
+ 11 entries
  Filter in the sidebar
 
 
 
 
- 25 Nov 2026 Latest
+ 1 Dec 2026 Latest
+
+ Apps Stores Platform Docs
+
+
+## Browser setup, OS-owned stores and a release path
+
+
+
+The first-device setup now runs in the browser, the store and its updates are owned by the platform, and tagged images have a reproducible release path.
+
+
+
+- Three-step setup (account, network, device) with inline validation, automatic sign-in and a first-run welcome window.
+
+- Network step reports DHCP or a self-assigned 169.254 address; static IPv4, gateway and DNS are applied through the privileged host-config broker.
+
+- Session lock with password re-check, restart/shutdown for administrators, and a persistent get-started card on a fresh desktop.
+
+- Store sources, app auto-update policy and install jobs are OS state. The official store is the default, and installs continue when the Store window is closed.
+
+- System updates use the fixed release repository, stable/beta channels and admin-gated install. A/B activation and rollback do not exist yet; images without the updater report updates as unsupported.
+
+- Tagged builds publish the UEFI image, `SHA256SUMS` and a GitHub release. The official publisher keys are the default trust store and NTP is enabled.
+
+- The apps repository has validation, a signed-release updater, catalog regeneration and a health watchdog; the public storefront runs on Vercel.
+
+ [Runtime kinds](/docs/runtime-kinds/)[Stores](/docs/store/)[Storage & updates](/docs/storage-updates/)[Publish & release](/docs/publish/#automation)
+
+
+
+
+ 25 Nov 2026
+
+ Apps Platform Docs
+
+
+## Runtimes and the public store are available
+
+
+
+The runtime matrix now describes what ships: web, container and native apps are installed and launched by the platform, trust revocation is part of the package boundary, and apps and themes share the public store at store.rumahl.com.
+
+
+
+- Container apps launch through the app-host proxy, their own network and the readiness-checked HTTP endpoint.
+
+- Native apps are installed from signed artifacts and run headless in a bubblewrap sandbox under a default-deny policy.
+
+- The trust store can revoke publishers and signing keys; revoked apps cannot launch or start.
+
+- The public store is `store.rumahl.com`, with the storefront and catalog API separate from package downloads and updates in `github.com/rumahl/apps`. Apps and themes share the same store.
+
+- Certification and a long-term support promise remain separate work.
+
+ [Runtime kinds](/docs/runtime-kinds/)[Certification and trust](/docs/certification/)[Review and release](/docs/review/)
+
+
+
+
+ 25 Nov 2026
 
  Site Docs Apps Themes Platform
 
@@ -153,7 +215,7 @@ The documentation now covers the published npm packages, the changelog has its o
 
 - New pixel scenes cover the workbench, notes, setup, request path, catalog, appearance, library, packages and changelog.
 
-- Runtime status now separates the web developer path, contract-only containers, non-installable native apps, available themes and the missing production pieces.
+- Runtime status now documents web, container and native apps as available runtimes, including container app-host launch, the native bubblewrap sandbox and publisher/key revocation. Public catalogs, certification and support programs remain separate work.
 
  [Open SDKs & npm](/docs/sdks/)[Package versions](/docs/versioning/#npm-packages)[Changelog](/changelog/)
 
@@ -275,7 +337,7 @@ The documentation now has exactly four areas — Apps, Stores, Themes and Platfo
 
 
 
-Store documentation now covers the three store types, the shared OS Store frontend, custom storefronts and the publisher preflight.
+Store documentation now covers the public store, custom sources, the shared OS Store frontend, storefronts and the publisher preflight.
 
 
 
@@ -487,13 +549,13 @@ Report suspected vulnerabilities through the private security process at [rumahl
 
 URL: https://rumahl.dev/docs/apps/
 
-Build, package, host and connect apps for rumahl OS: signed web packages, the bridge, permissions, settings and local services.
+Build, package, host and connect apps for rumahl OS: signed web, container and native packages, the bridge, permissions, settings and local services.
 
 Apps
 
 
 
-Bundle your web app, sign its manifest and launch it in the rumahl shell. Use the bridge to request platform features, from opening a window to calling a capability exposed by another app.
+Bundle your web app, sign its manifest and launch it in the rumahl shell. Publish it through [store.rumahl.com](https://store.rumahl.com/), with package downloads and updates served from [github.com/rumahl/apps](https://github.com/rumahl/apps). Use the bridge to request platform features, from opening a window to calling a capability exposed by another app.
 
 
  [Start building](/docs/build-an-app/)
@@ -668,7 +730,7 @@ Test import, launch, denial, update and uninstall against a clean profile.
 
 
 
-State the runtime kind honestly: `web` is available, `container` is contract-only, and native apps are not installable.
+State the runtime kind honestly: web, container and native apps are available, but they have different launch, isolation and capability contracts.
 
 
 
@@ -726,7 +788,7 @@ Hide a failed verification step or leave the developer listener reachable beyond
 
 
 
-Promise native installation or a complete container launch path that the checkout does not have.
+Promise certification or a support window that does not exist, or present a custom storefront as the official store.rumahl.com frontend.
 
 
 
@@ -1409,11 +1471,13 @@ Test the app in the same order the platform checks it. A successful page load is
 
 - At least one denial path is tested for each permission.
 
-- The current status is honest: a public app catalog and general self-service install are not released.
+- The public store is `store.rumahl.com`; package downloads and updates resolve to `github.com/rumahl/apps`.
+
+- A certification program, a support promise and staged rollback policy are not released.
 
 
-> **The catalog is still in development**
-> Signed packages and the capability/bridge foundations exist for development. A polished public catalog, universal self-service installation and update execution are not released. Do not promise a consumer install flow from this guide.
+> **The store is available; the support program is not**
+> Signed packages, the install journal, container launch, native sandboxing, revocation and the public store exist. Certification, a long-term support promise, universal self-service submission and staged rollback policy are not released. Do not promise a support window or certification from this guide.
 
 ## Where to go next
 
@@ -1579,12 +1643,12 @@ In the app, show the same disclosure before the first sign-in or connection atte
 | Kind | Entrypoint | Current behaviour |
 | --- | --- | --- |
 | web | web-asset | Published under the installation asset root and hosted in a sandboxed iframe |
-| container | container-artifact | Staged through the runtime supervisor; lifecycle on-demand or always-on |
-| native | endpoint | Defined in core; native runtime trust policy is not enabled yet |
+| container | container-artifact | Staged through the runtime supervisor, attached to a per-app network and launched through the app-host proxy; lifecycle on-demand or always-on |
+| native | native-artifact | Signed executable staged by the supervisor and run headless in a bubblewrap sandbox under a default-deny publisher policy |
 
 
 
-This guide uses the web runtime. Container apps have a separate runtime and network boundary; native delivery is not generally available.
+This guide uses the web runtime. Container apps have a separate image, network and HTTP endpoint contract. Native apps are headless executables under an explicit device policy and have no web bridge, database, OIDC client or channel in this release. App and theme packages are distributed through the public store at `store.rumahl.com`; certification and support programs are separate.
 
 ## Manifest fields
 
@@ -1712,9 +1776,9 @@ The catalog is bounded and session-filtered. A launch is authorized again for th
 
 
 
-A launch response carries a frame URL, a lease and a renewal interval. The shell refreshes the catalog on snapshot revisions and at a regular interval, failing closed on errors.
+A launch response carries a frame URL, a lease and a renewal interval. The shell refreshes the catalog on snapshot revisions and at a regular interval, failing closed on errors. Web and container apps launch through the frame route. Native apps are headless and use the runtime route to start and stop their sandbox instead.
 
-## Isolation
+## Web isolation and leases
 
 
 
@@ -1736,7 +1800,7 @@ A launch response carries a frame URL, a lease and a renewal interval. The shell
 
 ## The bridge protocol
 
-Installed apps reach the shell only through `window.postMessage` using `rumahl.bridge.v1`. The channel is bound to the frame’s `contentWindow`; `event.origin` is `"null"` for a sandboxed app.
+Web apps reach the shell only through `window.postMessage` using `rumahl.bridge.v1`. The channel is bound to the frame’s `contentWindow`; `event.origin` is `"null"` for a sandboxed app. Container apps are served on their installation host through the app-host proxy and do not receive a general action bridge. Native apps are headless and have no bridge channel in this release.
 
 
 
@@ -1817,12 +1881,16 @@ Apps that declare `com.rumahl.os.settings` persist manifest values bound to the 
 > **The app never gets the secret**
 > A secret setting is decrypted server-side for an approved request. The app receives the response, not the cookie jar, the socket or the plaintext credential.
 
-## Publication boundary
+## Runtime publication boundary
 
-Only web runtimes with a main web-asset entrypoint are launchable in this slice. Assets must be published under `$RUMAHL_STATE_DIR/app-assets/ / ` and must contain public assets only.
+**Web:** assets are published under `$RUMAHL_STATE_DIR/app-assets/ / ` and contain public assets only. The iframe is sandboxed without same-origin access.
 
-> **Not every runtime is ready**
-> Container web proxies, OIDC app login, native app backends and a general action bridge still need separate authorization contracts. The generic web-app network broker is limited to the declared capability, explicit origin consent and documented transport rules.
+**Container:** the signed image archive is staged by the runtime supervisor, the container runs on a per-installation network without a published host port, and the root broker points nginx at the container’s private address. The app host sets a `__Host-` launch cookie and redirects to the declared endpoint; shell cookies and credentials are not forwarded.
+
+**Native:** the signed executable is staged by the supervisor and runs headless in a bubblewrap sandbox. There is no frame, no app-host route and no bridge. The app gets only its private `/data` directory and an isolated network unless the manifest requests egress.
+
+> **The bridge is a web contract, not a universal app API**
+> Container apps are reached through HTTP and the app-host proxy. Native apps have no bridge, app database, OIDC client, runtime secret or channel in this release. Do not describe those contracts as available.
 
 ## Next
 
@@ -1929,7 +1997,7 @@ Databases are optional and declared by logical names. The host path, engine, cre
 
 - An app can declare at most eight databases.
 
-- SQLite is the first local provider; PostgreSQL and native delivery remain separate adapters.
+- SQLite is the first local provider. PostgreSQL remains a separate adapter; native apps have no database delivery contract in this release.
 
 - A new installation never inherits an old installation’s database.
 
@@ -1938,12 +2006,12 @@ Databases are optional and declared by logical names. The host path, engine, cre
 
 ## OIDC registration
 
-An app may register as an OIDC relying party during installation. The journal treats registration as one more participant: a failed install compensates the client, and uninstall revokes it. OIDC is optional and is not required for a local web app.
+A web or container app may register as an OIDC relying party during installation. The journal treats registration as one more participant: a failed install compensates the client, and uninstall revokes it. OIDC is optional and is not required for a local web app. Native apps have no OIDC client contract and the validator rejects a native OIDC declaration.
 
 ## Current status
 
-> **Update execution is not connected yet**
-> The installation and uninstall journal exists. Update execution with migration, health check, backup and rollback policy is still a design and implementation milestone. Do not document updates as complete.
+> **App updates are OS-owned; staged rollout is not**
+> The OS checks enabled store sources, applies the all-apps or selected-app auto-update policy and runs updates as resumable platform jobs. App data is kept. Staged rollout, health-gated rollback and a public support window are still missing; do not promise a support period.
 
 ## Next
 
@@ -1961,37 +2029,69 @@ An app may register as an OIDC relying party during installation. The journal tr
 
 URL: https://rumahl.dev/docs/runtime-kinds/
 
-What web, container and native apps can do today, what the package contract requires and where the current implementation stops.
+How web, container and native apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing.
 
-The manifest has three runtime kinds, but they are not equally usable today. This page states exactly what the current implementation supports so nobody plans around a contract that stops at the package boundary.
+All three runtimes ship with an install and launch path. They differ in isolation, launch surface and operational contract. This page states what ships for each runtime, then lists the platform programs that are still missing.
 
 
 
-> **Short answer**
-> A web app and a RUI theme can be built end-to-end from this documentation today. A container package can be prepared and validated, but the current shell does not complete a container launch. A native app cannot be installed or launched at all: the validator rejects it because the native trust policy is not available.
+> **Status labels**
+> Web · available means a signed package, import, a sandboxed frame and the bridge. Container · available means a signed artifact, a staged image, a per-app network and an HTTP endpoint launched through the app-host proxy. Native · available means a signed executable staged by the supervisor and run in a bubblewrap sandbox under a default-deny policy. Themes · available means themes install locally and are distributed through the public store. Store · available means the public catalog at store.rumahl.com, with downloads and updates from github.com/rumahl/apps; apps and themes share it. Trust · revocation means publisher and key revocation exist; certification does not.
 
 ## Status at a glance
 
 
 
-| Runtime | Package | Install / launch | Use it today? |
-| --- | --- | --- | --- |
-| web | Signed directory package with a web-asset entrypoint | Import, launch lease, sandboxed iframe, bridge | Yes — current developer path |
-| container | Signed package with a container-artifact and endpoint entrypoints | Import/staging exists; the current shell launch path is web-only | Not end-to-end — prepare and test against the contract |
-| native | Declared in core with an endpoint | Rejected by the validator: native trust policy is not available | No — do not publish a native install flow |
+| Runtime | Status | What that means |
+| --- | --- | --- |
+| web | available | Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at store.rumahl.com; the production installer and support period are separate programs. |
+| container | available | Signed artifact, staged image, per-app Docker network, HTTP endpoint readiness and app-host proxy launch. A general non-HTTP action bridge is still missing. |
+| native | available | Signed executable, admin opt-in, publisher allowlist, one-time consent, supervisor staging, bubblewrap sandbox and headless start/stop. Brokered capabilities and syscall hardening are still missing. |
+| Themes | available | Theme packages install and run locally and are distributed through the same public store as apps. Certification and support rules are still missing. |
+| Store | available | The public storefront and catalog API live at store.rumahl.com ( /api/catalog ). Package downloads and updates resolve to github.com/rumahl/apps; the store implementation is github.com/rumahl/store.rumahl.com. |
+| Trust | revocation | Signed packages and publisher identity exist. Publisher and signing-key revocation block install, update and launch. There is no certification program, review authority or support promise. |
 
 
 
-> **A manifest is not a launch promise**
-> The package validator accepts a container manifest, but that does not mean the current shell can launch the container app. A native manifest is rejected outright until a trust policy exists.
+## What is still missing
 
-## Web runtime
-
-This is the supported path for the current developer build. The app is published under the installation asset root and served from an isolated app origin. The iframe uses `sandbox="allow-scripts"` without `allow-same-origin`.
+These are the remaining gaps between the runtime contracts and a complete public app platform. Some are implementation work; others are product, policy or process decisions.
 
 
 
-**manifest excerpt**
+| Area | What is missing |
+| --- | --- |
+| Web | Production installer and a long-term support/compatibility promise |
+| Container | General action bridge for non-HTTP container apps |
+| Native | Seccomp/resource policy and brokered file, database, OIDC and channel contracts |
+| Themes | Theme certification and support rules |
+| Trust | Certification program, independent review authority, stable support promise, theme revocation |
+| System updates | A/B slots, signed update bundles and rollback. The current image is reflashed; images without the privileged updater report updates as unsupported. |
+| Installer | Production installer media, Secure Boot and a supported hardware list |
+
+
+
+> **These are gaps, not roadmap commitments**
+> The list describes what does not exist in this release. It is not a promise that every item will ship, or a support window for any runtime.
+
+## Web — available
+
+A web app is a signed directory package with a `web-asset` entrypoint. The shell imports it, publishes the asset tree under the installation root, authorizes a launch lease and hosts the app in a sandboxed iframe without `allow-same-origin`. Platform features go through `rumahl.bridge.v1`; the app never receives the shell session.
+
+The public store at `store.rumahl.com` provides the catalog and storefront. Package downloads and updates resolve to `github.com/rumahl/apps`. The same public store lists themes.
+
+### Still missing
+
+
+
+- A supported installer for a production OS image.
+
+- A long-term support period and compatibility promise for the shell and web apps.
+
+
+
+
+**web manifest excerpt**
 
 ```
 {
@@ -2007,90 +2107,158 @@ This is the supported path for the current developer build. The app is published
 
 
 
-Start with [Build your first app](/docs/build-an-app/). It covers signing, import, launch, settings, capability delivery and denial tests.
+Start with [Build your first app](/docs/build-an-app/) for the working developer path.
 
-## Container runtime
+## Container — available
 
-The package format and core runtime contracts describe a container artifact plus an endpoint. A container can have an `always-on` lifecycle; a web app cannot. OIDC clients for containers are confidential, not public.
+A container app declares one OCI/Docker image and one HTTP endpoint. The runtime supervisor stages the image through the authenticated image socket, creates a per-installation Docker network and starts the container without publishing a host port. The app host proxy reaches the container's private address, and the root broker writes the installation's nginx upstream.
 
 
 
-**manifest excerpt**
+- Launch is authorized for one live account, installation and lease; the app host sets a `__Host-` launch cookie and redirects to the declared endpoint.
+
+- Containers are read-only, non-root, capability-free, `no-new-privileges`, PID- and memory-limited, with a private data mount.
+
+- Egress is isolated unless the manifest requests `com.rumahl.os.network`.
+
+- Activation waits for the declared endpoint and optional health path; an unreachable service is stopped instead of being left running behind a broken route.
+
+- `always-on` services restart with `unless-stopped`; on-demand apps start on launch and stay stopped after a manual Stop.
+
+- WebSocket traffic is proxied through the same authenticated app host.
+
+
+
+
+**container manifest excerpt**
 
 ```
 {
   "runtime": {
     "kind": "container",
     "entrypoints": [
-      {
-        "id": "service",
-        "kind": "container-artifact",
-        "path": "runtime/server.oci"
-      },
-      {
-        "id": "main",
-        "kind": "endpoint",
-        "endpoint": "web"
-      }
+      { "id": "service", "kind": "container-artifact", "path": "runtime/server.oci" },
+      { "id": "main", "kind": "endpoint", "endpoint": "web" }
     ]
   },
-  "lifecycle": "always-on",
-  "connectors": [
-    { "target": "nextcloud", "entrypoint": "service" }
-  ]
+  "lifecycle": "always-on"
 }
 ```
 
 
 
-A connector must reference a container-artifact entrypoint in the same app. A connector bundle is not an arbitrary executable attached to a web manifest.
+> **The image is inside the package signature, not separately signed**
+> The package signature covers the image archive and every declared file. The OCI image itself is not independently signed. The app-host proxy protects browser routing; it does not make every local process on the device unable to reach the container bridge address.
 
-### What exists
-
-
-
-- Manifest parsing and validation for container artifacts and endpoint entrypoints.
-
-- Package signing and SHA-256 payload authentication.
-
-- Runtime supervisor contracts and staging of a container image reference.
-
-- Connector bundles and confidential OIDC client registration.
-
-
-### What does not exist yet
+### Still missing
 
 
 
-- An end-user launch path for container apps through the current shell.
-
-- Container web proxies, networked app backends and a general app bridge for non-web runtimes.
-
-- A public container app catalog and general self-service installation.
+- A general bidirectional action bridge for containers that are not plain HTTP services.
 
 
-> **Do not ship a container tutorial as “launch this now”**
-> The contract is real, but the current shell does not complete the launch. Use container packages for contract testing and image integration until the runtime path is documented as available.
+## Native — available under a default-deny policy
 
-## Native runtime
-
-Native apps are defined in core with an endpoint, but installation is rejected by the validator. The required native runtime trust policy is not available. There is no supported way to install, launch or distribute a native app from this documentation today.
+A native app declares exactly one signed `native-artifact`: a package-relative executable and a target ABI. The validator accepts it only when the ABI matches the host, and installation additionally requires the administrator to enable native execution and allow the publisher.
 
 
 
-**validator result**
+- Device policies: `rumahl.apps.native_enabled` defaults to `false`; `rumahl.apps.native_publishers` defaults to an empty list.
+
+- Non-web installs require the one-time consent token bound to the user, session, runtime and manifest digest.
+
+- The supervisor stages the executable through the authenticated native socket, verifies the SHA-256 and writes a content-addressed file under the supervisor-owned runtime tree. The platform service cannot write that tree directly.
+
+- The executable runs in an unprivileged bubblewrap sandbox: user, mount, PID, IPC, UTS, cgroup and network namespaces; no capabilities; a cleared environment; a read-only system; a private writable `/data`; no host home, platform state or Docker socket.
+
+- Native apps are headless. The launcher opens their management page; Start, Stop and Restart use the normal runtime API. There is no iframe and no `rumahl.bridge.v1` channel.
+
+- Native apps have no app database, OIDC client, runtime secret, channel descriptor or brokered network path in this release. Network egress is all-or-nothing through `com.rumahl.os.network`.
+
+
+
+
+**native manifest excerpt**
 
 ```
-validator:
-  RuntimeKind::Native
-    → NativeRuntimeUnsupported
-  "native runtime installation requires a trust policy
-   that is not available"
+{
+  "runtime": {
+    "kind": "native",
+    "entrypoints": [
+      {
+        "id": "main",
+        "kind": "native-artifact",
+        "path": "runtime/helper",
+        "abi": "x86_64-unknown-linux-gnu"
+      }
+    ]
+  },
+  "lifecycle": "on-demand"
+}
 ```
 
 
 
-A native package can be useful as a design and contract exercise, but do not present it as installable. A native trust policy needs an explicit decision about identity, signing, capabilities and host access before any install path is added.
+> **Native is not a permission bypass**
+> The sandbox is the boundary. A native app does not inherit host access from the package signature, and enabling native execution does not grant files, databases, OIDC or the bridge. Those contracts do not exist for native apps yet.
+
+### Still missing
+
+
+
+- A seccomp or equivalent syscall policy in addition to the namespace and filesystem boundary.
+
+- Brokered file, database, OIDC and channel contracts for native apps.
+
+- Resource accounting and automatic handling of already-running apps when a publisher is revoked.
+
+
+Native packages are distributed through the same public store as web, container and theme packages.
+
+## Themes — distributed through the public store
+
+RUI theme packages install and run locally: tokens, modes, parameters, code layers and consent are documented in the theme guides. Distributed themes use the same public marketplace as apps: the catalog and storefront are at `store.rumahl.com`, and downloads and updates resolve to `github.com/rumahl/apps`.
+
+Local package installation remains for development, offline use and private themes.
+
+### Missing
+
+
+
+- Theme certification and a support promise.
+
+- Theme revocation and update rules that match app packages.
+
+
+See [Themes](/docs/themes/) and [Theme packages](/docs/themes/packages/) for the package workflow.
+
+## Trust — signatures, publisher identity and revocation
+
+Packages are verified against the device trust store: Ed25519 over the exact manifest bytes and SHA-256 over every payload file. The trust store can also revoke a publisher or a signing key.
+
+
+
+- `revokedPublishers` and `revokedKeys` are explicit arrays in the trust store. A revoked package cannot be previewed as installable, installed or updated.
+
+- The platform loads revocations on startup. A matching installed app stays visible for inspection and uninstall, but launch and start are denied. Status remains readable, and an already-running process can still be stopped.
+
+- Changing the trust store requires a platform restart. A malformed configured trust store stops startup instead of silently dropping revocations.
+
+- Theme packages are not covered by package revocation yet.
+
+
+### Missing
+
+
+
+- A certification program and an independent review authority.
+
+- A stable support promise with an owner and an expiry policy.
+
+- Revocation and certification rules for distributed themes.
+
+
+See [Review](/docs/review/), [Certification and trust](/docs/certification/) and [Store](/docs/store/) for the current review and store process.
 
 ## Choosing a runtime
 
@@ -2098,31 +2266,14 @@ A native package can be useful as a design and contract exercise, but do not pre
 
 | If you need… | Choose |
 | --- | --- |
-| A signed app with a UI and local state today | Web |
+| A signed app with a UI and local state | Web |
 | A static app that consumes capabilities or broker network access | Web |
-| An always-on service or connector bundle | Container contract — not launchable end-to-end yet |
+| An always-on service with an HTTP endpoint | Container |
+| A headless signed executable under an administrator policy | Native |
 | Direct host integration | Not available through an app; use an isolated platform service by design |
+| A theme for the shell | The public store at store.rumahl.com, or a local package |
 
 
-
-## What is still missing
-
-The three runtime tags describe packaging and launch support, not the whole product. A web app is the only app runtime that works end-to-end today; themes are also available, but only as local packages.
-
-
-
-| Area | What exists | What is missing |
-| --- | --- | --- |
-| Web | Signed web package, import, launch lease, sandboxed iframe and bridge | Production installer, stable update channel, public app catalog and a support window |
-| Container | Manifest, signing, image staging and supervisor contracts | End-user launch path, container web proxy, networked backend, general bridge and public catalog |
-| Native | Core runtime type and endpoint declaration | Native trust policy, validator acceptance, install, launch and distribution |
-| Themes | Local theme package, RUI tokens, modes, parameters and install | Public theme marketplace and general third-party distribution |
-| Trust | Signed packages, publisher identity and publisher review | Certification program, review authority, revocation policy and a stable support promise |
-
-
-
-> **Availability depends on the path**
-> “Web · available” means the developer path in this checkout, not a production OS install. “Themes · available” means local installation, not a public marketplace. Do not turn either label into a support promise.
 
 ## Next
 
@@ -2130,7 +2281,9 @@ The three runtime tags describe packaging and launch support, not the whole prod
 
 - [App packages and manifest](/docs/app-packages/) — every field and limit.
 
-- [Hosting and bridge](/docs/app-hosting/) — what the current shell launches.
+- [Hosting and bridge](/docs/app-hosting/) — catalog, leases and the web bridge.
+
+- [Themes](/docs/themes/) — the local theme workflow.
 
 - [API reference](/docs/api/) — runtime, package and launch routes.
 
@@ -2471,7 +2624,7 @@ URL: https://rumahl.dev/docs/api/
 
 The current rumahl OS route catalog: shell, apps, files, streams, consent, admin, recovery, OIDC and the bridge.
 
-Every documented rumahl OS route in one place: shell state, files, apps, consent, streams, admin, recovery, OIDC and the app bridge. The current checkout is the source of truth.
+Every documented rumahl OS route in one place: shell state, files, apps, consent, streams, admin, recovery, OIDC and the app bridge. The current release is the source of truth.
 
 
 
@@ -2520,7 +2673,7 @@ For request shapes, limits and complete examples, read the [HTTP API guide](/doc
 
 ## Shell, session and preferences
 
- **Shell and session** 11 routes GET `/` Server-rendered shell document GET `/api/v1/shell/snapshot` Current shell, account, app and session state GET `/api/v1/device/addresses` Display-safe allowed device origins GET `/api/v1/shell/events` Live shell events GET/PUT `/api/v1/shell/preferences` Load or save preferences GET/PUT `/api/v1/shell/os-mode` Load or save the presentation mode GET/PUT `/api/v1/shell/workspace` Load or save workspace state GET `/api/v1/shell/config` Display-safe platform configuration GET `/api/v1/shell/widgets/{id}/frame` Widget frame POST `/api/v1/shell/surfaces/{id}/frame` Shell surface frame POST `/api/v1/shell/report` Client report to the platform
+ **Shell and session** 13 routes GET `/` Server-rendered shell document GET `/api/v1/shell/snapshot` Current shell, account, app and session state GET `/api/v1/device/addresses` Display-safe allowed device origins GET `/api/v1/shell/events` Live shell events GET/PUT `/api/v1/shell/preferences` Load or save preferences GET/PUT `/api/v1/shell/os-mode` Load or save the presentation mode GET/PUT `/api/v1/shell/workspace` Load or save workspace state GET `/api/v1/shell/config` Display-safe platform configuration GET `/api/v1/shell/widgets/{id}/frame` Widget frame POST `/api/v1/shell/surfaces/{id}/frame` Shell surface frame POST `/api/v1/shell/report` Client report to the platform POST `/api/v1/shell/reauthenticate` Re-check the password for the lock screen GET `/api/v1/shell/theme-policy` Effective theme policy for the account
 
 ## Files and workspace
 
@@ -2549,6 +2702,31 @@ Installation grants nothing. Each request is checked against the live installati
 ## Streams and app store
 
  **Streams and store** 8 routes GET `/api/v1/shell/streams` List available service streams POST `/api/v1/shell/streams/{id}/grant` Grant a stream scope GET `/api/v1/shell/streams/{id}/api/websockets` WebSocket proxy for a stream GET `/api/v1/shell/streams/{id}/` Stream root GET `/api/v1/shell/streams/{id}/{*tail}` Same-origin stream asset proxy GET `/api/v1/shell/store/fetch` Fetch an app-store resource GET `/api/v1/shell/store/image` Proxy an app-store image POST `/api/v1/shell/store/trust` Write the app-store trust file
+
+## Store, install jobs, updates and network
+
+These routes are OS-owned: the platform persists the state, downloads packages and applies system updates. The shell only asks and polls; closing a window does not abort an operation.
+
+ **Store sources and update policy** 4 routes GET/PUT `/api/v1/shell/store/sources` Read or save the account source list GET/PUT `/api/v1/shell/store/updates` Read or save the app auto-update policy GET `/api/v1/shell/store/updates/state` Last update check and pending app updates POST `/api/v1/shell/store/updates/check` Run an update check now
+
+The official store is the default until the account saves its own list. The scheduler checks enabled sources in the background.
+
+
+ **OS install jobs** 6 routes POST `/api/v1/shell/apps/preview` Validate a package and return its preview POST `/api/v1/shell/apps/install` Start an OS-owned install or update job GET `/api/v1/shell/apps/installs` List active install jobs GET `/api/v1/shell/apps/install/{job}` Poll job progress, consent or error POST `/api/v1/shell/apps/install/{job}/confirm` Confirm an install after consent POST `/api/v1/shell/apps/install/{job}/cancel` Cancel a queued or parked job
+
+Install, preview and package downloads run as platform jobs. The shell receives progress and a consent preview; it never streams package bytes through the app frame.
+
+
+ **System updates** 4 routes GET/PUT `/api/v1/shell/system-updates` Read state or save channel and auto-download POST `/api/v1/shell/system-updates/check` Check the release repository now POST `/api/v1/shell/system-updates/download` Download the selected release POST `/api/v1/shell/system-updates/install` Apply a downloaded release
+
+The platform checks the fixed release repository. Applying an update requires an administrator and the privileged image updater.
+
+
+ **Network configuration** 1 routes GET/PUT `/api/v1/shell/network` Read the observed network or apply a static configuration
+
+Static IPv4, gateway and DNS are validated and applied through the privileged host-config broker. The platform service never writes network files itself.
+
+
 
 ## Weather warnings
 
@@ -2617,7 +2795,7 @@ The bridge uses `window.postMessage` with protocol `rumahl.bridge.v1`. The chann
 
 
 > **The source checkout wins**
-> This page tracks the current implementation. When a route changes, update the API reference together with the platform code and tests.
+> This page tracks the current release. When a route changes, update the API reference together with the platform code and tests.
 
 ---
 
@@ -2633,7 +2811,7 @@ The conventions behind every route: how a request is authenticated, which checks
 
 ## Base URL and versions
 
-Routes are relative to the running instance. Development uses `https://localhost:8443`; production uses the device’s HTTPS hostname. There is no public shared API host.
+Routes are relative to the running instance. Development uses `https://localhost:8443`; production uses the device’s HTTPS hostname. There is no public shared shell API host; the public store API is a separate service at `store.rumahl.com`.
 
 
 
@@ -2722,6 +2900,7 @@ curl --cookie session.txt \
       "title": "Notes",
       "version": "1.4.0",
       "launchable": true,
+      "revoked": false,
       "capabilities": [
         "com.rumahl.os.info",
         "com.rumahl.os.theme",
@@ -2737,7 +2916,7 @@ curl --cookie session.txt \
 
 
 
-The catalog is filtered by the live account. Installation alone does not mean launchable: `launchable` also depends on published assets and the runtime.
+The catalog is filtered by the live account. Installation alone does not mean launchable: `launchable` also depends on published assets and the runtime. A `revoked` app stays visible but cannot launch or start. Native apps are headless, so their catalog entry is not launched through the frame route; use the runtime route to start and stop the sandbox.
 
 ## Example: launch an app
 
@@ -2996,7 +3175,15 @@ curl --cookie session.txt \
 | POST /api/v1/shell/report | 4 KiB |
 | DELETE /api/v1/shell/apps/{id} | 2 KiB |
 | GET/PUT /api/v1/shell/apps/{id}/settings | 256 KiB |
+| POST /api/v1/shell/apps/preview | 32 MiB |
+| POST /api/v1/shell/apps/install | 32 MiB |
 | POST /api/v1/shell/apps/import | 32 MiB |
+| POST /api/v1/shell/reauthenticate | 2 KiB |
+| PUT /api/v1/shell/network | 4 KiB |
+| PUT /api/v1/shell/store/sources | 32 KiB |
+| PUT /api/v1/shell/store/updates | 64 KiB |
+| PUT /api/v1/shell/system-updates | 4 KiB |
+| POST /api/v1/shell/system-updates/* | 2 KiB |
 
 
 
@@ -3012,9 +3199,24 @@ The catalog is session-filtered. Launch and renewal re-authorize the live accoun
 Installation grants nothing. Each request is checked against the live installation, account, session and explicit consent.
 
 
- **Store** 3 routes GET `/api/v1/shell/store/fetch` Fetch a store index or package document GET `/api/v1/shell/store/image` Proxy and validate source artwork POST `/api/v1/shell/store/trust` Write the source certificate trust file
+ **Store** 7 routes GET `/api/v1/shell/store/fetch` Fetch a store index or package document GET `/api/v1/shell/store/image` Proxy and validate source artwork POST `/api/v1/shell/store/trust` Write the source certificate trust file GET/PUT `/api/v1/shell/store/sources` Read or save the OS-owned source list GET/PUT `/api/v1/shell/store/updates` Read or save the app auto-update policy GET `/api/v1/shell/store/updates/state` Last check and pending app updates POST `/api/v1/shell/store/updates/check` Run an app update check
 
 Sources are untrusted catalogue providers. The shell fetches through the authenticated bridge and verifies packages on import.
+
+
+ **Install jobs** 6 routes POST `/api/v1/shell/apps/preview` Validate a package without installing it POST `/api/v1/shell/apps/install` Start an OS-owned install or update GET `/api/v1/shell/apps/installs` List active jobs GET `/api/v1/shell/apps/install/{job}` Job progress and consent preview POST `/api/v1/shell/apps/install/{job}/confirm` Confirm a parked install POST `/api/v1/shell/apps/install/{job}/cancel` Cancel a queued or parked job
+
+Install and preview jobs run in the platform. The shell starts a job, polls it and confirms once consent is known; a reload reconnects through `/installs`.
+
+
+ **System updates** 4 routes GET/PUT `/api/v1/shell/system-updates` State, channel and auto-download policy POST `/api/v1/shell/system-updates/check` Check releases now POST `/api/v1/shell/system-updates/download` Download the selected release POST `/api/v1/shell/system-updates/install` Apply a downloaded release
+
+Fixed release repository, stable/beta channels and optional stable auto-download. Applying requires an administrator and the privileged updater.
+
+
+ **Network** 1 routes GET/PUT `/api/v1/shell/network` Observed network or a new static configuration
+
+The platform validates static IPv4, gateway and DNS and asks the root host-config broker to apply them.
 
 
 
@@ -3022,7 +3224,7 @@ Sources are untrusted catalogue providers. The shell fetches through the authent
 
 
 
-- [API reference](/docs/api/) — every route in the current checkout.
+- [API reference](/docs/api/) — every route in the current release.
 
 - [Bridge SDK reference](/docs/bridge-reference/) — the app-side contract.
 
@@ -3919,7 +4121,7 @@ The public SDK packages have their own version line. They are not the OS release
 
 
 > **No stable support window yet**
-> The project is in active development. There is no long-term support promise, no published deprecation calendar and no stable update channel. Pin to the versions you tested and verify again against the checkout you deploy.
+> The project is in active development. There is no long-term support promise and no published deprecation calendar. System updates have stable and beta channels, but no A/B rollback; pin the app and SDK versions you tested and verify them against the checkout you deploy.
 
 ## Feature detection
 
@@ -4029,14 +4231,15 @@ Stores
 
 
 
-Publish signed apps from an API source or a Git repository. You can also give an API source its own public storefront for discovery. Users browse, install and update apps through the shared Store inside rumahl OS.
+The public rumahl store is [store.rumahl.com](https://store.rumahl.com/): a storefront and the catalog API at `/api/catalog` for apps and themes. Package downloads and updates resolve to [github.com/rumahl/apps](https://github.com/rumahl/apps). You can also publish from another API source or Git repository; users install and update through the shared Store inside rumahl OS.
 
 
  [Build a store](/docs/store/)
  [Store guidelines](/docs/store-guidelines/)
 
 
- Three store types
+ store.rumahl.com
+ Apps and themes
  One OS frontend
  Signed packages
 
@@ -4071,11 +4274,12 @@ Every configured source is browsed, searched and installed through the common St
 
 
 
-Start with an HTTPS `store.json` index if you want to host a catalogue yourself. Add a public storefront if you need app detail pages or curated collections. For a repository-backed source, rumahl OS can read a catalogue or single-app metadata from GitHub.
+The public store at `store.rumahl.com` is the default destination for apps and themes; its package downloads and updates come from `github.com/rumahl/apps`. You can also host an HTTPS `store.json` index, add a custom storefront or use a GitHub source.
 
 
 
 
+ [Public store ### store.rumahl.com The public storefront and catalog API for apps and themes; packages live in github.com/rumahl/apps. Read the store contract](/docs/store/)
  [API-only ### Build a store source An HTTPS store.json index and signed package URLs. No custom storefront. Build the source](/docs/store/)
  [Custom storefront ### Build a custom storefront An external website for discovery on the same signed packages. Build a storefront](/docs/storefront/)
  [Repository ### A complete store source A full repository with signing, index, storefront and deployment. Open the example](/docs/store-example/)
@@ -4209,13 +4413,13 @@ Apps covers the package, bridge and permission model that a store distributes.
 
 ---
 
-## Build your own store
+## Stores, the public store and custom sources
 
 URL: https://rumahl.dev/docs/store/
 
-Understand the three store types, publish an index from HTTPS or GitHub, design the common storefront metadata and add a custom frontend within the store guidelines.
+Understand the public store at store.rumahl.com, its catalog API and GitHub package source, plus custom store sources and storefronts.
 
-The rumahl Store is source-agnostic. Stores come as API-only sources, sources with their own storefront, or GitHub repositories. Inside rumahl OS, every source uses the same Store frontend; the platform owns verification, installation and device trust.
+The public rumahl store is [store.rumahl.com](https://store.rumahl.com/): a storefront and the catalog API at `/api/catalog` for apps and themes. Package downloads and updates resolve to [github.com/rumahl/apps](https://github.com/rumahl/apps). Inside rumahl OS, every source uses the same Store app; the platform owns verification, installation and device trust.
 
 
 
@@ -4223,14 +4427,32 @@ The rumahl Store is source-agnostic. Stores come as API-only sources, sources wi
 
 The native Store app is a trusted first-party shell app at `/app/store`. It does not trust source metadata as executable content. It fetches a JSON index through the authenticated same-origin bridge, displays the catalogue and installs the signed package the index points to.
 
+The public rumahl store separates three jobs:
+
+
+
+- [store.rumahl.com](https://store.rumahl.com/) serves the public storefront and the catalog/communication API used by rumahl OS.
+
+- [github.com/rumahl/apps](https://github.com/rumahl/apps) holds the app and theme packages. Downloads and updates resolve here.
+
+- [github.com/rumahl/store.rumahl.com](https://github.com/rumahl/store.rumahl.com) is the storefront and API implementation. It is a separate repository from the package repository.
+
+
+The same store lists apps and themes. There is no separate theme marketplace. The public catalog endpoint is `https://store.rumahl.com/api/catalog`; its package entries point into `github.com/rumahl/apps` for downloads and updates.
+
+The public storefront uses RWDS; the native Store in rumahl OS uses RUI. Both read the same catalog and the same optional `editorial` block, so the hero, five featured apps and curated collections are the same product without sharing a visual component implementation.
+
 
 
 | Piece | Owner |
 | --- | --- |
+| Public storefront and API | store.rumahl.com |
+| Public app and theme packages | github.com/rumahl/apps |
+| Store implementation | github.com/rumahl/store.rumahl.com |
 | OS Store frontend | rumahl OS shell (the same UI for every source) |
 | Custom storefront website | Your store, external and optional |
-| Catalogue index | Your HTTPS source |
-| Package URL | Your source, normally under the same origin |
+| Catalogue index | The public store API or your HTTPS source |
+| Package URL | The public package repository or your source |
 | Signature verification | The rumahl platform |
 | Install consent and journal | The rumahl platform |
 | Source trust decision | The local rumahl account |
@@ -4240,12 +4462,32 @@ The native Store app is a trusted first-party shell app at `/app/store`. It does
 > **The store cannot bypass signatures**
 > A source controls metadata and where a package lives. It cannot make an invalid signature valid, skip the install journal or grant a permission.
 
+## Sources are owned by the OS
+
+The source list is platform state, not browser state. It is stored per account by the OS and shared by every device signed into that account. The official store is the default until the account saves its own list; a saved list replaces the default and an empty list stays empty.
+
+
+
+- **Settings → Store sources** edits the list. The Store app, the update check and the background scheduler read the same list.
+
+- The scheduler checks enabled sources roughly every six hours, after source changes and after installs. It does not need an open browser.
+
+- App updates use the OS-owned policy: auto-update all apps or selected apps. Updates download and install through platform jobs, so closing the Store window does not cancel them.
+
+- Installs are OS jobs too. The desktop and launcher show a pending tile with an iOS-style progress ring while the package downloads and verifies.
+
+- The public storefront is a Next.js app deployed on Vercel. It reads the catalog at runtime, so publishing an app does not rebuild or redeploy the storefront.
+
+
+Source errors stay visible: an unreachable host, a certificate problem, an HTTP status or an invalid index is reported with the reason instead of hiding the source.
+
 ## 1. Choose a store type
 
 
 
 | Store type | What it provides | Status |
 | --- | --- | --- |
+| Public rumahl store | The storefront and catalog API at store.rumahl.com; app and theme packages live in github.com/rumahl/apps. | Available |
 | API-only | An HTTPS JSON index and signed package URLs. No custom storefront. | Implemented |
 | API + custom storefront | The same index plus an external website for discovery. The OS Store remains the shared frontend. | Allowed; storefront is external |
 | Git repository | A GitHub repository with store.json, or a single-app repo with manifest.json and store-package.json. | Implemented for GitHub |
@@ -4305,6 +4547,24 @@ A GitHub repository without `store.json` can still be a single-app source. The s
   "storeVersion": 1,
   "name": "Example Store",
   "description": "Small local-first apps for the home.",
+  "editorial": {
+    "hero": {
+      "eyebrow": "Featured",
+      "title": "A quieter home",
+      "summary": "Apps for your home and your work.",
+      "cta": "Explore the collection",
+      "target": "featured",
+      "image": "https://store.example/editorial/hero.webp"
+    },
+    "featured": ["com.example.notes"],
+    "collections": [{
+      "id": "home",
+      "title": "A better home server",
+      "summary": "Core apps for a capable, private home.",
+      "category": "All Apps",
+      "image": "https://store.example/editorial/collection.webp"
+    }]
+  },
   "apps": [
     {
       "id": "com.example.notes",
@@ -4313,6 +4573,7 @@ A GitHub repository without `store.json` can still be a single-app source. The s
       "summary": "A local-first notes app.",
       "publisher": "Example",
       "packageUrl": "https://store.example/packages/notes.package.json",
+      "sourceUrl": "https://github.com/example/notes",
       "category": "Productivity",
       "rating": 4.8,
       "downloads": 18400,
@@ -4347,17 +4608,23 @@ Optional fields are omitted when unknown. Invalid optional metadata is ignored; 
 
 ## 3. Design the common front page
 
-This section describes the front page **inside rumahl OS**. It is metadata-driven and shared by every source. A source shapes the editorial composition through optional fields, not injected HTML, CSS or JavaScript:
+This section describes the front page **inside rumahl OS** and the public storefront. It is metadata-driven and shared by every source. A source shapes the editorial composition through optional fields, not injected HTML, CSS or JavaScript:
 
 
 
 | Field | Effect |
 | --- | --- |
+| editorial.hero | Shared landscape hero: eyebrow, title, summary, CTA label, target and image |
+| editorial.featured[] | Ordered app ids for the five-card featured row |
+| editorial.popular[] / recent[] | Ordered app ids for the Popular now and New arrivals rank rows |
+| editorial.feature | Tinted editorial band: eyebrow, title, summary, CTA, target and app icon ids |
+| editorial.collections[] | Up to six curated collection cards with title, summary, category and image |
 | description / releaseNotes | Longer source copy for detail pages; bounded by the index parser |
-| featured: true | Preferred for the cover banner and The Edit selection |
+| featured: true | Fallback ordering when a source does not provide shared editorial content |
 | category / categories | Category filter and card tags; up to six values |
-| rating | A number from 0 to 5; chart ordering and metadata |
-| downloads | A non-negative integer; chart ordering |
+| rating | A number from 0 to 5; optional detail metadata |
+| downloads | A non-negative integer; optional detail metadata |
+| sourceUrl | Optional HTTPS source repository link shown on the app detail page |
 | permissions | Human-readable source metadata; the signed manifest stays authoritative |
 | fullAccess: true | Marks an app as full system access and shows a risk warning before install. Use only when true; it is not a grant |
 | iconUrl / screenshots | Same-origin metadata artwork; up to 8 MiB each |
@@ -4365,13 +4632,16 @@ This section describes the front page **inside rumahl OS**. It is metadata-drive
 
 
 > **Optional can be omitted**
-> Missing icons and screenshots fall back to generated monogram artwork. Missing featured flags fall back to the download-ranked catalogue. The Store does not invent ratings, downloads or a verified-publisher badge.
+> Missing icons and screenshots fall back to generated monogram artwork. A source without editorial gets a derived hero and category collections, and featured flags fall back to the ranked catalogue. The Store does not invent ratings, downloads or a verified-publisher badge.
+
+> **Web-only showcase fields**
+> The public web storefront also reads showcase and showcaseEditorial for real projects shown as example listings. They are separate from the signed apps array, are labelled as examples and are ignored by the OS installer.
 
 A custom storefront is not limited to this metadata layout. It is your own website; see the next section.
 
 ## Custom storefronts
 
-A store may have its own website for discovery, editorial content, developer pages or account features. It is a normal website hosted by the store. It is not injected into the OS Store and there is no API that replaces the shell frontend. This is the third store type: **API + custom storefront**.
+A store may have its own website for discovery, editorial content, developer pages or account features. It is a normal website hosted by the store. It is not injected into the OS Store and there is no API that replaces the shell frontend. This is the **API + custom storefront** store type.
 
 
 
@@ -4490,7 +4760,7 @@ URL: https://rumahl.dev/docs/storefront/
 
 Build an external storefront website for a rumahl store source: read the public index, present signed packages honestly and send users to the common OS Store for installation.
 
-Build a public website where people can find your apps, read release details and copy your source URL. The site reads your store index, and users add the source in rumahl OS to install signed packages.
+Build a public website where people can find your apps, read release details and copy your source URL. The official rumahl storefront is `store.rumahl.com`; this guide is for a custom source that keeps the same signed-package and OS Store rules.
 
 
 
@@ -4500,7 +4770,7 @@ If you still need an index, define your source and publish a catalogue with the 
 
 ## What a custom storefront is
 
-It is a normal website hosted by the store. It reads the same public `store.json` index that rumahl OS reads inside the Store app. It can have a landing page, categories, editorial collections, search and app detail pages.
+It is a normal website hosted by the store. It reads the same public `store.json` index that rumahl OS reads inside the Store app. It can have a landing page, categories, editorial collections, search and app detail pages. It is not the public `store.rumahl.com` frontend and must not present itself as one.
 
 It is **not** a replacement for the OS Store and it is not embedded in the shell. When a user adds your source URL in rumahl OS, the common Store frontend presents your catalogue. Your website is a separate discovery surface.
 
@@ -4555,7 +4825,7 @@ If your website is on a different origin from the index, serve CORS headers that
 
 ## Read the index
 
-The index is deliberately small and source-owned. Required fields fail the catalogue when missing; optional fields can be omitted.
+The index is deliberately small and source-owned. Required fields fail the catalogue when missing; optional fields can be omitted. The optional `editorial` block lets the public storefront and the native RUI Store show the same hero, five featured apps and curated collections. A custom storefront may render it or derive its own layout.
 
 
 
@@ -4566,7 +4836,38 @@ type StoreIndex = {
   storeVersion: 1;
   name: string;
   description?: string;
+  editorial?: {
+    hero: {
+      eyebrow?: string;
+      title: string;
+      summary: string;
+      cta?: string;
+      target?: string;
+      image?: string;
+    };
+    featured?: string[];
+    popular?: string[];
+    recent?: string[];
+    feature?: {
+      eyebrow?: string;
+      title: string;
+      summary: string;
+      cta?: string;
+      target?: string;
+      appIds?: string[];
+    };
+    collections?: Array<{
+      id: string;
+      title: string;
+      summary: string;
+      category: string;
+      image?: string;
+    }>;
+  };
   apps: StoreApp[];
+  // Optional web-storefront example listings. Ignored by the OS installer.
+  showcase?: StoreApp[];
+  showcaseEditorial?: unknown;
 };
 
 type StoreApp = {
@@ -4576,6 +4877,7 @@ type StoreApp = {
   summary?: string;
   publisher?: string;
   packageUrl: string;
+  sourceUrl?: string;
   category?: string;
   categories?: string[];
   rating?: number;
@@ -4808,6 +5110,8 @@ These guidelines apply to:
 
 
 
+- The public store at `store.rumahl.com` and its catalog API.
+
 - An HTTPS store index and its package documents.
 
 - A GitHub repository used as a store.
@@ -4822,7 +5126,7 @@ They do not replace package signature verification, the permission model or the 
 ## One storefront inside rumahl OS
 
 > **The OS Store is the common frontend**
-> Every configured source is browsed, searched and installed through the same Store app. A custom storefront is an additional website outside the shell. It is not embedded in the OS Store and it does not replace the Store UI.
+> Every configured source is browsed, searched and installed through the same Store app. The public storefront is store.rumahl.com; a custom storefront is an additional website outside the shell. It is not embedded in the OS Store and it does not replace the Store UI.
 
 This is a product guarantee, not a limitation you can opt out of. A source controls its catalogue and metadata. rumahl OS controls the Store frontend, the package verification, the install journal and the permission prompts.
 
@@ -4838,19 +5142,20 @@ This is a product guarantee, not a limitation you can opt out of. A source contr
 
 
 
-## The three store types
+## Store types
 
 
 
 | Type | What you publish | What users see in rumahl OS |
 | --- | --- | --- |
+| Public rumahl store | The catalog and storefront at store.rumahl.com; app and theme packages in github.com/rumahl/apps. | The public catalogue inside the common Store frontend. |
 | API-only | An HTTPS index and signed package URLs. No website of your own. | Your catalogue inside the common Store frontend. |
 | API + custom storefront | The same index and packages, plus an external discovery website. | The same common Store frontend. The external website is separate. |
 | Git repository | A GitHub repository containing store.json and package documents. | The same common Store frontend, resolved from the raw GitHub URL. |
 
 
 
-A custom storefront does not create a fourth store type and does not change the install path. It is an additional presentation layer for a source that already follows the index contract.
+A custom storefront does not change the install path. It is an additional presentation layer for a source that already follows the index contract. The public store’s downloads and updates come from `github.com/rumahl/apps`; its storefront/API implementation is a separate repository.
 
 ## Requirements for every source
 
@@ -5149,7 +5454,7 @@ my-store/
 
 
 
-The same `site/` directory is both an HTTPS source and a custom storefront. Inside rumahl OS, only `store.json` and the signed packages matter; the website is an additional discovery surface.
+The same `site/` directory is both an HTTPS source and a custom storefront. Inside rumahl OS, only `store.json` and the signed packages matter; the website is an additional discovery surface. The public rumahl store is different: `store.rumahl.com` serves the public storefront and catalog API, while downloads and updates resolve to `github.com/rumahl/apps`.
 
 ## 1. The app manifest
 
@@ -5433,7 +5738,7 @@ URL: https://rumahl.dev/docs/publish/
 
 Prepare a signed package, create the store package document and publish app metadata for a rumahl store source.
 
-A store publishes two things: a signed package document and a catalogue entry. The package carries the trust; the index carries the discovery and front-page metadata.
+A store publishes two things: a signed package document and a catalogue entry. The package carries the trust; the index carries the discovery and front-page metadata. The public rumahl store is `store.rumahl.com`; package downloads and updates resolve to `github.com/rumahl/apps`. Apps and themes share the same store.
 
 
 
@@ -5456,6 +5761,9 @@ Start with a verified package directory containing `package.json`, `package.sig.
 
 > **Publisher identity is not a certification**
 > A matching publisher ID proves which key signed the package. It does not prove the app is safe, reviewed or certified. Do not label a package “verified” beyond what the signature actually states.
+
+> **Two repositories, two jobs**
+> The public storefront and catalog API live at store.rumahl.com. The app and theme packages live at github.com/rumahl/apps. The store implementation is a separate repository at github.com/rumahl/store.rumahl.com. Do not mirror package bytes into the storefront repository.
 
 ## 2. Build the store package document
 
@@ -5546,7 +5854,28 @@ The front page is assembled from source metadata, not custom source HTML. Set `f
 - Removing a source makes its catalogue unreachable; it does not revoke already installed packages.
 
 
-## 6. Publish checklist
+## 6. Release automation
+
+The official store imports signed releases from each app's own repository. The app repository is the build and signing boundary; `rumahl/apps` is the catalogue and package store.
+
+
+
+- Build and sign the release offline. Keep the private signing key outside CI.
+
+- Attach `release.tar.gz` to a draft GitHub release. It contains `package.json`, `package.sig.json` and the payload files at its root.
+
+- Publish the release. A workflow in the app repository dispatches `app-release` to `rumahl/apps` with a GitHub App token, not a personal access token.
+
+- The repository updater checks the app against `store.config.json:apps`, downloads the fixed asset through the GitHub API, rejects traversal and links, validates the signature and commits the release.
+
+- The catalog workflow regenerates `store.json` and the package documents. The Vercel storefront reads the catalog at runtime; it is not rebuilt.
+
+
+The updater cannot sign and never accepts a caller-supplied URL. A failed signature or a malformed archive leaves the repository unchanged. See [release automation](https://github.com/rumahl/apps/blob/main/docs/release-automation.md) and the [app release workflow template](https://github.com/rumahl/apps/blob/main/docs/app-release-workflow.yml).
+
+For the official store, a maintainer merges the submission after validation. New publisher keys and validator/workflow changes require a separate `security-approved` review.
+
+## 7. Publish checklist
 
 
 
@@ -5799,7 +6128,7 @@ release/
 
 
 
-- Remove the affected version from the index and point to a fixed version.
+- Remove the affected version from the public catalog at `store.rumahl.com` and the package source in `github.com/rumahl/apps`, then point to a fixed version.
 
 - Do not reuse the compromised version number or signature key.
 
@@ -5808,6 +6137,8 @@ release/
 - Ask users to uninstall if the app cannot be made safe.
 
 - Rotate publisher keys if the private key may have leaked; a new key is a new publisher identity for update purposes.
+
+- Revoke the publisher or signing key in the device trust store. After the platform restart, installs and updates are blocked and installed apps cannot launch or start.
 
 - Keep the install journal and verification evidence for the investigation.
 
@@ -5892,12 +6223,13 @@ rumahl verifies packages and shows source provenance. It does not yet have an ap
 | Does a signature prove the app is safe? | No. It proves the bytes and publisher key. |
 | Is there a verified-publisher badge? | No. The Store does not invent one from metadata. |
 | Is there an app certification program? | No. There is no certification schema or authority today. |
+| Can a publisher or key be revoked? | Yes. The trust store blocks install, update and launch; revoked apps can still be stopped and uninstalled. |
 | Can a store grant permissions? | No. Only the platform and the user consent path can. |
 
 
 
 > **Do not use the word “certified” for a signed package**
-> A signed package is signed. A review is a review. A certification is a policy program with criteria, an authority and a revocation path. rumahl has not shipped that program.
+> A signed package is signed. A review is a review. A certification is a policy program with criteria, an authority and its own revocation process. Publisher and key revocation exist separately; the certification program does not.
 
 ## What is verified today
 
@@ -5913,6 +6245,8 @@ rumahl verifies packages and shows source provenance. It does not yet have an ap
 
 - Publisher ID consistency for updates.
 
+- Publisher and signing-key revocation from the trust store.
+
 - OS permission catalog validation and capability declarations.
 
 - Source TLS trust and certificate fingerprint pinning.
@@ -5922,7 +6256,7 @@ rumahl verifies packages and shows source provenance. It does not yet have an ap
 
 ## Trust store and source trust
 
-Package signatures are checked against the device’s configured trust store. A development image may use a development trust store; that is not a release certification. A store source is a separate trust decision: the source certificate is pinned per OS account and host, and a changed certificate asks again.
+Package signatures are checked against the device’s configured trust store. A development image may use a development trust store; that is not a release certification. A store source is a separate trust decision: the source certificate is pinned per OS account and host, and a changed certificate asks again. The public store at `store.rumahl.com` is the official distribution surface, but its listing is still metadata; the signed package remains the trust anchor.
 
 
 
@@ -5935,6 +6269,7 @@ score:
   publisher identity         verified against trust store
   source TLS                 pinned per account + host
   install journal            verified before snapshot
+  publisher/key revocation   supported
   app behavior / security    NOT certified
   publisher review           NOT implemented
 ```
@@ -5999,13 +6334,13 @@ For now, use the package and source checks in [Publish an app](/docs/publish/) a
 
 URL: https://rumahl.dev/docs/themes/
 
-Author, package and install RUI themes for rumahl OS: the data contract, token roles, ports, parameters and safe code.
+Author, package and distribute RUI themes for rumahl OS: the data contract, token roles, parameters, safe code and the public store.
 
 Themes
 
 
 
-Define the colours, shapes and typography of rumahl OS with RUI tokens. Build light and dark modes, expose settings such as accent colour and package everything the shell needs to render the theme offline.
+Define the colours, shapes and typography of rumahl OS with RUI tokens. Build light and dark modes, expose settings such as accent colour and package everything the shell needs to render the theme offline. Distribute themes through the same [public store](https://store.rumahl.com/) as apps.
 
 
  [Create a theme](/docs/themes/authoring/)
@@ -6016,6 +6351,7 @@ Define the colours, shapes and typography of rumahl OS with RUI tokens. Build li
  Light & dark
  Sandboxed code
  No remote assets
+ store.rumahl.com
 
 
 
@@ -6108,11 +6444,11 @@ Use the RUI token reference when you choose values for the shell, launcher and w
  Current state
 
 
-## Local packages, not a marketplace.
+## Local packages and the public store.
 
 
 
-Local installation and validation exist. A public theme marketplace and general third-party distribution are not the same thing as a local package.
+Themes install and validate locally, and are distributed through the same public store as apps at `store.rumahl.com`. Package downloads and updates resolve to `github.com/rumahl/apps`; local install remains for development, offline use and private themes.
 
 
 
@@ -6124,7 +6460,9 @@ Local installation and validation exist. A public theme marketplace and general 
 
 - **Code** Optional theme code is sandboxed by default; full shell access needs explicit trust.
 
-- **Limits** No public theme marketplace is available today.
+- **Distribution** The public store at store.rumahl.com; downloads and updates from github.com/rumahl/apps.
+
+- **Limits** No theme certification or support promise yet.
 
 
 
@@ -6511,9 +6849,13 @@ Parameters that reference an unknown token are rejected. A theme can ship its ow
 - Uninstall restores the previous theme and preferences.
 
 
+## Public distribution
+
+Themes are distributed through the same public store as apps at `store.rumahl.com`; package downloads and updates resolve to `github.com/rumahl/apps`. Local installation still exists for development, offline use and private themes.
+
 ## Current limits
 
-Local theme installation and validation exist. A public theme marketplace and general third-party distribution are not the same thing as a local package; do not describe an unlaunched store as available.
+Theme certification, a support promise and theme-wide revocation rules are still missing.
 
 ## Next
 
@@ -6831,9 +7173,13 @@ A theme that declares no runtime is treated as a shell-code theme for legacy com
 
 
 
+## Public distribution
+
+The public store at `store.rumahl.com` lists themes in the same catalog as apps. Package downloads and updates resolve to `github.com/rumahl/apps`. Local installation remains for development, offline use and private themes.
+
 ## Current limits
 
-Local installation and validation exist. A public theme marketplace and general third-party distribution are not the same thing as a local package; do not describe an unlaunched store as available. Uninstall removes the installed theme and its settings; export is available for local packages.
+Theme certification, a support promise and theme-wide revocation rules are still missing. Uninstall removes the installed theme and its settings; export is available for local packages.
 
 ## Next
 
@@ -6960,7 +7306,7 @@ Use short-lived leases and re-check them instead of caching a decision forever.
 
 
 
-Document available, contract-only and blocked states explicitly.
+Document available, local-only and missing states explicitly.
 
 
 
@@ -7145,6 +7491,145 @@ Callers do not select a host path. They name a resource and an operation. The re
 - [Identity and OIDC](/docs/identity/) — local accounts and consent.
 
 - [Testing and release](/docs/testing/) — the check matrix.
+
+---
+
+## Device setup and network
+
+URL: https://rumahl.dev/docs/device-setup/
+
+Set up a rumahl OS device in the browser: the UEFI image, first boot, account, DHCP and static network, session lock, power actions and the update boundary.
+
+A rumahl OS device boots into a browser setup, not a console wizard. This page covers the UEFI image, the three setup steps, automatic and static networking, the session lock and the current update boundary.
+
+
+
+> **This is not the developer server**
+> The local setup guide runs the developer server on loopback. This page describes a flashed rumahl OS image on a device. Never expose the developer server as the public OS interface.
+
+## 1. Flash the image
+
+The real-hardware target is an x86-64 UEFI image with a read-only system partition and a persistent data partition. Build it with `rumahl_x86_64_uefi_defconfig`, then write the whole disk image:
+
+
+
+**flash the whole device**
+
+```
+sudo platform-buildroot/image/flash.sh \
+  build/uefi-output/images/rumahl-disk.img /dev/sdX --grow
+```
+
+
+
+`--grow` expands the data partition to fill the target. Back up anything on the device first; flashing erases it. Boot the device in UEFI mode. Secure Boot must be disabled for the current image because the boot chain is not signed.
+
+> **The system disk is not an installer**
+> The current release has no graphical installer, no A/B slots and no Secure Boot signing. It is a flashable image, not a general-purpose installation program.
+
+## 2. First boot and the setup URL
+
+The first-boot unit creates the persistent directories, device CA, TLS certificate and the TPM-sealed secret-store key when a TPM exists. It does not block the console waiting for input. Instead, the console and the login page show the addresses where setup is available:
+
+
+
+**console hint**
+
+```
+https://<device-ip>/
+https://rumahl.local/   (mDNS, when available)
+```
+
+
+
+Open the address in a browser. The certificate is device-generated and self-signed; accept it once. The setup page is available only while no account exists.
+
+## 3. The three setup steps
+
+ 1
+
+### Account
+
+Create the first administrator. It becomes the device owner. The username must start and end with a letter or digit; the password is at least six characters. Inline errors stay next to the field and entered values are kept.
+
+
+ 2
+
+### Network
+
+The page reports the current DHCP or self-assigned address, gateway and DNS. Continue if the device is reachable; the address can be changed later in Settings.
+
+
+ 3
+
+### Device
+
+Name the device. The name appears on the login screen and in the local network. Leave it empty to keep the first-boot default.
+
+
+
+After **Create device**, the setup signs in automatically and opens the desktop with the first-run welcome. There is no second login. The welcome covers personalization, the Store and system updates; it can be replayed from **Settings → System → About**.
+
+## 4. Network modes
+
+
+
+| Mode | Behaviour |
+| --- | --- |
+| DHCP | Tried first. The device gets its address, gateway and DNS from the network. |
+| Self-assigned | If no DHCP server answers, systemd-networkd assigns a tested 169.254.0.0/16 link-local address so the setup page stays reachable. |
+| Static IPv4 | Set in Settings → System → Network. The platform validates the address, gateway, subnet and DNS and asks the privileged host-config broker to write the systemd-networkd configuration and reconfigure the interface. |
+
+
+
+Static configuration is an administrator action. The platform service never writes network files itself; the root broker owns the interface. A change can briefly drop the connection and is applied immediately.
+
+## 5. Session lock and power
+
+
+
+- **Lock** in the quick settings hides the desktop. Unlocking asks for the account password again; the attempt is audited. The lock survives reloads and new tabs.
+
+- **Restart** and **shut down** require an administrator and a confirmation. They call the recovery host broker.
+
+- **Sign out** ends the session and clears the lock state for the next login.
+
+
+## 6. Updates and recovery
+
+System updates use the fixed repository `github.com/rumahl/rumahl`, with stable and beta channels. Applying an update requires an administrator and the privileged `/usr/lib/rumahl/system-update` helper.
+
+> **No A/B rollback in this release**
+> The current image has no A/B slots or signed boot activation. If the image does not ship the updater helper, the settings page reports system updates as unsupported and the device is updated by reflashing. Do not promise in-place updates or a support window.
+
+Backups and restore live in the recovery environment behind a separate broker. Host power and maintenance actions require an operator decision; a normal shell session does not grant them. See [Storage & updates](/docs/storage-updates/) for the app update contract.
+
+## What is still missing
+
+
+
+- A graphical installer and supported hardware list; the current image is flashed with `flash.sh`.
+
+- A/B system updates, signed update bundles, boot verification and rollback.
+
+- Secure Boot signing and a TPM PCR policy.
+
+- Wi-Fi setup in the web wizard; the image can use a first-boot profile or `iwctl`.
+
+- A default inbound firewall. Run the device on a trusted network until the policy ships.
+
+
+## Next
+
+
+
+- [Local setup](/docs/quickstart/) — run the developer server and import your first app.
+
+- [Runtime kinds](/docs/runtime-kinds/) — what apps can do on the device.
+
+- [Storage & updates](/docs/storage-updates/) — data and update boundaries.
+
+- [Troubleshooting](/docs/troubleshooting/) — setup, network and install failures.
 
 ---
 
@@ -7577,10 +8062,29 @@ The state volume is not a public web root. App hosts serve only their own publis
 - Uninstall retains data in an inaccessible state until an explicit purge policy exists.
 
 
-> **Do not present updates as complete**
-> A stable update channel, signed boot activation and user-facing rollback are still implementation milestones. The current developer image is not a production update path.
+> **App updates and OS updates are different programs**
+> App updates use the OS-owned install journal and keep app data. OS updates have a fixed release source but no A/B activation or rollback yet; an image that does not ship the privileged updater reports system updates as unsupported and must be reflashed.
 
-## Update boundary
+## System updates
+
+The platform checks the fixed repository [github.com/rumahl/rumahl](https://github.com/rumahl/rumahl). Releases are selected by channel: stable releases are not pre-releases; beta includes pre-releases and `-beta`/`-rc` tags. The channel and stable auto-download are device settings.
+
+
+
+- The platform fetches the release list, verifies the artifact digest after download and keeps the file under the platform state directory.
+
+- Applying an update requires an administrator and calls `/usr/lib/rumahl/system-update`. The helper is part of the release image; the current development image does not include it.
+
+- Without the helper the settings page reports **unsupported** and hides the install control. It does not offer an install that can only fail.
+
+- A/B root slots, signed boot activation and rollback are still missing. Until they exist, an OS update is a reflash, not an in-place update.
+
+- Debug builds and images started with `RUMAHL_OS_CHANNEL=dev` never contact the release repository.
+
+
+The release workflow builds the UEFI image on a `v*` tag, compresses it to `rumahl-os- .img.zst`, publishes `SHA256SUMS` and creates the GitHub release. The installed version comes from `RUMAHL_OS_VERSION` in the image environment.
+
+## App update boundary
 
 An app update needs more than replacing files: provider snapshot, schema migration, health check and rollback must agree. The platform must not advertise a new version before the updated runtime passes its health check.
 
@@ -7821,6 +8325,12 @@ Process-level tests do not prove that a Buildroot image boots. Use the productio
 
 - Network consent revocation applies on the next request.
 
+- A container without `com.rumahl.os.network` cannot reach the LAN or internet.
+
+- A native app cannot read the host home, platform state, Docker socket or another app’s data.
+
+- A revoked publisher blocks launch and start, while stop and uninstall remain available.
+
 - Uninstall revokes grants and consents and does not expose retained data.
 
 - A second account sees only its own catalog, grants and settings.
@@ -7877,9 +8387,12 @@ Most failures are one of five boundaries: package verification, launch authoriza
 | File digest mismatch | A payload file changed after the manifest was written | Regenerate the manifest and sign again |
 | Package too large | Over 2,048 files, 64 MiB per file or 256 MiB total | Reduce the payload |
 | Manifest too large | Over 1 MiB | Move data out of the manifest |
-| Native runtime rejected | NativeRuntimeUnsupported; no native trust policy | Ship a web app today; native is not installable |
-| Container app staged but not launchable | No complete shell launch path or proxy contract | Treat container as a contract preview, not an end-to-end runtime |
+| Native package rejected | NativeTrustDenied, NativePublisherNotAllowed or a foreign ABI | Enable native execution, allow the publisher and build the artifact for the host ABI |
+| Native app installs but does not start | Executable not staged, bwrap unavailable or the sandbox failed at startup | Check the runtime supervisor log, the staged artifact and the host kernel namespace configuration |
+| Native app has no window | Native apps are headless by design | Open the app management page and use Start/Stop; native apps have no iframe or bridge |
+| Container app is not launchable | No declared HTTP endpoint, failed readiness or no app-host proxy | Declare the endpoint and health path, then check the runtime supervisor, broker and container state |
 | Publisher update rejected | Publisher identity changed | Use the same publisher key for an update |
+| Installed app cannot launch | Publisher or signing key was revoked | Stop the running process if needed and uninstall; revocation is loaded at startup |
 
 
 
@@ -7917,7 +8430,7 @@ Do not edit `package.json` after signing. Re-signing changes the signature envel
 
 
 
-The shell only launches `RuntimeKind::Web` with a web-asset entrypoint. Assets must be published under the installation root. An unpublished app appears in the catalog as not launchable.
+Web and container apps launch through the frame route; web assets must be published under the installation root, and a container must expose a ready HTTP endpoint. Native apps are headless and use the runtime route instead of a frame. A missing asset, failed readiness check or missing runtime keeps the app not launchable or stopped.
 
 
 

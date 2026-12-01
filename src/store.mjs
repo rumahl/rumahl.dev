@@ -1,34 +1,57 @@
 import {callout, code, table, tabs} from './ui.mjs';
 
 export const store = {
-  title: 'Build your own store — rumahl.dev',
-  description: 'Understand the three store types, publish an index from HTTPS or GitHub, design the common storefront metadata and add a custom frontend within the store guidelines.',
+  title: 'Stores, the public store and custom sources — rumahl.dev',
+  description: 'Understand the public store at store.rumahl.com, its catalog API and GitHub package source, plus custom store sources and storefronts.',
   slug: 'store',
   active: 'store',
   canonical: '/docs/store/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Build a store</span></div>
 <p class="eyebrow">Stores</p>
-<h1>Build your own store.</h1>
-<p class="doc-lead">The rumahl Store is source-agnostic. Stores come as API-only sources, sources with their own storefront, or GitHub repositories. Inside rumahl OS, every source uses the same Store frontend; the platform owns verification, installation and device trust.</p>
-<div class="doc-meta"><span>12 min read</span><span>Updated 24 November 2026</span><span>Store source · storeVersion 1</span></div>
+<h1>The public store and your own source.</h1>
+<p class="doc-lead">The public rumahl store is <a href="https://store.rumahl.com/">store.rumahl.com</a>: a storefront and the catalog API at <code>/api/catalog</code> for apps and themes. Package downloads and updates resolve to <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a>. Inside rumahl OS, every source uses the same Store app; the platform owns verification, installation and device trust.</p>
+<div class="doc-meta"><span>13 min read</span><span>Updated 1 December 2026</span><span>OS-owned sources · storeVersion 1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="model">What a store is</h2>
 <p>The native Store app is a trusted first-party shell app at <code>/app/store</code>. It does not trust source metadata as executable content. It fetches a JSON index through the authenticated same-origin bridge, displays the catalogue and installs the signed package the index points to.</p>
+<p>The public rumahl store separates three jobs:</p>
+<ul>
+  <li><a href="https://store.rumahl.com/"><strong>store.rumahl.com</strong></a> serves the public storefront and the catalog/communication API used by rumahl OS.</li>
+  <li><a href="https://github.com/rumahl/apps"><strong>github.com/rumahl/apps</strong></a> holds the app and theme packages. Downloads and updates resolve here.</li>
+  <li><a href="https://github.com/rumahl/store.rumahl.com"><strong>github.com/rumahl/store.rumahl.com</strong></a> is the storefront and API implementation. It is a separate repository from the package repository.</li>
+</ul>
+<p>The same store lists apps and themes. There is no separate theme marketplace. The public catalog endpoint is <code>https://store.rumahl.com/api/catalog</code>; its package entries point into <code>github.com/rumahl/apps</code> for downloads and updates.</p>
+<p>The public storefront uses RWDS; the native Store in rumahl OS uses RUI. Both read the same catalog and the same optional <code>editorial</code> block, so the hero, five featured apps and curated collections are the same product without sharing a visual component implementation.</p>
 ${table(['Piece', 'Owner'], [
+  ['Public storefront and API', 'store.rumahl.com'],
+  ['Public app and theme packages', 'github.com/rumahl/apps'],
+  ['Store implementation', 'github.com/rumahl/store.rumahl.com'],
   ['OS Store frontend', 'rumahl OS shell (the same UI for every source)'],
   ['Custom storefront website', 'Your store, external and optional'],
-  ['Catalogue index', 'Your HTTPS source'],
-  ['Package URL', 'Your source, normally under the same origin'],
+  ['Catalogue index', 'The public store API or your HTTPS source'],
+  ['Package URL', 'The public package repository or your source'],
   ['Signature verification', 'The rumahl platform'],
   ['Install consent and journal', 'The rumahl platform'],
   ['Source trust decision', 'The local rumahl account'],
 ])}
 ${callout('important', 'The store cannot bypass signatures', 'A source controls metadata and where a package lives. It cannot make an invalid signature valid, skip the install journal or grant a permission.')}
 
+<h2 id="os-sources">Sources are owned by the OS</h2>
+<p>The source list is platform state, not browser state. It is stored per account by the OS and shared by every device signed into that account. The official store is the default until the account saves its own list; a saved list replaces the default and an empty list stays empty.</p>
+<ul>
+  <li><strong>Settings → Store sources</strong> edits the list. The Store app, the update check and the background scheduler read the same list.</li>
+  <li>The scheduler checks enabled sources roughly every six hours, after source changes and after installs. It does not need an open browser.</li>
+  <li>App updates use the OS-owned policy: auto-update all apps or selected apps. Updates download and install through platform jobs, so closing the Store window does not cancel them.</li>
+  <li>Installs are OS jobs too. The desktop and launcher show a pending tile with an iOS-style progress ring while the package downloads and verifies.</li>
+  <li>The public storefront is a Next.js app deployed on Vercel. It reads the catalog at runtime, so publishing an app does not rebuild or redeploy the storefront.</li>
+</ul>
+<p>Source errors stay visible: an unreachable host, a certificate problem, an HTTP status or an invalid index is reported with the reason instead of hiding the source.</p>
+
 <h2 id="types">1. Choose a store type</h2>
 ${table(['Store type', 'What it provides', 'Status'], [
+  ['Public rumahl store', 'The storefront and catalog API at <code>store.rumahl.com</code>; app and theme packages live in <code>github.com/rumahl/apps</code>.', 'Available'],
   ['API-only', 'An HTTPS JSON index and signed package URLs. No custom storefront.', 'Implemented'],
   ['API + custom storefront', 'The same index plus an external website for discovery. The OS Store remains the shared frontend.', 'Allowed; storefront is external'],
   ['Git repository', 'A GitHub repository with <code>store.json</code>, or a single-app repo with <code>manifest.json</code> and <code>store-package.json</code>.', 'Implemented for GitHub'],
@@ -52,6 +75,24 @@ ${code('json', `{
   "storeVersion": 1,
   "name": "Example Store",
   "description": "Small local-first apps for the home.",
+  "editorial": {
+    "hero": {
+      "eyebrow": "Featured",
+      "title": "A quieter home",
+      "summary": "Apps for your home and your work.",
+      "cta": "Explore the collection",
+      "target": "featured",
+      "image": "https://store.example/editorial/hero.webp"
+    },
+    "featured": ["com.example.notes"],
+    "collections": [{
+      "id": "home",
+      "title": "A better home server",
+      "summary": "Core apps for a capable, private home.",
+      "category": "All Apps",
+      "image": "https://store.example/editorial/collection.webp"
+    }]
+  },
   "apps": [
     {
       "id": "com.example.notes",
@@ -60,6 +101,7 @@ ${code('json', `{
       "summary": "A local-first notes app.",
       "publisher": "Example",
       "packageUrl": "https://store.example/packages/notes.package.json",
+      "sourceUrl": "https://github.com/example/notes",
       "category": "Productivity",
       "rating": 4.8,
       "downloads": 18400,
@@ -83,22 +125,29 @@ ${table(['Required field', 'Rule'], [
 <p>Optional fields are omitted when unknown. Invalid optional metadata is ignored; an invalid required field fails the index.</p>
 
 <h2 id="front-page">3. Design the common front page</h2>
-<p>This section describes the front page <strong>inside rumahl OS</strong>. It is metadata-driven and shared by every source. A source shapes the editorial composition through optional fields, not injected HTML, CSS or JavaScript:</p>
+<p>This section describes the front page <strong>inside rumahl OS</strong> and the public storefront. It is metadata-driven and shared by every source. A source shapes the editorial composition through optional fields, not injected HTML, CSS or JavaScript:</p>
 ${table(['Field', 'Effect'], [
+  ['<code>editorial.hero</code>', 'Shared landscape hero: eyebrow, title, summary, CTA label, target and image'],
+  ['<code>editorial.featured[]</code>', 'Ordered app ids for the five-card featured row'],
+  ['<code>editorial.popular[]</code> / <code>recent[]</code>', 'Ordered app ids for the Popular now and New arrivals rank rows'],
+  ['<code>editorial.feature</code>', 'Tinted editorial band: eyebrow, title, summary, CTA, target and app icon ids'],
+  ['<code>editorial.collections[]</code>', 'Up to six curated collection cards with title, summary, category and image'],
   ['<code>description</code> / <code>releaseNotes</code>', 'Longer source copy for detail pages; bounded by the index parser'],
-  ['<code>featured: true</code>', 'Preferred for the cover banner and The Edit selection'],
+  ['<code>featured: true</code>', 'Fallback ordering when a source does not provide shared editorial content'],
   ['<code>category</code> / <code>categories</code>', 'Category filter and card tags; up to six values'],
-  ['<code>rating</code>', 'A number from 0 to 5; chart ordering and metadata'],
-  ['<code>downloads</code>', 'A non-negative integer; chart ordering'],
+  ['<code>rating</code>', 'A number from 0 to 5; optional detail metadata'],
+  ['<code>downloads</code>', 'A non-negative integer; optional detail metadata'],
+  ['<code>sourceUrl</code>', 'Optional HTTPS source repository link shown on the app detail page'],
   ['<code>permissions</code>', 'Human-readable source metadata; the signed manifest stays authoritative'],
   ['<code>fullAccess: true</code>', 'Marks an app as full system access and shows a risk warning before install. Use only when true; it is not a grant'],
   ['<code>iconUrl</code> / <code>screenshots</code>', 'Same-origin metadata artwork; up to 8 MiB each'],
 ])}
-${callout('note', 'Optional can be omitted', 'Missing icons and screenshots fall back to generated monogram artwork. Missing featured flags fall back to the download-ranked catalogue. The Store does not invent ratings, downloads or a verified-publisher badge.')}
+${callout('note', 'Optional can be omitted', 'Missing icons and screenshots fall back to generated monogram artwork. A source without <code>editorial</code> gets a derived hero and category collections, and featured flags fall back to the ranked catalogue. The Store does not invent ratings, downloads or a verified-publisher badge.')}
+${callout('important', 'Web-only showcase fields', 'The public web storefront also reads <code>showcase</code> and <code>showcaseEditorial</code> for real projects shown as example listings. They are separate from the signed <code>apps</code> array, are labelled as examples and are ignored by the OS installer.')}
 <p>A custom storefront is not limited to this metadata layout. It is your own website; see the next section.</p>
 
 <h2 id="custom-frontend">Custom storefronts</h2>
-<p>A store may have its own website for discovery, editorial content, developer pages or account features. It is a normal website hosted by the store. It is not injected into the OS Store and there is no API that replaces the shell frontend. This is the third store type: <strong>API + custom storefront</strong>.</p>
+<p>A store may have its own website for discovery, editorial content, developer pages or account features. It is a normal website hosted by the store. It is not injected into the OS Store and there is no API that replaces the shell frontend. This is the <strong>API + custom storefront</strong> store type.</p>
 <ul>
   <li>The custom frontend must follow the <a href="/docs/store-guidelines/">Store guidelines</a>.</li>
   <li>It must present the same signed packages and must not offer an unsigned install path.</li>

@@ -20,7 +20,7 @@ const appRules = {
     {icon: 'shield', text: 'Request the smallest permission set; handle denial as a normal state, not an error.'},
     {icon: 'plug', text: 'Use the bridge for platform data, secrets and network access instead of reaching around it.'},
     {icon: 'browser', text: 'Test import, launch, denial, update and uninstall against a clean profile.'},
-    {icon: 'platform', text: 'State the runtime kind honestly: <code>web</code> is available, <code>container</code> is contract-only, and native apps are not installable.'},
+    {icon: 'platform', text: 'State the runtime kind honestly: web, container and native apps are available, but they have different launch, isolation and capability contracts.'},
     {icon: 'file', text: 'Bundle CSS, JavaScript, fonts, icons, images and default copy; render from relative paths.'},
     {icon: 'account', text: 'Label an external account or service, the feature it powers and what still works without it.'},
     {icon: 'check', text: 'Keep local features usable when an optional service or account is unavailable.'},
@@ -31,7 +31,7 @@ const appRules = {
     {icon: 'settings', text: 'Ask for a broad permission because it makes the demo shorter.'},
     {icon: 'link', text: 'Depend on another app’s internal URL or storage instead of a declared capability.'},
     {icon: 'warning', text: 'Hide a failed verification step or leave the developer listener reachable beyond loopback.'},
-    {icon: 'platform', text: 'Promise native installation or a complete container launch path that the checkout does not have.'},
+    {icon: 'platform', text: 'Promise certification or a support window that does not exist, or present a custom storefront as the official store.rumahl.com frontend.'},
     {icon: 'cloudOff', text: 'Load UI assets from a CDN or hotlink fonts, icons and images.'},
     {icon: 'account', text: 'Hide an account requirement or block local features behind a sign-in wall.'},
   ],
@@ -39,7 +39,7 @@ const appRules = {
 
 export const apps = {
   title: 'Apps — rumahl.dev',
-  description: 'Build, package, host and connect apps for rumahl OS: signed web packages, the bridge, permissions, settings and local services.',
+  description: 'Build, package, host and connect apps for rumahl OS: signed web, container and native packages, the bridge, permissions, settings and local services.',
   slug: 'apps',
   active: 'apps',
   canonical: '/docs/apps/',
@@ -49,7 +49,7 @@ export const apps = {
   <div class="section-hero-copy">
     <span class="content-eyebrow">${icon('package')} Apps</span>
     <h1>Build apps for <span class="gradient-text">rumahl.</span></h1>
-    <p class="lead">Bundle your web app, sign its manifest and launch it in the rumahl shell. Use the bridge to request platform features, from opening a window to calling a capability exposed by another app.</p>
+    <p class="lead">Bundle your web app, sign its manifest and launch it in the rumahl shell. Publish it through <a href="https://store.rumahl.com/">store.rumahl.com</a>, with package downloads and updates served from <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a>. Use the bridge to request platform features, from opening a window to calling a capability exposed by another app.</p>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Start building ${icon('arrow-right')}</a>
       <a class="rwds-button" data-variant="secondary" href="/docs/app-packages/">App packages</a>

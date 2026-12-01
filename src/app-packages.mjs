@@ -11,7 +11,7 @@ export const appPackages = {
 <p class="eyebrow">Apps · package contract</p>
 <h1>App packages and manifest.</h1>
 <p class="doc-lead">An app is a signed directory package. The manifest is the contract; the signature covers the exact manifest bytes and every payload file is authenticated.</p>
-<div class="doc-meta"><span>14 min read</span><span>Updated 25 November 2026</span><span>Package format v1</span></div>
+<div class="doc-meta"><span>14 min read</span><span>Updated 26 November 2026</span><span>Package format v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="boundary">The package boundary</h2>
@@ -90,10 +90,10 @@ ${callout('warning', 'Use listing text and the app UI, not an unknown manifest f
 <h2 id="runtime">Runtime kinds</h2>
 ${table(['Kind', 'Entrypoint', 'Current behaviour'], [
   ['<code>web</code>', '<code>web-asset</code>', 'Published under the installation asset root and hosted in a sandboxed iframe'],
-  ['<code>container</code>', '<code>container-artifact</code>', 'Staged through the runtime supervisor; lifecycle <code>on-demand</code> or <code>always-on</code>'],
-  ['<code>native</code>', '<code>endpoint</code>', 'Defined in core; native runtime trust policy is not enabled yet'],
+  ['<code>container</code>', '<code>container-artifact</code>', 'Staged through the runtime supervisor, attached to a per-app network and launched through the app-host proxy; lifecycle <code>on-demand</code> or <code>always-on</code>'],
+  ['<code>native</code>', '<code>native-artifact</code>', 'Signed executable staged by the supervisor and run headless in a bubblewrap sandbox under a default-deny publisher policy'],
 ])}
-<p>This guide uses the web runtime. Container apps have a separate runtime and network boundary; native delivery is not generally available.</p>
+<p>This guide uses the web runtime. Container apps have a separate image, network and HTTP endpoint contract. Native apps are headless executables under an explicit device policy and have no web bridge, database, OIDC client or channel in this release. App and theme packages are distributed through the public store at <code>store.rumahl.com</code>; certification and support programs are separate.</p>
 
 <h2 id="manifest">Manifest fields</h2>
 ${table(['Field', 'Purpose'], [

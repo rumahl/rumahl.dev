@@ -11,7 +11,7 @@ export const review = {
 <p class="eyebrow">Stores · release</p>
 <h1>Review and release.</h1>
 <p class="doc-lead">A repeatable preflight before a package reaches a store. This is not a certification program; it is the work a publisher can do today to make a package safe to install and honest to list.</p>
-<div class="doc-meta"><span>10 min read</span><span>Updated 25 November 2026</span><span>Publisher preflight</span></div>
+<div class="doc-meta"><span>10 min read</span><span>Updated 26 November 2026</span><span>Publisher preflight</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="status">What review means today</h2>
@@ -139,11 +139,12 @@ ${code('text', `release/
 
 <h2 id="incident">7. Incident response</h2>
 <ul>
-  <li>Remove the affected version from the index and point to a fixed version.</li>
+  <li>Remove the affected version from the public catalog at <code>store.rumahl.com</code> and the package source in <code>github.com/rumahl/apps</code>, then point to a fixed version.</li>
   <li>Do not reuse the compromised version number or signature key.</li>
   <li>Publish a clear notice: what happened, who is affected and what to do.</li>
   <li>Ask users to uninstall if the app cannot be made safe.</li>
   <li>Rotate publisher keys if the private key may have leaked; a new key is a new publisher identity for update purposes.</li>
+  <li>Revoke the publisher or signing key in the device trust store. After the platform restart, installs and updates are blocked and installed apps cannot launch or start.</li>
   <li>Keep the install journal and verification evidence for the investigation.</li>
 </ul>
 

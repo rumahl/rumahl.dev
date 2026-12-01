@@ -16,8 +16,8 @@ export const api = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>API reference</span></div>
 <p class="eyebrow">Reference · HTTP</p>
 <h1>API reference.</h1>
-<p class="doc-lead">Every documented rumahl OS route in one place: shell state, files, apps, consent, streams, admin, recovery, OIDC and the app bridge. The current checkout is the source of truth.</p>
-<div class="doc-meta"><span>Current working tree</span><span>Updated 24 November 2026</span><span>72 API routes</span></div>
+<p class="doc-lead">Every documented rumahl OS route in one place: shell state, files, apps, consent, streams, admin, recovery, OIDC and the app bridge. The current release is the source of truth.</p>
+<div class="doc-meta"><span>Current release</span><span>Updated 1 December 2026</span><span>101 API routes</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="authorization">One authorization boundary</h2>
@@ -57,6 +57,8 @@ ${group('Shell and session', '', [
   ['GET', '/api/v1/shell/widgets/{id}/frame', 'Widget frame'],
   ['POST', '/api/v1/shell/surfaces/{id}/frame', 'Shell surface frame'],
   ['POST', '/api/v1/shell/report', 'Client report to the platform'],
+  ['POST', '/api/v1/shell/reauthenticate', 'Re-check the password for the lock screen'],
+  ['GET', '/api/v1/shell/theme-policy', 'Effective theme policy for the account'],
 ])}
 
 <h2 id="files">Files and workspace</h2>
@@ -104,6 +106,32 @@ ${group('Streams and store', '', [
   ['GET', '/api/v1/shell/store/fetch', 'Fetch an app-store resource'],
   ['GET', '/api/v1/shell/store/image', 'Proxy an app-store image'],
   ['POST', '/api/v1/shell/store/trust', 'Write the app-store trust file'],
+])}
+
+<h2 id="store-install">Store, install jobs, updates and network</h2>
+<p>These routes are OS-owned: the platform persists the state, downloads packages and applies system updates. The shell only asks and polls; closing a window does not abort an operation.</p>
+${group('Store sources and update policy', 'The official store is the default until the account saves its own list. The scheduler checks enabled sources in the background.', [
+  ['GET/PUT', '/api/v1/shell/store/sources', 'Read or save the account source list'],
+  ['GET/PUT', '/api/v1/shell/store/updates', 'Read or save the app auto-update policy'],
+  ['GET', '/api/v1/shell/store/updates/state', 'Last update check and pending app updates'],
+  ['POST', '/api/v1/shell/store/updates/check', 'Run an update check now'],
+])}
+${group('OS install jobs', 'Install, preview and package downloads run as platform jobs. The shell receives progress and a consent preview; it never streams package bytes through the app frame.', [
+  ['POST', '/api/v1/shell/apps/preview', 'Validate a package and return its preview'],
+  ['POST', '/api/v1/shell/apps/install', 'Start an OS-owned install or update job'],
+  ['GET', '/api/v1/shell/apps/installs', 'List active install jobs'],
+  ['GET', '/api/v1/shell/apps/install/{job}', 'Poll job progress, consent or error'],
+  ['POST', '/api/v1/shell/apps/install/{job}/confirm', 'Confirm an install after consent'],
+  ['POST', '/api/v1/shell/apps/install/{job}/cancel', 'Cancel a queued or parked job'],
+])}
+${group('System updates', 'The platform checks the fixed release repository. Applying an update requires an administrator and the privileged image updater.', [
+  ['GET/PUT', '/api/v1/shell/system-updates', 'Read state or save channel and auto-download'],
+  ['POST', '/api/v1/shell/system-updates/check', 'Check the release repository now'],
+  ['POST', '/api/v1/shell/system-updates/download', 'Download the selected release'],
+  ['POST', '/api/v1/shell/system-updates/install', 'Apply a downloaded release'],
+])}
+${group('Network configuration', 'Static IPv4, gateway and DNS are validated and applied through the privileged host-config broker. The platform service never writes network files itself.', [
+  ['GET/PUT', '/api/v1/shell/network', 'Read the observed network or apply a static configuration'],
 ])}
 
 <h2 id="warnings">Weather warnings</h2>
@@ -188,6 +216,6 @@ ${table(['Method', 'Purpose'], [
   <li>A session or UI mode never grants recovery, maintenance or admin rights.</li>
   <li>Do not retry a denied mutation with a different origin or a cached private response.</li>
 </ul>
-${callout('important', 'The source checkout wins', 'This page tracks the current implementation. When a route changes, update the API reference together with the platform code and tests.')}
+${callout('important', 'The source checkout wins', 'This page tracks the current release. When a route changes, update the API reference together with the platform code and tests.')}
 </div>`,
 };

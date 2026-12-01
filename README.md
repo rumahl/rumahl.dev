@@ -60,6 +60,21 @@ Every area landing page carries its own Dos and don'ts section, with one
 pixel scene and a green Do / red Don't card per rule. There is no central
 rules page.
 
+## Deploy
+
+This is a fully static site. Run `node build.mjs`, then publish the repository
+root. There is no server runtime, environment variable or database.
+
+Cloudflare Pages (or any static host):
+
+- Build command: `node build.mjs`
+- Output directory: `.` (the repository root)
+- Custom domain: `rumahl.dev`
+
+The build writes `index.html`, the `docs/` and `changelog/` pages, `404.html`,
+`robots.txt`, `sitemap.xml`, the search index and the `llms*.txt` files. Re-run
+it after editing content; do not edit generated HTML by hand.
+
 ## Structure
 
 - `build.mjs` — writes the HTML, search index, sitemap and robots file

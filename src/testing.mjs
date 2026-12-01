@@ -11,7 +11,7 @@ export const testing = {
 <p class="eyebrow">Platform · release</p>
 <h1>Test the boundary, not only the screen.</h1>
 <p class="doc-lead">A green unit test does not prove that an image boots or that a permission is enforced. Check the smallest boundary you changed, then the integration path that actually ships.</p>
-<div class="doc-meta"><span>7 min read</span><span>Updated 24 November 2026</span><span>Check matrix</span></div>
+<div class="doc-meta"><span>7 min read</span><span>Updated 26 November 2026</span><span>Check matrix</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="frontend">Frontend checks</h2>
@@ -50,6 +50,9 @@ ${callout('warning', 'Separate development from release', 'The developer server 
   <li>Unknown bridge methods and malformed manifests are refused.</li>
   <li>A secret is never returned as plaintext.</li>
   <li>Network consent revocation applies on the next request.</li>
+  <li>A container without <code>com.rumahl.os.network</code> cannot reach the LAN or internet.</li>
+  <li>A native app cannot read the host home, platform state, Docker socket or another app’s data.</li>
+  <li>A revoked publisher blocks launch and start, while stop and uninstall remain available.</li>
   <li>Uninstall revokes grants and consents and does not expose retained data.</li>
   <li>A second account sees only its own catalog, grants and settings.</li>
 </ul>

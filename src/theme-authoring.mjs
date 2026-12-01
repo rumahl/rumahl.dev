@@ -11,7 +11,7 @@ export const themeAuthoring = {
 <p class="eyebrow">Themes · authoring</p>
 <h1>Create a theme for the OS.</h1>
 <p class="doc-lead">Create a theme that changes how the rumahl shell looks using RUI tokens. Start with a base theme, define light and dark values, then package the theme and try it in Settings.</p>
-<div class="doc-meta"><span>15 min read</span><span>Updated 25 November 2026</span><span>RUI · theme package</span></div>
+<div class="doc-meta"><span>15 min read</span><span>Updated 26 November 2026</span><span>RUI · theme package</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <p>Use the <a href="/docs/themes/tokens/">tokens and parameters reference</a> to choose roles before you add package files.</p>
@@ -173,8 +173,10 @@ ${callout('warning', 'No code injection from a data theme', 'A JSON theme cannot
   <li>Uninstall restores the previous theme and preferences.</li>
 </ul>
 
+<h2 id="distribution">Public distribution</h2>
+<p>Themes are distributed through the same public store as apps at <code>store.rumahl.com</code>; package downloads and updates resolve to <code>github.com/rumahl/apps</code>. Local installation still exists for development, offline use and private themes.</p>
 <h2 id="limits">Current limits</h2>
-<p>Local theme installation and validation exist. A public theme marketplace and general third-party distribution are not the same thing as a local package; do not describe an unlaunched store as available.</p>
+<p>Theme certification, a support promise and theme-wide revocation rules are still missing.</p>
 
 <h2 id="next">Next</h2>
 <ul>
