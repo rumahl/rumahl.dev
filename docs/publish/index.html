@@ -71,7 +71,7 @@
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="prepare">1. Prepare the signed package</h2>
-<p>Start with the package source (manifest template, Compose files and payload) and a listing. For the <strong>official curated store, rumahl signs as the publisher</strong> after review: you do not create a key. The upstream project is the displayed developer and your account is the maintainer. Independent publisher keys are for the future verified-publisher tier and community stores; see <a href="https://github.com/rumahl/apps/blob/main/docs/signing-keys.md">signing keys</a>. The signing and verification steps are in <a href="/docs/build-an-app/">Build your first app</a>.</p>
+<p>Start with the package source (manifest template, Compose files and payload) and a listing. For the <strong>official curated store, rumahl signs as the publisher</strong> after review: you do not create a key. The upstream project is the displayed developer, your account is the maintainer, and the signing happens on the signing machine or in CI with the curated release key. Independent publisher keys are for the future verified-publisher tier and community stores; see <a href="https://github.com/rumahl/apps/blob/main/docs/signing-keys.md">signing keys</a>. The signing and verification steps are in <a href="/docs/build-an-app/">Build your first app</a>.</p>
 <ol>
   <li>Set a stable <code>publisherId</code> and <code>appId</code>.</li>
   <li>Declare only the permissions and capabilities the app uses.</li>
@@ -148,7 +148,7 @@
 <h2 id="submission">7. Submit to the public store</h2>
 <p>The public catalog lives in <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a>; there is no separate submission repository. The store's <a href="https://store.rumahl.com/submit/">submit page</a> opens an App submission issue.</p>
 <ol>
-  <li><strong>New app:</strong> the issue becomes a checklist. One pull request adds <code>apps/&lt;id&gt;/listing.json</code>, a real icon and screenshots, the package source and the repository in <code>store.config.json</code>. A maintainer builds and signs the package as <code>com.rumahl</code> after review; no submitter key is needed.</li>
+  <li><strong>New app:</strong> the issue becomes a checklist. One pull request adds <code>apps/&lt;id&gt;/listing.json</code>, a real icon and screenshots, the package source and the repository in <code>store.config.json</code>. rumahl signs the package as <code>com.rumahl</code> after review (offline or in CI); no submitter key is needed.</li>
   <li><strong>Listed app:</strong> the submission workflow imports the store-signed release from the configured repository into a pull request, validates it and links the issue. A maintainer reviews and merges.</li>
   <li><strong>After the listing:</strong> a published store-signed release dispatches <code>app-release</code> and updates the catalog without a pull request. The storefront reads the new catalog at runtime and needs no deployment.</li>
   <li><strong>Without the dispatch workflow:</strong> open an issue for each version, or ask a maintainer to run <code>Repository updater</code> with the app id and version. Both use the same importer and validator.</li>

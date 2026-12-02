@@ -5772,7 +5772,7 @@ A store publishes two things: a signed package document and a catalogue entry. T
 
 ## 1. Prepare the signed package
 
-Start with the package source (manifest template, Compose files and payload) and a listing. For the **official curated store, rumahl signs as the publisher** after review: you do not create a key. The upstream project is the displayed developer and your account is the maintainer. Independent publisher keys are for the future verified-publisher tier and community stores; see [signing keys](https://github.com/rumahl/apps/blob/main/docs/signing-keys.md). The signing and verification steps are in [Build your first app](/docs/build-an-app/).
+Start with the package source (manifest template, Compose files and payload) and a listing. For the **official curated store, rumahl signs as the publisher** after review: you do not create a key. The upstream project is the displayed developer, your account is the maintainer, and the signing happens on the signing machine or in CI with the curated release key. Independent publisher keys are for the future verified-publisher tier and community stores; see [signing keys](https://github.com/rumahl/apps/blob/main/docs/signing-keys.md). The signing and verification steps are in [Build your first app](/docs/build-an-app/).
 
 
 
@@ -5909,7 +5909,7 @@ The public catalog lives in [github.com/rumahl/apps](https://github.com/rumahl/a
 
 
 
-- **New app:** the issue becomes a checklist. One pull request adds `apps/ /listing.json`, a real icon and screenshots, the package source and the repository in `store.config.json`. A maintainer builds and signs the package as `com.rumahl` after review; no submitter key is needed.
+- **New app:** the issue becomes a checklist. One pull request adds `apps/ /listing.json`, a real icon and screenshots, the package source and the repository in `store.config.json`. rumahl signs the package as `com.rumahl` after review (offline or in CI); no submitter key is needed.
 
 - **Listed app:** the submission workflow imports the store-signed release from the configured repository into a pull request, validates it and links the issue. A maintainer reviews and merges.
 
