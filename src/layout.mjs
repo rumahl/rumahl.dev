@@ -230,7 +230,8 @@ function sidebar(active) {
   const groups = current ? areaGroups[current] : [utilityGroup];
   const areaLabel = current ? docsSections[current].label : 'Start here';
   const areaIcon = current ? {apps: 'apps', stores: 'store', themes: 'theme', platform: 'platform'}[current] : 'reference';
-  return `<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  return `<aside class="sidebar" id="sidebar" data-sheet aria-label="Documentation navigation">
+    <div class="sheet-grab" data-sheet-grab aria-hidden="true"></div>
     <div class="sidebar-inner">
       <div class="sidebar-title">${pixelIcon(areaIcon, 22)}<span>${areaLabel}</span></div>
       <label class="sidebar-filter">${icon('search')}<input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
@@ -391,7 +392,8 @@ function changelogSidebar() {
     ['themes', 'Themes'],
     ['platform', 'Platform'],
   ];
-  return `<aside class="sidebar changelog-sidebar" id="sidebar" aria-label="Changelog navigation">
+  return `<aside class="sidebar changelog-sidebar" id="sidebar" data-sheet aria-label="Changelog navigation">
+    <div class="sheet-grab" data-sheet-grab aria-hidden="true"></div>
     <div class="sidebar-inner">
       <div class="sidebar-title">${pixelIcon('sparkle', 22)}<span>Changelog</span></div>
       <p class="sidebar-group-label">Filter</p>
