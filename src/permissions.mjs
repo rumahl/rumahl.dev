@@ -11,7 +11,7 @@ export const permissions = {
 <p class="eyebrow">Apps · contract</p>
 <h1>Permissions and app-to-app calls.</h1>
 <p class="doc-lead">A permission request is not a grant. A capability is not a contribution. Apps talk to each other only through the platform, which knows the caller, installation, account and current consent.</p>
-<div class="doc-meta"><span>10 min read</span><span>Updated 24 November 2026</span><span>Bridge v1</span></div>
+<div class="doc-meta"><span>10 min read</span><span>Updated 2 December 2026</span><span>Bridge v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="model">The model</h2>
@@ -35,12 +35,29 @@ ${table(['Scope', 'Use'], [
 <p>An <code>explicit</code> grant must contain resources. A <code>system</code> grant must not be narrowed to resources. The platform validates both.</p>
 
 <h2 id="catalog">The OS permission catalog</h2>
-<p>Permissions in the OS-owned <code>rumahl.</code> namespace are a fixed contract. Third-party apps may request their own publisher namespace, but they cannot invent a new OS-owned id.</p>
+<p>Permissions in the OS-owned namespaces (<code>com.rumahl.os.*</code>, <code>com.rumahl.pets.*</code> and <code>rumahl.*</code>) are a fixed contract. Third-party apps may request their own publisher namespace, but they cannot invent a new OS-owned capability.</p>
 ${table(['Permission', 'Allowed scopes', 'Purpose'], [
+  ['<code>com.rumahl.os.network</code>', '<code>user-selected</code>', 'Brokered HTTP(S) to public and private origins; containers get LAN plus internet'],
+  ['<code>com.rumahl.os.network.internet</code>', '<code>user-selected</code>', 'Public origins only; containers drop private, link-local and multicast destinations'],
+  ['<code>com.rumahl.os.network.local</code>', '<code>user-selected</code>', 'Private origins only; containers drop public destinations'],
+  ['<code>com.rumahl.os.settings</code>', '<code>app-private</code>', 'Read and write its own settings; secrets stay write-only'],
+  ['<code>com.rumahl.os.window</code>', '<code>user-own</code>', 'Close, minimize and focus its own window'],
+  ['<code>com.rumahl.os.notification</code>', '<code>user-own</code>', 'Show notifications'],
+  ['<code>com.rumahl.os.warnings</code>', '<code>user-own</code>', 'Register as a weather-warning source and publish warnings'],
+  ['<code>com.rumahl.os.emergency</code>', '<code>user-own</code>', 'Mark a notification as an emergency'],
+  ['<code>com.rumahl.os.theme</code>', '<code>user-own</code>', 'Read the active theme values'],
+  ['<code>com.rumahl.os.info</code>', '<code>user-own</code>', 'Read app, account and mode information'],
+  ['<code>com.rumahl.os.capabilities</code>', '<code>user-own</code>', 'Invoke a capability another installed app provides'],
+  ['<code>com.rumahl.os.clipboard</code>', '<code>user-own</code>', 'Read and write plain-text clipboard content'],
+  ['<code>com.rumahl.os.apps</code>', '<code>user-own</code>', 'List the apps the user may launch'],
+  ['<code>com.rumahl.os.storage</code>', '<code>app-private</code>', 'Read its own data usage and quota'],
+  ['<code>com.rumahl.pets.interact</code>', '<code>user-own</code>', 'Read the active pet, trigger interactions and register menu actions'],
   ['<code>rumahl.files.read</code>', '<code>user-selected</code>, <code>explicit</code>', 'Read personal files the user selected'],
   ['<code>rumahl.files.write</code>', '<code>user-selected</code>, <code>explicit</code>', 'Write personal files the user selected'],
+  ['<code>rumahl.apps.launch</code>', '<code>user-own</code>', 'Launch an app as the signed-in user'],
 ])}
-${callout('warning', 'Unknown OS permissions are rejected', 'A manifest that requests <code>rumahl.files.delete</code> is rejected before a grant can exist. Do not assume a permission family exists because one member does.')}
+${callout('warning', 'Unknown files permissions are rejected', 'A manifest that requests <code>rumahl.files.delete</code> is rejected before a grant can exist. For every other entry, the bridge still refuses a method unless the signed manifest declared the exact capability.')}
+${callout('note', 'Not in the catalog', '<code>com.rumahl.os.background</code> and event-subscription permissions are intentionally absent. Existing always-on apps and manifest event subscriptions would need a migration; the lifecycle and event contract stays as it is.')}
 
 <h2 id="manifest">Declare permissions</h2>
 ${code('json', `"permissions": [
@@ -70,8 +87,12 @@ ${table(['Capability', 'Methods'], [
   ['<code>com.rumahl.os.window</code>', '<code>os.window.close</code>, <code>minimize</code>, <code>focus</code>'],
   ['<code>com.rumahl.os.capabilities</code>', '<code>os.capabilities.invoke</code>'],
   ['<code>com.rumahl.os.settings</code>', '<code>os.settings.get</code>, <code>os.settings.set</code>'],
-  ['<code>com.rumahl.os.network</code>', '<code>os.net.request</code>'],
+  ['<code>com.rumahl.os.network</code> / <code>.internet</code> / <code>.local</code>', '<code>os.net.request</code>'],
   ['<code>com.rumahl.os.warnings</code>', '<code>os.warnings.register</code>, <code>publish</code>, <code>test</code>, <code>clear</code>'],
+  ['<code>com.rumahl.os.clipboard</code>', '<code>os.clipboard.read</code>, <code>os.clipboard.write</code>'],
+  ['<code>com.rumahl.os.apps</code>', '<code>os.apps.list</code>'],
+  ['<code>com.rumahl.os.storage</code>', '<code>os.storage.usage</code>'],
+  ['<code>com.rumahl.pets.interact</code>', '<code>pets.state</code>, <code>pets.interact</code>, <code>pets.action.register</code>, <code>pets.action.unregister</code>'],
   ['<code>rumahl.files.read</code> / <code>write</code>', '<code>os.files.request</code>, <code>read</code>, <code>write</code>'],
 ])}
 <p>A method the app did not declare is refused. The shell does not fall back to a broad baseline for a modern manifest.</p>

@@ -90,6 +90,7 @@ export const navGroups = [
     label: 'Platform',
     links: [
       {href: '/docs/platform/', label: 'Platform overview', slug: 'platform'},
+      {href: '/docs/status/', label: 'Project status', slug: 'status'},
       {href: '/docs/architecture/', label: 'Architecture', slug: 'architecture'},
       {href: '/docs/device-setup/', label: 'Device setup & network', slug: 'device-setup'},
       {href: '/docs/identity/', label: 'Identity & OIDC', slug: 'identity'},
@@ -189,6 +190,7 @@ const areaGroups = {
       icon: 'platform',
       links: [
         {href: '/docs/platform/', label: 'Platform overview', slug: 'platform', icon: 'book'},
+        {href: '/docs/status/', label: 'Project status', slug: 'status', icon: 'info'},
         {href: '/docs/architecture/', label: 'Architecture', slug: 'architecture', icon: 'layer'},
         {href: '/docs/device-setup/', label: 'Device setup & network', slug: 'device-setup', icon: 'desktop'},
         {href: '/docs/shell-ui/', label: 'Shell & UI', slug: 'shell-ui', icon: 'code'},

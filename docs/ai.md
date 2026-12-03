@@ -83,6 +83,7 @@ https://rumahl.dev/changelog/
 ## Platform
 
 - [Platform](https://rumahl.dev/docs/platform/): The rumahl OS platform: architecture, local identity, themes, secrets, storage, shell contracts and release checks.
+- [Project status](https://rumahl.dev/docs/status/): rumahl OS is bootable. What works today, what still needs hardware evidence and what is missing for a public release.
 - [Architecture](https://rumahl.dev/docs/architecture/): The platform invariants, repository boundaries and request path from the OS shell to the Rust domain core.
 - [Device setup and network](https://rumahl.dev/docs/device-setup/): Set up a rumahl OS device in the browser: flash or install the image, account, DHCP, static and Wi-Fi networking, session lock, the default firewall, Secure Boot and A/B updates.
 - [Identity and OpenID Connect](https://rumahl.dev/docs/identity/): Local accounts, sessions, the OpenID Provider and consent for installed applications.

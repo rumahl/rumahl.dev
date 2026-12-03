@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project status — rumahl.dev</title>
+  <meta name="description" content="rumahl OS is bootable. What works today, what still needs hardware evidence and what is missing for a public release." />
+  <meta name="theme-color" content="#0b2244" />
+  <meta property="og:title" content="Project status — rumahl.dev" />
+  <meta property="og:description" content="rumahl OS is bootable. What works today, what still needs hardware evidence and what is missing for a public release." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/docs/status/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/docs/status/" />
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=b79dc4df8f26" />
+  <link rel="stylesheet" href="/assets/site.css?v=b79dc4df8f26" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/docs/" aria-label="rumahl.dev documentation">
+        <span class="brand-name">rumahl<span class="brand-dot">.dev</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
+        <a href="/changelog/">Changelog</a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="4" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="4" y="8" width="24" height="12"/><rect x="8" y="20" width="16" height="8"/><rect x="4" y="28" width="4" height="4"/><rect x="24" y="28" width="4" height="4"/><rect x="10" y="12" width="4" height="4" fill="var(--surface)"/><rect x="18" y="12" width="4" height="4" fill="var(--surface)"/><rect x="14" y="20" width="4" height="4" fill="var(--surface)"/></g></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="12" width="8" height="8"/><rect x="12" y="2" width="8" height="4"/><rect x="12" y="26" width="8" height="4"/><rect x="2" y="12" width="4" height="8"/><rect x="26" y="12" width="4" height="8"/><rect x="6" y="6" width="4" height="4"/><rect x="22" y="6" width="4" height="4"/><rect x="6" y="22" width="4" height="4"/><rect x="22" y="22" width="4" height="4"/></g></svg><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="20" height="16"/><rect x="8" y="24" width="16" height="4"/><rect x="16" y="8" width="8" height="12" fill="var(--surface)"/></g></svg></button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="8" width="24" height="4"/><rect x="4" y="14" width="24" height="4"/><rect x="4" y="20" width="24" height="4"/></g></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell">
+          <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-title"><svg class="pixel-icon" width="22" height="22" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="4" y="3" width="24" height="26"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="3" width="4" height="26"/><rect class="p-s" fill="var(--surface)" x="8" y="5" width="18" height="22"/><rect class="p-a" fill="var(--accent)" x="11" y="9" width="10" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="13" width="8" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="17" width="11" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="21" width="6" height="2"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="23" y="5" width="3" height="22"/></svg><span>Start here</span></div>
+      <label class="sidebar-filter"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
+      <nav class="sidebar-areas" aria-label="Documentation areas">
+        <a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
+        <a href="/changelog/">Changelog</a>
+      </nav>
+      <nav class="docs-nav" aria-label="Documentation sections">
+      <details class="nav-group" open>
+            <summary class="nav-label"><span>Start here</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/agents/">Agent docs</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/docs/contributing/">Contributing</a></li></ul>
+          </details>
+      </nav>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a>
+      </div>
+    </div>
+  </aside>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Project status</span></div>
+<p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="4" y="3" width="24" height="26"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="3" width="4" height="26"/><rect class="p-s" fill="var(--surface)" x="8" y="5" width="18" height="22"/><rect class="p-a" fill="var(--accent)" x="11" y="9" width="10" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="13" width="8" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="17" width="11" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="21" width="6" height="2"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="23" y="5" width="3" height="22"/></svg></span>Platform · status</p>
+<h1>rumahl OS is bootable. It is not release-ready yet.</h1>
+<p class="doc-lead">The current image reaches the web setup and the shell. This page separates what is implemented and verified from what still needs hardware evidence, and from what is intentionally left for later.</p>
+<div class="doc-meta"><span>5 min read</span><span>Updated 2 December 2026</span><span>Status, not a promise</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<aside class="rwds-callout" data-tone="important"><strong>Bootable is not the same as safe to ship</strong><p>The image starts. Full install, update, rollback, recovery and hardware acceptance are still open, and the data disk is not encrypted yet.</p></aside>
+
+<h2 id="works">Works today</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Area</th><th>Implemented</th></tr></thead><tbody><tr><td>System</td><td>Buildroot image, A/B slots, per-slot kernels, GRUB switch, automatic rollback; browser installer and flash.sh media writer; default-deny nftables firewall with scoped container egress; Settings storage page for system, account, app and container-image usage.</td></tr><tr><td>Setup</td><td>Web setup for accounts, DHCP/static networking, Wi-Fi and NTP; lock, power and recovery.</td></tr><tr><td>Platform</td><td>Local accounts and OIDC, sessions, roles/policies, audit log; web, container and policy-gated native runtimes; per-app data, quotas, encrypted personal files and SQLite backups.</td></tr><tr><td>Bridge</td><td>Notifications, window controls, theme, settings, brokered network (public/private/local), weather warnings, files, capabilities, pets, clipboard, app list and own storage usage. Every method is capability-gated.</td></tr><tr><td>Store</td><td>Signed catalog and root-signed trust metadata, key rotation without an OS image, unsigned packages only with explicit consent, developer verification and a bot-maintained catalog.</td></tr></tbody></table></div>
+
+<h2 id="pending">Not verified on hardware</h2>
+<ul>
+  <li>Full install and flash on a physical UEFI device.</li>
+  <li>A/B update, rollback, power loss and a failed boot.</li>
+  <li>Firewall and scoped container egress on a real network.</li>
+  <li>Secure Boot signing and a boot with signature enforcement.</li>
+  <li>Backup and restore, including data retention after a reflash.</li>
+</ul>
+
+<h2 id="missing">Still missing for a public release</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Priority</th><th>Item</th></tr></thead><tbody><tr><td>P0</td><td>Signed system-update bundle: the release produces an unsigned bundle; a maintainer must sign it offline before publishing.</td></tr><tr><td>P0</td><td>Data-disk encryption, or an explicit v1 decision with a documented physical-security requirement.</td></tr><tr><td>P0</td><td>Focused security review of the privileged paths (network broker, recovery, lock reauthentication, signing and key rotation).</td></tr><tr><td>P0</td><td>Per-app update E2E: signed newer version, store update, rollback on failure.</td></tr><tr><td>P0</td><td>Legal and content: Impressum/Datenschutz review, store terms/submission/removal policy, app license and icon attribution, REUSE compliance.</td></tr><tr><td>P0</td><td>User and admin guides, release notes, support and security contact.</td></tr><tr><td>P1</td><td>Automatic data-partition growth, language and timezone selection.</td></tr><tr><td>P1</td><td>Catalog rollback/restore, download and image-pull rate limits, accessibility and low-end hardware pass.</td></tr><tr><td>P2</td><td>Themes (authoring, packages, install, signing), store channels, app bundles, publishing CLI.</td></tr><tr><td>P2</td><td>Model C verified independent publishers and a publisher registry.</td></tr><tr><td>P2</td><td>Multi-architecture images, encrypted disk with TPM unlock, opt-in diagnostics, remote management.</td></tr></tbody></table></div>
+
+<h2 id="not-planned">Intentionally not planned</h2>
+<p><code>com.rumahl.os.background</code> and event-subscription permissions are not part of the model. Existing always-on apps and manifest event subscriptions would need a migration; the current lifecycle and event contract stays as it is.</p>
+
+<h2 id="evidence">Where the detail lives</h2>
+<p>The repository keeps the authoritative checklist and the hardware test procedure:</p>
+<ul>
+  <li><a href="https://github.com/rumahl/rumahl/blob/main/docs/release-checklist.md">Release checklist</a></li>
+  <li><a href="https://github.com/rumahl/rumahl/blob/main/docs/architecture/real-hardware-acceptance.md">Real-hardware acceptance</a></li>
+  <li><a href="https://github.com/rumahl/rumahl">Source repository</a></li>
+</ul>
+<aside class="rwds-callout"><strong>Status pages age</strong><p>Treat this page as a snapshot. The release checklist is the source of truth when the two disagree.</p></aside>
+</div><div class="doc-feedback">
+    <p>Was this page helpful?</p>
+    <div class="doc-feedback-actions">
+      <button type="button" data-feedback="yes" aria-pressed="false">Yes</button>
+      <button type="button" data-feedback="no" aria-pressed="false">No</button>
+    </div>
+    <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
+  </div><nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-page-link previous" href="/docs/platform/"><span>Previous</span><strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg> Platform overview</strong></a><a class="doc-page-link next" href="/docs/architecture/"><span>Next</span><strong>Architecture <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></strong></a></nav></article><aside class="toc" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <nav><a href="#works" data-toc-link="works" class="toc-level-2">Works today</a><a href="#pending" data-toc-link="pending" class="toc-level-2">Not verified on hardware</a><a href="#missing" data-toc-link="missing" class="toc-level-2">Still missing for a public release</a><a href="#not-planned" data-toc-link="not-planned" class="toc-level-2">Intentionally not planned</a><a href="#evidence" data-toc-link="evidence" class="toc-level-2">Where the detail lives</a></nav>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg> Edit this page</a><button type="button" data-copy-link><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="10" width="10" height="4"/><rect x="4" y="14" width="4" height="8"/><rect x="6" y="22" width="10" height="4"/><rect x="16" y="10" width="10" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="16" y="22" width="10" height="4"/><rect x="12" y="14" width="8" height="4"/></g></svg> <span>Copy link</span></button></div>
+  </aside></div></main>
+        </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark" role="img" aria-label="rumahl">rumahl</span>
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=b79dc4df8f26" defer></script>
+</body>
+</html>

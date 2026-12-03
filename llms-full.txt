@@ -2486,19 +2486,38 @@ An `explicit` grant must contain resources. A `system` grant must not be narrowe
 
 ## The OS permission catalog
 
-Permissions in the OS-owned `rumahl.` namespace are a fixed contract. Third-party apps may request their own publisher namespace, but they cannot invent a new OS-owned id.
+Permissions in the OS-owned namespaces (`com.rumahl.os.*`, `com.rumahl.pets.*` and `rumahl.*`) are a fixed contract. Third-party apps may request their own publisher namespace, but they cannot invent a new OS-owned capability.
 
 
 
 | Permission | Allowed scopes | Purpose |
 | --- | --- | --- |
+| com.rumahl.os.network | user-selected | Brokered HTTP(S) to public and private origins; containers get LAN plus internet |
+| com.rumahl.os.network.internet | user-selected | Public origins only; containers drop private, link-local and multicast destinations |
+| com.rumahl.os.network.local | user-selected | Private origins only; containers drop public destinations |
+| com.rumahl.os.settings | app-private | Read and write its own settings; secrets stay write-only |
+| com.rumahl.os.window | user-own | Close, minimize and focus its own window |
+| com.rumahl.os.notification | user-own | Show notifications |
+| com.rumahl.os.warnings | user-own | Register as a weather-warning source and publish warnings |
+| com.rumahl.os.emergency | user-own | Mark a notification as an emergency |
+| com.rumahl.os.theme | user-own | Read the active theme values |
+| com.rumahl.os.info | user-own | Read app, account and mode information |
+| com.rumahl.os.capabilities | user-own | Invoke a capability another installed app provides |
+| com.rumahl.os.clipboard | user-own | Read and write plain-text clipboard content |
+| com.rumahl.os.apps | user-own | List the apps the user may launch |
+| com.rumahl.os.storage | app-private | Read its own data usage and quota |
+| com.rumahl.pets.interact | user-own | Read the active pet, trigger interactions and register menu actions |
 | rumahl.files.read | user-selected, explicit | Read personal files the user selected |
 | rumahl.files.write | user-selected, explicit | Write personal files the user selected |
+| rumahl.apps.launch | user-own | Launch an app as the signed-in user |
 
 
 
-> **Unknown OS permissions are rejected**
-> A manifest that requests rumahl.files.delete is rejected before a grant can exist. Do not assume a permission family exists because one member does.
+> **Unknown files permissions are rejected**
+> A manifest that requests rumahl.files.delete is rejected before a grant can exist. For every other entry, the bridge still refuses a method unless the signed manifest declared the exact capability.
+
+> **Not in the catalog**
+> com.rumahl.os.background and event-subscription permissions are intentionally absent. Existing always-on apps and manifest event subscriptions would need a migration; the lifecycle and event contract stays as it is.
 
 ## Declare permissions
 
@@ -2549,8 +2568,12 @@ The bridge is versioned `rumahl.bridge.v1`. The shell binds the channel to the c
 | com.rumahl.os.window | os.window.close, minimize, focus |
 | com.rumahl.os.capabilities | os.capabilities.invoke |
 | com.rumahl.os.settings | os.settings.get, os.settings.set |
-| com.rumahl.os.network | os.net.request |
+| com.rumahl.os.network /.internet /.local | os.net.request |
 | com.rumahl.os.warnings | os.warnings.register, publish, test, clear |
+| com.rumahl.os.clipboard | os.clipboard.read, os.clipboard.write |
+| com.rumahl.os.apps | os.apps.list |
+| com.rumahl.os.storage | os.storage.usage |
+| com.rumahl.pets.interact | pets.state, pets.interact, pets.action.register, pets.action.unregister |
 | rumahl.files.read / write | os.files.request, read, write |
 
 
@@ -7413,6 +7436,90 @@ Apps consume the platform contracts; the Apps area has the package, API and brid
 
 
  [Go to Apps](/docs/apps/)
+
+---
+
+## Project status
+
+URL: https://rumahl.dev/docs/status/
+
+rumahl OS is bootable. What works today, what still needs hardware evidence and what is missing for a public release.
+
+The current image reaches the web setup and the shell. This page separates what is implemented and verified from what still needs hardware evidence, and from what is intentionally left for later.
+
+
+
+> **Bootable is not the same as safe to ship**
+> The image starts. Full install, update, rollback, recovery and hardware acceptance are still open, and the data disk is not encrypted yet.
+
+## Works today
+
+
+
+| Area | Implemented |
+| --- | --- |
+| System | Buildroot image, A/B slots, per-slot kernels, GRUB switch, automatic rollback; browser installer and flash.sh media writer; default-deny nftables firewall with scoped container egress; Settings storage page for system, account, app and container-image usage. |
+| Setup | Web setup for accounts, DHCP/static networking, Wi-Fi and NTP; lock, power and recovery. |
+| Platform | Local accounts and OIDC, sessions, roles/policies, audit log; web, container and policy-gated native runtimes; per-app data, quotas, encrypted personal files and SQLite backups. |
+| Bridge | Notifications, window controls, theme, settings, brokered network (public/private/local), weather warnings, files, capabilities, pets, clipboard, app list and own storage usage. Every method is capability-gated. |
+| Store | Signed catalog and root-signed trust metadata, key rotation without an OS image, unsigned packages only with explicit consent, developer verification and a bot-maintained catalog. |
+
+
+
+## Not verified on hardware
+
+
+
+- Full install and flash on a physical UEFI device.
+
+- A/B update, rollback, power loss and a failed boot.
+
+- Firewall and scoped container egress on a real network.
+
+- Secure Boot signing and a boot with signature enforcement.
+
+- Backup and restore, including data retention after a reflash.
+
+
+## Still missing for a public release
+
+
+
+| Priority | Item |
+| --- | --- |
+| P0 | Signed system-update bundle: the release produces an unsigned bundle; a maintainer must sign it offline before publishing. |
+| P0 | Data-disk encryption, or an explicit v1 decision with a documented physical-security requirement. |
+| P0 | Focused security review of the privileged paths (network broker, recovery, lock reauthentication, signing and key rotation). |
+| P0 | Per-app update E2E: signed newer version, store update, rollback on failure. |
+| P0 | Legal and content: Impressum/Datenschutz review, store terms/submission/removal policy, app license and icon attribution, REUSE compliance. |
+| P0 | User and admin guides, release notes, support and security contact. |
+| P1 | Automatic data-partition growth, language and timezone selection. |
+| P1 | Catalog rollback/restore, download and image-pull rate limits, accessibility and low-end hardware pass. |
+| P2 | Themes (authoring, packages, install, signing), store channels, app bundles, publishing CLI. |
+| P2 | Model C verified independent publishers and a publisher registry. |
+| P2 | Multi-architecture images, encrypted disk with TPM unlock, opt-in diagnostics, remote management. |
+
+
+
+## Intentionally not planned
+
+`com.rumahl.os.background` and event-subscription permissions are not part of the model. Existing always-on apps and manifest event subscriptions would need a migration; the current lifecycle and event contract stays as it is.
+
+## Where the detail lives
+
+The repository keeps the authoritative checklist and the hardware test procedure:
+
+
+
+- [Release checklist](https://github.com/rumahl/rumahl/blob/main/docs/release-checklist.md)
+
+- [Real-hardware acceptance](https://github.com/rumahl/rumahl/blob/main/docs/architecture/real-hardware-acceptance.md)
+
+- [Source repository](https://github.com/rumahl/rumahl)
+
+
+> **Status pages age**
+> Treat this page as a snapshot. The release checklist is the source of truth when the two disagree.
 
 ---
 

@@ -28,6 +28,7 @@ import {shellUi} from './src/shell-ui.mjs';
 import {testing} from './src/testing.mjs';
 import {contributing} from './src/contributing.mjs';
 import {permissions} from './src/permissions.mjs';
+import {status} from './src/status.mjs';
 import {store} from './src/store.mjs';
 import {storefront} from './src/storefront.mjs';
 import {storeGuidelines} from './src/store-guidelines.mjs';
@@ -57,7 +58,7 @@ if (resolve(out) !== resolve(root)) {
   await cp(join(root, 'assets'), join(out, 'assets'), {recursive: true});
 }
 const written = [];
-const docs = [docsIndex, agents, apps, stores, themes, platform, deviceSetup, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
+const docs = [docsIndex, agents, apps, stores, themes, platform, status, deviceSetup, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);
