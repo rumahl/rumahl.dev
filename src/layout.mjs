@@ -342,7 +342,7 @@ function header(active = '') {
         <button class="site-search" type="button" data-search-open>${icon('search')}<span>Search docs</span><kbd>⌘K</kbd></button>
         <a class="site-icon site-github" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository">${icon('github')}</a>
         <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme">${icon('sun')}${icon('moon')}</button>
-        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false"><span class="site-menu-label">Menu</span>${icon('menu')}</button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false"><span class="site-menu-open">${icon('menu')}<span class="site-menu-label">Menu</span></span><span class="site-menu-close">${icon('x')}<span class="site-menu-label">Close</span></span></button>
       </div>
     </div>
   </header>`;
