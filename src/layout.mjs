@@ -305,7 +305,7 @@ function feedback() {
   </div>`;
 }
 
-function homeMenu() {
+function homeMenu(title = 'Explore rumahl.dev') {
   const links = [
     ['Documentation', '/docs/'],
     ...Object.entries(docsSections).map(([, section]) => [section.label, section.href]),
@@ -315,7 +315,7 @@ function homeMenu() {
   return `<aside class="sidebar home-sidebar" id="sidebar" data-sheet aria-label="Site navigation">
     <div class="sheet-grab" data-sheet-grab aria-hidden="true"></div>
     <div class="sidebar-inner">
-      <div class="sidebar-title">${pixelIcon('reference', 22)}<span>Explore rumahl.dev</span></div>
+      <div class="sidebar-title">${pixelIcon('reference', 22)}<span>${title}</span></div>
       <nav class="docs-nav" aria-label="Documentation sections">
         <div class="nav-group">
           <p class="nav-label">Docs and project</p>
@@ -451,7 +451,7 @@ export function page({title, description, active = '', content, tocContent = con
     isHome
       ? `${homeMenu()}<main id="main" class="site-main">${content}</main>`
       : isDocsHome
-        ? `<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections">${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}<a href="/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a></nav>${content}</main>`
+        ? `${homeMenu('Documentation')}<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections">${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}<a href="/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a></nav>${content}</main>`
         : isChangelog
         ? `<div class="docs-shell changelog-shell">${changelogSidebar()}<main id="main" class="changelog-main">${content}</main></div>`
         : isSectionLanding
