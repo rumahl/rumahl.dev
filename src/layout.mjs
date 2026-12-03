@@ -311,7 +311,8 @@ function homeMenu() {
     ['Changelog', '/changelog/'],
     ['Public store', 'https://store.rumahl.com'],
   ];
-  return `<aside class="sidebar home-sidebar" id="sidebar" aria-label="Site navigation">
+  return `<aside class="sidebar home-sidebar" id="sidebar" data-sheet aria-label="Site navigation">
+    <div class="sheet-grab" data-sheet-grab aria-hidden="true"></div>
     <div class="sidebar-inner">
       <div class="sidebar-title">${pixelIcon('reference', 22)}<span>Explore rumahl.dev</span></div>
       <nav class="docs-nav" aria-label="Documentation sections">
@@ -328,6 +329,10 @@ function homeMenu() {
   </aside>`;
 }
 
+function dockMenu() {
+  return `<button class="site-menu site-menu--dock" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false"><span class="site-menu-open">${icon('menu')}<span class="site-menu-label">Menu</span></span><span class="site-menu-close">${icon('x')}<span class="site-menu-label">Close</span></span></button>`;
+}
+
 function header(active = '') {
   return `<header class="site-header">
     <div class="site-header-inner">
@@ -342,7 +347,6 @@ function header(active = '') {
         <button class="site-search" type="button" data-search-open>${icon('search')}<span>Search docs</span><kbd>⌘K</kbd></button>
         <a class="site-icon site-github" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository">${icon('github')}</a>
         <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme">${icon('sun')}${icon('moon')}</button>
-        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false"><span class="site-menu-open">${icon('menu')}<span class="site-menu-label">Menu</span></span><span class="site-menu-close">${icon('x')}<span class="site-menu-label">Close</span></span></button>
       </div>
     </div>
   </header>`;
@@ -439,6 +443,7 @@ export function page({title, description, active = '', content, tocContent = con
 <body class="${bodyClass}${isDocsHome ? ' docs-home-page' : ''}">
   <a class="skip-link" href="#main">Skip to content</a>
   ${header(active)}
+  ${dockMenu()}
   <div class="mobile-scrim" data-menu-close></div>
   ${
     isHome

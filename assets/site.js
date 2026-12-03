@@ -98,6 +98,40 @@
     document.querySelectorAll('#sidebar a').forEach((a) => a.addEventListener('click', closeMenu));
   }
 
+  // The home navigation is a bottom sheet: drag its grabber down to close.
+  const sheet = document.querySelector('[data-sheet]');
+  const grab = document.querySelector('[data-sheet-grab]');
+  if (sheet && grab) {
+    let drag = null;
+    const finishDrag = (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const distance = drag.dy;
+      drag = null;
+      if (event.type === 'pointerup' && distance > 90) {
+        document.body.classList.remove('menu-open');
+        if (menu) {
+          menu.setAttribute('aria-expanded', 'false');
+          menu.setAttribute('aria-label', 'Open menu');
+        }
+      }
+      sheet.style.transition = '';
+      sheet.style.transform = '';
+    };
+    grab.addEventListener('pointerdown', (event) => {
+      if (!document.body.classList.contains('menu-open')) return;
+      drag = {id: event.pointerId, startY: event.clientY, dy: 0};
+      grab.setPointerCapture?.(event.pointerId);
+      sheet.style.transition = 'none';
+    });
+    grab.addEventListener('pointermove', (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      drag.dy = Math.max(0, event.clientY - drag.startY);
+      sheet.style.transform = `translateY(${drag.dy}px)`;
+    });
+    grab.addEventListener('pointerup', finishDrag);
+    grab.addEventListener('pointercancel', finishDrag);
+  }
+
   document.querySelectorAll('[data-copy]').forEach((button) => {
     button.addEventListener('click', async () => {
       const figure = button.closest('[data-code]');
