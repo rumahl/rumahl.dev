@@ -86,11 +86,14 @@
     if (menu) menu.setAttribute('aria-expanded', 'false');
   };
   document.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && document.body.classList.contains('menu-open')) closeMenu();
+  });
   if (menu) {
     menu.addEventListener('click', () => {
       const open = document.body.classList.toggle('menu-open');
       menu.setAttribute('aria-expanded', String(open));
-      menu.setAttribute('aria-label', open ? 'Close documentation navigation' : 'Open documentation navigation');
+      menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
     document.querySelectorAll('#sidebar a').forEach((a) => a.addEventListener('click', closeMenu));
   }

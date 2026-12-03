@@ -304,6 +304,30 @@ function feedback() {
   </div>`;
 }
 
+function homeMenu() {
+  const links = [
+    ['Documentation', '/docs/'],
+    ...Object.entries(docsSections).map(([, section]) => [section.label, section.href]),
+    ['Changelog', '/changelog/'],
+    ['Public store', 'https://store.rumahl.com'],
+  ];
+  return `<aside class="sidebar home-sidebar" id="sidebar" aria-label="Site navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-title">${pixelIcon('reference', 22)}<span>Explore rumahl.dev</span></div>
+      <nav class="docs-nav" aria-label="Documentation sections">
+        <div class="nav-group">
+          <p class="nav-label">Docs and project</p>
+          <ul>${links.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul>
+        </div>
+      </nav>
+      <div class="sidebar-foot">
+        <p>Developer docs, API reference and the current project status.</p>
+        <a href="/docs/status/">Project status ${icon('arrow-right')}</a>
+      </div>
+    </div>
+  </aside>`;
+}
+
 function header(active = '') {
   return `<header class="site-header">
     <div class="site-header-inner">
@@ -316,9 +340,9 @@ function header(active = '') {
       </nav>
       <div class="site-actions">
         <button class="site-search" type="button" data-search-open>${icon('search')}<span>Search docs</span><kbd>⌘K</kbd></button>
-        <a class="site-icon" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository">${icon('github')}</a>
+        <a class="site-icon site-github" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository">${icon('github')}</a>
         <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme">${icon('sun')}${icon('moon')}</button>
-        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open documentation navigation" aria-expanded="false">${icon('menu')}</button>
+        <button class="site-icon site-menu" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false"><span class="site-menu-label">Menu</span>${icon('menu')}</button>
       </div>
     </div>
   </header>`;
@@ -418,7 +442,7 @@ export function page({title, description, active = '', content, tocContent = con
   <div class="mobile-scrim" data-menu-close></div>
   ${
     isHome
-      ? `<main id="main" class="site-main">${content}</main>`
+      ? `${homeMenu()}<main id="main" class="site-main">${content}</main>`
       : isDocsHome
         ? `<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections">${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}<a href="/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a></nav>${content}</main>`
         : isChangelog
