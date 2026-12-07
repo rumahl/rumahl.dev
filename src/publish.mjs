@@ -24,7 +24,7 @@ export const publish = {
   <li>Test install and launch from a local source, not only from a directory import.</li>
   <li>For a container stack, declare <code>runtime.services[]</code>. For a shared provider, add <code>app.service</code> and use <code>lifecycle: always-on</code>.</li>
 </ol>
-${callout('important', 'Publisher identity is not a certification', 'A matching publisher ID proves which key signed the package. It does not prove the app is safe, reviewed or certified. Do not label a package “verified” beyond what the signature actually states.')}
+${callout('important', 'Publisher identity is not an independent security certification', 'A matching publisher ID proves which key signed the package. It does not prove the app is safe, independently reviewed or security-certified. Do not label a package “verified” beyond what the signature actually states.')}
 ${callout('note', 'Two repositories, two jobs', 'The public storefront and catalog API live at <code>store.rumahl.com</code>. The app and theme packages live at <code>github.com/rumahl/apps</code>. The store implementation is a separate repository at <code>github.com/rumahl/store.rumahl.com</code>. Do not mirror package bytes into the storefront repository.')}
 <p>Container service stacks and shared providers are signed like any other package. A provider sets <code>app.service</code> and <code>runtime.services</code>, has no HTTP endpoint and uses <code>always-on</code>. A consumer leaves <code>sharing</code> at <code>optional</code> and maps its connection variables in <code>sharingEnv</code>; an app that needs a custom image sets <code>sharing: "unsupported"</code>. The catalog exposes both, but the OS install flow makes the user-facing choice.</p>
 
@@ -113,7 +113,7 @@ ${callout('note', 'No arbitrary storefront code', 'A source cannot inject JavaSc
   <li><strong>After the listing:</strong> a published store-signed release dispatches <code>app-release</code> and updates the catalog without a pull request. The storefront reads the new catalog at runtime and needs no deployment.</li>
   <li><strong>Without the dispatch workflow:</strong> open an issue for each version, or ask a maintainer to run <code>Repository updater</code> with the app id and version. Both use the same importer and validator.</li>
 </ol>
-${callout('note', 'Automation verifies bytes, not behaviour', 'The submission bot only imports and validates. A passing workflow is not certification, a security review or a support promise; a maintainer decides what enters the catalog.')}
+${callout('note', 'Automation verifies bytes, not behaviour', 'The submission bot only imports and validates. A passing workflow is not independent certification, a security review or a support promise; a maintainer decides what enters the catalog.')}
 
 <h2 id="review">8. Publish checklist</h2>
 <ul>
@@ -126,7 +126,7 @@ ${callout('note', 'Automation verifies bytes, not behaviour', 'The submission bo
   <li>Release dates match the upstream publication; the signed manifest remains authoritative.</li>
   <li>A service provider declares a stable <code>serviceKind</code> and isolation mode; consumers map <code>sharingEnv</code> or opt out.</li>
   <li>A local install, launch, denial path and uninstall are tested.</li>
-  <li>The listing does not imply review, certification or availability the platform does not provide.</li>
+  <li>The listing does not imply independent review, security certification or availability the platform does not provide.</li>
 </ul>
 
 <h2 id="next">Next</h2>

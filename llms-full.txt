@@ -43,13 +43,13 @@ A separate, model-readable documentation surface. Same source as the human docs,
 
 - Web, container and native apps are available. Container apps launch through an HTTP app-host proxy; native apps run headless in a bubblewrap sandbox under a default-deny policy. Apps and themes are distributed through the public store at store.rumahl.com; package downloads and updates come from github.com/rumahl/apps.
 
-- A signed package is not a certification, a review or an endorsement.
+- A signed package and a GitHub-verified developer identity are not an independent security certification, a review or an endorsement.
 
 - An app talks to the OS through the bridge. Apps do not call each other directly.
 
 - Use the exact route, bridge method, version or path when answering. Do not invent endpoints or fields.
 
-- Never claim a certification program, a support promise or a general self-service submission flow exists.
+- Never claim an independent security certification, a support promise or a general self-service submission flow exists. GitHub developer verification exists in the store.
 
 - The public store is store.rumahl.com; its catalog API is at /api/catalog and is separate from github.com/rumahl/apps, which serves downloads and updates. Themes use the same store.
 
@@ -58,7 +58,7 @@ A separate, model-readable documentation surface. Same source as the human docs,
 
 ## Current status
 
-rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, certification and a support promise are not released.
+rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity.
 
 ## Documentation areas
 
@@ -81,11 +81,11 @@ rumahl OS is in development. The developer server runs the real Rust platform an
 
 - Quote the exact route, bridge method, version field or package path.
 
-- Separate implemented store/runtime support from missing certification and support programs.
+- Separate implemented store/runtime support and GitHub developer verification from missing independent security certification and support programs.
 
 - Link to the relevant human page for the full context.
 
-- Never turn a signature, a source certificate or a local package into a certification claim.
+- Never turn a signature, a source certificate or a GitHub developer verification into an independent security certification claim.
 
 
 ## Source and regeneration
@@ -157,7 +157,9 @@ The store now shows what a container app installs, lists PostgreSQL and Valkey a
 
 - Release dates are recorded in `listing.json` and shown as `versionHistory[].publishedAt`; existing releases were backfilled from GitHub.
 
- [Shared services](/docs/runtime-kinds/#container-sharing)[Service manifests](/docs/app-packages/#services)[Release dates](/docs/publish/#release-dates)[Store catalog](/docs/store/)
+- The store documents GitHub developer verification separately from signed packages: it is an identity check, not an independent security certification.
+
+ [Shared services](/docs/runtime-kinds/#container-sharing)[Service manifests](/docs/app-packages/#services)[Release dates](/docs/publish/#release-dates)[Developer verification](/docs/certification/#developer-verification)
 
 
 
@@ -243,7 +245,7 @@ The runtime matrix now describes what ships: web, container and native apps are 
 
 - The public store is `store.rumahl.com`, with the storefront and catalog API separate from package downloads and updates in `github.com/rumahl/apps`. Apps and themes share the same store.
 
-- Certification and a long-term support promise remain separate work.
+- An independent security certification and a long-term support promise remain separate work.
 
  [Runtime kinds](/docs/runtime-kinds/)[Certification and trust](/docs/certification/)[Review and release](/docs/review/)
 
@@ -265,13 +267,13 @@ The documentation now covers the published npm packages, the changelog has its o
 
 - The SDK page documents `@rumahl/ui@0.1.0`, `@rumahl/bridge-client@0.1.0` and `@rumahl/contracts@0.1.0`, plus the workspace-only shell and SSR packages.
 
-- Home, the docs overview and versioning explain what is published, how to install it and why the registry can differ from the local checkout.
+- Home, the docs overview and versioning explain what is published, how to install it and how to install it.
 
 - Changelog is in the main navigation and has a sidebar with category filters and docs links.
 
 - New pixel scenes cover the workbench, notes, setup, request path, catalog, appearance, library, packages and changelog.
 
-- Runtime status now documents web, container and native apps as available runtimes, including container app-host launch, the native bubblewrap sandbox and publisher/key revocation. Public catalogs, certification and support programs remain separate work.
+- Runtime status now documents web, container and native apps as available runtimes, including container app-host launch, the native bubblewrap sandbox and publisher/key revocation. Public catalogs, independent security certification and support programs remain separate work.
 
  [Open SDKs & npm](/docs/sdks/)[Package versions](/docs/versioning/#npm-packages)[Changelog](/changelog/)
 
@@ -401,7 +403,7 @@ Store documentation now covers the public store, custom sources, the shared OS S
 
 - Added the complete store example and Store guidelines.
 
-- Clarified that signed packages are not certifications.
+- Clarified that signed packages and GitHub developer verification are not independent security certifications.
 
  [Stores overview](/docs/stores/)[Store guidelines](/docs/store-guidelines/)
 
@@ -465,7 +467,7 @@ Theme authoring moved into its own full area, and runtime support is stated with
 
 
 
-The first local version of rumahl.dev documented the platform, the package contract, hosting, identity, data and the API.
+The first version of rumahl.dev documented the platform, the package contract, hosting, identity, data and the API.
 
 
 
@@ -845,7 +847,7 @@ Hide a failed verification step or leave the developer listener reachable beyond
 
 
 
-Promise certification or a support window that does not exist, or present a custom storefront as the official store.rumahl.com frontend.
+Promise an independent security certification or a support window that does not exist, or present a custom storefront as the official store.rumahl.com frontend.
 
 
 
@@ -1530,11 +1532,11 @@ Test the app in the same order the platform checks it. A successful page load is
 
 - The public store is `store.rumahl.com`; package downloads and updates resolve to `github.com/rumahl/apps`.
 
-- A certification program, a support promise and staged rollback policy are not released.
+- An independent security certification program, a support promise and staged rollback policy are not released.
 
 
 > **The store is available; the support program is not**
-> Signed packages, the install journal, container launch, native sandboxing, revocation and the public store exist. Certification, a long-term support promise, universal self-service submission and staged rollback policy are not released. Do not promise a support window or certification from this guide.
+> Signed packages, the install journal, container launch, native sandboxing, revocation, GitHub developer verification and the public store exist. An independent security certification, a long-term support promise, universal self-service submission and staged rollback policy are not released. Do not promise a support window or an independent certification from this guide.
 
 ## Where to go next
 
@@ -1705,7 +1707,7 @@ In the app, show the same disclosure before the first sign-in or connection atte
 
 
 
-This guide uses the web runtime for the first examples. Container apps can use one embedded image or a registry service stack. Native apps are headless executables under an explicit device policy and have no web bridge, database, OIDC client or channel in this release. App and theme packages are distributed through the public store at `store.rumahl.com`; certification and support programs are separate.
+This guide uses the web runtime for the first examples. Container apps can use one embedded image or a registry service stack. Native apps are headless executables under an explicit device policy and have no web bridge, database, OIDC client or channel in this release. App and theme packages are distributed through the public store at `store.rumahl.com`; independent security certification and support programs are separate.
 
 ## Container service stacks and sharing
 
@@ -2196,7 +2198,7 @@ All three runtimes ship with an install and launch path. They differ in isolatio
 
 
 > **Status labels**
-> Web · available means a signed package, import, a sandboxed frame and the bridge. Container · available means a signed package with an embedded image or digest-pinned runtime.services, a per-app network, HTTP endpoint readiness where one is declared, and the app-host proxy. Service-only providers can run without an HTTP endpoint. Native · available means a signed executable staged by the supervisor and run in a bubblewrap sandbox under a default-deny policy. Themes · available means themes install locally and are distributed through the public store. Store · available means the public catalog at store.rumahl.com, with downloads and updates from github.com/rumahl/apps; apps and themes share it. Trust · revocation means publisher and key revocation exist; certification does not.
+> Web · available means a signed package, import, a sandboxed frame and the bridge. Container · available means a signed package with an embedded image or digest-pinned runtime.services, a per-app network, HTTP endpoint readiness where one is declared, and the app-host proxy. Service-only providers can run without an HTTP endpoint. Native · available means a signed executable staged by the supervisor and run in a bubblewrap sandbox under a default-deny policy. Themes · available means themes install locally and are distributed through the public store. Store · available means the public catalog at store.rumahl.com, with downloads and updates from github.com/rumahl/apps; apps and themes share it. Trust · revocation means publisher and key revocation exist and the store can show a GitHub-verified developer identity. It is not an independent security certification.
 
 ## Status at a glance
 
@@ -2207,9 +2209,9 @@ All three runtimes ship with an install and launch path. They differ in isolatio
 | web | available | Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at store.rumahl.com; the installer runs from the setup page, and a support period is a separate program. |
 | container | available | Signed package with one embedded image or digest-pinned runtime.services, per-app Docker network, HTTP endpoint readiness, app-host launch and shared service providers. A general non-HTTP action bridge is still missing. |
 | native | available | Signed executable, admin opt-in, publisher allowlist, one-time consent, supervisor staging, bubblewrap sandbox and headless start/stop. Brokered capabilities and syscall hardening are still missing. |
-| Themes | available | Theme packages install and run locally and are distributed through the same public store as apps. Certification and support rules are still missing. |
+| Themes | available | Theme packages install and run locally and are distributed through the same public store as apps. Independent theme certification and support rules are still missing. |
 | Store | available | The public storefront and catalog API live at store.rumahl.com ( /api/catalog ). Package downloads and updates resolve to github.com/rumahl/apps; the store implementation is github.com/rumahl/store.rumahl.com. |
-| Trust | revocation | Signed packages and publisher identity exist. Publisher and signing-key revocation block install, update and launch. There is no certification program, review authority or support promise. |
+| Trust | revocation | Signed packages, publisher identity and GitHub developer verification exist. Publisher and signing-key revocation block install, update and launch. There is no independent security certification, review authority or support promise. |
 
 
 
@@ -2224,8 +2226,8 @@ These are the remaining gaps between the runtime contracts and a complete public
 | Web | A long-term support/compatibility promise; the installer exists, a hardware support list does not |
 | Container | General action bridge for non-HTTP container apps; automatic migration between private and shared services |
 | Native | Seccomp/resource policy and brokered file, database, OIDC and channel contracts |
-| Themes | Theme certification and support rules |
-| Trust | Certification program, independent review authority, stable support promise, theme revocation |
+| Themes | Independent theme security certification and support rules |
+| Trust | Independent security certification program, independent review authority, stable support promise, theme revocation |
 | System updates | Signed A/B bundles, per-slot kernels, a GRUB boot counter and automatic rollback are implemented. The bundle must be signed offline; hardware acceptance is pending. |
 | Installer | The setup page installs the running image to a disk. Supported hardware list, Secure Boot enforcement and data encryption are still missing. |
 
@@ -2454,7 +2456,7 @@ Local package installation remains for development, offline use and private them
 
 
 
-- Theme certification and a support promise.
+- Independent theme security certification and a support promise.
 
 - Theme revocation and update rules that match app packages.
 
@@ -2469,6 +2471,8 @@ Packages are verified against the device trust store: Ed25519 over the exact man
 
 - `revokedPublishers` and `revokedKeys` are explicit arrays in the trust store. A revoked package cannot be previewed as installable, installed or updated.
 
+- The store can show a GitHub-verified developer identity from `developerVerified`, including an optional organization membership check. It is an identity annotation, not an independent security certification.
+
 - The platform loads revocations on startup. A matching installed app stays visible for inspection and uninstall, but launch and start are denied. Status remains readable, and an already-running process can still be stopped.
 
 - Changing the trust store requires a platform restart. A malformed configured trust store stops startup instead of silently dropping revocations.
@@ -2480,11 +2484,11 @@ Packages are verified against the device trust store: Ed25519 over the exact man
 
 
 
-- A certification program and an independent review authority.
+- An independent security certification program and review authority.
 
 - A stable support promise with an owner and an expiry policy.
 
-- Revocation and certification rules for distributed themes.
+- Revocation and independent certification rules for distributed themes.
 
 
 See [Review](/docs/review/), [Certification and trust](/docs/certification/) and [Store](/docs/store/) for the current review and store process.
@@ -4049,8 +4053,6 @@ Three packages are published on npm for building apps and themes against rumahl 
 
 
 
-This page is written against the current checkout and the public registry. The packages are early: the registry and the local source can be at different points in time. Pin the exact version you tested and check the exports you import.
-
 > **Registry status on 25 November 2026**
 > The latest tag points to @rumahl/ui@0.1.0, @rumahl/bridge-client@0.1.0 and @rumahl/contracts@0.1.0. @rumahl/ui@0.1.1 exists on the registry but is not the latest tag. @rumahl/shell and @rumahl/ssr are not published.
 
@@ -4072,9 +4074,6 @@ This page is written against the current checkout and the public registry. The p
 
  Three public packages Workspace-only shell
 
-
-> **The site and the registry can diverge**
-> The documentation is generated from the local checkout. npm can be behind or ahead of that checkout. If an export or field is missing, compare the version in your lockfile before you change the code.
 
 ## Install
 
@@ -4244,7 +4243,7 @@ pnpm --dir frontend install --frozen-lockfile
 
 
 
-The local package manifests keep `private: true`. The public tarballs are built artifacts; do not infer that the source tree and the registry metadata are byte-identical.
+The workspace package manifests keep `private: true`. The public tarballs are built artifacts; do not infer that the source tree and the registry metadata are byte-identical.
 
 ## Package CLI
 
@@ -4354,7 +4353,7 @@ The public SDK packages have their own version line. They are not the OS release
 
 
 > **Pin exact SDK versions**
-> The packages are pre-1.0. The local checkout can be ahead of the registry, and the latest tag is not the same as every published version. Use exact versions in the lockfile and check the exports you import. See SDKs and npm packages.
+> The packages are pre-1.0. Use exact versions in the lockfile and check the exports you import. See SDKs and npm packages.
 
 ## Compatibility rules
 
@@ -4550,14 +4549,14 @@ The public store at `store.rumahl.com` is the default destination for apps and t
 
 
 
-Put the app version, compatibility and support details in the catalogue entry. Sign each release and run the publisher preflight before updating the index. A valid signature identifies the package signer and attests to the integrity of the package. Certification is a separate claim.
+Put the app version, compatibility and support details in the catalogue entry. Sign each release and run the publisher preflight before updating the index. A valid signature identifies the package signer and attests to the integrity of the package. Independent security certification is a separate claim.
 
 
 
 
  [Publishing ### Publish an app Package document, catalogue entry, updates and removal. Publish an app](/docs/publish/)
  [Release ### Review & release A repeatable publisher preflight, QA and rollback path. Review a release](/docs/review/)
- [Trust ### Certification & trust What signatures, publisher identity and source trust prove. Read the trust model](/docs/certification/)
+ [Trust ### Certification & trust What signatures, GitHub developer identity and source trust prove. Read the trust model](/docs/certification/)
  [Policy ### Store guidelines The rules for sources, custom storefronts and metadata. Read the rules](/docs/store-guidelines/)
 
 
@@ -4708,7 +4707,7 @@ The public storefront uses RWDS; the native Store in rumahl OS uses RUI. Both re
 | Package URL | The public package repository or your source |
 | Signature verification | The rumahl platform |
 | Install consent and journal | The rumahl platform |
-| Source trust decision | The local rumahl account |
+| Source trust decision | The rumahl account |
 
 
 
@@ -4905,6 +4904,7 @@ This section describes the front page **inside rumahl OS** and the public storef
 | downloads | A non-negative integer; optional detail metadata |
 | sourceUrl | Optional HTTPS source repository link shown on the app detail page |
 | permissions | Human-readable source metadata; the signed manifest stays authoritative |
+| developerVerified | Maintainer-recorded GitHub account/org check; an identity badge, not a security certification |
 | runtime / lifecycle | Runtime kind and on-demand / always-on lifecycle from the package |
 | services[] | Container services the app installs: id, image, kind, shareable, sharingEnv and dependsOn |
 | service | Provider block for a standalone service app: kind and database / keyspace isolation |
@@ -4915,7 +4915,7 @@ This section describes the front page **inside rumahl OS** and the public storef
 
 
 > **Optional can be omitted**
-> Missing icons and screenshots fall back to generated monogram artwork. A source without editorial gets a derived hero and category collections, and featured flags fall back to the ranked catalogue. The Store does not invent ratings, downloads or a verified-publisher badge.
+> Missing icons and screenshots fall back to generated monogram artwork. A source without editorial gets a derived hero and category collections, and featured flags fall back to the ranked catalogue. The Store does not invent ratings, downloads or a publisher certification. It can show a maintainer-recorded GitHub developer verification separately.
 
 A service app is a normal app entry. `service` marks the package as a shared provider; `services[].shareable` says whether an app can reuse a provider instead of installing a private copy. The actual choice belongs to the user in the OS install flow, not to the storefront. A storefront may show “what it installs” and whether a container is shareable, but must not claim that a shared install happened.
 
@@ -4925,6 +4925,31 @@ Release dates live in `listing.json` under `releaseDates` and the catalog copies
 > The public web storefront also reads showcase and showcaseEditorial for real projects shown as example listings. They are separate from the signed apps array, are labelled as examples and are ignored by the OS installer.
 
 A custom storefront is not limited to this metadata layout. It is your own website; see the next section.
+
+## How the storefront works
+
+`store.rumahl.com` is a server-rendered Next.js storefront. It reads the catalog at request time, so adding an app, release date, theme or service does not require a storefront rebuild.
+
+
+
+| Surface | Current behaviour |
+| --- | --- |
+| /apps | Catalog grouped by category with installable/upcoming filters and A–Z or featured sorting |
+| /apps/ | Detail page with screenshots, release notes, version history, permissions, container services, technical details and install handoff |
+| /categories/ | Category page with installable apps, upcoming releases and related collections |
+| /collections | Curated collections and a detail page per collection |
+| /themes | Theme catalog with mode filters, theme category pages at /themes/categories/ and theme details |
+| /services | Container services, “what it installs”, provider links and the apps using each service |
+| /developers/ , /maintainers/ , /publishers/ | Grouped listings for a developer, the submitting account and the publisher identity |
+| /submit, /report | Submission workflow and a report dialog; both link to GitHub or the security contact |
+
+
+
+The primary action is an install handoff to rumahl OS, not an install in the browser. Without a saved device address it asks for the local origin; with one it redirects to `/app/store?app= ` for an app or the theme manager for a theme. The website never verifies, installs or updates a package itself.
+
+`developerVerified` adds a GitHub account and optional organization membership annotation to a listing. The storefront shows it as a developer identity badge. It is not a publisher certification or a security review; see [developer verification](/docs/certification/#developer-verification).
+
+Artwork is served through `/media?url=…`, restricted to the public package repository and safe image types. The catalog API is `/api/catalog`; package downloads still resolve to `github.com/rumahl/apps`. The default raw catalog can lag up to five minutes, or refresh within about one minute when a read-only `CATALOG_GITHUB_TOKEN` is configured.
 
 ## Custom storefronts
 
@@ -4970,7 +4995,7 @@ The source bridge uses normal web PKI. If a source presents an untrusted certifi
 A confirmed certificate is pinned per OS account and host in `$RUMAHL_STATE_DIR/app-store-trust.json`. Package URLs on the same host use the same decision. If the certificate changes, the next fetch asks again. System-trusted certificates never trigger the prompt.
 
 > **Do not ask users to skip TLS**
-> A self-signed local store is a development tool, not a reason to disable verification. The trust prompt is the supported path.
+> A self-signed development store is a development tool, not a reason to disable verification. The trust prompt is the supported path.
 
 ## 6. Test the store locally
 
@@ -5403,7 +5428,7 @@ Read the complete [Store guidelines](/docs/store-guidelines/) before launch.
 
 - The custom storefront and the OS Store show the same app IDs and versions.
 
-- No claim of review, certification or endorsement appears anywhere.
+- No claim of independent security review or certification appears anywhere.
 
 
 ## Next
@@ -5416,7 +5441,7 @@ Read the complete [Store guidelines](/docs/store-guidelines/) before launch.
 
 - [Publish an app](/docs/publish/) — signed package and catalogue entry.
 
-- [Certification and trust](/docs/certification/) — what a signature proves.
+- [Certification and trust](/docs/certification/) — what a signature and developer verification prove.
 
 ---
 
@@ -5525,7 +5550,7 @@ A custom storefront does not change the install path. It is an additional presen
 
 - Screenshots and icons must show the actual app. Do not show a feature the package does not contain.
 
-- Do not use “verified”, “certified”, “reviewed” or a checkmark badge unless the claim is defined and true. rumahl currently has no app certification program.
+- Do not use “certified”, “security-reviewed” or a checkmark badge unless the claim is defined and true. The store can show a GitHub-verified developer identity and a signed package; it has no independent app security certification program.
 
 - If the app needs an external service or account, name the feature and state what works without it. Do not hide the dependency behind a sign-in wall or a vague “cloud” claim.
 
@@ -5696,8 +5721,8 @@ rumahl does not review every source before it is added. The platform enforces th
 
 
 
-> **No formal certification**
-> Following these guidelines does not make an app certified, reviewed or endorsed. See Certification and trust for the exact vocabulary.
+> **No independent security certification**
+> Following these guidelines does not make an app security-certified, independently reviewed or endorsed. A GitHub-verified developer is an identity check, not a security audit. See Certification and trust for the exact vocabulary.
 
 ## Store review checklist
 
@@ -6041,7 +6066,7 @@ The complete external website contract is in [Build a custom storefront](/docs/s
 
 - The OS Store and the custom storefront show the same catalogue.
 
-- No review, certification or verified badge is claimed.
+- No independent security review or certification is claimed; developer verification is a separate identity annotation.
 
 
 ## Next
@@ -6087,8 +6112,8 @@ Start with the package source (manifest template, Compose files and payload) and
 - For a container stack, declare `runtime.services[]`. For a shared provider, add `app.service` and use `lifecycle: always-on`.
 
 
-> **Publisher identity is not a certification**
-> A matching publisher ID proves which key signed the package. It does not prove the app is safe, reviewed or certified. Do not label a package “verified” beyond what the signature actually states.
+> **Publisher identity is not an independent security certification**
+> A matching publisher ID proves which key signed the package. It does not prove the app is safe, independently reviewed or security-certified. Do not label a package “verified” beyond what the signature actually states.
 
 > **Two repositories, two jobs**
 > The public storefront and catalog API live at store.rumahl.com. The app and theme packages live at github.com/rumahl/apps. The store implementation is a separate repository at github.com/rumahl/store.rumahl.com. Do not mirror package bytes into the storefront repository.
@@ -6245,7 +6270,7 @@ The public catalog lives in [github.com/rumahl/apps](https://github.com/rumahl/a
 
 
 > **Automation verifies bytes, not behaviour**
-> The submission bot only imports and validates. A passing workflow is not certification, a security review or a support promise; a maintainer decides what enters the catalog.
+> The submission bot only imports and validates. A passing workflow is not independent certification, a security review or a support promise; a maintainer decides what enters the catalog.
 
 ## 8. Publish checklist
 
@@ -6269,7 +6294,7 @@ The public catalog lives in [github.com/rumahl/apps](https://github.com/rumahl/a
 
 - A local install, launch, denial path and uninstall are tested.
 
-- The listing does not imply review, certification or availability the platform does not provide.
+- The listing does not imply independent review, security certification or availability the platform does not provide.
 
 
 ## Next
@@ -6292,7 +6317,7 @@ URL: https://rumahl.dev/docs/review/
 
 A practical preflight review for signed rumahl apps and store listings: automated verification, manual QA, permission justification, security, accessibility, release and revocation.
 
-A repeatable preflight before a package reaches a store. This is not a certification program; it is the work a publisher can do today to make a package safe to install and honest to list.
+A repeatable preflight before a package reaches a store. This is not an independent security certification program; it is the work a publisher can do today to make a package safe to install and honest to list.
 
 
 
@@ -6308,12 +6333,12 @@ A repeatable preflight before a package reaches a store. This is not a certifica
 | Permission and capability declarations | The manifest parser and platform | Yes |
 | App behaviour and security | The publisher; not rumahl | No |
 | Listing truthfulness | The publisher; not rumahl | No |
-| Certification against published criteria | No authority exists yet | No |
+| Independent security certification against published criteria | No independent authority exists yet | No |
 
 
 
-> **Review is not certification**
-> A completed review proves that you checked your own release. It does not create a rumahl certification, a verified badge or an endorsement. Use the exact words: signed, tested, reviewed by the publisher.
+> **Review is not an independent certification**
+> A completed review proves that you checked your own release. It does not create an independent security certification or an endorsement. A GitHub-verified developer mark is a separate identity check. Use the exact words: signed, tested, reviewed by the publisher.
 
 ## 1. Automated gate
 
@@ -6458,7 +6483,7 @@ Run the matrix against the signed package, not a development build with differen
 | External dependency | Service or account named; affected feature and limits stated |
 | Screenshots | Show the real app; no invented features |
 | Featured | An editorial choice, not a paid ranking |
-| Badges | No “certified”, “verified” or “reviewed by rumahl” claim |
+| Badges | No “certified”, “security-reviewed” or “reviewed by rumahl” claim; GitHub developer verification is a separate identity annotation |
 
 
 
@@ -6519,9 +6544,9 @@ release/
 - Keep the install journal and verification evidence for the investigation.
 
 
-## What a future certification would add
+## What an independent security certification would add
 
-The current release gate is technical verification plus publisher review. A real certification program would need more than a badge:
+The current release gate is technical verification plus publisher review. A real independent certification program would need more than a badge:
 
 
 
@@ -6540,7 +6565,7 @@ The current release gate is technical verification plus publisher review. A real
 - A way to prove the reviewed bytes are the published bytes.
 
 
-Until that exists, the honest label is “signed package” and “publisher review”. See [Certification and trust](/docs/certification/).
+Until that exists, the honest labels are “signed package”, “developer verified” and “publisher review”. See [Certification and trust](/docs/certification/).
 
 ## Release checklist
 
@@ -6562,7 +6587,7 @@ Until that exists, the honest label is “signed package” and “publisher rev
 
 - Update and rollback paths are tested.
 
-- No certification or endorsement is claimed.
+- No independent security certification or endorsement is claimed; developer verification is an identity check.
 
 
 ## Next
@@ -6583,9 +6608,9 @@ Until that exists, the honest label is “signed package” and “publisher rev
 
 URL: https://rumahl.dev/docs/certification/
 
-What package signatures, publisher identity, source trust and install review actually prove — and what is not yet a certification program.
+What package signatures, GitHub-verified developer identity, source trust and install review prove in the rumahl store — and what still needs an independent security certification.
 
-rumahl verifies packages and shows source provenance. It does not yet have an app certification program, a verified-publisher badge or a behavioral review authority. This page separates what exists from what does not.
+The store verifies package signatures, GitHub developer identity and source trust. That verified identity plus the signed package is the certification surface today. It is not an independent security audit of the app's behaviour.
 
 
 
@@ -6597,15 +6622,16 @@ rumahl verifies packages and shows source provenance. It does not yet have an ap
 | --- | --- |
 | Is every package signature verified? | Yes, server-side, before install. |
 | Does a signature prove the app is safe? | No. It proves the bytes and publisher key. |
-| Is there a verified-publisher badge? | No. The Store does not invent one from metadata. |
-| Is there an app certification program? | No. There is no certification schema or authority today. |
+| Is the developer identity verified? | Yes, when annotated. A maintainer can record a GitHub account and organization membership check in developerVerified; the store shows a verified-developer badge. |
+| Is there a verified-publisher badge? | No. The verified-developer annotation is an identity check, not a publisher certification. |
+| Is there an independent security certification? | No. There is no independent authority, audit evidence or security certification schema today. |
 | Can a publisher or key be revoked? | Yes. The trust store blocks install, update and launch; revoked apps can still be stopped and uninstalled. |
 | Can a store grant permissions? | No. Only the platform and the user consent path can. |
 
 
 
-> **Do not use the word “certified” for a signed package**
-> A signed package is signed. A review is a review. A certification is a policy program with criteria, an authority and its own revocation process. Publisher and key revocation exist separately; the certification program does not.
+> **“Verified developer” is not “certified app”**
+> A GitHub-verified developer shows that a maintainer checked the account and organization at a point in time. A signed package shows the signer and integrity. Neither is a security review. Do not present either as a certified app.
 
 ## What is verified today
 
@@ -6623,12 +6649,42 @@ rumahl verifies packages and shows source provenance. It does not yet have an ap
 
 - Publisher and signing-key revocation from the trust store.
 
+- GitHub developer identity and optional organization membership, recorded by a maintainer with the verification CLI.
+
 - OS permission catalog validation and capability declarations.
 
 - Source TLS trust and certificate fingerprint pinning.
 
 - Install journal verification before the platform snapshot is published.
 
+
+## Verified developer identity
+
+A listing can carry a `developerVerified` annotation. The store shows the GitHub-verified developer badge and links the account and organization. The annotation is written by a maintainer, not by the app and not by the signing key.
+
+
+
+**developer verification in listing.json**
+
+```
+{
+  "developer": "Example Project",
+  "developerGithub": "alice",
+  "developerOrg": "example-org",
+  "developerVerified": {
+    "method": "github-cli",
+    "user": "alice",
+    "org": "example-org",
+    "checkedAt": "2026-12-02T11:55:11Z"
+  }
+}
+```
+
+
+
+The check runs on a machine with an authenticated GitHub CLI. It confirms that the account exists and, when an organization is supplied, that the account is a member. The timestamp records when the check ran; it is not a live membership check. Private organization membership can only be confirmed with an appropriate token.
+
+This is an identity signal. It is not a code review, a security audit or a support promise. Remove the fields to withdraw the mark, and re-run the check after a developer or organization change. The package repository documents the exact command in [developer verification](https://github.com/rumahl/apps/blob/main/docs/developer-verification.md).
 
 ## Trust store and source trust
 
@@ -6643,11 +6699,12 @@ score:
   package signature          verified
   payload hashes             verified
   publisher identity         verified against trust store
+  developer identity         GitHub account/org annotation
   source TLS                 pinned per account + host
   install journal            verified before snapshot
   publisher/key revocation   supported
-  app behavior / security    NOT certified
-  publisher review           NOT implemented
+  app behavior / security    NOT independently certified
+  publisher review           NOT a security certification
 ```
 
 
@@ -6659,23 +6716,24 @@ score:
 | Label | Meaning | Available? |
 | --- | --- | --- |
 | Signed | The manifest and payload match a publisher key | Yes |
-| Trusted source | The local account pinned the source certificate | Yes |
-| Reviewed | A named reviewer checked behavior and permissions | No public program |
-| Certified | A formal, revocable certification against published criteria | No |
+| Trusted source | The account pinned the source certificate | Yes |
+| Developer verified | A maintainer checked the GitHub account and optional organization membership | Yes, when annotated |
+| Reviewed | A named reviewer checked behavior and permissions | No independent public program |
+| Certified | An independent, revocable security certification against published criteria | No |
 
 
 
-Use the exact label. A source-owned field cannot upgrade a package from signed to reviewed or certified.
+Use the exact label. A source-owned field cannot upgrade a package from signed to reviewed or certified. The verified-developer mark is an identity check, not a security certification.
 
-## What a certification program would need
+## What an independent security certification would need
 
 
 
 - Published security and behavior criteria, not a vague badge.
 
-- A named authority, review record and evidence standard.
+- An independent authority, review record and evidence standard.
 
-- Publisher identity and key custody requirements.
+- Publisher identity and key custody requirements beyond a GitHub account check.
 
 - Permission justification and data-flow review.
 
@@ -6688,13 +6746,13 @@ Use the exact label. A source-owned field cannot upgrade a package from signed t
 
 ## Current release gate
 
-For now, use the package and source checks in [Publish an app](/docs/publish/) and the runtime checks in [Testing and release](/docs/testing/). Do not describe a source listing as an endorsement. The Store’s metadata is descriptive; the signed manifest remains authoritative.
+For now, use the package and source checks in [Publish an app](/docs/publish/) and the runtime checks in [Testing and release](/docs/testing/). The store can show a verified developer and a signed package; it cannot show an independent security certification. Do not describe a source listing as an endorsement.
 
 ## Next
 
 
 
-- [Review and release](/docs/review/) — a publisher preflight that is not a certification.
+- [Review and release](/docs/review/) — a publisher preflight that is not an independent certification.
 
 - [Publish an app](/docs/publish/) — package document and index metadata.
 
@@ -6838,7 +6896,7 @@ Themes install and validate locally, and are distributed through the same public
 
 - **Distribution** The public store at store.rumahl.com; downloads and updates from github.com/rumahl/apps.
 
-- **Limits** No theme certification or support promise yet.
+- **Limits** No independent theme security certification or support promise yet.
 
 
 
@@ -7231,7 +7289,7 @@ Themes are distributed through the same public store as apps at `store.rumahl.co
 
 ## Current limits
 
-Theme certification, a support promise and theme-wide revocation rules are still missing.
+Independent theme security certification, a support promise and theme-wide revocation rules are still missing.
 
 ## Next
 
@@ -7555,7 +7613,7 @@ The public store at `store.rumahl.com` lists themes in the same catalog as apps.
 
 ## Current limits
 
-Theme certification, a support promise and theme-wide revocation rules are still missing. Uninstall removes the installed theme and its settings; export is available for local packages.
+Independent theme security certification, a support promise and theme-wide revocation rules are still missing. Uninstall removes the installed theme and its settings; export is available for local packages.
 
 ## Next
 
@@ -7769,7 +7827,7 @@ The current image reaches the web setup and the shell. This page separates what 
 | Setup | Web setup for accounts, DHCP/static networking, Wi-Fi and NTP; lock, power and recovery. |
 | Platform | Local accounts and OIDC, sessions, roles/policies, audit log; web, container and policy-gated native runtimes; per-app data, quotas, encrypted personal files and SQLite backups. |
 | Bridge | Notifications, window controls, theme, settings, brokered network (public/private/local), weather warnings, files, capabilities, pets, clipboard, app list and own storage usage. Every method is capability-gated. |
-| Store | Signed catalog and root-signed trust metadata, key rotation without an OS image, unsigned packages only with explicit consent, developer verification and a bot-maintained catalog; container services, standalone service providers and release dates are in the catalog. |
+| Store | Signed catalog and root-signed trust metadata, key rotation without an OS image, unsigned packages only with explicit consent, GitHub developer verification and a bot-maintained catalog; container services, standalone service providers and release dates are in the catalog. |
 
 
 
@@ -7802,7 +7860,7 @@ The current image reaches the web setup and the shell. This page separates what 
 | P0 | User and admin guides, release notes, support and security contact. |
 | P1 | Automatic data-partition growth, language and timezone selection. |
 | P1 | Catalog rollback/restore, download and image-pull rate limits, accessibility and low-end hardware pass. |
-| P2 | Theme certification and revocation, store channels, app bundles, publishing CLI, automatic migration between private and shared services. |
+| P2 | Independent theme security certification and revocation, store channels, app bundles, publishing CLI, automatic migration between private and shared services. |
 | P2 | Model C verified independent publishers and a publisher registry. |
 | P2 | Multi-architecture images, encrypted disk with TPM unlock, opt-in diagnostics, remote management. |
 

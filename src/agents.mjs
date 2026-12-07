@@ -17,16 +17,16 @@ This is the documentation surface for LLMs and AI coding assistants. It is gener
 
 - Describe the current implementation, not an imagined roadmap.
 - Web, container and native apps are available. Container apps launch through an HTTP app-host proxy; native apps run headless in a bubblewrap sandbox under a default-deny policy. Apps and themes are distributed through the public store at store.rumahl.com; package downloads and updates come from github.com/rumahl/apps.
-- A signed package is not a certification, a review or an endorsement.
+- A signed package and a GitHub-verified developer identity are not an independent security certification, a review or an endorsement.
 - An app talks to the OS through the bridge. Apps do not call each other directly.
 - Use the exact route, bridge method, version or path when answering. Do not invent endpoints or fields.
-- Never claim a certification program, a support promise or a general self-service submission flow exists.
+- Never claim an independent security certification, a support promise or a general self-service submission flow exists. GitHub developer verification exists in the store.
 - The public store is store.rumahl.com; its catalog API is at /api/catalog and is separate from github.com/rumahl/apps, which serves downloads and updates. Themes use the same store.
 - If a page labels something as unavailable, repeat that limit in the answer.
 
 ## Current status
 
-rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, certification and a support promise are not released.
+rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity.
 
 ## Documentation areas
 
@@ -67,16 +67,16 @@ ${callout('important', 'A separate contract, not a separate product', 'The agent
 <ul>
   <li>Describe the current implementation, not an imagined roadmap.</li>
   <li>Web, container and native apps are available. Container apps launch through an HTTP app-host proxy; native apps run headless in a bubblewrap sandbox under a default-deny policy. Apps and themes are distributed through the public store at store.rumahl.com; package downloads and updates come from github.com/rumahl/apps.</li>
-  <li>A signed package is not a certification, a review or an endorsement.</li>
+  <li>A signed package and a GitHub-verified developer identity are not an independent security certification, a review or an endorsement.</li>
   <li>An app talks to the OS through the bridge. Apps do not call each other directly.</li>
   <li>Use the exact route, bridge method, version or path when answering. Do not invent endpoints or fields.</li>
-  <li>Never claim a certification program, a support promise or a general self-service submission flow exists.</li>
+  <li>Never claim an independent security certification, a support promise or a general self-service submission flow exists. GitHub developer verification exists in the store.</li>
   <li>The public store is store.rumahl.com; its catalog API is at /api/catalog and is separate from github.com/rumahl/apps, which serves downloads and updates. Themes use the same store.</li>
   <li>If a page labels something as unavailable, repeat that limit in the answer.</li>
 </ul>
 
 <h2 id="status">Current status</h2>
-<p>rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, certification and a support promise are not released.</p>
+<p>rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity.</p>
 
 <h2 id="areas">Documentation areas</h2>
 ${table(['Area', 'What it covers'], [
@@ -90,9 +90,9 @@ ${table(['Area', 'What it covers'], [
 <ol>
   <li>Start with the current status and the boundary that applies.</li>
   <li>Quote the exact route, bridge method, version field or package path.</li>
-  <li>Separate implemented store/runtime support from missing certification and support programs.</li>
+  <li>Separate implemented store/runtime support and GitHub developer verification from missing independent security certification and support programs.</li>
   <li>Link to the relevant human page for the full context.</li>
-  <li>Never turn a signature, a source certificate or a local package into a certification claim.</li>
+  <li>Never turn a signature, a source certificate or a GitHub developer verification into an independent security certification claim.</li>
 </ol>
 
 <h2 id="source">Source and regeneration</h2>

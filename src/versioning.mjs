@@ -40,7 +40,7 @@ ${table(['Package', 'Latest tag', 'Notes'], [
   ['<code>@rumahl/shell</code>', 'Not published', 'First-party workspace package'],
   ['<code>@rumahl/ssr</code>', 'Not published', 'First-party workspace package'],
 ])}
-${callout('note', 'Pin exact SDK versions', 'The packages are pre-1.0. The local checkout can be ahead of the registry, and the <code>latest</code> tag is not the same as every published version. Use exact versions in the lockfile and check the exports you import. See <a href="/docs/sdks/">SDKs and npm packages</a>.')}
+${callout('note', 'Pin exact SDK versions', 'The packages are pre-1.0. Use exact versions in the lockfile and check the exports you import. See <a href="/docs/sdks/">SDKs and npm packages</a>.')}
 
 <h2 id="rules">Compatibility rules</h2>
 <ul>

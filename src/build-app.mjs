@@ -289,9 +289,9 @@ ${callout('note', 'Test denial', 'A review that only demonstrates the happy path
   <li>Network origins are narrow, explicit and revocable.</li>
   <li>At least one denial path is tested for each permission.</li>
   <li>The public store is <code>store.rumahl.com</code>; package downloads and updates resolve to <code>github.com/rumahl/apps</code>.</li>
-  <li>A certification program, a support promise and staged rollback policy are not released.</li>
+  <li>An independent security certification program, a support promise and staged rollback policy are not released.</li>
 </ul>
-${callout('warning', 'The store is available; the support program is not', 'Signed packages, the install journal, container launch, native sandboxing, revocation and the public store exist. Certification, a long-term support promise, universal self-service submission and staged rollback policy are not released. Do not promise a support window or certification from this guide.')}
+${callout('warning', 'The store is available; the support program is not', 'Signed packages, the install journal, container launch, native sandboxing, revocation, GitHub developer verification and the public store exist. An independent security certification, a long-term support promise, universal self-service submission and staged rollback policy are not released. Do not promise a support window or an independent certification from this guide.')}
 
 <h2 id="next">Where to go next</h2>
 <ul>

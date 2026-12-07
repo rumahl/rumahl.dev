@@ -130,7 +130,7 @@ export const themes = {
     <li><strong>Modes</strong><span>Light, dark or both; the shell falls back to a supported mode.</span></li>
     <li><strong>Code</strong><span>Optional theme code is sandboxed by default; full shell access needs explicit trust.</span></li>
     <li><strong>Distribution</strong><span>The public store at store.rumahl.com; downloads and updates from github.com/rumahl/apps.</span></li>
-    <li><strong>Limits</strong><span>No theme certification or support promise yet.</span></li>
+    <li><strong>Limits</strong><span>No independent theme security certification or support promise yet.</span></li>
   </ul>
 </section>
 

@@ -14,15 +14,6 @@ export const docsIndex = {
       <h1>Developer <span class="gradient-text">documentation.</span></h1>
       <p class="lead">Set up rumahl OS on your computer, build your first app or look up a specific API. The guides cover the full workflow from local development to publishing a signed package.</p>
       <button class="content-search" type="button" data-search-open>${icon('search')}<span>Search guides, APIs and contracts…</span><kbd>⌘K</kbd></button>
-      <div class="page-tags">
-        <a class="rwds-tag" data-tone="accent" href="/docs/build-an-app/">Web · available</a>
-        <a class="rwds-tag" data-tone="accent" href="/docs/runtime-kinds/#container">Container · available</a>
-        <a class="rwds-tag" data-tone="accent" href="/docs/runtime-kinds/#native">Native · available</a>
-        <a class="rwds-tag" data-tone="accent" href="/docs/store/">Store · store.rumahl.com</a>
-        <a class="rwds-tag" data-tone="accent" href="/docs/themes/">Themes · available</a>
-        <a class="rwds-tag" href="/docs/runtime-kinds/#trust">Trust · revocation</a>
-        <a class="rwds-tag" data-tone="warning" href="/docs/runtime-kinds/#missing">Certification · not yet</a>
-      </div>
     </div>
     <div class="entry-art">${pixelScene('library', 576)}</div>
   </div>

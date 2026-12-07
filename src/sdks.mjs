@@ -14,7 +14,6 @@ export const sdks = {
 <div class="doc-meta"><span>12 min read</span><span>Updated 25 November 2026</span><span>npm 0.1.0</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
-<p>This page is written against the current checkout and the public registry. The packages are early: the registry and the local source can be at different points in time. Pin the exact version you tested and check the exports you import.</p>
 ${callout('important', 'Registry status on 25 November 2026', 'The <code>latest</code> tag points to <code>@rumahl/ui@0.1.0</code>, <code>@rumahl/bridge-client@0.1.0</code> and <code>@rumahl/contracts@0.1.0</code>. <code>@rumahl/ui@0.1.1</code> exists on the registry but is not the <code>latest</code> tag. <code>@rumahl/shell</code> and <code>@rumahl/ssr</code> are not published.')}
 
 <h2 id="packages">Published packages</h2>
@@ -30,7 +29,6 @@ ${table(['Package', 'Latest', 'Use', 'Where'], [
   ${pixelScene('packages', 420)}
   <figcaption><span>Three public packages</span><span>Workspace-only shell</span></figcaption>
 </figure>
-${callout('note', 'The site and the registry can diverge', 'The documentation is generated from the local checkout. npm can be behind or ahead of that checkout. If an export or field is missing, compare the version in your lockfile before you change the code.')}
 
 <h2 id="install">Install</h2>
 <p>Install the three public packages with the version you verified. The bridge client depends on the matching contracts version.</p>
@@ -124,7 +122,7 @@ ${table(['Entry point', 'What it validates or exposes'], [
 ${code('bash', `git clone https://github.com/rumahl/rumahl.git
 cd rumahl
 pnpm --dir frontend install --frozen-lockfile`, 'workspace')}
-<p>The local package manifests keep <code>private: true</code>. The public tarballs are built artifacts; do not infer that the source tree and the registry metadata are byte-identical.</p>
+<p>The workspace package manifests keep <code>private: true</code>. The public tarballs are built artifacts; do not infer that the source tree and the registry metadata are byte-identical.</p>
 
 <h2 id="cli">Package CLI</h2>
 ${code('bash', `cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \\

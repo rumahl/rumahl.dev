@@ -34,7 +34,7 @@ ${table(['Piece', 'Owner'], [
   ['Package URL', 'The public package repository or your source'],
   ['Signature verification', 'The rumahl platform'],
   ['Install consent and journal', 'The rumahl platform'],
-  ['Source trust decision', 'The local rumahl account'],
+  ['Source trust decision', 'The rumahl account'],
 ])}
 ${callout('important', 'The store cannot bypass signatures', 'A source controls metadata and where a package lives. It cannot make an invalid signature valid, skip the install journal or grant a permission.')}
 
@@ -165,6 +165,7 @@ ${table(['Field', 'Effect'], [
   ['<code>downloads</code>', 'A non-negative integer; optional detail metadata'],
   ['<code>sourceUrl</code>', 'Optional HTTPS source repository link shown on the app detail page'],
   ['<code>permissions</code>', 'Human-readable source metadata; the signed manifest stays authoritative'],
+  ['<code>developerVerified</code>', 'Maintainer-recorded GitHub account/org check; an identity badge, not a security certification'],
   ['<code>runtime</code> / <code>lifecycle</code>', 'Runtime kind and <code>on-demand</code>/<code>always-on</code> lifecycle from the package'],
   ['<code>services[]</code>', 'Container services the app installs: id, image, <code>kind</code>, <code>shareable</code>, <code>sharingEnv</code> and <code>dependsOn</code>'],
   ['<code>service</code>', 'Provider block for a standalone service app: <code>kind</code> and <code>database</code>/<code>keyspace</code> isolation'],
@@ -172,11 +173,27 @@ ${table(['Field', 'Effect'], [
   ['<code>fullAccess: true</code>', 'Marks an app as full system access and shows a risk warning before install. Use only when true; it is not a grant'],
   ['<code>iconUrl</code> / <code>screenshots</code>', 'Same-origin metadata artwork; up to 8 MiB each'],
 ])}
-${callout('note', 'Optional can be omitted', 'Missing icons and screenshots fall back to generated monogram artwork. A source without <code>editorial</code> gets a derived hero and category collections, and featured flags fall back to the ranked catalogue. The Store does not invent ratings, downloads or a verified-publisher badge.')}
+${callout('note', 'Optional can be omitted', 'Missing icons and screenshots fall back to generated monogram artwork. A source without <code>editorial</code> gets a derived hero and category collections, and featured flags fall back to the ranked catalogue. The Store does not invent ratings, downloads or a publisher certification. It can show a maintainer-recorded GitHub developer verification separately.')}
 <p>A service app is a normal app entry. <code>service</code> marks the package as a shared provider; <code>services[].shareable</code> says whether an app can reuse a provider instead of installing a private copy. The actual choice belongs to the user in the OS install flow, not to the storefront. A storefront may show “what it installs” and whether a container is shareable, but must not claim that a shared install happened.</p>
 <p>Release dates live in <code>listing.json</code> under <code>releaseDates</code> and the catalog copies them into <code>versionHistory[].publishedAt</code> as a <code>YYYY-MM-DD</code> value. The date is display metadata; the signed manifest remains authoritative. Apps without a recorded date simply omit the field.</p>
 ${callout('important', 'Web-only showcase fields', 'The public web storefront also reads <code>showcase</code> and <code>showcaseEditorial</code> for real projects shown as example listings. They are separate from the signed <code>apps</code> array, are labelled as examples and are ignored by the OS installer.')}
 <p>A custom storefront is not limited to this metadata layout. It is your own website; see the next section.</p>
+
+<h2 id="storefront">How the storefront works</h2>
+<p><code>store.rumahl.com</code> is a server-rendered Next.js storefront. It reads the catalog at request time, so adding an app, release date, theme or service does not require a storefront rebuild.</p>
+${table(['Surface', 'Current behaviour'], [
+  ['<code>/apps</code>', 'Catalog grouped by category with installable/upcoming filters and A–Z or featured sorting'],
+  ['<code>/apps/&lt;id&gt;</code>', 'Detail page with screenshots, release notes, version history, permissions, container services, technical details and install handoff'],
+  ['<code>/categories/&lt;slug&gt;</code>', 'Category page with installable apps, upcoming releases and related collections'],
+  ['<code>/collections</code>', 'Curated collections and a detail page per collection'],
+  ['<code>/themes</code>', 'Theme catalog with mode filters, theme category pages at <code>/themes/categories/&lt;slug&gt;</code> and theme details'],
+  ['<code>/services</code>', 'Container services, “what it installs”, provider links and the apps using each service'],
+  ['<code>/developers/&lt;slug&gt;</code>, <code>/maintainers/&lt;login&gt;</code>, <code>/publishers/&lt;slug&gt;</code>', 'Grouped listings for a developer, the submitting account and the publisher identity'],
+  ['<code>/submit</code>, <code>/report</code>', 'Submission workflow and a report dialog; both link to GitHub or the security contact'],
+])}
+<p>The primary action is an install handoff to rumahl OS, not an install in the browser. Without a saved device address it asks for the local origin; with one it redirects to <code>/app/store?app=&lt;id&gt;</code> for an app or the theme manager for a theme. The website never verifies, installs or updates a package itself.</p>
+<p><code>developerVerified</code> adds a GitHub account and optional organization membership annotation to a listing. The storefront shows it as a developer identity badge. It is not a publisher certification or a security review; see <a href="/docs/certification/#developer-verification">developer verification</a>.</p>
+<p>Artwork is served through <code>/media?url=…</code>, restricted to the public package repository and safe image types. The catalog API is <code>/api/catalog</code>; package downloads still resolve to <code>github.com/rumahl/apps</code>. The default raw catalog can lag up to five minutes, or refresh within about one minute when a read-only <code>CATALOG_GITHUB_TOKEN</code> is configured.</p>
 
 <h2 id="custom-frontend">Custom storefronts</h2>
 <p>A store may have its own website for discovery, editorial content, developer pages or account features. It is a normal website hosted by the store. It is not injected into the OS Store and there is no API that replaces the shell frontend. This is the <strong>API + custom storefront</strong> store type.</p>
@@ -202,7 +219,7 @@ ${callout('important', 'One frontend in the OS', 'A custom storefront is an addi
 <h2 id="trust">5. Certificate trust</h2>
 <p>The source bridge uses normal web PKI. If a source presents an untrusted certificate, the Store performs a short TLS probe and returns <code>428 Precondition Required</code> with the host and SHA-256 leaf fingerprint. The user can trust or cancel.</p>
 <p>A confirmed certificate is pinned per OS account and host in <code>$RUMAHL_STATE_DIR/app-store-trust.json</code>. Package URLs on the same host use the same decision. If the certificate changes, the next fetch asks again. System-trusted certificates never trigger the prompt.</p>
-${callout('warning', 'Do not ask users to skip TLS', 'A self-signed local store is a development tool, not a reason to disable verification. The trust prompt is the supported path.')}
+${callout('warning', 'Do not ask users to skip TLS', 'A self-signed development store is a development tool, not a reason to disable verification. The trust prompt is the supported path.')}
 
 <h2 id="test">6. Test the store locally</h2>
 <p>The repository includes a development example store:</p>

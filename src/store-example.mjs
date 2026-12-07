@@ -210,7 +210,7 @@ ${code('bash', `scripts/dev-example-store.sh
   <li>Package and image URLs resolve on the same host or GitHub raw host.</li>
   <li>No private key, token or database is in the repository or <code>site/</code>.</li>
   <li>The OS Store and the custom storefront show the same catalogue.</li>
-  <li>No review, certification or verified badge is claimed.</li>
+  <li>No independent security review or certification is claimed; developer verification is a separate identity annotation.</li>
 </ul>
 
 <h2 id="next">Next</h2>

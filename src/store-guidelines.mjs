@@ -67,7 +67,7 @@ ${table(['Type', 'What you publish', 'What users see in rumahl OS'], [
   <li><code>featured</code> is an editorial choice, not a paid ranking. Do not describe it as one.</li>
   <li>Permissions shown in the index must match the signed manifest or be omitted. The manifest is authoritative.</li>
   <li>Screenshots and icons must show the actual app. Do not show a feature the package does not contain.</li>
-  <li>Do not use “verified”, “certified”, “reviewed” or a checkmark badge unless the claim is defined and true. rumahl currently has no app certification program.</li>
+  <li>Do not use “certified”, “security-reviewed” or a checkmark badge unless the claim is defined and true. The store can show a GitHub-verified developer identity and a signed package; it has no independent app security certification program.</li>
   <li>If the app needs an external service or account, name the feature and state what works without it. Do not hide the dependency behind a sign-in wall or a vague “cloud” claim.</li>
 </ul>
 ${callout('warning', 'A signature is not an endorsement', 'A valid package signature proves the publisher key and the bytes. It does not prove safety, quality or review. A store listing must not imply otherwise.')}
@@ -160,7 +160,7 @@ ${table(['Violation', 'Technical effect', 'Storefront consequence'], [
   ['False rating or download count', 'No platform verification', 'Listing is misleading and can be removed'],
   ['Hidden permissions', 'Manifest remains authoritative', 'Listing violates truthful metadata rules'],
 ])}
-${callout('note', 'No formal certification', 'Following these guidelines does not make an app certified, reviewed or endorsed. See <a href="/docs/certification/">Certification and trust</a> for the exact vocabulary.')}
+${callout('note', 'No independent security certification', 'Following these guidelines does not make an app security-certified, independently reviewed or endorsed. A GitHub-verified developer is an identity check, not a security audit. See <a href="/docs/certification/">Certification and trust</a> for the exact vocabulary.')}
 
 <h2 id="checklist">Store review checklist</h2>
 <ul>

@@ -113,7 +113,7 @@
   <li><code>featured</code> is an editorial choice, not a paid ranking. Do not describe it as one.</li>
   <li>Permissions shown in the index must match the signed manifest or be omitted. The manifest is authoritative.</li>
   <li>Screenshots and icons must show the actual app. Do not show a feature the package does not contain.</li>
-  <li>Do not use “verified”, “certified”, “reviewed” or a checkmark badge unless the claim is defined and true. rumahl currently has no app certification program.</li>
+  <li>Do not use “certified”, “security-reviewed” or a checkmark badge unless the claim is defined and true. The store can show a GitHub-verified developer identity and a signed package; it has no independent app security certification program.</li>
   <li>If the app needs an external service or account, name the feature and state what works without it. Do not hide the dependency behind a sign-in wall or a vague “cloud” claim.</li>
 </ul>
 <aside class="rwds-callout" data-tone="warning"><strong>A signature is not an endorsement</strong><p>A valid package signature proves the publisher key and the bytes. It does not prove safety, quality or review. A store listing must not imply otherwise.</p></aside>
@@ -202,7 +202,7 @@ X-Content-Type-Options: nosniff</code></pre>
 <h2 id="enforcement">Enforcement and limits</h2>
 <p>rumahl does not review every source before it is added. The platform enforces the technical boundary: signatures, package limits, TLS trust, permissions and installation. A source that violates these guidelines can still be removed from a device, blocked by the user or reported to its host.</p>
 <div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Violation</th><th>Technical effect</th><th>Storefront consequence</th></tr></thead><tbody><tr><td>Invalid or missing signature</td><td>Install is rejected</td><td>Listing must not claim installability</td></tr><tr><td>HTTP package URL</td><td>Package fetch is rejected</td><td>Remove the listing or fix the URL</td></tr><tr><td>Impersonating rumahl</td><td>No platform exception</td><td>Store can be reported and removed</td></tr><tr><td>Unsigned install path</td><td>Outside the platform</td><td>Prohibited by these guidelines</td></tr><tr><td>False rating or download count</td><td>No platform verification</td><td>Listing is misleading and can be removed</td></tr><tr><td>Hidden permissions</td><td>Manifest remains authoritative</td><td>Listing violates truthful metadata rules</td></tr></tbody></table></div>
-<aside class="rwds-callout"><strong>No formal certification</strong><p>Following these guidelines does not make an app certified, reviewed or endorsed. See <a href="/docs/certification/">Certification and trust</a> for the exact vocabulary.</p></aside>
+<aside class="rwds-callout"><strong>No independent security certification</strong><p>Following these guidelines does not make an app security-certified, independently reviewed or endorsed. A GitHub-verified developer is an identity check, not a security audit. See <a href="/docs/certification/">Certification and trust</a> for the exact vocabulary.</p></aside>
 
 <h2 id="checklist">Store review checklist</h2>
 <ul>

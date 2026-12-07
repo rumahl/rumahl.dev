@@ -31,7 +31,7 @@ const appRules = {
     {icon: 'settings', text: 'Ask for a broad permission because it makes the demo shorter.'},
     {icon: 'link', text: 'Depend on another app’s internal URL or storage instead of a declared capability.'},
     {icon: 'warning', text: 'Hide a failed verification step or leave the developer listener reachable beyond loopback.'},
-    {icon: 'platform', text: 'Promise certification or a support window that does not exist, or present a custom storefront as the official store.rumahl.com frontend.'},
+    {icon: 'platform', text: 'Promise an independent security certification or a support window that does not exist, or present a custom storefront as the official store.rumahl.com frontend.'},
     {icon: 'cloudOff', text: 'Load UI assets from a CDN or hotlink fonts, icons and images.'},
     {icon: 'account', text: 'Hide an account requirement or block local features behind a sign-in wall.'},
   ],

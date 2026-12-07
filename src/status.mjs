@@ -22,7 +22,7 @@ ${table(['Area', 'Implemented'], [
   ['Setup', 'Web setup for accounts, DHCP/static networking, Wi-Fi and NTP; lock, power and recovery.'],
   ['Platform', 'Local accounts and OIDC, sessions, roles/policies, audit log; web, container and policy-gated native runtimes; per-app data, quotas, encrypted personal files and SQLite backups.'],
   ['Bridge', 'Notifications, window controls, theme, settings, brokered network (public/private/local), weather warnings, files, capabilities, pets, clipboard, app list and own storage usage. Every method is capability-gated.'],
-  ['Store', 'Signed catalog and root-signed trust metadata, key rotation without an OS image, unsigned packages only with explicit consent, developer verification and a bot-maintained catalog; container services, standalone service providers and release dates are in the catalog.'],
+  ['Store', 'Signed catalog and root-signed trust metadata, key rotation without an OS image, unsigned packages only with explicit consent, GitHub developer verification and a bot-maintained catalog; container services, standalone service providers and release dates are in the catalog.'],
 ])}
 
 <h2 id="pending">Not verified on hardware</h2>
@@ -44,7 +44,7 @@ ${table(['Priority', 'Item'], [
   ['P0', 'User and admin guides, release notes, support and security contact.'],
   ['P1', 'Automatic data-partition growth, language and timezone selection.'],
   ['P1', 'Catalog rollback/restore, download and image-pull rate limits, accessibility and low-end hardware pass.'],
-  ['P2', 'Theme certification and revocation, store channels, app bundles, publishing CLI, automatic migration between private and shared services.'],
+  ['P2', 'Independent theme security certification and revocation, store channels, app bundles, publishing CLI, automatic migration between private and shared services.'],
   ['P2', 'Model C verified independent publishers and a publisher registry.'],
   ['P2', 'Multi-architecture images, encrypted disk with TPM unlock, opt-in diagnostics, remote management.'],
 ])}

@@ -10,8 +10,8 @@ export const review = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/publish/">Publish</a><span>/</span><span>Review & release</span></div>
 <p class="eyebrow">Stores · release</p>
 <h1>Review and release.</h1>
-<p class="doc-lead">A repeatable preflight before a package reaches a store. This is not a certification program; it is the work a publisher can do today to make a package safe to install and honest to list.</p>
-<div class="doc-meta"><span>10 min read</span><span>Updated 26 November 2026</span><span>Publisher preflight</span></div>
+<p class="doc-lead">A repeatable preflight before a package reaches a store. This is not an independent security certification program; it is the work a publisher can do today to make a package safe to install and honest to list.</p>
+<div class="doc-meta"><span>10 min read</span><span>Updated 7 December 2026</span><span>Publisher preflight</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="status">What review means today</h2>
@@ -22,9 +22,9 @@ ${table(['Check', 'Who performs it', 'Automatic?'], [
   ['Permission and capability declarations', 'The manifest parser and platform', 'Yes'],
   ['App behaviour and security', 'The publisher; not rumahl', 'No'],
   ['Listing truthfulness', 'The publisher; not rumahl', 'No'],
-  ['Certification against published criteria', 'No authority exists yet', 'No'],
+  ['Independent security certification against published criteria', 'No independent authority exists yet', 'No'],
 ])}
-${callout('important', 'Review is not certification', 'A completed review proves that you checked your own release. It does not create a rumahl certification, a verified badge or an endorsement. Use the exact words: signed, tested, reviewed by the publisher.')}
+${callout('important', 'Review is not an independent certification', 'A completed review proves that you checked your own release. It does not create an independent security certification or an endorsement. A GitHub-verified developer mark is a separate identity check. Use the exact words: signed, tested, reviewed by the publisher.')}
 
 <h2 id="automated">1. Automated gate</h2>
 <p>Run the same checks the importer will run, against the same trust store the target device uses.</p>
@@ -114,7 +114,7 @@ ${table(['Field', 'Review'], [
   ['External dependency', 'Service or account named; affected feature and limits stated'],
   ['Screenshots', 'Show the real app; no invented features'],
   ['Featured', 'An editorial choice, not a paid ranking'],
-  ['Badges', 'No “certified”, “verified” or “reviewed by rumahl” claim'],
+  ['Badges', 'No “certified”, “security-reviewed” or “reviewed by rumahl” claim; GitHub developer verification is a separate identity annotation'],
 ])}
 <p>For a custom storefront, also review identity, accessibility, privacy, support and the absence of an unsigned install path. See the <a href="/docs/store-guidelines/">Store guidelines</a>.</p>
 
@@ -148,8 +148,8 @@ ${code('text', `release/
   <li>Keep the install journal and verification evidence for the investigation.</li>
 </ul>
 
-<h2 id="certification">What a future certification would add</h2>
-<p>The current release gate is technical verification plus publisher review. A real certification program would need more than a badge:</p>
+<h2 id="certification">What an independent security certification would add</h2>
+<p>The current release gate is technical verification plus publisher review. A real independent certification program would need more than a badge:</p>
 <ul>
   <li>Published security and behaviour criteria.</li>
   <li>A named authority and reviewer identity.</li>
@@ -159,7 +159,7 @@ ${code('text', `release/
   <li>Expiry, revocation and a vulnerability response process.</li>
   <li>A way to prove the reviewed bytes are the published bytes.</li>
 </ul>
-<p>Until that exists, the honest label is “signed package” and “publisher review”. See <a href="/docs/certification/">Certification and trust</a>.</p>
+<p>Until that exists, the honest labels are “signed package”, “developer verified” and “publisher review”. See <a href="/docs/certification/">Certification and trust</a>.</p>
 
 <h2 id="checklist">Release checklist</h2>
 <ul>
@@ -171,7 +171,7 @@ ${code('text', `release/
   <li>Accessibility, keyboard and zoom checks pass.</li>
   <li>Privacy notice and security contact are published.</li>
   <li>Update and rollback paths are tested.</li>
-  <li>No certification or endorsement is claimed.</li>
+  <li>No independent security certification or endorsement is claimed; developer verification is an identity check.</li>
 </ul>
 
 <h2 id="next">Next</h2>

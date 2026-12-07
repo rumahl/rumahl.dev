@@ -176,7 +176,7 @@ ${callout('warning', 'No code injection from a data theme', 'A JSON theme cannot
 <h2 id="distribution">Public distribution</h2>
 <p>Themes are distributed through the same public store as apps at <code>store.rumahl.com</code>; package downloads and updates resolve to <code>github.com/rumahl/apps</code>. Local installation still exists for development, offline use and private themes.</p>
 <h2 id="limits">Current limits</h2>
-<p>Theme certification, a support promise and theme-wide revocation rules are still missing.</p>
+<p>Independent theme security certification, a support promise and theme-wide revocation rules are still missing.</p>
 
 <h2 id="next">Next</h2>
 <ul>

@@ -14,16 +14,16 @@ export const runtimeKinds = {
 <div class="doc-meta"><span>12 min read</span><span>Updated 7 December 2026</span><span>Current release</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
-${callout('important', 'Status labels', '<strong>Web · available</strong> means a signed package, import, a sandboxed frame and the bridge. <strong>Container · available</strong> means a signed package with an embedded image or digest-pinned <code>runtime.services</code>, a per-app network, HTTP endpoint readiness where one is declared, and the app-host proxy. Service-only providers can run without an HTTP endpoint. <strong>Native · available</strong> means a signed executable staged by the supervisor and run in a bubblewrap sandbox under a default-deny policy. <strong>Themes · available</strong> means themes install locally and are distributed through the public store. <strong>Store · available</strong> means the public catalog at <code>store.rumahl.com</code>, with downloads and updates from <code>github.com/rumahl/apps</code>; apps and themes share it. <strong>Trust · revocation</strong> means publisher and key revocation exist; certification does not.')}
+${callout('important', 'Status labels', '<strong>Web · available</strong> means a signed package, import, a sandboxed frame and the bridge. <strong>Container · available</strong> means a signed package with an embedded image or digest-pinned <code>runtime.services</code>, a per-app network, HTTP endpoint readiness where one is declared, and the app-host proxy. Service-only providers can run without an HTTP endpoint. <strong>Native · available</strong> means a signed executable staged by the supervisor and run in a bubblewrap sandbox under a default-deny policy. <strong>Themes · available</strong> means themes install locally and are distributed through the public store. <strong>Store · available</strong> means the public catalog at <code>store.rumahl.com</code>, with downloads and updates from <code>github.com/rumahl/apps</code>; apps and themes share it. <strong>Trust · revocation</strong> means publisher and key revocation exist and the store can show a GitHub-verified developer identity. It is not an independent security certification.')}
 
 <h2 id="status">Status at a glance</h2>
 ${table(['Runtime', 'Status', 'What that means'], [
   ['<code>web</code>', '<strong>available</strong>', 'Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at <code>store.rumahl.com</code>; the installer runs from the setup page, and a support period is a separate program.'],
   ['<code>container</code>', '<strong>available</strong>', 'Signed package with one embedded image or digest-pinned <code>runtime.services</code>, per-app Docker network, HTTP endpoint readiness, app-host launch and shared service providers. A general non-HTTP action bridge is still missing.'],
   ['<code>native</code>', '<strong>available</strong>', 'Signed executable, admin opt-in, publisher allowlist, one-time consent, supervisor staging, bubblewrap sandbox and headless start/stop. Brokered capabilities and syscall hardening are still missing.'],
-  ['Themes', '<strong>available</strong>', 'Theme packages install and run locally and are distributed through the same public store as apps. Certification and support rules are still missing.'],
+  ['Themes', '<strong>available</strong>', 'Theme packages install and run locally and are distributed through the same public store as apps. Independent theme certification and support rules are still missing.'],
   ['Store', '<strong>available</strong>', 'The public storefront and catalog API live at <code>store.rumahl.com</code> (<code>/api/catalog</code>). Package downloads and updates resolve to <code>github.com/rumahl/apps</code>; the store implementation is <code>github.com/rumahl/store.rumahl.com</code>.'],
-  ['Trust', '<strong>revocation</strong>', 'Signed packages and publisher identity exist. Publisher and signing-key revocation block install, update and launch. There is no certification program, review authority or support promise.'],
+  ['Trust', '<strong>revocation</strong>', 'Signed packages, publisher identity and GitHub developer verification exist. Publisher and signing-key revocation block install, update and launch. There is no independent security certification, review authority or support promise.'],
 ])}
 
 <h2 id="missing">What is still missing</h2>
@@ -32,8 +32,8 @@ ${table(['Area', 'What is missing'], [
   ['<strong>Web</strong>', 'A long-term support/compatibility promise; the installer exists, a hardware support list does not'],
   ['<strong>Container</strong>', 'General action bridge for non-HTTP container apps; automatic migration between private and shared services'],
   ['<strong>Native</strong>', 'Seccomp/resource policy and brokered file, database, OIDC and channel contracts'],
-  ['<strong>Themes</strong>', 'Theme certification and support rules'],
-  ['<strong>Trust</strong>', 'Certification program, independent review authority, stable support promise, theme revocation'],
+  ['<strong>Themes</strong>', 'Independent theme security certification and support rules'],
+  ['<strong>Trust</strong>', 'Independent security certification program, independent review authority, stable support promise, theme revocation'],
   ['<strong>System updates</strong>', 'Signed A/B bundles, per-slot kernels, a GRUB boot counter and automatic rollback are implemented. The bundle must be signed offline; hardware acceptance is pending.'],
   ['<strong>Installer</strong>', 'The setup page installs the running image to a disk. Supported hardware list, Secure Boot enforcement and data encryption are still missing.'],
 ])}
@@ -171,7 +171,7 @@ ${callout('warning', 'Native is not a permission bypass', 'The sandbox is the bo
 <p>Local package installation remains for development, offline use and private themes.</p>
 <h3>Missing</h3>
 <ul>
-  <li>Theme certification and a support promise.</li>
+  <li>Independent theme security certification and a support promise.</li>
   <li>Theme revocation and update rules that match app packages.</li>
 </ul>
 <p>See <a href="/docs/themes/">Themes</a> and <a href="/docs/themes/packages/">Theme packages</a> for the package workflow.</p>
@@ -180,15 +180,16 @@ ${callout('warning', 'Native is not a permission bypass', 'The sandbox is the bo
 <p>Packages are verified against the device trust store: Ed25519 over the exact manifest bytes and SHA-256 over every payload file. The trust store can also revoke a publisher or a signing key.</p>
 <ul>
   <li><code>revokedPublishers</code> and <code>revokedKeys</code> are explicit arrays in the trust store. A revoked package cannot be previewed as installable, installed or updated.</li>
+  <li>The store can show a GitHub-verified developer identity from <code>developerVerified</code>, including an optional organization membership check. It is an identity annotation, not an independent security certification.</li>
   <li>The platform loads revocations on startup. A matching installed app stays visible for inspection and uninstall, but launch and start are denied. Status remains readable, and an already-running process can still be stopped.</li>
   <li>Changing the trust store requires a platform restart. A malformed configured trust store stops startup instead of silently dropping revocations.</li>
   <li>Theme packages are not covered by package revocation yet.</li>
 </ul>
 <h3>Missing</h3>
 <ul>
-  <li>A certification program and an independent review authority.</li>
+  <li>An independent security certification program and review authority.</li>
   <li>A stable support promise with an owner and an expiry policy.</li>
-  <li>Revocation and certification rules for distributed themes.</li>
+  <li>Revocation and independent certification rules for distributed themes.</li>
 </ul>
 <p>See <a href="/docs/review/">Review</a>, <a href="/docs/certification/">Certification and trust</a> and <a href="/docs/store/">Store</a> for the current review and store process.</p>
 

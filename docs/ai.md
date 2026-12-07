@@ -15,16 +15,16 @@ This is the documentation surface for LLMs and AI coding assistants. It is gener
 
 - Describe the current implementation, not an imagined roadmap.
 - Web, container and native apps are available. Container apps launch through an HTTP app-host proxy; native apps run headless in a bubblewrap sandbox under a default-deny policy. Apps and themes are distributed through the public store at store.rumahl.com; package downloads and updates come from github.com/rumahl/apps.
-- A signed package is not a certification, a review or an endorsement.
+- A signed package and a GitHub-verified developer identity are not an independent security certification, a review or an endorsement.
 - An app talks to the OS through the bridge. Apps do not call each other directly.
 - Use the exact route, bridge method, version or path when answering. Do not invent endpoints or fields.
-- Never claim a certification program, a support promise or a general self-service submission flow exists.
+- Never claim an independent security certification, a support promise or a general self-service submission flow exists. GitHub developer verification exists in the store.
 - The public store is store.rumahl.com; its catalog API is at /api/catalog and is separate from github.com/rumahl/apps, which serves downloads and updates. Themes use the same store.
 - If a page labels something as unavailable, repeat that limit in the answer.
 
 ## Current status
 
-rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, certification and a support promise are not released.
+rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity.
 
 ## Documentation areas
 
@@ -71,7 +71,7 @@ https://rumahl.dev/changelog/
 - [A complete store source](https://rumahl.dev/docs/store-example/): An end-to-end example of a rumahl store repository: signed packages, store.json, package documents, a static storefront and a GitHub Pages deployment.
 - [Publish an app](https://rumahl.dev/docs/publish/): Prepare a signed package, create the store package document and publish app metadata for a rumahl store source.
 - [Review and release](https://rumahl.dev/docs/review/): A practical preflight review for signed rumahl apps and store listings: automated verification, manual QA, permission justification, security, accessibility, release and revocation.
-- [Certification and trust](https://rumahl.dev/docs/certification/): What package signatures, publisher identity, source trust and install review actually prove — and what is not yet a certification program.
+- [Certification and trust](https://rumahl.dev/docs/certification/): What package signatures, GitHub-verified developer identity, source trust and install review prove in the rumahl store — and what still needs an independent security certification.
 
 ## Themes
 

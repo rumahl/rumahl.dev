@@ -91,13 +91,13 @@ export const stores = {
     <div>
       <span class="content-eyebrow">Publish and trust</span>
       <h2>Make the listing honest.</h2>
-      <p>Put the app version, compatibility and support details in the catalogue entry. Sign each release and run the publisher preflight before updating the index. A valid signature identifies the package signer and attests to the integrity of the package. Certification is a separate claim.</p>
+      <p>Put the app version, compatibility and support details in the catalogue entry. Sign each release and run the publisher preflight before updating the index. A valid signature identifies the package signer and attests to the integrity of the package. Independent security certification is a separate claim.</p>
     </div>
   </div>
   <div class="content-grid docs-start-grid">
     ${card('/docs/publish/', 'package', 'Publishing', 'Publish an app', 'Package document, catalogue entry, updates and removal.', 'Publish an app')}
     ${card('/docs/review/', 'reference', 'Release', 'Review & release', 'A repeatable publisher preflight, QA and rollback path.', 'Review a release')}
-    ${card('/docs/certification/', 'platform', 'Trust', 'Certification & trust', 'What signatures, publisher identity and source trust prove.', 'Read the trust model')}
+    ${card('/docs/certification/', 'platform', 'Trust', 'Certification & trust', 'What signatures, GitHub developer identity and source trust prove.', 'Read the trust model')}
     ${card('/docs/store-guidelines/', 'terminal', 'Policy', 'Store guidelines', 'The rules for sources, custom storefronts and metadata.', 'Read the rules')}
   </div>
 </section>

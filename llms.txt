@@ -40,7 +40,7 @@ Full documentation: https://rumahl.dev/llms-full.txt
 - [A complete store source](https://rumahl.dev/docs/store-example/): An end-to-end example of a rumahl store repository: signed packages, store.json, package documents, a static storefront and a GitHub Pages deployment.
 - [Publish an app](https://rumahl.dev/docs/publish/): Prepare a signed package, create the store package document and publish app metadata for a rumahl store source.
 - [Review and release](https://rumahl.dev/docs/review/): A practical preflight review for signed rumahl apps and store listings: automated verification, manual QA, permission justification, security, accessibility, release and revocation.
-- [Certification and trust](https://rumahl.dev/docs/certification/): What package signatures, publisher identity, source trust and install review actually prove — and what is not yet a certification program.
+- [Certification and trust](https://rumahl.dev/docs/certification/): What package signatures, GitHub-verified developer identity, source trust and install review prove in the rumahl store — and what still needs an independent security certification.
 
 ## Themes
 

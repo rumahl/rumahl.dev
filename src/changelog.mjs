@@ -44,8 +44,9 @@ export const changelog = {
           <li>The supervisor removes a consumer's private service, attaches the provider to the app network and provisions an isolated database/role or cache keyspace. Apps can opt out with <code>sharing: "unsupported"</code>; the user chooses at install.</li>
           <li>Existing installations keep their private/shared mode across updates, and a provider cannot be uninstalled while it is in use.</li>
           <li>Release dates are recorded in <code>listing.json</code> and shown as <code>versionHistory[].publishedAt</code>; existing releases were backfilled from GitHub.</li>
+          <li>The store documents GitHub developer verification separately from signed packages: it is an identity check, not an independent security certification.</li>
         </ul>
-        <div class="changelog-links"><a href="/docs/runtime-kinds/#container-sharing">Shared services ${icon('arrow-right')}</a><a href="/docs/app-packages/#services">Service manifests ${icon('arrow-right')}</a><a href="/docs/publish/#release-dates">Release dates ${icon('arrow-right')}</a><a href="/docs/store/">Store catalog ${icon('arrow-right')}</a></div>
+        <div class="changelog-links"><a href="/docs/runtime-kinds/#container-sharing">Shared services ${icon('arrow-right')}</a><a href="/docs/app-packages/#services">Service manifests ${icon('arrow-right')}</a><a href="/docs/publish/#release-dates">Release dates ${icon('arrow-right')}</a><a href="/docs/certification/#developer-verification">Developer verification ${icon('arrow-right')}</a></div>
       </div>
     </article>
 
@@ -96,7 +97,7 @@ export const changelog = {
           <li>Native apps are installed from signed artifacts and run headless in a bubblewrap sandbox under a default-deny policy.</li>
           <li>The trust store can revoke publishers and signing keys; revoked apps cannot launch or start.</li>
           <li>The public store is <code>store.rumahl.com</code>, with the storefront and catalog API separate from package downloads and updates in <code>github.com/rumahl/apps</code>. Apps and themes share the same store.</li>
-          <li>Certification and a long-term support promise remain separate work.</li>
+          <li>An independent security certification and a long-term support promise remain separate work.</li>
         </ul>
         <div class="changelog-links"><a href="/docs/runtime-kinds/">Runtime kinds ${icon('arrow-right')}</a><a href="/docs/certification/">Certification and trust ${icon('arrow-right')}</a><a href="/docs/review/">Review and release ${icon('arrow-right')}</a></div>
       </div>
@@ -110,10 +111,10 @@ export const changelog = {
         <p>The documentation now covers the published npm packages, the changelog has its own navigation, and the main entry pages use new pixel scenes and clearer copy.</p>
         <ul>
           <li>The SDK page documents <code>@rumahl/ui@0.1.0</code>, <code>@rumahl/bridge-client@0.1.0</code> and <code>@rumahl/contracts@0.1.0</code>, plus the workspace-only shell and SSR packages.</li>
-          <li>Home, the docs overview and versioning explain what is published, how to install it and why the registry can differ from the local checkout.</li>
+          <li>Home, the docs overview and versioning explain what is published, how to install it and how to install it.</li>
           <li>Changelog is in the main navigation and has a sidebar with category filters and docs links.</li>
           <li>New pixel scenes cover the workbench, notes, setup, request path, catalog, appearance, library, packages and changelog.</li>
-          <li>Runtime status now documents web, container and native apps as available runtimes, including container app-host launch, the native bubblewrap sandbox and publisher/key revocation. Public catalogs, certification and support programs remain separate work.</li>
+          <li>Runtime status now documents web, container and native apps as available runtimes, including container app-host launch, the native bubblewrap sandbox and publisher/key revocation. Public catalogs, independent security certification and support programs remain separate work.</li>
         </ul>
         <div class="changelog-links"><a href="/docs/sdks/">Open SDKs & npm ${icon('arrow-right')}</a><a href="/docs/versioning/#npm-packages">Package versions ${icon('arrow-right')}</a><a href="/changelog/">Changelog ${icon('arrow-right')}</a></div>
       </div>
@@ -193,7 +194,7 @@ export const changelog = {
         <ul>
           <li>Added API-only stores, API stores with a custom storefront and GitHub repositories.</li>
           <li>Added the complete store example and Store guidelines.</li>
-          <li>Clarified that signed packages are not certifications.</li>
+          <li>Clarified that signed packages and GitHub developer verification are not independent security certifications.</li>
         </ul>
         <div class="changelog-links"><a href="/docs/stores/">Stores overview ${icon('arrow-right')}</a><a href="/docs/store-guidelines/">Store guidelines ${icon('arrow-right')}</a></div>
       </div>
@@ -234,7 +235,7 @@ export const changelog = {
       <div class="changelog-card">
         <div class="changelog-tags"><span>Site</span><span>Docs</span></div>
         <h2>The first complete developer site</h2>
-        <p>The first local version of rumahl.dev documented the platform, the package contract, hosting, identity, data and the API.</p>
+        <p>The first version of rumahl.dev documented the platform, the package contract, hosting, identity, data and the API.</p>
         <ul>
           <li>Covered setup, architecture, packages, hosting, lifecycle and shell contracts.</li>
           <li>Published the API reference for the current checkout.</li>

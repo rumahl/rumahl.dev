@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Certification and trust — rumahl.dev</title>
-  <meta name="description" content="What package signatures, publisher identity, source trust and install review actually prove — and what is not yet a certification program." />
+  <meta name="description" content="What package signatures, GitHub-verified developer identity, source trust and install review prove in the rumahl store — and what still needs an independent security certification." />
   <meta name="theme-color" content="#0b2244" />
   <meta property="og:title" content="Certification and trust — rumahl.dev" />
-  <meta property="og:description" content="What package signatures, publisher identity, source trust and install review actually prove — and what is not yet a certification program." />
+  <meta property="og:description" content="What package signatures, GitHub-verified developer identity, source trust and install review prove in the rumahl store — and what still needs an independent security certification." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rumahl.dev/docs/certification/" />
   <meta name="twitter:card" content="summary" />
@@ -67,13 +67,13 @@
           <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Certification & trust</span></div>
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="3" y="4" width="26" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="7" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="15" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="4" width="4" height="7"/><rect class="p-f" fill="var(--foreground)" x="5" y="11" width="22" height="17"/><rect class="p-s" fill="var(--surface)" x="7" y="13" width="18" height="13"/><rect class="p-a" fill="var(--accent)" x="8" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="18" width="6" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="19" width="4" height="2"/></svg></span>Stores · trust</p>
 <h1>Certification and trust.</h1>
-<p class="doc-lead">rumahl verifies packages and shows source provenance. It does not yet have an app certification program, a verified-publisher badge or a behavioral review authority. This page separates what exists from what does not.</p>
-<div class="doc-meta"><span>6 min read</span><span>Updated 26 November 2026</span><span>No formal certification yet</span></div>
+<p class="doc-lead">The store verifies package signatures, GitHub developer identity and source trust. That verified identity plus the signed package is the certification surface today. It is not an independent security audit of the app's behaviour.</p>
+<div class="doc-meta"><span>7 min read</span><span>Updated 7 December 2026</span><span>Developer verification · signed packages</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="answers">Short answers</h2>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Question</th><th>Current answer</th></tr></thead><tbody><tr><td>Is every package signature verified?</td><td><strong>Yes</strong>, server-side, before install.</td></tr><tr><td>Does a signature prove the app is safe?</td><td><strong>No.</strong> It proves the bytes and publisher key.</td></tr><tr><td>Is there a verified-publisher badge?</td><td><strong>No.</strong> The Store does not invent one from metadata.</td></tr><tr><td>Is there an app certification program?</td><td><strong>No.</strong> There is no certification schema or authority today.</td></tr><tr><td>Can a publisher or key be revoked?</td><td><strong>Yes.</strong> The trust store blocks install, update and launch; revoked apps can still be stopped and uninstalled.</td></tr><tr><td>Can a store grant permissions?</td><td><strong>No.</strong> Only the platform and the user consent path can.</td></tr></tbody></table></div>
-<aside class="rwds-callout" data-tone="warning"><strong>Do not use the word “certified” for a signed package</strong><p>A signed package is signed. A review is a review. A certification is a policy program with criteria, an authority and its own revocation process. Publisher and key revocation exist separately; the certification program does not.</p></aside>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Question</th><th>Current answer</th></tr></thead><tbody><tr><td>Is every package signature verified?</td><td><strong>Yes</strong>, server-side, before install.</td></tr><tr><td>Does a signature prove the app is safe?</td><td><strong>No.</strong> It proves the bytes and publisher key.</td></tr><tr><td>Is the developer identity verified?</td><td><strong>Yes, when annotated.</strong> A maintainer can record a GitHub account and organization membership check in <code>developerVerified</code>; the store shows a verified-developer badge.</td></tr><tr><td>Is there a verified-publisher badge?</td><td><strong>No.</strong> The verified-developer annotation is an identity check, not a publisher certification.</td></tr><tr><td>Is there an independent security certification?</td><td><strong>No.</strong> There is no independent authority, audit evidence or security certification schema today.</td></tr><tr><td>Can a publisher or key be revoked?</td><td><strong>Yes.</strong> The trust store blocks install, update and launch; revoked apps can still be stopped and uninstalled.</td></tr><tr><td>Can a store grant permissions?</td><td><strong>No.</strong> Only the platform and the user consent path can.</td></tr></tbody></table></div>
+<aside class="rwds-callout" data-tone="warning"><strong>“Verified developer” is not “certified app”</strong><p>A GitHub-verified developer shows that a maintainer checked the account and organization at a point in time. A signed package shows the signer and integrity. Neither is a security review. Do not present either as a certified app.</p></aside>
 
 <h2 id="verified">What is verified today</h2>
 <ul>
@@ -83,10 +83,30 @@
   <li>Manifest schema and unknown-field rejection.</li>
   <li>Publisher ID consistency for updates.</li>
   <li>Publisher and signing-key revocation from the trust store.</li>
+  <li>GitHub developer identity and optional organization membership, recorded by a maintainer with the verification CLI.</li>
   <li>OS permission catalog validation and capability declarations.</li>
   <li>Source TLS trust and certificate fingerprint pinning.</li>
   <li>Install journal verification before the platform snapshot is published.</li>
 </ul>
+
+<h2 id="developer-verification">Verified developer identity</h2>
+<p>A listing can carry a <code>developerVerified</code> annotation. The store shows the GitHub-verified developer badge and links the account and organization. The annotation is written by a maintainer, not by the app and not by the signing key.</p>
+<figure class="code" data-code>
+    <figcaption><span>developer verification in listing.json</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;developer&quot;: &quot;Example Project&quot;,
+  &quot;developerGithub&quot;: &quot;alice&quot;,
+  &quot;developerOrg&quot;: &quot;example-org&quot;,
+  &quot;developerVerified&quot;: {
+    &quot;method&quot;: &quot;github-cli&quot;,
+    &quot;user&quot;: &quot;alice&quot;,
+    &quot;org&quot;: &quot;example-org&quot;,
+    &quot;checkedAt&quot;: &quot;2026-12-02T11:55:11Z&quot;
+  }
+}</code></pre>
+  </figure>
+<p>The check runs on a machine with an authenticated GitHub CLI. It confirms that the account exists and, when an organization is supplied, that the account is a member. The timestamp records when the check ran; it is not a live membership check. Private organization membership can only be confirmed with an appropriate token.</p>
+<p>This is an identity signal. It is not a code review, a security audit or a support promise. Remove the fields to withdraw the mark, and re-run the check after a developer or organization change. The package repository documents the exact command in <a href="https://github.com/rumahl/apps/blob/main/docs/developer-verification.md">developer verification</a>.</p>
 
 <h2 id="trust-store">Trust store and source trust</h2>
 <p>Package signatures are checked against the device’s configured trust store. A development image may use a development trust store; that is not a release certification. A store source is a separate trust decision: the source certificate is pinned per OS account and host, and a changed certificate asks again. The public store at <code>store.rumahl.com</code> is the official distribution surface, but its listing is still metadata; the signed package remains the trust anchor.</p>
@@ -96,22 +116,23 @@
   package signature          verified
   payload hashes             verified
   publisher identity         verified against trust store
+  developer identity         GitHub account/org annotation
   source TLS                 pinned per account + host
   install journal            verified before snapshot
   publisher/key revocation   supported
-  app behavior / security    NOT certified
-  publisher review           NOT implemented</code></pre>
+  app behavior / security    NOT independently certified
+  publisher review           NOT a security certification</code></pre>
   </figure>
 
 <h2 id="levels">Trust vocabulary</h2>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Label</th><th>Meaning</th><th>Available?</th></tr></thead><tbody><tr><td>Signed</td><td>The manifest and payload match a publisher key</td><td>Yes</td></tr><tr><td>Trusted source</td><td>The local account pinned the source certificate</td><td>Yes</td></tr><tr><td>Reviewed</td><td>A named reviewer checked behavior and permissions</td><td>No public program</td></tr><tr><td>Certified</td><td>A formal, revocable certification against published criteria</td><td>No</td></tr></tbody></table></div>
-<p>Use the exact label. A source-owned field cannot upgrade a package from signed to reviewed or certified.</p>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Label</th><th>Meaning</th><th>Available?</th></tr></thead><tbody><tr><td>Signed</td><td>The manifest and payload match a publisher key</td><td>Yes</td></tr><tr><td>Trusted source</td><td>The account pinned the source certificate</td><td>Yes</td></tr><tr><td>Developer verified</td><td>A maintainer checked the GitHub account and optional organization membership</td><td>Yes, when annotated</td></tr><tr><td>Reviewed</td><td>A named reviewer checked behavior and permissions</td><td>No independent public program</td></tr><tr><td>Certified</td><td>An independent, revocable security certification against published criteria</td><td>No</td></tr></tbody></table></div>
+<p>Use the exact label. A source-owned field cannot upgrade a package from signed to reviewed or certified. The verified-developer mark is an identity check, not a security certification.</p>
 
-<h2 id="review">What a certification program would need</h2>
+<h2 id="review">What an independent security certification would need</h2>
 <ul>
   <li>Published security and behavior criteria, not a vague badge.</li>
-  <li>A named authority, review record and evidence standard.</li>
-  <li>Publisher identity and key custody requirements.</li>
+  <li>An independent authority, review record and evidence standard.</li>
+  <li>Publisher identity and key custody requirements beyond a GitHub account check.</li>
   <li>Permission justification and data-flow review.</li>
   <li>Revocation, expiry and a response process for vulnerabilities.</li>
   <li>A reproducible way to verify that the reviewed package is the published package.</li>
@@ -119,11 +140,11 @@
 </ul>
 
 <h2 id="current">Current release gate</h2>
-<p>For now, use the package and source checks in <a href="/docs/publish/">Publish an app</a> and the runtime checks in <a href="/docs/testing/">Testing and release</a>. Do not describe a source listing as an endorsement. The Store’s metadata is descriptive; the signed manifest remains authoritative.</p>
+<p>For now, use the package and source checks in <a href="/docs/publish/">Publish an app</a> and the runtime checks in <a href="/docs/testing/">Testing and release</a>. The store can show a verified developer and a signed package; it cannot show an independent security certification. Do not describe a source listing as an endorsement.</p>
 
 <h2 id="next">Next</h2>
 <ul>
-  <li><a href="/docs/review/">Review and release</a> — a publisher preflight that is not a certification.</li>
+  <li><a href="/docs/review/">Review and release</a> — a publisher preflight that is not an independent certification.</li>
   <li><a href="/docs/publish/">Publish an app</a> — package document and index metadata.</li>
   <li><a href="/docs/store/">Build a store</a> — source trust and front page.</li>
   <li><a href="/docs/permissions/">Permissions</a> — what the user actually grants.</li>
@@ -137,7 +158,7 @@
     <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
   </div><nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-page-link previous" href="/docs/review/"><span>Previous</span><strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg> Review & release</strong></a></nav></article><aside class="toc" aria-label="On this page">
     <p class="toc-label">On this page</p>
-    <nav><a href="#answers" data-toc-link="answers" class="toc-level-2">Short answers</a><a href="#verified" data-toc-link="verified" class="toc-level-2">What is verified today</a><a href="#trust-store" data-toc-link="trust-store" class="toc-level-2">Trust store and source trust</a><a href="#levels" data-toc-link="levels" class="toc-level-2">Trust vocabulary</a><a href="#review" data-toc-link="review" class="toc-level-2">What a certification program would need</a><a href="#current" data-toc-link="current" class="toc-level-2">Current release gate</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <nav><a href="#answers" data-toc-link="answers" class="toc-level-2">Short answers</a><a href="#verified" data-toc-link="verified" class="toc-level-2">What is verified today</a><a href="#developer-verification" data-toc-link="developer-verification" class="toc-level-2">Verified developer identity</a><a href="#trust-store" data-toc-link="trust-store" class="toc-level-2">Trust store and source trust</a><a href="#levels" data-toc-link="levels" class="toc-level-2">Trust vocabulary</a><a href="#review" data-toc-link="review" class="toc-level-2">What an independent security certification would need</a><a href="#current" data-toc-link="current" class="toc-level-2">Current release gate</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
     <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg> Edit this page</a><button type="button" data-copy-link><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="10" width="10" height="4"/><rect x="4" y="14" width="4" height="8"/><rect x="6" y="22" width="10" height="4"/><rect x="16" y="10" width="10" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="16" y="22" width="10" height="4"/><rect x="12" y="14" width="8" height="4"/></g></svg> <span>Copy link</span></button></div>
   </aside></div></main>
         </div>
