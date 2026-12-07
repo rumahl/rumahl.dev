@@ -113,6 +113,7 @@ export const docsIndex = {
         <li><a href="/docs/apps/">Apps overview</a></li>
         <li><a href="/docs/build-an-app/">Build your first app</a></li>
         <li><a href="/docs/app-packages/">App packages & manifest</a></li>
+        <li><a href="/docs/app-packages/#services">Container services & sharing</a></li>
         <li><a href="/docs/app-hosting/">Hosting & bridge</a></li>
         <li><a href="/docs/permissions/">Permissions & capabilities</a></li>
         <li><a href="/docs/api/">HTTP API reference</a></li>
@@ -132,6 +133,7 @@ export const docsIndex = {
         <li><a href="/docs/storefront/">Build a custom storefront</a></li>
         <li><a href="/docs/store-guidelines/">Store guidelines</a></li>
         <li><a href="/docs/publish/">Publish an app</a></li>
+        <li><a href="/docs/publish/#release-dates">Release dates</a></li>
       </ul>
       <a class="docs-tile-link" href="/docs/stores/">Explore Stores ${icon('arrow-right')}</a>
     </article>
@@ -318,6 +320,7 @@ export const docsIndex = {
         <li><a href="/docs/store-guidelines/">Store guidelines</a></li>
         <li><a href="/docs/store-example/">Complete store example</a></li>
         <li><a href="/docs/publish/">Publish an app</a></li>
+        <li><a href="/docs/publish/#release-dates">Release dates</a></li>
         <li><a href="/docs/review/">Review & release</a></li>
         <li><a href="/docs/certification/">Certification & trust</a></li>
       </ul>

@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/store/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=2199c5af6d25" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=2199c5af6d25" />
-  <link rel="stylesheet" href="/assets/site.css?v=2199c5af6d25" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=397f97832a6f" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=397f97832a6f" />
+  <link rel="stylesheet" href="/assets/site.css?v=397f97832a6f" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -68,7 +68,7 @@
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="3" y="4" width="26" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="7" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="15" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="4" width="4" height="7"/><rect class="p-f" fill="var(--foreground)" x="5" y="11" width="22" height="17"/><rect class="p-s" fill="var(--surface)" x="7" y="13" width="18" height="13"/><rect class="p-a" fill="var(--accent)" x="8" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="18" width="6" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="19" width="4" height="2"/></svg></span>Stores</p>
 <h1>The public store and your own source.</h1>
 <p class="doc-lead">The public rumahl store is <a href="https://store.rumahl.com/">store.rumahl.com</a>: a storefront and the catalog API at <code>/api/catalog</code> for apps and themes. Package downloads and updates resolve to <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a>. Inside rumahl OS, every source uses the same Store app; the platform owns verification, installation and device trust.</p>
-<div class="doc-meta"><span>13 min read</span><span>Updated 1 December 2026</span><span>OS-owned sources · storeVersion 1</span></div>
+<div class="doc-meta"><span>14 min read</span><span>Updated 7 December 2026</span><span>OS-owned sources · storeVersion 1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="model">What a store is</h2>
@@ -156,6 +156,32 @@ https://raw.githubusercontent.com/owner/repo/main/catalog/store.json</code></pre
       &quot;downloads&quot;: 18400,
       &quot;featured&quot;: true,
       &quot;permissions&quot;: [&quot;Read personal files&quot;, &quot;Show notifications&quot;],
+      &quot;runtime&quot;: &quot;container&quot;,
+      &quot;lifecycle&quot;: &quot;always-on&quot;,
+      &quot;services&quot;: [
+        {
+          &quot;id&quot;: &quot;database&quot;,
+          &quot;image&quot;: &quot;docker.io/library/postgres@sha256:…&quot;,
+          &quot;kind&quot;: &quot;postgresql&quot;,
+          &quot;shareable&quot;: true,
+          &quot;sharingEnv&quot;: {
+            &quot;host&quot;: &quot;DB_HOSTNAME&quot;,
+            &quot;port&quot;: &quot;DB_PORT&quot;,
+            &quot;database&quot;: &quot;DB_DATABASE_NAME&quot;,
+            &quot;user&quot;: &quot;DB_USERNAME&quot;,
+            &quot;password&quot;: &quot;DB_PASSWORD&quot;
+          }
+        }
+      ],
+      &quot;service&quot;: { &quot;kind&quot;: &quot;postgresql&quot;, &quot;isolation&quot;: &quot;database&quot; },
+      &quot;versionHistory&quot;: [
+        {
+          &quot;version&quot;: &quot;1.0.0&quot;,
+          &quot;publishedAt&quot;: &quot;2026-12-04&quot;,
+          &quot;packageUrl&quot;: &quot;https://store.example/packages/notes.package.json&quot;,
+          &quot;signed&quot;: true
+        }
+      ],
       &quot;iconUrl&quot;: &quot;https://store.example/media/notes-icon.png&quot;,
       &quot;screenshots&quot;: [&quot;https://store.example/media/notes-screen.png&quot;]
     }
@@ -168,8 +194,10 @@ https://raw.githubusercontent.com/owner/repo/main/catalog/store.json</code></pre
 
 <h2 id="front-page">3. Design the common front page</h2>
 <p>This section describes the front page <strong>inside rumahl OS</strong> and the public storefront. It is metadata-driven and shared by every source. A source shapes the editorial composition through optional fields, not injected HTML, CSS or JavaScript:</p>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Effect</th></tr></thead><tbody><tr><td><code>editorial.hero</code></td><td>Shared landscape hero: eyebrow, title, summary, CTA label, target and image</td></tr><tr><td><code>editorial.featured[]</code></td><td>Ordered app ids for the five-card featured row</td></tr><tr><td><code>editorial.popular[]</code> / <code>recent[]</code></td><td>Ordered app ids for the Popular now and New arrivals rank rows</td></tr><tr><td><code>editorial.feature</code></td><td>Tinted editorial band: eyebrow, title, summary, CTA, target and app icon ids</td></tr><tr><td><code>editorial.collections[]</code></td><td>Up to six curated collection cards with title, summary, category and image</td></tr><tr><td><code>description</code> / <code>releaseNotes</code></td><td>Longer source copy for detail pages; bounded by the index parser</td></tr><tr><td><code>featured: true</code></td><td>Fallback ordering when a source does not provide shared editorial content</td></tr><tr><td><code>category</code> / <code>categories</code></td><td>Category filter and card tags; up to six values</td></tr><tr><td><code>rating</code></td><td>A number from 0 to 5; optional detail metadata</td></tr><tr><td><code>downloads</code></td><td>A non-negative integer; optional detail metadata</td></tr><tr><td><code>sourceUrl</code></td><td>Optional HTTPS source repository link shown on the app detail page</td></tr><tr><td><code>permissions</code></td><td>Human-readable source metadata; the signed manifest stays authoritative</td></tr><tr><td><code>fullAccess: true</code></td><td>Marks an app as full system access and shows a risk warning before install. Use only when true; it is not a grant</td></tr><tr><td><code>iconUrl</code> / <code>screenshots</code></td><td>Same-origin metadata artwork; up to 8 MiB each</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Effect</th></tr></thead><tbody><tr><td><code>editorial.hero</code></td><td>Shared landscape hero: eyebrow, title, summary, CTA label, target and image</td></tr><tr><td><code>editorial.featured[]</code></td><td>Ordered app ids for the five-card featured row</td></tr><tr><td><code>editorial.popular[]</code> / <code>recent[]</code></td><td>Ordered app ids for the Popular now and New arrivals rank rows</td></tr><tr><td><code>editorial.feature</code></td><td>Tinted editorial band: eyebrow, title, summary, CTA, target and app icon ids</td></tr><tr><td><code>editorial.collections[]</code></td><td>Up to six curated collection cards with title, summary, category and image</td></tr><tr><td><code>description</code> / <code>releaseNotes</code></td><td>Longer source copy for detail pages; bounded by the index parser</td></tr><tr><td><code>featured: true</code></td><td>Fallback ordering when a source does not provide shared editorial content</td></tr><tr><td><code>category</code> / <code>categories</code></td><td>Category filter and card tags; up to six values</td></tr><tr><td><code>rating</code></td><td>A number from 0 to 5; optional detail metadata</td></tr><tr><td><code>downloads</code></td><td>A non-negative integer; optional detail metadata</td></tr><tr><td><code>sourceUrl</code></td><td>Optional HTTPS source repository link shown on the app detail page</td></tr><tr><td><code>permissions</code></td><td>Human-readable source metadata; the signed manifest stays authoritative</td></tr><tr><td><code>runtime</code> / <code>lifecycle</code></td><td>Runtime kind and <code>on-demand</code>/<code>always-on</code> lifecycle from the package</td></tr><tr><td><code>services[]</code></td><td>Container services the app installs: id, image, <code>kind</code>, <code>shareable</code>, <code>sharingEnv</code> and <code>dependsOn</code></td></tr><tr><td><code>service</code></td><td>Provider block for a standalone service app: <code>kind</code> and <code>database</code>/<code>keyspace</code> isolation</td></tr><tr><td><code>versionHistory[]</code></td><td>Per-release package URL, signature flag and optional <code>publishedAt</code> date</td></tr><tr><td><code>fullAccess: true</code></td><td>Marks an app as full system access and shows a risk warning before install. Use only when true; it is not a grant</td></tr><tr><td><code>iconUrl</code> / <code>screenshots</code></td><td>Same-origin metadata artwork; up to 8 MiB each</td></tr></tbody></table></div>
 <aside class="rwds-callout"><strong>Optional can be omitted</strong><p>Missing icons and screenshots fall back to generated monogram artwork. A source without <code>editorial</code> gets a derived hero and category collections, and featured flags fall back to the ranked catalogue. The Store does not invent ratings, downloads or a verified-publisher badge.</p></aside>
+<p>A service app is a normal app entry. <code>service</code> marks the package as a shared provider; <code>services[].shareable</code> says whether an app can reuse a provider instead of installing a private copy. The actual choice belongs to the user in the OS install flow, not to the storefront. A storefront may show “what it installs” and whether a container is shareable, but must not claim that a shared install happened.</p>
+<p>Release dates live in <code>listing.json</code> under <code>releaseDates</code> and the catalog copies them into <code>versionHistory[].publishedAt</code> as a <code>YYYY-MM-DD</code> value. The date is display metadata; the signed manifest remains authoritative. Apps without a recorded date simply omit the field.</p>
 <aside class="rwds-callout" data-tone="important"><strong>Web-only showcase fields</strong><p>The public web storefront also reads <code>showcase</code> and <code>showcaseEditorial</code> for real projects shown as example listings. They are separate from the signed <code>apps</code> array, are labelled as examples and are ignored by the OS installer.</p></aside>
 <p>A custom storefront is not limited to this metadata layout. It is your own website; see the next section.</p>
 
@@ -272,6 +300,6 @@ https://raw.githubusercontent.com/owner/repo/main/catalog/store.json</code></pre
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=2199c5af6d25" defer></script>
+  <script src="/assets/site.js?v=397f97832a6f" defer></script>
 </body>
 </html>

@@ -78,6 +78,7 @@ export const apps = {
     ${card('/docs/app-packages/', 'package', 'Contract', 'App packages & manifest', 'Every field, limit, entrypoint, permission and digest.', 'Read the package contract')}
     ${card('/docs/app-hosting/', 'platform', 'Runtime', 'Hosting & bridge', 'Catalog, launch authority, leases, isolation and the bridge.', 'Read the hosting contract')}
     ${card('/docs/app-lifecycle/', 'terminal', 'Operations', 'Lifecycle & data', 'Install journal, databases, secrets and uninstall order.', 'Read the lifecycle')}
+    ${card('/docs/app-packages/#services', 'package', 'Container', 'Service stacks & sharing', 'Multi-service stacks, service-only packages and shared providers.', 'Read the service contract')}
   </div>
 </section>
 

@@ -11,7 +11,7 @@ export const storefront = {
 <p class="eyebrow">Stores · storefront</p>
 <h1>Build a custom storefront.</h1>
 <p class="doc-lead">Build a public website where people can find your apps, read release details and copy your source URL. The official rumahl storefront is <code>store.rumahl.com</code>; this guide is for a custom source that keeps the same signed-package and OS Store rules.</p>
-<div class="doc-meta"><span>9 min read</span><span>Updated 26 November 2026</span><span>External website · store.json</span></div>
+<div class="doc-meta"><span>10 min read</span><span>Updated 7 December 2026</span><span>External website · store.json</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <p>If you still need an index, define your source and publish a catalogue with the <a href="/docs/store/">store source guide</a>.</p>
@@ -44,6 +44,7 @@ ${code('text', `store.example
   <li>Keep the website and the index in sync.</li>
 </ol>
 <p>If your website is on a different origin from the index, serve CORS headers that allow <code>GET</code>. If you cannot allow CORS, proxy the index through your own server and validate the response before rendering it.</p>
+<p>The catalog also carries the current container services and version history. Use <code>services[]</code> to show what an app installs, <code>service</code> to identify a standalone service package, and <code>versionHistory[].publishedAt</code> to show release dates. A service entry’s <code>shareable</code> flag describes capability only; whether an app uses a shared provider is chosen by the user in rumahl OS. There is no storefront install path that can make that choice for them.</p>
 
 <h2 id="index">Read the index</h2>
 <p>The index is deliberately small and source-owned. Required fields fail the catalogue when missing; optional fields can be omitted. The optional <code>editorial</code> block lets the public storefront and the native RUI Store show the same hero, five featured apps and curated collections. A custom storefront may render it or derive its own layout.</p>
@@ -80,6 +81,7 @@ ${code('ts', `type StoreIndex = {
     }>;
   };
   apps: StoreApp[];
+  themes?: StoreTheme[];
   // Optional web-storefront example listings. Ignored by the OS installer.
   showcase?: StoreApp[];
   showcaseEditorial?: unknown;
@@ -99,6 +101,42 @@ type StoreApp = {
   downloads?: number;
   featured?: boolean;
   permissions?: string[];
+  runtime?: "web" | "container" | "native";
+  lifecycle?: "on-demand" | "always-on";
+  services?: Array<{
+    id: string;
+    image: string;
+    kind?: string;
+    shareable?: boolean;
+    sharingEnv?: {
+      host?: string;
+      port?: string;
+      database?: string;
+      user?: string;
+      password?: string;
+    };
+    dependsOn?: string[];
+  }>;
+  service?: { kind: string; isolation: "database" | "keyspace" };
+  versionHistory?: Array<{
+    version: string;
+    publishedAt?: string;
+    packageUrl?: string;
+    signed?: boolean;
+  }>;
+  iconUrl?: string;
+  screenshots?: string[];
+};
+
+type StoreTheme = {
+  id: string;
+  title: string;
+  version: string;
+  summary?: string;
+  author?: string;
+  packageUrl: string;
+  categories?: string[];
+  modes: string[];
   iconUrl?: string;
   screenshots?: string[];
 };`, 'storefront/index.ts')}

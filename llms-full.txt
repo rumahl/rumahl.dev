@@ -128,13 +128,41 @@ Product, documentation and site changes. This page tracks the developer site, th
 
 
 
- 12 entries
+ 13 entries
  Filter in the sidebar
 
 
 
 
- 2 Dec 2026 Latest
+ 7 Dec 2026 Latest
+
+ Apps Stores Platform Docs
+
+
+## Shared container services, release dates and service apps
+
+
+
+The store now shows what a container app installs, lists PostgreSQL and Valkey as standalone service apps, and can reuse one provider across compatible apps with per-app data isolation.
+
+
+
+- The catalog exposes container `services`, a `service` provider block and `shareable` flags; the storefront shows “What it installs” with logos, roles and project links.
+
+- PostgreSQL and Valkey are signed service packages. A provider is always-on, has no app window and can be installed from the Store on its own.
+
+- The supervisor removes a consumer's private service, attaches the provider to the app network and provisions an isolated database/role or cache keyspace. Apps can opt out with `sharing: "unsupported"`; the user chooses at install.
+
+- Existing installations keep their private/shared mode across updates, and a provider cannot be uninstalled while it is in use.
+
+- Release dates are recorded in `listing.json` and shown as `versionHistory[].publishedAt`; existing releases were backfilled from GitHub.
+
+ [Shared services](/docs/runtime-kinds/#container-sharing)[Service manifests](/docs/app-packages/#services)[Release dates](/docs/publish/#release-dates)[Store catalog](/docs/store/)
+
+
+
+
+ 2 Dec 2026
 
  Platform Docs
 
@@ -623,6 +651,7 @@ Start with the web runtime. Bundle the interface and its assets, then sign the m
  [Contract ### App packages & manifest Every field, limit, entrypoint, permission and digest. Read the package contract](/docs/app-packages/)
  [Runtime ### Hosting & bridge Catalog, launch authority, leases, isolation and the bridge. Read the hosting contract](/docs/app-hosting/)
  [Operations ### Lifecycle & data Install journal, databases, secrets and uninstall order. Read the lifecycle](/docs/app-lifecycle/)
+ [Container ### Service stacks & sharing Multi-service stacks, service-only packages and shared providers. Read the service contract](/docs/app-packages/#services)
 
 
 
@@ -1671,12 +1700,113 @@ In the app, show the same disclosure before the first sign-in or connection atte
 | Kind | Entrypoint | Current behaviour |
 | --- | --- | --- |
 | web | web-asset | Published under the installation asset root and hosted in a sandboxed iframe |
-| container | container-artifact | Staged through the runtime supervisor, attached to a per-app network and launched through the app-host proxy; lifecycle on-demand or always-on |
+| container | container-artifact or runtime.services[] | Embedded image or digest-pinned registry service stack, attached to a per-app network and launched through the app-host proxy; lifecycle on-demand or always-on |
 | native | native-artifact | Signed executable staged by the supervisor and run headless in a bubblewrap sandbox under a default-deny publisher policy |
 
 
 
-This guide uses the web runtime. Container apps have a separate image, network and HTTP endpoint contract. Native apps are headless executables under an explicit device policy and have no web bridge, database, OIDC client or channel in this release. App and theme packages are distributed through the public store at `store.rumahl.com`; certification and support programs are separate.
+This guide uses the web runtime for the first examples. Container apps can use one embedded image or a registry service stack. Native apps are headless executables under an explicit device policy and have no web bridge, database, OIDC client or channel in this release. App and theme packages are distributed through the public store at `store.rumahl.com`; certification and support programs are separate.
+
+## Container service stacks and sharing
+
+A container package can declare `runtime.services[]` instead of one embedded `container-artifact`. Each service has a stable id, a digest-pinned image and optional environment, volumes, dependencies, ports, capabilities, devices, sysctls, network, user, read-only root filesystem and command. The stack still declares at most one HTTP endpoint, and a service-only package can have none.
+
+
+
+| Service field | Purpose |
+| --- | --- |
+| id | Stable lowercase service id used by entrypoints and dependsOn. |
+| image | Immutable registry reference with an @sha256: digest. |
+| serviceKind | Stable upstream kind, for example postgresql, valkey or minio. |
+| sharing | optional (default) or unsupported for an app that needs its private service. |
+| sharingEnv | Environment names a shared provider fills in: host, port, database, user and password. |
+| environment[] | Literal value or a per-installation secret name. |
+| volumes[] | Stable data name and absolute container path. |
+| dependsOn[] | Start-order dependencies inside the stack. |
+| ports[] | Optional loopback-published ports; LAN access goes through the app host. |
+| capabilities[], devices[], sysctls[] | Small allowlisted privileges for a specific service. |
+
+
+
+
+
+**multi-service manifest excerpt**
+
+```
+"runtime": {
+  "kind": "container",
+  "services": [
+    {
+      "id": "database",
+      "serviceKind": "postgresql",
+      "sharing": "optional",
+      "sharingEnv": {
+        "host": "DB_HOSTNAME",
+        "port": "DB_PORT",
+        "database": "DB_DATABASE_NAME",
+        "user": "DB_USERNAME",
+        "password": "DB_PASSWORD"
+      },
+      "image": "docker.io/library/postgres@sha256:…",
+      "volumes": [{ "name": "data", "path": "/var/lib/postgresql/data" }]
+    },
+    {
+      "id": "app",
+      "image": "ghcr.io/example/app@sha256:…",
+      "dependsOn": ["database"],
+      "volumes": [{ "name": "data", "path": "/data" }]
+    }
+  ],
+  "entrypoints": [
+    { "id": "main", "kind": "endpoint", "service": "app", "endpoint": "web", "port": 8080, "path": "/" }
+  ]
+}
+```
+
+
+
+A standalone service package marks itself as a provider with `app.service`. It has no HTTP entrypoint and is installed as an always-on service:
+
+
+
+**service provider manifest excerpt**
+
+```
+"app": {
+  "appId": "service.postgresql",
+  "version": "17.12.0",
+  "displayName": "PostgreSQL",
+  "service": { "kind": "postgresql", "isolation": "database" },
+  "runtime": {
+    "kind": "container",
+    "services": [
+      {
+        "id": "postgres",
+        "serviceKind": "postgresql",
+        "sharing": "optional",
+        "image": "docker.io/library/postgres@sha256:…",
+        "environment": [
+          { "name": "POSTGRES_USER", "value": "rumahl" },
+          { "name": "POSTGRES_PASSWORD", "secret": "admin-password" },
+          { "name": "POSTGRES_DB", "value": "rumahl" }
+        ],
+        "volumes": [{ "name": "data", "path": "/var/lib/postgresql/data" }]
+      }
+    ],
+    "entrypoints": []
+  },
+  "lifecycle": "always-on"
+}
+```
+
+
+
+`isolation` is `database` for a server that gives each app its own database and role, or `keyspace` for a cache that gives each app its own namespace. The Store lists service packages as installable services; the OS never launches them as app windows.
+
+> **Sharing is a user choice, with an app opt-out**
+> An app that can run against a shared provider leaves sharing at optional and maps its connection variables in sharingEnv. The user decides at install whether to reuse a provider or keep a private copy. Apps that need a custom image, extension or pinned fork set sharing: "unsupported". Existing installations keep the mode they were installed with.
+
+The supervisor connects the provider to the consumer network, injects the connection values and provisions an isolated database/role or cache keyspace. A provider cannot be uninstalled while another installation uses it. The runtime page has the full lifecycle and status matrix.
 
 ## Manifest fields
 
@@ -1689,6 +1819,8 @@ This guide uses the web runtime. Container apps have a separate image, network a
 | app.appId | Stable app identity. |
 | app.version | App version, independent of the package format. |
 | app.runtime | Runtime kind and entrypoints. |
+| app.runtime.services[] | Container service stack; required for registry images and multi-service apps. |
+| app.service | Standalone shared service provider: kind and database / keyspace isolation. |
 | app.lifecycle | on-demand or always-on where supported. |
 | app.permissions[] | Requested permissions with a scope and required flag. |
 | app.providedCapabilities[] | Operations the app can serve through the bridge. |
@@ -2064,7 +2196,7 @@ All three runtimes ship with an install and launch path. They differ in isolatio
 
 
 > **Status labels**
-> Web · available means a signed package, import, a sandboxed frame and the bridge. Container · available means a signed artifact, a staged image, a per-app network and an HTTP endpoint launched through the app-host proxy. Native · available means a signed executable staged by the supervisor and run in a bubblewrap sandbox under a default-deny policy. Themes · available means themes install locally and are distributed through the public store. Store · available means the public catalog at store.rumahl.com, with downloads and updates from github.com/rumahl/apps; apps and themes share it. Trust · revocation means publisher and key revocation exist; certification does not.
+> Web · available means a signed package, import, a sandboxed frame and the bridge. Container · available means a signed package with an embedded image or digest-pinned runtime.services, a per-app network, HTTP endpoint readiness where one is declared, and the app-host proxy. Service-only providers can run without an HTTP endpoint. Native · available means a signed executable staged by the supervisor and run in a bubblewrap sandbox under a default-deny policy. Themes · available means themes install locally and are distributed through the public store. Store · available means the public catalog at store.rumahl.com, with downloads and updates from github.com/rumahl/apps; apps and themes share it. Trust · revocation means publisher and key revocation exist; certification does not.
 
 ## Status at a glance
 
@@ -2073,7 +2205,7 @@ All three runtimes ship with an install and launch path. They differ in isolatio
 | Runtime | Status | What that means |
 | --- | --- | --- |
 | web | available | Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at store.rumahl.com; the installer runs from the setup page, and a support period is a separate program. |
-| container | available | Signed artifact, staged image, per-app Docker network, HTTP endpoint readiness and app-host proxy launch. A general non-HTTP action bridge is still missing. |
+| container | available | Signed package with one embedded image or digest-pinned runtime.services, per-app Docker network, HTTP endpoint readiness, app-host launch and shared service providers. A general non-HTTP action bridge is still missing. |
 | native | available | Signed executable, admin opt-in, publisher allowlist, one-time consent, supervisor staging, bubblewrap sandbox and headless start/stop. Brokered capabilities and syscall hardening are still missing. |
 | Themes | available | Theme packages install and run locally and are distributed through the same public store as apps. Certification and support rules are still missing. |
 | Store | available | The public storefront and catalog API live at store.rumahl.com ( /api/catalog ). Package downloads and updates resolve to github.com/rumahl/apps; the store implementation is github.com/rumahl/store.rumahl.com. |
@@ -2090,7 +2222,7 @@ These are the remaining gaps between the runtime contracts and a complete public
 | Area | What is missing |
 | --- | --- |
 | Web | A long-term support/compatibility promise; the installer exists, a hardware support list does not |
-| Container | General action bridge for non-HTTP container apps |
+| Container | General action bridge for non-HTTP container apps; automatic migration between private and shared services |
 | Native | Seccomp/resource policy and brokered file, database, OIDC and channel contracts |
 | Themes | Theme certification and support rules |
 | Trust | Certification program, independent review authority, stable support promise, theme revocation |
@@ -2139,7 +2271,91 @@ Start with [Build your first app](/docs/build-an-app/) for the working developer
 
 ## Container — available
 
-A container app declares one OCI/Docker image and one HTTP endpoint. The runtime supervisor stages the image through the authenticated image socket, creates a per-installation Docker network and starts the container without publishing a host port. The app host proxy reaches the container's private address, and the root broker writes the installation's nginx upstream.
+A container app declares either one embedded OCI/Docker image or a stack of digest-pinned registry services. A stack can contain the app plus databases, caches or brokers. A service-only package has no HTTP endpoint when it is a shared provider.
+
+For a multi-service stack, the signed manifest lists `runtime.services[]`. The supervisor pulls every image by digest, creates the services on the app's private network, starts them in `dependsOn` order and waits for the single declared HTTP endpoint. Environment, volumes, ports, capabilities, devices and the user are declared per service. `secret` environment entries are generated once per installation and shared by services that use the same secret name.
+
+### Shared service providers
+
+A service can name a stable `serviceKind` such as `postgresql` or `valkey` and set `sharing` to `optional` (default) or `unsupported`. A standalone service package adds a signed `app.service` block with the kind and an isolation mode:
+
+
+
+- `database`: the provider creates a separate database and role for each app.
+
+- `keyspace`: the provider gives each app a separate cache keyspace.
+
+
+When the user allows shared services, the supervisor finds a running provider of the same kind, removes the consumer's private service from its stack, connects the provider to the consumer network under the consumer service id and injects the connection values. PostgreSQL gets a deterministic database, role and password; Valkey gets a deterministic database index. Apps that need a custom image or extension declare `unsupported` and keep their private service. An existing installation keeps the mode it was installed with, so an update does not silently switch it.
+
+Service packages are normal signed app packages with `lifecycle: always-on` and no HTTP entrypoint. They appear in the Store as installable service listings and are not launchable windows.
+
+
+
+**service provider manifest excerpt**
+
+```
+{
+  "appId": "service.postgresql",
+  "service": { "kind": "postgresql", "isolation": "database" },
+  "runtime": {
+    "kind": "container",
+    "services": [
+      {
+        "id": "postgres",
+        "serviceKind": "postgresql",
+        "sharing": "optional",
+        "image": "docker.io/library/postgres@sha256:…",
+        "environment": [
+          { "name": "POSTGRES_USER", "value": "rumahl" },
+          { "name": "POSTGRES_PASSWORD", "secret": "admin-password" },
+          { "name": "POSTGRES_DB", "value": "rumahl" }
+        ],
+        "volumes": [{ "name": "data", "path": "/var/lib/postgresql/data" }]
+      }
+    ],
+    "entrypoints": []
+  },
+  "lifecycle": "always-on"
+}
+```
+
+
+
+
+
+**consumer service stack manifest excerpt**
+
+```
+{
+  "runtime": {
+    "kind": "container",
+    "services": [
+      {
+        "id": "database",
+        "serviceKind": "postgresql",
+        "sharing": "optional",
+        "sharingEnv": {
+          "host": "DB_HOSTNAME",
+          "port": "DB_PORT",
+          "database": "DB_DATABASE_NAME",
+          "user": "DB_USERNAME",
+          "password": "DB_PASSWORD"
+        },
+        "image": "docker.io/library/postgres@sha256:…"
+      },
+      { "id": "app", "image": "ghcr.io/example/app@sha256:…", "dependsOn": ["database"] }
+    ],
+    "entrypoints": [
+      { "id": "main", "kind": "endpoint", "service": "app", "endpoint": "web", "port": 8080, "path": "/" }
+    ]
+  }
+}
+```
+
+
+
+Existing packages that use a standard upstream image are matched by repository. `docker.io/library/postgres` maps to `postgresql`; a fork such as Immich's PostgreSQL image does not, so it stays dedicated to the app that ships it.
 
 
 
@@ -2155,34 +2371,19 @@ A container app declares one OCI/Docker image and one HTTP endpoint. The runtime
 
 - WebSocket traffic is proxied through the same authenticated app host.
 
+- A shared provider cannot be uninstalled while another installation still uses it.
 
 
-
-**container manifest excerpt**
-
-```
-{
-  "runtime": {
-    "kind": "container",
-    "entrypoints": [
-      { "id": "service", "kind": "container-artifact", "path": "runtime/server.oci" },
-      { "id": "main", "kind": "endpoint", "endpoint": "web" }
-    ]
-  },
-  "lifecycle": "always-on"
-}
-```
-
-
-
-> **The image is inside the package signature, not separately signed**
-> The package signature covers the image archive and every declared file. The OCI image itself is not independently signed. The app-host proxy protects browser routing; it does not make every local process on the device unable to reach the container bridge address.
+> **Registry images are pinned, not independently signed**
+> The package signature covers the manifest and every declared digest. A registry service image is pulled by its immutable sha256 digest, but the image itself is not separately signed. The app-host proxy protects browser routing; it does not make every local process on the device unable to reach the container bridge address.
 
 ### Still missing
 
 
 
 - A general bidirectional action bridge for containers that are not plain HTTP services.
+
+- Automatic migration of an existing installation between private and shared services.
 
 
 ## Native — available under a default-deny policy
@@ -2296,7 +2497,8 @@ See [Review](/docs/review/), [Certification and trust](/docs/certification/) and
 | --- | --- |
 | A signed app with a UI and local state | Web |
 | A static app that consumes capabilities or broker network access | Web |
-| An always-on service with an HTTP endpoint | Container |
+| An always-on service with or without an HTTP endpoint | Container |
+| A shared PostgreSQL or Valkey provider | Container service package (always-on, no HTTP endpoint) |
 | A headless signed executable under an administrator policy | Native |
 | Direct host integration | Not available through an app; use an isolated platform service by design |
 | A theme for the shell | The public store at store.rumahl.com, or a local package |
@@ -4630,6 +4832,32 @@ A GitHub repository without `store.json` can still be a single-app source. The s
       "downloads": 18400,
       "featured": true,
       "permissions": ["Read personal files", "Show notifications"],
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "database",
+          "image": "docker.io/library/postgres@sha256:…",
+          "kind": "postgresql",
+          "shareable": true,
+          "sharingEnv": {
+            "host": "DB_HOSTNAME",
+            "port": "DB_PORT",
+            "database": "DB_DATABASE_NAME",
+            "user": "DB_USERNAME",
+            "password": "DB_PASSWORD"
+          }
+        }
+      ],
+      "service": { "kind": "postgresql", "isolation": "database" },
+      "versionHistory": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-04",
+          "packageUrl": "https://store.example/packages/notes.package.json",
+          "signed": true
+        }
+      ],
       "iconUrl": "https://store.example/media/notes-icon.png",
       "screenshots": ["https://store.example/media/notes-screen.png"]
     }
@@ -4677,6 +4905,10 @@ This section describes the front page **inside rumahl OS** and the public storef
 | downloads | A non-negative integer; optional detail metadata |
 | sourceUrl | Optional HTTPS source repository link shown on the app detail page |
 | permissions | Human-readable source metadata; the signed manifest stays authoritative |
+| runtime / lifecycle | Runtime kind and on-demand / always-on lifecycle from the package |
+| services[] | Container services the app installs: id, image, kind, shareable, sharingEnv and dependsOn |
+| service | Provider block for a standalone service app: kind and database / keyspace isolation |
+| versionHistory[] | Per-release package URL, signature flag and optional publishedAt date |
 | fullAccess: true | Marks an app as full system access and shows a risk warning before install. Use only when true; it is not a grant |
 | iconUrl / screenshots | Same-origin metadata artwork; up to 8 MiB each |
 
@@ -4684,6 +4916,10 @@ This section describes the front page **inside rumahl OS** and the public storef
 
 > **Optional can be omitted**
 > Missing icons and screenshots fall back to generated monogram artwork. A source without editorial gets a derived hero and category collections, and featured flags fall back to the ranked catalogue. The Store does not invent ratings, downloads or a verified-publisher badge.
+
+A service app is a normal app entry. `service` marks the package as a shared provider; `services[].shareable` says whether an app can reuse a provider instead of installing a private copy. The actual choice belongs to the user in the OS install flow, not to the storefront. A storefront may show “what it installs” and whether a container is shareable, but must not claim that a shared install happened.
+
+Release dates live in `listing.json` under `releaseDates` and the catalog copies them into `versionHistory[].publishedAt` as a `YYYY-MM-DD` value. The date is display metadata; the signed manifest remains authoritative. Apps without a recorded date simply omit the field.
 
 > **Web-only showcase fields**
 > The public web storefront also reads showcase and showcaseEditorial for real projects shown as example listings. They are separate from the signed apps array, are labelled as examples and are ignored by the OS installer.
@@ -4874,6 +5110,8 @@ store.example
 
 If your website is on a different origin from the index, serve CORS headers that allow `GET`. If you cannot allow CORS, proxy the index through your own server and validate the response before rendering it.
 
+The catalog also carries the current container services and version history. Use `services[]` to show what an app installs, `service` to identify a standalone service package, and `versionHistory[].publishedAt` to show release dates. A service entry’s `shareable` flag describes capability only; whether an app uses a shared provider is chosen by the user in rumahl OS. There is no storefront install path that can make that choice for them.
+
 ## Read the index
 
 The index is deliberately small and source-owned. Required fields fail the catalogue when missing; optional fields can be omitted. The optional `editorial` block lets the public storefront and the native RUI Store show the same hero, five featured apps and curated collections. A custom storefront may render it or derive its own layout.
@@ -4916,6 +5154,7 @@ type StoreIndex = {
     }>;
   };
   apps: StoreApp[];
+  themes?: StoreTheme[];
   // Optional web-storefront example listings. Ignored by the OS installer.
   showcase?: StoreApp[];
   showcaseEditorial?: unknown;
@@ -4935,6 +5174,42 @@ type StoreApp = {
   downloads?: number;
   featured?: boolean;
   permissions?: string[];
+  runtime?: "web" | "container" | "native";
+  lifecycle?: "on-demand" | "always-on";
+  services?: Array<{
+    id: string;
+    image: string;
+    kind?: string;
+    shareable?: boolean;
+    sharingEnv?: {
+      host?: string;
+      port?: string;
+      database?: string;
+      user?: string;
+      password?: string;
+    };
+    dependsOn?: string[];
+  }>;
+  service?: { kind: string; isolation: "database" | "keyspace" };
+  versionHistory?: Array<{
+    version: string;
+    publishedAt?: string;
+    packageUrl?: string;
+    signed?: boolean;
+  }>;
+  iconUrl?: string;
+  screenshots?: string[];
+};
+
+type StoreTheme = {
+  id: string;
+  title: string;
+  version: string;
+  summary?: string;
+  author?: string;
+  packageUrl: string;
+  categories?: string[];
+  modes: string[];
   iconUrl?: string;
   screenshots?: string[];
 };
@@ -5809,12 +6084,16 @@ Start with the package source (manifest template, Compose files and payload) and
 
 - Test install and launch from a local source, not only from a directory import.
 
+- For a container stack, declare `runtime.services[]`. For a shared provider, add `app.service` and use `lifecycle: always-on`.
+
 
 > **Publisher identity is not a certification**
 > A matching publisher ID proves which key signed the package. It does not prove the app is safe, reviewed or certified. Do not label a package “verified” beyond what the signature actually states.
 
 > **Two repositories, two jobs**
 > The public storefront and catalog API live at store.rumahl.com. The app and theme packages live at github.com/rumahl/apps. The store implementation is a separate repository at github.com/rumahl/store.rumahl.com. Do not mirror package bytes into the storefront repository.
+
+Container service stacks and shared providers are signed like any other package. A provider sets `app.service` and `runtime.services`, has no HTTP endpoint and uses `always-on`. A consumer leaves `sharing` at `optional` and maps its connection variables in `sharingEnv`; an app that needs a custom image sets `sharing: "unsupported"`. The catalog exposes both, but the OS install flow makes the user-facing choice.
 
 ## 2. Build the store package document
 
@@ -5882,6 +6161,30 @@ The source index points at the package document and supplies display metadata. R
 | iconUrl / screenshots | Same origin as the index, supported image types, 8 MiB max |
 
 
+
+The catalog derives `services[]` and `service` from the signed package. Do not add those fields to `listing.json` or the source index; the package remains authoritative.
+
+### Release dates
+
+Record the upstream publication date in `apps/ /listing.json` as a `releaseDates` map. The catalog copies the value into `versionHistory[].publishedAt` so the storefront and the native Store can show it next to each version.
+
+
+
+**listing release dates**
+
+```
+{
+  "release": "1.2.3",
+  "releaseDates": {
+    "1.2.3": "2026-12-04",
+    "1.2.2": "2026-11-18"
+  }
+}
+```
+
+
+
+`auto-update.mjs` records the date of every new upstream release. For existing releases, run `scripts/backfill-release-dates.mjs`; it reads the GitHub release dates and fills the map without touching the signed packages. A date is display metadata, not part of the signature: never use it to infer trust or compatibility.
 
 ## 4. Appear on the storefront
 
@@ -5959,6 +6262,10 @@ The public catalog lives in [github.com/rumahl/apps](https://github.com/rumahl/a
 - If the app needs an external service or account, the listing states the feature and what still works without it.
 
 - Icon and screenshots are real, same-origin and show the actual app.
+
+- Release dates match the upstream publication; the signed manifest remains authoritative.
+
+- A service provider declares a stable `serviceKind` and isolation mode; consumers map `sharingEnv` or opt out.
 
 - A local install, launch, denial path and uninstall are tested.
 
@@ -7462,7 +7769,7 @@ The current image reaches the web setup and the shell. This page separates what 
 | Setup | Web setup for accounts, DHCP/static networking, Wi-Fi and NTP; lock, power and recovery. |
 | Platform | Local accounts and OIDC, sessions, roles/policies, audit log; web, container and policy-gated native runtimes; per-app data, quotas, encrypted personal files and SQLite backups. |
 | Bridge | Notifications, window controls, theme, settings, brokered network (public/private/local), weather warnings, files, capabilities, pets, clipboard, app list and own storage usage. Every method is capability-gated. |
-| Store | Signed catalog and root-signed trust metadata, key rotation without an OS image, unsigned packages only with explicit consent, developer verification and a bot-maintained catalog. |
+| Store | Signed catalog and root-signed trust metadata, key rotation without an OS image, unsigned packages only with explicit consent, developer verification and a bot-maintained catalog; container services, standalone service providers and release dates are in the catalog. |
 
 
 
@@ -7495,7 +7802,7 @@ The current image reaches the web setup and the shell. This page separates what 
 | P0 | User and admin guides, release notes, support and security contact. |
 | P1 | Automatic data-partition growth, language and timezone selection. |
 | P1 | Catalog rollback/restore, download and image-pull rate limits, accessibility and low-end hardware pass. |
-| P2 | Themes (authoring, packages, install, signing), store channels, app bundles, publishing CLI. |
+| P2 | Theme certification and revocation, store channels, app bundles, publishing CLI, automatic migration between private and shared services. |
 | P2 | Model C verified independent publishers and a publisher registry. |
 | P2 | Multi-architecture images, encrypted disk with TPM unlock, opt-in diagnostics, remote management. |
 

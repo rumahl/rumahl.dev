@@ -11,7 +11,7 @@ export const appPackages = {
 <p class="eyebrow">Apps · package contract</p>
 <h1>App packages and manifest.</h1>
 <p class="doc-lead">An app is a signed directory package. The manifest is the contract; the signature covers the exact manifest bytes and every payload file is authenticated.</p>
-<div class="doc-meta"><span>14 min read</span><span>Updated 26 November 2026</span><span>Package format v1</span></div>
+<div class="doc-meta"><span>18 min read</span><span>Updated 7 December 2026</span><span>Package format v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="boundary">The package boundary</h2>
@@ -90,10 +90,82 @@ ${callout('warning', 'Use listing text and the app UI, not an unknown manifest f
 <h2 id="runtime">Runtime kinds</h2>
 ${table(['Kind', 'Entrypoint', 'Current behaviour'], [
   ['<code>web</code>', '<code>web-asset</code>', 'Published under the installation asset root and hosted in a sandboxed iframe'],
-  ['<code>container</code>', '<code>container-artifact</code>', 'Staged through the runtime supervisor, attached to a per-app network and launched through the app-host proxy; lifecycle <code>on-demand</code> or <code>always-on</code>'],
+  ['<code>container</code>', '<code>container-artifact</code> or <code>runtime.services[]</code>', 'Embedded image or digest-pinned registry service stack, attached to a per-app network and launched through the app-host proxy; lifecycle <code>on-demand</code> or <code>always-on</code>'],
   ['<code>native</code>', '<code>native-artifact</code>', 'Signed executable staged by the supervisor and run headless in a bubblewrap sandbox under a default-deny publisher policy'],
 ])}
-<p>This guide uses the web runtime. Container apps have a separate image, network and HTTP endpoint contract. Native apps are headless executables under an explicit device policy and have no web bridge, database, OIDC client or channel in this release. App and theme packages are distributed through the public store at <code>store.rumahl.com</code>; certification and support programs are separate.</p>
+<p>This guide uses the web runtime for the first examples. Container apps can use one embedded image or a registry service stack. Native apps are headless executables under an explicit device policy and have no web bridge, database, OIDC client or channel in this release. App and theme packages are distributed through the public store at <code>store.rumahl.com</code>; certification and support programs are separate.</p>
+
+<h2 id="services">Container service stacks and sharing</h2>
+<p>A container package can declare <code>runtime.services[]</code> instead of one embedded <code>container-artifact</code>. Each service has a stable id, a digest-pinned image and optional environment, volumes, dependencies, ports, capabilities, devices, sysctls, network, user, read-only root filesystem and command. The stack still declares at most one HTTP endpoint, and a service-only package can have none.</p>
+${table(['Service field', 'Purpose'], [
+  ['<code>id</code>', 'Stable lowercase service id used by entrypoints and <code>dependsOn</code>.'],
+  ['<code>image</code>', 'Immutable registry reference with an <code>@sha256:</code> digest.'],
+  ['<code>serviceKind</code>', 'Stable upstream kind, for example <code>postgresql</code>, <code>valkey</code> or <code>minio</code>.'],
+  ['<code>sharing</code>', '<code>optional</code> (default) or <code>unsupported</code> for an app that needs its private service.'],
+  ['<code>sharingEnv</code>', 'Environment names a shared provider fills in: host, port, database, user and password.'],
+  ['<code>environment[]</code>', 'Literal value or a per-installation <code>secret</code> name.'],
+  ['<code>volumes[]</code>', 'Stable data name and absolute container path.'],
+  ['<code>dependsOn[]</code>', 'Start-order dependencies inside the stack.'],
+  ['<code>ports[]</code>', 'Optional loopback-published ports; LAN access goes through the app host.'],
+  ['<code>capabilities[]</code>, <code>devices[]</code>, <code>sysctls[]</code>', 'Small allowlisted privileges for a specific service.'],
+])}
+${code('json', `"runtime": {
+  "kind": "container",
+  "services": [
+    {
+      "id": "database",
+      "serviceKind": "postgresql",
+      "sharing": "optional",
+      "sharingEnv": {
+        "host": "DB_HOSTNAME",
+        "port": "DB_PORT",
+        "database": "DB_DATABASE_NAME",
+        "user": "DB_USERNAME",
+        "password": "DB_PASSWORD"
+      },
+      "image": "docker.io/library/postgres@sha256:…",
+      "volumes": [{ "name": "data", "path": "/var/lib/postgresql/data" }]
+    },
+    {
+      "id": "app",
+      "image": "ghcr.io/example/app@sha256:…",
+      "dependsOn": ["database"],
+      "volumes": [{ "name": "data", "path": "/data" }]
+    }
+  ],
+  "entrypoints": [
+    { "id": "main", "kind": "endpoint", "service": "app", "endpoint": "web", "port": 8080, "path": "/" }
+  ]
+}`, 'multi-service manifest excerpt')}
+<p>A standalone service package marks itself as a provider with <code>app.service</code>. It has no HTTP entrypoint and is installed as an always-on service:</p>
+${code('json', `"app": {
+  "appId": "service.postgresql",
+  "version": "17.12.0",
+  "displayName": "PostgreSQL",
+  "service": { "kind": "postgresql", "isolation": "database" },
+  "runtime": {
+    "kind": "container",
+    "services": [
+      {
+        "id": "postgres",
+        "serviceKind": "postgresql",
+        "sharing": "optional",
+        "image": "docker.io/library/postgres@sha256:…",
+        "environment": [
+          { "name": "POSTGRES_USER", "value": "rumahl" },
+          { "name": "POSTGRES_PASSWORD", "secret": "admin-password" },
+          { "name": "POSTGRES_DB", "value": "rumahl" }
+        ],
+        "volumes": [{ "name": "data", "path": "/var/lib/postgresql/data" }]
+      }
+    ],
+    "entrypoints": []
+  },
+  "lifecycle": "always-on"
+}`, 'service provider manifest excerpt')}
+<p><code>isolation</code> is <code>database</code> for a server that gives each app its own database and role, or <code>keyspace</code> for a cache that gives each app its own namespace. The Store lists service packages as installable services; the OS never launches them as app windows.</p>
+${callout('important', 'Sharing is a user choice, with an app opt-out', 'An app that can run against a shared provider leaves <code>sharing</code> at <code>optional</code> and maps its connection variables in <code>sharingEnv</code>. The user decides at install whether to reuse a provider or keep a private copy. Apps that need a custom image, extension or pinned fork set <code>sharing: "unsupported"</code>. Existing installations keep the mode they were installed with.')}
+<p>The supervisor connects the provider to the consumer network, injects the connection values and provisions an isolated database/role or cache keyspace. A provider cannot be uninstalled while another installation uses it. The runtime page has the full lifecycle and status matrix.</p>
 
 <h2 id="manifest">Manifest fields</h2>
 ${table(['Field', 'Purpose'], [
@@ -102,6 +174,8 @@ ${table(['Field', 'Purpose'], [
   ['<code>app.appId</code>', 'Stable app identity.'],
   ['<code>app.version</code>', 'App version, independent of the package format.'],
   ['<code>app.runtime</code>', 'Runtime kind and entrypoints.'],
+  ['<code>app.runtime.services[]</code>', 'Container service stack; required for registry images and multi-service apps.'],
+  ['<code>app.service</code>', 'Standalone shared service provider: kind and <code>database</code>/<code>keyspace</code> isolation.'],
   ['<code>app.lifecycle</code>', '<code>on-demand</code> or <code>always-on</code> where supported.'],
   ['<code>app.permissions[]</code>', 'Requested permissions with a scope and required flag.'],
   ['<code>app.providedCapabilities[]</code>', 'Operations the app can serve through the bridge.'],

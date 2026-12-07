@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/changelog/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=2199c5af6d25" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=2199c5af6d25" />
-  <link rel="stylesheet" href="/assets/site.css?v=2199c5af6d25" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=397f97832a6f" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=397f97832a6f" />
+  <link rel="stylesheet" href="/assets/site.css?v=397f97832a6f" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="changelog">
@@ -73,13 +73,30 @@
 
 <section class="changelog-body">
   <div class="changelog-summary">
-    <span class="changelog-count" data-changelog-count>12 entries</span>
+    <span class="changelog-count" data-changelog-count>13 entries</span>
     <span class="changelog-summary-note">Filter in the sidebar</span>
   </div>
 
   <div class="changelog-list">
+    <article class="changelog-item" id="2026-12-07-shared-services" data-categories="apps stores platform docs">
+      <div class="changelog-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Apps</span><span>Stores</span><span>Platform</span><span>Docs</span></div>
+        <h2>Shared container services, release dates and service apps</h2>
+        <p>The store now shows what a container app installs, lists PostgreSQL and Valkey as standalone service apps, and can reuse one provider across compatible apps with per-app data isolation.</p>
+        <ul>
+          <li>The catalog exposes container <code>services</code>, a <code>service</code> provider block and <code>shareable</code> flags; the storefront shows “What it installs” with logos, roles and project links.</li>
+          <li>PostgreSQL and Valkey are signed service packages. A provider is always-on, has no app window and can be installed from the Store on its own.</li>
+          <li>The supervisor removes a consumer's private service, attaches the provider to the app network and provisions an isolated database/role or cache keyspace. Apps can opt out with <code>sharing: "unsupported"</code>; the user chooses at install.</li>
+          <li>Existing installations keep their private/shared mode across updates, and a provider cannot be uninstalled while it is in use.</li>
+          <li>Release dates are recorded in <code>listing.json</code> and shown as <code>versionHistory[].publishedAt</code>; existing releases were backfilled from GitHub.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/runtime-kinds/#container-sharing">Shared services <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/app-packages/#services">Service manifests <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/publish/#release-dates">Release dates <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/store/">Store catalog <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+      </div>
+    </article>
+
     <article class="changelog-item" id="2026-12-02-wifi-firewall-ab" data-categories="platform docs">
-      <div class="changelog-meta"><time datetime="2026-12-02">2 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-meta"><time datetime="2026-12-02">2 Dec 2026</time></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Platform</span><span>Docs</span></div>
         <h2>Wi-Fi, a default firewall and A/B updates</h2>
@@ -299,6 +316,6 @@
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=2199c5af6d25" defer></script>
+  <script src="/assets/site.js?v=397f97832a6f" defer></script>
 </body>
 </html>

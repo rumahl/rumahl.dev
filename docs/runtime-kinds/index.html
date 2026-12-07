@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/runtime-kinds/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=2199c5af6d25" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=2199c5af6d25" />
-  <link rel="stylesheet" href="/assets/site.css?v=2199c5af6d25" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=397f97832a6f" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=397f97832a6f" />
+  <link rel="stylesheet" href="/assets/site.css?v=397f97832a6f" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -74,17 +74,17 @@
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>Apps · runtimes</p>
 <h1>Web, container, native — and how each one runs.</h1>
 <p class="doc-lead">All three runtimes ship with an install and launch path. They differ in isolation, launch surface and operational contract. This page states what ships for each runtime, then lists the platform programs that are still missing.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 2 December 2026</span><span>Current release</span></div>
+<div class="doc-meta"><span>12 min read</span><span>Updated 7 December 2026</span><span>Current release</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
-<aside class="rwds-callout" data-tone="important"><strong>Status labels</strong><p><strong>Web · available</strong> means a signed package, import, a sandboxed frame and the bridge. <strong>Container · available</strong> means a signed artifact, a staged image, a per-app network and an HTTP endpoint launched through the app-host proxy. <strong>Native · available</strong> means a signed executable staged by the supervisor and run in a bubblewrap sandbox under a default-deny policy. <strong>Themes · available</strong> means themes install locally and are distributed through the public store. <strong>Store · available</strong> means the public catalog at <code>store.rumahl.com</code>, with downloads and updates from <code>github.com/rumahl/apps</code>; apps and themes share it. <strong>Trust · revocation</strong> means publisher and key revocation exist; certification does not.</p></aside>
+<aside class="rwds-callout" data-tone="important"><strong>Status labels</strong><p><strong>Web · available</strong> means a signed package, import, a sandboxed frame and the bridge. <strong>Container · available</strong> means a signed package with an embedded image or digest-pinned <code>runtime.services</code>, a per-app network, HTTP endpoint readiness where one is declared, and the app-host proxy. Service-only providers can run without an HTTP endpoint. <strong>Native · available</strong> means a signed executable staged by the supervisor and run in a bubblewrap sandbox under a default-deny policy. <strong>Themes · available</strong> means themes install locally and are distributed through the public store. <strong>Store · available</strong> means the public catalog at <code>store.rumahl.com</code>, with downloads and updates from <code>github.com/rumahl/apps</code>; apps and themes share it. <strong>Trust · revocation</strong> means publisher and key revocation exist; certification does not.</p></aside>
 
 <h2 id="status">Status at a glance</h2>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Runtime</th><th>Status</th><th>What that means</th></tr></thead><tbody><tr><td><code>web</code></td><td><strong>available</strong></td><td>Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at <code>store.rumahl.com</code>; the installer runs from the setup page, and a support period is a separate program.</td></tr><tr><td><code>container</code></td><td><strong>available</strong></td><td>Signed artifact, staged image, per-app Docker network, HTTP endpoint readiness and app-host proxy launch. A general non-HTTP action bridge is still missing.</td></tr><tr><td><code>native</code></td><td><strong>available</strong></td><td>Signed executable, admin opt-in, publisher allowlist, one-time consent, supervisor staging, bubblewrap sandbox and headless start/stop. Brokered capabilities and syscall hardening are still missing.</td></tr><tr><td>Themes</td><td><strong>available</strong></td><td>Theme packages install and run locally and are distributed through the same public store as apps. Certification and support rules are still missing.</td></tr><tr><td>Store</td><td><strong>available</strong></td><td>The public storefront and catalog API live at <code>store.rumahl.com</code> (<code>/api/catalog</code>). Package downloads and updates resolve to <code>github.com/rumahl/apps</code>; the store implementation is <code>github.com/rumahl/store.rumahl.com</code>.</td></tr><tr><td>Trust</td><td><strong>revocation</strong></td><td>Signed packages and publisher identity exist. Publisher and signing-key revocation block install, update and launch. There is no certification program, review authority or support promise.</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Runtime</th><th>Status</th><th>What that means</th></tr></thead><tbody><tr><td><code>web</code></td><td><strong>available</strong></td><td>Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at <code>store.rumahl.com</code>; the installer runs from the setup page, and a support period is a separate program.</td></tr><tr><td><code>container</code></td><td><strong>available</strong></td><td>Signed package with one embedded image or digest-pinned <code>runtime.services</code>, per-app Docker network, HTTP endpoint readiness, app-host launch and shared service providers. A general non-HTTP action bridge is still missing.</td></tr><tr><td><code>native</code></td><td><strong>available</strong></td><td>Signed executable, admin opt-in, publisher allowlist, one-time consent, supervisor staging, bubblewrap sandbox and headless start/stop. Brokered capabilities and syscall hardening are still missing.</td></tr><tr><td>Themes</td><td><strong>available</strong></td><td>Theme packages install and run locally and are distributed through the same public store as apps. Certification and support rules are still missing.</td></tr><tr><td>Store</td><td><strong>available</strong></td><td>The public storefront and catalog API live at <code>store.rumahl.com</code> (<code>/api/catalog</code>). Package downloads and updates resolve to <code>github.com/rumahl/apps</code>; the store implementation is <code>github.com/rumahl/store.rumahl.com</code>.</td></tr><tr><td>Trust</td><td><strong>revocation</strong></td><td>Signed packages and publisher identity exist. Publisher and signing-key revocation block install, update and launch. There is no certification program, review authority or support promise.</td></tr></tbody></table></div>
 
 <h2 id="missing">What is still missing</h2>
 <p>These are the remaining gaps between the runtime contracts and a complete public app platform. Some are implementation work; others are product, policy or process decisions.</p>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Area</th><th>What is missing</th></tr></thead><tbody><tr><td><strong>Web</strong></td><td>A long-term support/compatibility promise; the installer exists, a hardware support list does not</td></tr><tr><td><strong>Container</strong></td><td>General action bridge for non-HTTP container apps</td></tr><tr><td><strong>Native</strong></td><td>Seccomp/resource policy and brokered file, database, OIDC and channel contracts</td></tr><tr><td><strong>Themes</strong></td><td>Theme certification and support rules</td></tr><tr><td><strong>Trust</strong></td><td>Certification program, independent review authority, stable support promise, theme revocation</td></tr><tr><td><strong>System updates</strong></td><td>Signed A/B bundles, per-slot kernels, a GRUB boot counter and automatic rollback are implemented. The bundle must be signed offline; hardware acceptance is pending.</td></tr><tr><td><strong>Installer</strong></td><td>The setup page installs the running image to a disk. Supported hardware list, Secure Boot enforcement and data encryption are still missing.</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Area</th><th>What is missing</th></tr></thead><tbody><tr><td><strong>Web</strong></td><td>A long-term support/compatibility promise; the installer exists, a hardware support list does not</td></tr><tr><td><strong>Container</strong></td><td>General action bridge for non-HTTP container apps; automatic migration between private and shared services</td></tr><tr><td><strong>Native</strong></td><td>Seccomp/resource policy and brokered file, database, OIDC and channel contracts</td></tr><tr><td><strong>Themes</strong></td><td>Theme certification and support rules</td></tr><tr><td><strong>Trust</strong></td><td>Certification program, independent review authority, stable support promise, theme revocation</td></tr><tr><td><strong>System updates</strong></td><td>Signed A/B bundles, per-slot kernels, a GRUB boot counter and automatic rollback are implemented. The bundle must be signed offline; hardware acceptance is pending.</td></tr><tr><td><strong>Installer</strong></td><td>The setup page installs the running image to a disk. Supported hardware list, Secure Boot enforcement and data encryption are still missing.</td></tr></tbody></table></div>
 <aside class="rwds-callout" data-tone="warning"><strong>These are gaps, not roadmap commitments</strong><p>The list describes what does not exist in this release. It is not a promise that every item will ship, or a support window for any runtime.</p></aside>
 
 <h2 id="web">Web — available</h2>
@@ -110,7 +110,70 @@
 <p>Start with <a href="/docs/build-an-app/">Build your first app</a> for the working developer path.</p>
 
 <h2 id="container">Container — available</h2>
-<p>A container app declares one OCI/Docker image and one HTTP endpoint. The runtime supervisor stages the image through the authenticated image socket, creates a per-installation Docker network and starts the container without publishing a host port. The app host proxy reaches the container's private address, and the root broker writes the installation's nginx upstream.</p>
+<p>A container app declares either one embedded OCI/Docker image or a stack of digest-pinned registry services. A stack can contain the app plus databases, caches or brokers. A service-only package has no HTTP endpoint when it is a shared provider.</p>
+<p>For a multi-service stack, the signed manifest lists <code>runtime.services[]</code>. The supervisor pulls every image by digest, creates the services on the app's private network, starts them in <code>dependsOn</code> order and waits for the single declared HTTP endpoint. Environment, volumes, ports, capabilities, devices and the user are declared per service. <code>secret</code> environment entries are generated once per installation and shared by services that use the same secret name.</p>
+<h3 id="container-sharing">Shared service providers</h3>
+<p>A service can name a stable <code>serviceKind</code> such as <code>postgresql</code> or <code>valkey</code> and set <code>sharing</code> to <code>optional</code> (default) or <code>unsupported</code>. A standalone service package adds a signed <code>app.service</code> block with the kind and an isolation mode:</p>
+<ul>
+  <li><code>database</code>: the provider creates a separate database and role for each app.</li>
+  <li><code>keyspace</code>: the provider gives each app a separate cache keyspace.</li>
+</ul>
+<p>When the user allows shared services, the supervisor finds a running provider of the same kind, removes the consumer's private service from its stack, connects the provider to the consumer network under the consumer service id and injects the connection values. PostgreSQL gets a deterministic database, role and password; Valkey gets a deterministic database index. Apps that need a custom image or extension declare <code>unsupported</code> and keep their private service. An existing installation keeps the mode it was installed with, so an update does not silently switch it.</p>
+<p>Service packages are normal signed app packages with <code>lifecycle: always-on</code> and no HTTP entrypoint. They appear in the Store as installable service listings and are not launchable windows.</p>
+<figure class="code" data-code>
+    <figcaption><span>service provider manifest excerpt</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;appId&quot;: &quot;service.postgresql&quot;,
+  &quot;service&quot;: { &quot;kind&quot;: &quot;postgresql&quot;, &quot;isolation&quot;: &quot;database&quot; },
+  &quot;runtime&quot;: {
+    &quot;kind&quot;: &quot;container&quot;,
+    &quot;services&quot;: [
+      {
+        &quot;id&quot;: &quot;postgres&quot;,
+        &quot;serviceKind&quot;: &quot;postgresql&quot;,
+        &quot;sharing&quot;: &quot;optional&quot;,
+        &quot;image&quot;: &quot;docker.io/library/postgres@sha256:…&quot;,
+        &quot;environment&quot;: [
+          { &quot;name&quot;: &quot;POSTGRES_USER&quot;, &quot;value&quot;: &quot;rumahl&quot; },
+          { &quot;name&quot;: &quot;POSTGRES_PASSWORD&quot;, &quot;secret&quot;: &quot;admin-password&quot; },
+          { &quot;name&quot;: &quot;POSTGRES_DB&quot;, &quot;value&quot;: &quot;rumahl&quot; }
+        ],
+        &quot;volumes&quot;: [{ &quot;name&quot;: &quot;data&quot;, &quot;path&quot;: &quot;/var/lib/postgresql/data&quot; }]
+      }
+    ],
+    &quot;entrypoints&quot;: []
+  },
+  &quot;lifecycle&quot;: &quot;always-on&quot;
+}</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>consumer service stack manifest excerpt</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;runtime&quot;: {
+    &quot;kind&quot;: &quot;container&quot;,
+    &quot;services&quot;: [
+      {
+        &quot;id&quot;: &quot;database&quot;,
+        &quot;serviceKind&quot;: &quot;postgresql&quot;,
+        &quot;sharing&quot;: &quot;optional&quot;,
+        &quot;sharingEnv&quot;: {
+          &quot;host&quot;: &quot;DB_HOSTNAME&quot;,
+          &quot;port&quot;: &quot;DB_PORT&quot;,
+          &quot;database&quot;: &quot;DB_DATABASE_NAME&quot;,
+          &quot;user&quot;: &quot;DB_USERNAME&quot;,
+          &quot;password&quot;: &quot;DB_PASSWORD&quot;
+        },
+        &quot;image&quot;: &quot;docker.io/library/postgres@sha256:…&quot;
+      },
+      { &quot;id&quot;: &quot;app&quot;, &quot;image&quot;: &quot;ghcr.io/example/app@sha256:…&quot;, &quot;dependsOn&quot;: [&quot;database&quot;] }
+    ],
+    &quot;entrypoints&quot;: [
+      { &quot;id&quot;: &quot;main&quot;, &quot;kind&quot;: &quot;endpoint&quot;, &quot;service&quot;: &quot;app&quot;, &quot;endpoint&quot;: &quot;web&quot;, &quot;port&quot;: 8080, &quot;path&quot;: &quot;/&quot; }
+    ]
+  }
+}</code></pre>
+  </figure>
+<p>Existing packages that use a standard upstream image are matched by repository. <code>docker.io/library/postgres</code> maps to <code>postgresql</code>; a fork such as Immich's PostgreSQL image does not, so it stays dedicated to the app that ships it.</p>
 <ul>
   <li>Launch is authorized for one live account, installation and lease; the app host sets a <code>__Host-</code> launch cookie and redirects to the declared endpoint.</li>
   <li>Containers are read-only, non-root, capability-free, <code>no-new-privileges</code>, PID- and memory-limited, with a private data mount.</li>
@@ -118,24 +181,13 @@
   <li>Activation waits for the declared endpoint and optional health path; an unreachable service is stopped instead of being left running behind a broken route.</li>
   <li><code>always-on</code> services restart with <code>unless-stopped</code>; on-demand apps start on launch and stay stopped after a manual Stop.</li>
   <li>WebSocket traffic is proxied through the same authenticated app host.</li>
+  <li>A shared provider cannot be uninstalled while another installation still uses it.</li>
 </ul>
-<figure class="code" data-code>
-    <figcaption><span>container manifest excerpt</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
-    <pre><code data-lang="json">{
-  &quot;runtime&quot;: {
-    &quot;kind&quot;: &quot;container&quot;,
-    &quot;entrypoints&quot;: [
-      { &quot;id&quot;: &quot;service&quot;, &quot;kind&quot;: &quot;container-artifact&quot;, &quot;path&quot;: &quot;runtime/server.oci&quot; },
-      { &quot;id&quot;: &quot;main&quot;, &quot;kind&quot;: &quot;endpoint&quot;, &quot;endpoint&quot;: &quot;web&quot; }
-    ]
-  },
-  &quot;lifecycle&quot;: &quot;always-on&quot;
-}</code></pre>
-  </figure>
-<aside class="rwds-callout" data-tone="warning"><strong>The image is inside the package signature, not separately signed</strong><p>The package signature covers the image archive and every declared file. The OCI image itself is not independently signed. The app-host proxy protects browser routing; it does not make every local process on the device unable to reach the container bridge address.</p></aside>
+<aside class="rwds-callout" data-tone="warning"><strong>Registry images are pinned, not independently signed</strong><p>The package signature covers the manifest and every declared digest. A registry service image is pulled by its immutable <code>sha256</code> digest, but the image itself is not separately signed. The app-host proxy protects browser routing; it does not make every local process on the device unable to reach the container bridge address.</p></aside>
 <h3>Still missing</h3>
 <ul>
   <li>A general bidirectional action bridge for containers that are not plain HTTP services.</li>
+  <li>Automatic migration of an existing installation between private and shared services.</li>
 </ul>
 
 <h2 id="native">Native — available under a default-deny policy</h2>
@@ -201,7 +253,7 @@
 <p>See <a href="/docs/review/">Review</a>, <a href="/docs/certification/">Certification and trust</a> and <a href="/docs/store/">Store</a> for the current review and store process.</p>
 
 <h2 id="choose">Choosing a runtime</h2>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>If you need…</th><th>Choose</th></tr></thead><tbody><tr><td>A signed app with a UI and local state</td><td>Web</td></tr><tr><td>A static app that consumes capabilities or broker network access</td><td>Web</td></tr><tr><td>An always-on service with an HTTP endpoint</td><td>Container</td></tr><tr><td>A headless signed executable under an administrator policy</td><td>Native</td></tr><tr><td>Direct host integration</td><td>Not available through an app; use an isolated platform service by design</td></tr><tr><td>A theme for the shell</td><td>The public store at store.rumahl.com, or a local package</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>If you need…</th><th>Choose</th></tr></thead><tbody><tr><td>A signed app with a UI and local state</td><td>Web</td></tr><tr><td>A static app that consumes capabilities or broker network access</td><td>Web</td></tr><tr><td>An always-on service with or without an HTTP endpoint</td><td>Container</td></tr><tr><td>A shared PostgreSQL or Valkey provider</td><td>Container service package (always-on, no HTTP endpoint)</td></tr><tr><td>A headless signed executable under an administrator policy</td><td>Native</td></tr><tr><td>Direct host integration</td><td>Not available through an app; use an isolated platform service by design</td></tr><tr><td>A theme for the shell</td><td>The public store at store.rumahl.com, or a local package</td></tr></tbody></table></div>
 
 <h2 id="next">Next</h2>
 <ul>
@@ -219,7 +271,7 @@
     <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
   </div><nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-page-link previous" href="/docs/app-lifecycle/"><span>Previous</span><strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg> Lifecycle & data</strong></a><a class="doc-page-link next" href="/docs/integrations/"><span>Next</span><strong>Connect a service <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></strong></a></nav></article><aside class="toc" aria-label="On this page">
     <p class="toc-label">On this page</p>
-    <nav><a href="#status" data-toc-link="status" class="toc-level-2">Status at a glance</a><a href="#missing" data-toc-link="missing" class="toc-level-2">What is still missing</a><a href="#web" data-toc-link="web" class="toc-level-2">Web — available</a><a href="#container" data-toc-link="container" class="toc-level-2">Container — available</a><a href="#native" data-toc-link="native" class="toc-level-2">Native — available under a default-deny policy</a><a href="#themes" data-toc-link="themes" class="toc-level-2">Themes — distributed through the public store</a><a href="#trust" data-toc-link="trust" class="toc-level-2">Trust — signatures, publisher identity and revocation</a><a href="#choose" data-toc-link="choose" class="toc-level-2">Choosing a runtime</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <nav><a href="#status" data-toc-link="status" class="toc-level-2">Status at a glance</a><a href="#missing" data-toc-link="missing" class="toc-level-2">What is still missing</a><a href="#web" data-toc-link="web" class="toc-level-2">Web — available</a><a href="#container" data-toc-link="container" class="toc-level-2">Container — available</a><a href="#container-sharing" data-toc-link="container-sharing" class="toc-level-3">Shared service providers</a><a href="#native" data-toc-link="native" class="toc-level-2">Native — available under a default-deny policy</a><a href="#themes" data-toc-link="themes" class="toc-level-2">Themes — distributed through the public store</a><a href="#trust" data-toc-link="trust" class="toc-level-2">Trust — signatures, publisher identity and revocation</a><a href="#choose" data-toc-link="choose" class="toc-level-2">Choosing a runtime</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
     <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg> Edit this page</a><button type="button" data-copy-link><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="10" width="10" height="4"/><rect x="4" y="14" width="4" height="8"/><rect x="6" y="22" width="10" height="4"/><rect x="16" y="10" width="10" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="16" y="22" width="10" height="4"/><rect x="12" y="14" width="8" height="4"/></g></svg> <span>Copy link</span></button></div>
   </aside></div></main>
         </div>
@@ -246,6 +298,6 @@
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=2199c5af6d25" defer></script>
+  <script src="/assets/site.js?v=397f97832a6f" defer></script>
 </body>
 </html>

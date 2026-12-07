@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/status/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=2199c5af6d25" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=2199c5af6d25" />
-  <link rel="stylesheet" href="/assets/site.css?v=2199c5af6d25" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=397f97832a6f" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=397f97832a6f" />
+  <link rel="stylesheet" href="/assets/site.css?v=397f97832a6f" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -65,13 +65,13 @@
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="4" y="3" width="24" height="26"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="3" width="4" height="26"/><rect class="p-s" fill="var(--surface)" x="8" y="5" width="18" height="22"/><rect class="p-a" fill="var(--accent)" x="11" y="9" width="10" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="13" width="8" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="17" width="11" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="21" width="6" height="2"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="23" y="5" width="3" height="22"/></svg></span>Platform · status</p>
 <h1>rumahl OS is bootable. It is not release-ready yet.</h1>
 <p class="doc-lead">The current image reaches the web setup and the shell. This page separates what is implemented and verified from what still needs hardware evidence, and from what is intentionally left for later.</p>
-<div class="doc-meta"><span>5 min read</span><span>Updated 2 December 2026</span><span>Status, not a promise</span></div>
+<div class="doc-meta"><span>6 min read</span><span>Updated 7 December 2026</span><span>Status, not a promise</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <aside class="rwds-callout" data-tone="important"><strong>Bootable is not the same as safe to ship</strong><p>The image starts. Full install, update, rollback, recovery and hardware acceptance are still open, and the data disk is not encrypted yet.</p></aside>
 
 <h2 id="works">Works today</h2>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Area</th><th>Implemented</th></tr></thead><tbody><tr><td>System</td><td>Buildroot image, A/B slots, per-slot kernels, GRUB switch, automatic rollback; browser installer and flash.sh media writer; default-deny nftables firewall with scoped container egress; Settings storage page for system, account, app and container-image usage.</td></tr><tr><td>Setup</td><td>Web setup for accounts, DHCP/static networking, Wi-Fi and NTP; lock, power and recovery.</td></tr><tr><td>Platform</td><td>Local accounts and OIDC, sessions, roles/policies, audit log; web, container and policy-gated native runtimes; per-app data, quotas, encrypted personal files and SQLite backups.</td></tr><tr><td>Bridge</td><td>Notifications, window controls, theme, settings, brokered network (public/private/local), weather warnings, files, capabilities, pets, clipboard, app list and own storage usage. Every method is capability-gated.</td></tr><tr><td>Store</td><td>Signed catalog and root-signed trust metadata, key rotation without an OS image, unsigned packages only with explicit consent, developer verification and a bot-maintained catalog.</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Area</th><th>Implemented</th></tr></thead><tbody><tr><td>System</td><td>Buildroot image, A/B slots, per-slot kernels, GRUB switch, automatic rollback; browser installer and flash.sh media writer; default-deny nftables firewall with scoped container egress; Settings storage page for system, account, app and container-image usage.</td></tr><tr><td>Setup</td><td>Web setup for accounts, DHCP/static networking, Wi-Fi and NTP; lock, power and recovery.</td></tr><tr><td>Platform</td><td>Local accounts and OIDC, sessions, roles/policies, audit log; web, container and policy-gated native runtimes; per-app data, quotas, encrypted personal files and SQLite backups.</td></tr><tr><td>Bridge</td><td>Notifications, window controls, theme, settings, brokered network (public/private/local), weather warnings, files, capabilities, pets, clipboard, app list and own storage usage. Every method is capability-gated.</td></tr><tr><td>Store</td><td>Signed catalog and root-signed trust metadata, key rotation without an OS image, unsigned packages only with explicit consent, developer verification and a bot-maintained catalog; container services, standalone service providers and release dates are in the catalog.</td></tr></tbody></table></div>
 
 <h2 id="pending">Not verified on hardware</h2>
 <ul>
@@ -83,7 +83,7 @@
 </ul>
 
 <h2 id="missing">Still missing for a public release</h2>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Priority</th><th>Item</th></tr></thead><tbody><tr><td>P0</td><td>Signed system-update bundle: the release produces an unsigned bundle; a maintainer must sign it offline before publishing.</td></tr><tr><td>P0</td><td>Data-disk encryption, or an explicit v1 decision with a documented physical-security requirement.</td></tr><tr><td>P0</td><td>Focused security review of the privileged paths (network broker, recovery, lock reauthentication, signing and key rotation).</td></tr><tr><td>P0</td><td>Per-app update E2E: signed newer version, store update, rollback on failure.</td></tr><tr><td>P0</td><td>Legal and content: Impressum/Datenschutz review, store terms/submission/removal policy, app license and icon attribution, REUSE compliance.</td></tr><tr><td>P0</td><td>User and admin guides, release notes, support and security contact.</td></tr><tr><td>P1</td><td>Automatic data-partition growth, language and timezone selection.</td></tr><tr><td>P1</td><td>Catalog rollback/restore, download and image-pull rate limits, accessibility and low-end hardware pass.</td></tr><tr><td>P2</td><td>Themes (authoring, packages, install, signing), store channels, app bundles, publishing CLI.</td></tr><tr><td>P2</td><td>Model C verified independent publishers and a publisher registry.</td></tr><tr><td>P2</td><td>Multi-architecture images, encrypted disk with TPM unlock, opt-in diagnostics, remote management.</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Priority</th><th>Item</th></tr></thead><tbody><tr><td>P0</td><td>Signed system-update bundle: the release produces an unsigned bundle; a maintainer must sign it offline before publishing.</td></tr><tr><td>P0</td><td>Data-disk encryption, or an explicit v1 decision with a documented physical-security requirement.</td></tr><tr><td>P0</td><td>Focused security review of the privileged paths (network broker, recovery, lock reauthentication, signing and key rotation).</td></tr><tr><td>P0</td><td>Per-app update E2E: signed newer version, store update, rollback on failure.</td></tr><tr><td>P0</td><td>Legal and content: Impressum/Datenschutz review, store terms/submission/removal policy, app license and icon attribution, REUSE compliance.</td></tr><tr><td>P0</td><td>User and admin guides, release notes, support and security contact.</td></tr><tr><td>P1</td><td>Automatic data-partition growth, language and timezone selection.</td></tr><tr><td>P1</td><td>Catalog rollback/restore, download and image-pull rate limits, accessibility and low-end hardware pass.</td></tr><tr><td>P2</td><td>Theme certification and revocation, store channels, app bundles, publishing CLI, automatic migration between private and shared services.</td></tr><tr><td>P2</td><td>Model C verified independent publishers and a publisher registry.</td></tr><tr><td>P2</td><td>Multi-architecture images, encrypted disk with TPM unlock, opt-in diagnostics, remote management.</td></tr></tbody></table></div>
 
 <h2 id="not-planned">Intentionally not planned</h2>
 <p><code>com.rumahl.os.background</code> and event-subscription permissions are not part of the model. Existing always-on apps and manifest event subscriptions would need a migration; the current lifecycle and event contract stays as it is.</p>
@@ -132,6 +132,6 @@
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=2199c5af6d25" defer></script>
+  <script src="/assets/site.js?v=397f97832a6f" defer></script>
 </body>
 </html>

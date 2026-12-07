@@ -27,13 +27,30 @@ export const changelog = {
 
 <section class="changelog-body">
   <div class="changelog-summary">
-    <span class="changelog-count" data-changelog-count>12 entries</span>
+    <span class="changelog-count" data-changelog-count>13 entries</span>
     <span class="changelog-summary-note">Filter in the sidebar</span>
   </div>
 
   <div class="changelog-list">
+    <article class="changelog-item" id="2026-12-07-shared-services" data-categories="apps stores platform docs">
+      <div class="changelog-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Apps</span><span>Stores</span><span>Platform</span><span>Docs</span></div>
+        <h2>Shared container services, release dates and service apps</h2>
+        <p>The store now shows what a container app installs, lists PostgreSQL and Valkey as standalone service apps, and can reuse one provider across compatible apps with per-app data isolation.</p>
+        <ul>
+          <li>The catalog exposes container <code>services</code>, a <code>service</code> provider block and <code>shareable</code> flags; the storefront shows “What it installs” with logos, roles and project links.</li>
+          <li>PostgreSQL and Valkey are signed service packages. A provider is always-on, has no app window and can be installed from the Store on its own.</li>
+          <li>The supervisor removes a consumer's private service, attaches the provider to the app network and provisions an isolated database/role or cache keyspace. Apps can opt out with <code>sharing: "unsupported"</code>; the user chooses at install.</li>
+          <li>Existing installations keep their private/shared mode across updates, and a provider cannot be uninstalled while it is in use.</li>
+          <li>Release dates are recorded in <code>listing.json</code> and shown as <code>versionHistory[].publishedAt</code>; existing releases were backfilled from GitHub.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/runtime-kinds/#container-sharing">Shared services ${icon('arrow-right')}</a><a href="/docs/app-packages/#services">Service manifests ${icon('arrow-right')}</a><a href="/docs/publish/#release-dates">Release dates ${icon('arrow-right')}</a><a href="/docs/store/">Store catalog ${icon('arrow-right')}</a></div>
+      </div>
+    </article>
+
     <article class="changelog-item" id="2026-12-02-wifi-firewall-ab" data-categories="platform docs">
-      <div class="changelog-meta"><time datetime="2026-12-02">2 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-meta"><time datetime="2026-12-02">2 Dec 2026</time></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Platform</span><span>Docs</span></div>
         <h2>Wi-Fi, a default firewall and A/B updates</h2>

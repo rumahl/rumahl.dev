@@ -11,7 +11,7 @@ export const store = {
 <p class="eyebrow">Stores</p>
 <h1>The public store and your own source.</h1>
 <p class="doc-lead">The public rumahl store is <a href="https://store.rumahl.com/">store.rumahl.com</a>: a storefront and the catalog API at <code>/api/catalog</code> for apps and themes. Package downloads and updates resolve to <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a>. Inside rumahl OS, every source uses the same Store app; the platform owns verification, installation and device trust.</p>
-<div class="doc-meta"><span>13 min read</span><span>Updated 1 December 2026</span><span>OS-owned sources · storeVersion 1</span></div>
+<div class="doc-meta"><span>14 min read</span><span>Updated 7 December 2026</span><span>OS-owned sources · storeVersion 1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="model">What a store is</h2>
@@ -107,6 +107,32 @@ ${code('json', `{
       "downloads": 18400,
       "featured": true,
       "permissions": ["Read personal files", "Show notifications"],
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "database",
+          "image": "docker.io/library/postgres@sha256:…",
+          "kind": "postgresql",
+          "shareable": true,
+          "sharingEnv": {
+            "host": "DB_HOSTNAME",
+            "port": "DB_PORT",
+            "database": "DB_DATABASE_NAME",
+            "user": "DB_USERNAME",
+            "password": "DB_PASSWORD"
+          }
+        }
+      ],
+      "service": { "kind": "postgresql", "isolation": "database" },
+      "versionHistory": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-04",
+          "packageUrl": "https://store.example/packages/notes.package.json",
+          "signed": true
+        }
+      ],
       "iconUrl": "https://store.example/media/notes-icon.png",
       "screenshots": ["https://store.example/media/notes-screen.png"]
     }
@@ -139,10 +165,16 @@ ${table(['Field', 'Effect'], [
   ['<code>downloads</code>', 'A non-negative integer; optional detail metadata'],
   ['<code>sourceUrl</code>', 'Optional HTTPS source repository link shown on the app detail page'],
   ['<code>permissions</code>', 'Human-readable source metadata; the signed manifest stays authoritative'],
+  ['<code>runtime</code> / <code>lifecycle</code>', 'Runtime kind and <code>on-demand</code>/<code>always-on</code> lifecycle from the package'],
+  ['<code>services[]</code>', 'Container services the app installs: id, image, <code>kind</code>, <code>shareable</code>, <code>sharingEnv</code> and <code>dependsOn</code>'],
+  ['<code>service</code>', 'Provider block for a standalone service app: <code>kind</code> and <code>database</code>/<code>keyspace</code> isolation'],
+  ['<code>versionHistory[]</code>', 'Per-release package URL, signature flag and optional <code>publishedAt</code> date'],
   ['<code>fullAccess: true</code>', 'Marks an app as full system access and shows a risk warning before install. Use only when true; it is not a grant'],
   ['<code>iconUrl</code> / <code>screenshots</code>', 'Same-origin metadata artwork; up to 8 MiB each'],
 ])}
 ${callout('note', 'Optional can be omitted', 'Missing icons and screenshots fall back to generated monogram artwork. A source without <code>editorial</code> gets a derived hero and category collections, and featured flags fall back to the ranked catalogue. The Store does not invent ratings, downloads or a verified-publisher badge.')}
+<p>A service app is a normal app entry. <code>service</code> marks the package as a shared provider; <code>services[].shareable</code> says whether an app can reuse a provider instead of installing a private copy. The actual choice belongs to the user in the OS install flow, not to the storefront. A storefront may show “what it installs” and whether a container is shareable, but must not claim that a shared install happened.</p>
+<p>Release dates live in <code>listing.json</code> under <code>releaseDates</code> and the catalog copies them into <code>versionHistory[].publishedAt</code> as a <code>YYYY-MM-DD</code> value. The date is display metadata; the signed manifest remains authoritative. Apps without a recorded date simply omit the field.</p>
 ${callout('important', 'Web-only showcase fields', 'The public web storefront also reads <code>showcase</code> and <code>showcaseEditorial</code> for real projects shown as example listings. They are separate from the signed <code>apps</code> array, are labelled as examples and are ignored by the OS installer.')}
 <p>A custom storefront is not limited to this metadata layout. It is your own website; see the next section.</p>
 

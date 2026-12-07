@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://rumahl.dev/docs/app-packages/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=2199c5af6d25" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=2199c5af6d25" />
-  <link rel="stylesheet" href="/assets/site.css?v=2199c5af6d25" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=397f97832a6f" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=397f97832a6f" />
+  <link rel="stylesheet" href="/assets/site.css?v=397f97832a6f" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs">
@@ -74,7 +74,7 @@
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>Apps · package contract</p>
 <h1>App packages and manifest.</h1>
 <p class="doc-lead">An app is a signed directory package. The manifest is the contract; the signature covers the exact manifest bytes and every payload file is authenticated.</p>
-<div class="doc-meta"><span>14 min read</span><span>Updated 26 November 2026</span><span>Package format v1</span></div>
+<div class="doc-meta"><span>18 min read</span><span>Updated 7 December 2026</span><span>Package format v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="boundary">The package boundary</h2>
@@ -135,11 +135,78 @@ Without it: notes stay on this device; sync, sharing and multi-device access are
 <p>In the app, show the same disclosure before the first sign-in or connection attempt and keep the local path usable. Do not put a sign-in wall in front of features that work without an account.</p>
 
 <h2 id="runtime">Runtime kinds</h2>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Kind</th><th>Entrypoint</th><th>Current behaviour</th></tr></thead><tbody><tr><td><code>web</code></td><td><code>web-asset</code></td><td>Published under the installation asset root and hosted in a sandboxed iframe</td></tr><tr><td><code>container</code></td><td><code>container-artifact</code></td><td>Staged through the runtime supervisor, attached to a per-app network and launched through the app-host proxy; lifecycle <code>on-demand</code> or <code>always-on</code></td></tr><tr><td><code>native</code></td><td><code>native-artifact</code></td><td>Signed executable staged by the supervisor and run headless in a bubblewrap sandbox under a default-deny publisher policy</td></tr></tbody></table></div>
-<p>This guide uses the web runtime. Container apps have a separate image, network and HTTP endpoint contract. Native apps are headless executables under an explicit device policy and have no web bridge, database, OIDC client or channel in this release. App and theme packages are distributed through the public store at <code>store.rumahl.com</code>; certification and support programs are separate.</p>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Kind</th><th>Entrypoint</th><th>Current behaviour</th></tr></thead><tbody><tr><td><code>web</code></td><td><code>web-asset</code></td><td>Published under the installation asset root and hosted in a sandboxed iframe</td></tr><tr><td><code>container</code></td><td><code>container-artifact</code> or <code>runtime.services[]</code></td><td>Embedded image or digest-pinned registry service stack, attached to a per-app network and launched through the app-host proxy; lifecycle <code>on-demand</code> or <code>always-on</code></td></tr><tr><td><code>native</code></td><td><code>native-artifact</code></td><td>Signed executable staged by the supervisor and run headless in a bubblewrap sandbox under a default-deny publisher policy</td></tr></tbody></table></div>
+<p>This guide uses the web runtime for the first examples. Container apps can use one embedded image or a registry service stack. Native apps are headless executables under an explicit device policy and have no web bridge, database, OIDC client or channel in this release. App and theme packages are distributed through the public store at <code>store.rumahl.com</code>; certification and support programs are separate.</p>
+
+<h2 id="services">Container service stacks and sharing</h2>
+<p>A container package can declare <code>runtime.services[]</code> instead of one embedded <code>container-artifact</code>. Each service has a stable id, a digest-pinned image and optional environment, volumes, dependencies, ports, capabilities, devices, sysctls, network, user, read-only root filesystem and command. The stack still declares at most one HTTP endpoint, and a service-only package can have none.</p>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Service field</th><th>Purpose</th></tr></thead><tbody><tr><td><code>id</code></td><td>Stable lowercase service id used by entrypoints and <code>dependsOn</code>.</td></tr><tr><td><code>image</code></td><td>Immutable registry reference with an <code>@sha256:</code> digest.</td></tr><tr><td><code>serviceKind</code></td><td>Stable upstream kind, for example <code>postgresql</code>, <code>valkey</code> or <code>minio</code>.</td></tr><tr><td><code>sharing</code></td><td><code>optional</code> (default) or <code>unsupported</code> for an app that needs its private service.</td></tr><tr><td><code>sharingEnv</code></td><td>Environment names a shared provider fills in: host, port, database, user and password.</td></tr><tr><td><code>environment[]</code></td><td>Literal value or a per-installation <code>secret</code> name.</td></tr><tr><td><code>volumes[]</code></td><td>Stable data name and absolute container path.</td></tr><tr><td><code>dependsOn[]</code></td><td>Start-order dependencies inside the stack.</td></tr><tr><td><code>ports[]</code></td><td>Optional loopback-published ports; LAN access goes through the app host.</td></tr><tr><td><code>capabilities[]</code>, <code>devices[]</code>, <code>sysctls[]</code></td><td>Small allowlisted privileges for a specific service.</td></tr></tbody></table></div>
+<figure class="code" data-code>
+    <figcaption><span>multi-service manifest excerpt</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">&quot;runtime&quot;: {
+  &quot;kind&quot;: &quot;container&quot;,
+  &quot;services&quot;: [
+    {
+      &quot;id&quot;: &quot;database&quot;,
+      &quot;serviceKind&quot;: &quot;postgresql&quot;,
+      &quot;sharing&quot;: &quot;optional&quot;,
+      &quot;sharingEnv&quot;: {
+        &quot;host&quot;: &quot;DB_HOSTNAME&quot;,
+        &quot;port&quot;: &quot;DB_PORT&quot;,
+        &quot;database&quot;: &quot;DB_DATABASE_NAME&quot;,
+        &quot;user&quot;: &quot;DB_USERNAME&quot;,
+        &quot;password&quot;: &quot;DB_PASSWORD&quot;
+      },
+      &quot;image&quot;: &quot;docker.io/library/postgres@sha256:…&quot;,
+      &quot;volumes&quot;: [{ &quot;name&quot;: &quot;data&quot;, &quot;path&quot;: &quot;/var/lib/postgresql/data&quot; }]
+    },
+    {
+      &quot;id&quot;: &quot;app&quot;,
+      &quot;image&quot;: &quot;ghcr.io/example/app@sha256:…&quot;,
+      &quot;dependsOn&quot;: [&quot;database&quot;],
+      &quot;volumes&quot;: [{ &quot;name&quot;: &quot;data&quot;, &quot;path&quot;: &quot;/data&quot; }]
+    }
+  ],
+  &quot;entrypoints&quot;: [
+    { &quot;id&quot;: &quot;main&quot;, &quot;kind&quot;: &quot;endpoint&quot;, &quot;service&quot;: &quot;app&quot;, &quot;endpoint&quot;: &quot;web&quot;, &quot;port&quot;: 8080, &quot;path&quot;: &quot;/&quot; }
+  ]
+}</code></pre>
+  </figure>
+<p>A standalone service package marks itself as a provider with <code>app.service</code>. It has no HTTP entrypoint and is installed as an always-on service:</p>
+<figure class="code" data-code>
+    <figcaption><span>service provider manifest excerpt</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">&quot;app&quot;: {
+  &quot;appId&quot;: &quot;service.postgresql&quot;,
+  &quot;version&quot;: &quot;17.12.0&quot;,
+  &quot;displayName&quot;: &quot;PostgreSQL&quot;,
+  &quot;service&quot;: { &quot;kind&quot;: &quot;postgresql&quot;, &quot;isolation&quot;: &quot;database&quot; },
+  &quot;runtime&quot;: {
+    &quot;kind&quot;: &quot;container&quot;,
+    &quot;services&quot;: [
+      {
+        &quot;id&quot;: &quot;postgres&quot;,
+        &quot;serviceKind&quot;: &quot;postgresql&quot;,
+        &quot;sharing&quot;: &quot;optional&quot;,
+        &quot;image&quot;: &quot;docker.io/library/postgres@sha256:…&quot;,
+        &quot;environment&quot;: [
+          { &quot;name&quot;: &quot;POSTGRES_USER&quot;, &quot;value&quot;: &quot;rumahl&quot; },
+          { &quot;name&quot;: &quot;POSTGRES_PASSWORD&quot;, &quot;secret&quot;: &quot;admin-password&quot; },
+          { &quot;name&quot;: &quot;POSTGRES_DB&quot;, &quot;value&quot;: &quot;rumahl&quot; }
+        ],
+        &quot;volumes&quot;: [{ &quot;name&quot;: &quot;data&quot;, &quot;path&quot;: &quot;/var/lib/postgresql/data&quot; }]
+      }
+    ],
+    &quot;entrypoints&quot;: []
+  },
+  &quot;lifecycle&quot;: &quot;always-on&quot;
+}</code></pre>
+  </figure>
+<p><code>isolation</code> is <code>database</code> for a server that gives each app its own database and role, or <code>keyspace</code> for a cache that gives each app its own namespace. The Store lists service packages as installable services; the OS never launches them as app windows.</p>
+<aside class="rwds-callout" data-tone="important"><strong>Sharing is a user choice, with an app opt-out</strong><p>An app that can run against a shared provider leaves <code>sharing</code> at <code>optional</code> and maps its connection variables in <code>sharingEnv</code>. The user decides at install whether to reuse a provider or keep a private copy. Apps that need a custom image, extension or pinned fork set <code>sharing: "unsupported"</code>. Existing installations keep the mode they were installed with.</p></aside>
+<p>The supervisor connects the provider to the consumer network, injects the connection values and provisions an isolated database/role or cache keyspace. A provider cannot be uninstalled while another installation uses it. The runtime page has the full lifecycle and status matrix.</p>
 
 <h2 id="manifest">Manifest fields</h2>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Purpose</th></tr></thead><tbody><tr><td><code>formatVersion</code></td><td>Package format version.</td></tr><tr><td><code>publisherId</code></td><td>Publisher identity used by the trust store.</td></tr><tr><td><code>app.appId</code></td><td>Stable app identity.</td></tr><tr><td><code>app.version</code></td><td>App version, independent of the package format.</td></tr><tr><td><code>app.runtime</code></td><td>Runtime kind and entrypoints.</td></tr><tr><td><code>app.lifecycle</code></td><td><code>on-demand</code> or <code>always-on</code> where supported.</td></tr><tr><td><code>app.permissions[]</code></td><td>Requested permissions with a scope and required flag.</td></tr><tr><td><code>app.providedCapabilities[]</code></td><td>Operations the app can serve through the bridge.</td></tr><tr><td><code>app.settings[]</code></td><td>Manifest-declared settings and write-only secrets.</td></tr><tr><td><code>app.connectors[]</code></td><td>External service target plus container entrypoint.</td></tr><tr><td><code>files[]</code></td><td>Path, size and SHA-256 digest for every payload file.</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Purpose</th></tr></thead><tbody><tr><td><code>formatVersion</code></td><td>Package format version.</td></tr><tr><td><code>publisherId</code></td><td>Publisher identity used by the trust store.</td></tr><tr><td><code>app.appId</code></td><td>Stable app identity.</td></tr><tr><td><code>app.version</code></td><td>App version, independent of the package format.</td></tr><tr><td><code>app.runtime</code></td><td>Runtime kind and entrypoints.</td></tr><tr><td><code>app.runtime.services[]</code></td><td>Container service stack; required for registry images and multi-service apps.</td></tr><tr><td><code>app.service</code></td><td>Standalone shared service provider: kind and <code>database</code>/<code>keyspace</code> isolation.</td></tr><tr><td><code>app.lifecycle</code></td><td><code>on-demand</code> or <code>always-on</code> where supported.</td></tr><tr><td><code>app.permissions[]</code></td><td>Requested permissions with a scope and required flag.</td></tr><tr><td><code>app.providedCapabilities[]</code></td><td>Operations the app can serve through the bridge.</td></tr><tr><td><code>app.settings[]</code></td><td>Manifest-declared settings and write-only secrets.</td></tr><tr><td><code>app.connectors[]</code></td><td>External service target plus container entrypoint.</td></tr><tr><td><code>files[]</code></td><td>Path, size and SHA-256 digest for every payload file.</td></tr></tbody></table></div>
 
 <h2 id="permissions">Permissions, capabilities and settings</h2>
 <p>A permission request declares what the app needs. The platform decides whether it is granted. A capability is a named operation an app provides to other apps. Requesting a capability is not a grant; providing one is not a contribution.</p>
@@ -196,7 +263,7 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
     <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
   </div><nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-page-link previous" href="/docs/build-an-app/"><span>Previous</span><strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg> Build your first app</strong></a><a class="doc-page-link next" href="/docs/app-hosting/"><span>Next</span><strong>Hosting & bridge <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></strong></a></nav></article><aside class="toc" aria-label="On this page">
     <p class="toc-label">On this page</p>
-    <nav><a href="#boundary" data-toc-link="boundary" class="toc-level-2">The package boundary</a><a href="#local-assets" data-toc-link="local-assets" class="toc-level-2">Bundle what the app can serve locally</a><a href="#external-services" data-toc-link="external-services" class="toc-level-3">Label external services and accounts</a><a href="#runtime" data-toc-link="runtime" class="toc-level-2">Runtime kinds</a><a href="#manifest" data-toc-link="manifest" class="toc-level-2">Manifest fields</a><a href="#permissions" data-toc-link="permissions" class="toc-level-2">Permissions, capabilities and settings</a><a href="#sign" data-toc-link="sign" class="toc-level-2">Sign and verify</a><a href="#import" data-toc-link="import" class="toc-level-2">Import and uninstall</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <nav><a href="#boundary" data-toc-link="boundary" class="toc-level-2">The package boundary</a><a href="#local-assets" data-toc-link="local-assets" class="toc-level-2">Bundle what the app can serve locally</a><a href="#external-services" data-toc-link="external-services" class="toc-level-3">Label external services and accounts</a><a href="#runtime" data-toc-link="runtime" class="toc-level-2">Runtime kinds</a><a href="#services" data-toc-link="services" class="toc-level-2">Container service stacks and sharing</a><a href="#manifest" data-toc-link="manifest" class="toc-level-2">Manifest fields</a><a href="#permissions" data-toc-link="permissions" class="toc-level-2">Permissions, capabilities and settings</a><a href="#sign" data-toc-link="sign" class="toc-level-2">Sign and verify</a><a href="#import" data-toc-link="import" class="toc-level-2">Import and uninstall</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
     <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg> Edit this page</a><button type="button" data-copy-link><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="10" width="10" height="4"/><rect x="4" y="14" width="4" height="8"/><rect x="6" y="22" width="10" height="4"/><rect x="16" y="10" width="10" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="16" y="22" width="10" height="4"/><rect x="12" y="14" width="8" height="4"/></g></svg> <span>Copy link</span></button></div>
   </aside></div></main>
         </div>
@@ -223,6 +290,6 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=2199c5af6d25" defer></script>
+  <script src="/assets/site.js?v=397f97832a6f" defer></script>
 </body>
 </html>

@@ -11,15 +11,15 @@ export const runtimeKinds = {
 <p class="eyebrow">Apps · runtimes</p>
 <h1>Web, container, native — and how each one runs.</h1>
 <p class="doc-lead">All three runtimes ship with an install and launch path. They differ in isolation, launch surface and operational contract. This page states what ships for each runtime, then lists the platform programs that are still missing.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 2 December 2026</span><span>Current release</span></div>
+<div class="doc-meta"><span>12 min read</span><span>Updated 7 December 2026</span><span>Current release</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
-${callout('important', 'Status labels', '<strong>Web · available</strong> means a signed package, import, a sandboxed frame and the bridge. <strong>Container · available</strong> means a signed artifact, a staged image, a per-app network and an HTTP endpoint launched through the app-host proxy. <strong>Native · available</strong> means a signed executable staged by the supervisor and run in a bubblewrap sandbox under a default-deny policy. <strong>Themes · available</strong> means themes install locally and are distributed through the public store. <strong>Store · available</strong> means the public catalog at <code>store.rumahl.com</code>, with downloads and updates from <code>github.com/rumahl/apps</code>; apps and themes share it. <strong>Trust · revocation</strong> means publisher and key revocation exist; certification does not.')}
+${callout('important', 'Status labels', '<strong>Web · available</strong> means a signed package, import, a sandboxed frame and the bridge. <strong>Container · available</strong> means a signed package with an embedded image or digest-pinned <code>runtime.services</code>, a per-app network, HTTP endpoint readiness where one is declared, and the app-host proxy. Service-only providers can run without an HTTP endpoint. <strong>Native · available</strong> means a signed executable staged by the supervisor and run in a bubblewrap sandbox under a default-deny policy. <strong>Themes · available</strong> means themes install locally and are distributed through the public store. <strong>Store · available</strong> means the public catalog at <code>store.rumahl.com</code>, with downloads and updates from <code>github.com/rumahl/apps</code>; apps and themes share it. <strong>Trust · revocation</strong> means publisher and key revocation exist; certification does not.')}
 
 <h2 id="status">Status at a glance</h2>
 ${table(['Runtime', 'Status', 'What that means'], [
   ['<code>web</code>', '<strong>available</strong>', 'Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at <code>store.rumahl.com</code>; the installer runs from the setup page, and a support period is a separate program.'],
-  ['<code>container</code>', '<strong>available</strong>', 'Signed artifact, staged image, per-app Docker network, HTTP endpoint readiness and app-host proxy launch. A general non-HTTP action bridge is still missing.'],
+  ['<code>container</code>', '<strong>available</strong>', 'Signed package with one embedded image or digest-pinned <code>runtime.services</code>, per-app Docker network, HTTP endpoint readiness, app-host launch and shared service providers. A general non-HTTP action bridge is still missing.'],
   ['<code>native</code>', '<strong>available</strong>', 'Signed executable, admin opt-in, publisher allowlist, one-time consent, supervisor staging, bubblewrap sandbox and headless start/stop. Brokered capabilities and syscall hardening are still missing.'],
   ['Themes', '<strong>available</strong>', 'Theme packages install and run locally and are distributed through the same public store as apps. Certification and support rules are still missing.'],
   ['Store', '<strong>available</strong>', 'The public storefront and catalog API live at <code>store.rumahl.com</code> (<code>/api/catalog</code>). Package downloads and updates resolve to <code>github.com/rumahl/apps</code>; the store implementation is <code>github.com/rumahl/store.rumahl.com</code>.'],
@@ -30,7 +30,7 @@ ${table(['Runtime', 'Status', 'What that means'], [
 <p>These are the remaining gaps between the runtime contracts and a complete public app platform. Some are implementation work; others are product, policy or process decisions.</p>
 ${table(['Area', 'What is missing'], [
   ['<strong>Web</strong>', 'A long-term support/compatibility promise; the installer exists, a hardware support list does not'],
-  ['<strong>Container</strong>', 'General action bridge for non-HTTP container apps'],
+  ['<strong>Container</strong>', 'General action bridge for non-HTTP container apps; automatic migration between private and shared services'],
   ['<strong>Native</strong>', 'Seccomp/resource policy and brokered file, database, OIDC and channel contracts'],
   ['<strong>Themes</strong>', 'Theme certification and support rules'],
   ['<strong>Trust</strong>', 'Certification program, independent review authority, stable support promise, theme revocation'],
@@ -59,7 +59,64 @@ ${code('json', `{
 <p>Start with <a href="/docs/build-an-app/">Build your first app</a> for the working developer path.</p>
 
 <h2 id="container">Container — available</h2>
-<p>A container app declares one OCI/Docker image and one HTTP endpoint. The runtime supervisor stages the image through the authenticated image socket, creates a per-installation Docker network and starts the container without publishing a host port. The app host proxy reaches the container's private address, and the root broker writes the installation's nginx upstream.</p>
+<p>A container app declares either one embedded OCI/Docker image or a stack of digest-pinned registry services. A stack can contain the app plus databases, caches or brokers. A service-only package has no HTTP endpoint when it is a shared provider.</p>
+<p>For a multi-service stack, the signed manifest lists <code>runtime.services[]</code>. The supervisor pulls every image by digest, creates the services on the app's private network, starts them in <code>dependsOn</code> order and waits for the single declared HTTP endpoint. Environment, volumes, ports, capabilities, devices and the user are declared per service. <code>secret</code> environment entries are generated once per installation and shared by services that use the same secret name.</p>
+<h3 id="container-sharing">Shared service providers</h3>
+<p>A service can name a stable <code>serviceKind</code> such as <code>postgresql</code> or <code>valkey</code> and set <code>sharing</code> to <code>optional</code> (default) or <code>unsupported</code>. A standalone service package adds a signed <code>app.service</code> block with the kind and an isolation mode:</p>
+<ul>
+  <li><code>database</code>: the provider creates a separate database and role for each app.</li>
+  <li><code>keyspace</code>: the provider gives each app a separate cache keyspace.</li>
+</ul>
+<p>When the user allows shared services, the supervisor finds a running provider of the same kind, removes the consumer's private service from its stack, connects the provider to the consumer network under the consumer service id and injects the connection values. PostgreSQL gets a deterministic database, role and password; Valkey gets a deterministic database index. Apps that need a custom image or extension declare <code>unsupported</code> and keep their private service. An existing installation keeps the mode it was installed with, so an update does not silently switch it.</p>
+<p>Service packages are normal signed app packages with <code>lifecycle: always-on</code> and no HTTP entrypoint. They appear in the Store as installable service listings and are not launchable windows.</p>
+${code('json', `{
+  "appId": "service.postgresql",
+  "service": { "kind": "postgresql", "isolation": "database" },
+  "runtime": {
+    "kind": "container",
+    "services": [
+      {
+        "id": "postgres",
+        "serviceKind": "postgresql",
+        "sharing": "optional",
+        "image": "docker.io/library/postgres@sha256:…",
+        "environment": [
+          { "name": "POSTGRES_USER", "value": "rumahl" },
+          { "name": "POSTGRES_PASSWORD", "secret": "admin-password" },
+          { "name": "POSTGRES_DB", "value": "rumahl" }
+        ],
+        "volumes": [{ "name": "data", "path": "/var/lib/postgresql/data" }]
+      }
+    ],
+    "entrypoints": []
+  },
+  "lifecycle": "always-on"
+}`, 'service provider manifest excerpt')}
+${code('json', `{
+  "runtime": {
+    "kind": "container",
+    "services": [
+      {
+        "id": "database",
+        "serviceKind": "postgresql",
+        "sharing": "optional",
+        "sharingEnv": {
+          "host": "DB_HOSTNAME",
+          "port": "DB_PORT",
+          "database": "DB_DATABASE_NAME",
+          "user": "DB_USERNAME",
+          "password": "DB_PASSWORD"
+        },
+        "image": "docker.io/library/postgres@sha256:…"
+      },
+      { "id": "app", "image": "ghcr.io/example/app@sha256:…", "dependsOn": ["database"] }
+    ],
+    "entrypoints": [
+      { "id": "main", "kind": "endpoint", "service": "app", "endpoint": "web", "port": 8080, "path": "/" }
+    ]
+  }
+}`, 'consumer service stack manifest excerpt')}
+<p>Existing packages that use a standard upstream image are matched by repository. <code>docker.io/library/postgres</code> maps to <code>postgresql</code>; a fork such as Immich's PostgreSQL image does not, so it stays dedicated to the app that ships it.</p>
 <ul>
   <li>Launch is authorized for one live account, installation and lease; the app host sets a <code>__Host-</code> launch cookie and redirects to the declared endpoint.</li>
   <li>Containers are read-only, non-root, capability-free, <code>no-new-privileges</code>, PID- and memory-limited, with a private data mount.</li>
@@ -67,21 +124,13 @@ ${code('json', `{
   <li>Activation waits for the declared endpoint and optional health path; an unreachable service is stopped instead of being left running behind a broken route.</li>
   <li><code>always-on</code> services restart with <code>unless-stopped</code>; on-demand apps start on launch and stay stopped after a manual Stop.</li>
   <li>WebSocket traffic is proxied through the same authenticated app host.</li>
+  <li>A shared provider cannot be uninstalled while another installation still uses it.</li>
 </ul>
-${code('json', `{
-  "runtime": {
-    "kind": "container",
-    "entrypoints": [
-      { "id": "service", "kind": "container-artifact", "path": "runtime/server.oci" },
-      { "id": "main", "kind": "endpoint", "endpoint": "web" }
-    ]
-  },
-  "lifecycle": "always-on"
-}`, 'container manifest excerpt')}
-${callout('warning', 'The image is inside the package signature, not separately signed', 'The package signature covers the image archive and every declared file. The OCI image itself is not independently signed. The app-host proxy protects browser routing; it does not make every local process on the device unable to reach the container bridge address.')}
+${callout('warning', 'Registry images are pinned, not independently signed', 'The package signature covers the manifest and every declared digest. A registry service image is pulled by its immutable <code>sha256</code> digest, but the image itself is not separately signed. The app-host proxy protects browser routing; it does not make every local process on the device unable to reach the container bridge address.')}
 <h3>Still missing</h3>
 <ul>
   <li>A general bidirectional action bridge for containers that are not plain HTTP services.</li>
+  <li>Automatic migration of an existing installation between private and shared services.</li>
 </ul>
 
 <h2 id="native">Native — available under a default-deny policy</h2>
@@ -147,7 +196,8 @@ ${callout('warning', 'Native is not a permission bypass', 'The sandbox is the bo
 ${table(['If you need…', 'Choose'], [
   ['A signed app with a UI and local state', 'Web'],
   ['A static app that consumes capabilities or broker network access', 'Web'],
-  ['An always-on service with an HTTP endpoint', 'Container'],
+  ['An always-on service with or without an HTTP endpoint', 'Container'],
+  ['A shared PostgreSQL or Valkey provider', 'Container service package (always-on, no HTTP endpoint)'],
   ['A headless signed executable under an administrator policy', 'Native'],
   ['Direct host integration', 'Not available through an app; use an isolated platform service by design'],
   ['A theme for the shell', 'The public store at store.rumahl.com, or a local package'],

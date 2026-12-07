@@ -11,7 +11,7 @@ export const publish = {
 <p class="eyebrow">Stores · publishing</p>
 <h1>Publish an app.</h1>
 <p class="doc-lead">A store publishes two things: a signed package document and a catalogue entry. The package carries the trust; the index carries the discovery and front-page metadata. The public rumahl store is <code>store.rumahl.com</code>; package downloads and updates resolve to <code>github.com/rumahl/apps</code>. Apps and themes share the same store.</p>
-<div class="doc-meta"><span>13 min read</span><span>Updated 2 December 2026</span><span>Store package · submission · updates</span></div>
+<div class="doc-meta"><span>15 min read</span><span>Updated 7 December 2026</span><span>Store package · submission · updates</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="prepare">1. Prepare the signed package</h2>
@@ -22,9 +22,11 @@ export const publish = {
   <li>Sign the exact manifest bytes; every payload file is covered by SHA-256.</li>
   <li>Verify against the development trust store before publishing.</li>
   <li>Test install and launch from a local source, not only from a directory import.</li>
+  <li>For a container stack, declare <code>runtime.services[]</code>. For a shared provider, add <code>app.service</code> and use <code>lifecycle: always-on</code>.</li>
 </ol>
 ${callout('important', 'Publisher identity is not a certification', 'A matching publisher ID proves which key signed the package. It does not prove the app is safe, reviewed or certified. Do not label a package “verified” beyond what the signature actually states.')}
 ${callout('note', 'Two repositories, two jobs', 'The public storefront and catalog API live at <code>store.rumahl.com</code>. The app and theme packages live at <code>github.com/rumahl/apps</code>. The store implementation is a separate repository at <code>github.com/rumahl/store.rumahl.com</code>. Do not mirror package bytes into the storefront repository.')}
+<p>Container service stacks and shared providers are signed like any other package. A provider sets <code>app.service</code> and <code>runtime.services</code>, has no HTTP endpoint and uses <code>always-on</code>. A consumer leaves <code>sharing</code> at <code>optional</code> and maps its connection variables in <code>sharingEnv</code>; an app that needs a custom image sets <code>sharing: "unsupported"</code>. The catalog exposes both, but the OS install flow makes the user-facing choice.</p>
 
 <h2 id="package-document">2. Build the store package document</h2>
 <p>A source package URL returns a JSON envelope with base64 file contents. The shell validates the envelope, then sends the files through the authenticated import endpoint. The Rust importer verifies the signature and every digest.</p>
@@ -66,6 +68,17 @@ ${table(['Field', 'Rule'], [
   ['<code>permissions</code>', 'Human-readable source metadata; the manifest is authoritative'],
   ['<code>iconUrl</code> / <code>screenshots</code>', 'Same origin as the index, supported image types, 8 MiB max'],
 ])}
+<p>The catalog derives <code>services[]</code> and <code>service</code> from the signed package. Do not add those fields to <code>listing.json</code> or the source index; the package remains authoritative.</p>
+<h3 id="release-dates">Release dates</h3>
+<p>Record the upstream publication date in <code>apps/&lt;id&gt;/listing.json</code> as a <code>releaseDates</code> map. The catalog copies the value into <code>versionHistory[].publishedAt</code> so the storefront and the native Store can show it next to each version.</p>
+${code('json', `{
+  "release": "1.2.3",
+  "releaseDates": {
+    "1.2.3": "2026-12-04",
+    "1.2.2": "2026-11-18"
+  }
+}`, 'listing release dates')}
+<p><code>auto-update.mjs</code> records the date of every new upstream release. For existing releases, run <code>scripts/backfill-release-dates.mjs</code>; it reads the GitHub release dates and fills the map without touching the signed packages. A date is display metadata, not part of the signature: never use it to infer trust or compatibility.</p>
 
 <h2 id="front-page">4. Appear on the storefront</h2>
 <p>The front page is assembled from source metadata, not custom source HTML. Set <code>featured: true</code> to be preferred for the cover and The Edit; add categories, a real rating and a screenshot-led presentation. The chart and registry remain download/rating-driven.</p>
@@ -110,6 +123,8 @@ ${callout('note', 'Automation verifies bytes, not behaviour', 'The submission bo
   <li>Every permission is used and explained; optional permissions are handled when denied.</li>
   <li>If the app needs an external service or account, the listing states the feature and what still works without it.</li>
   <li>Icon and screenshots are real, same-origin and show the actual app.</li>
+  <li>Release dates match the upstream publication; the signed manifest remains authoritative.</li>
+  <li>A service provider declares a stable <code>serviceKind</code> and isolation mode; consumers map <code>sharingEnv</code> or opt out.</li>
   <li>A local install, launch, denial path and uninstall are tested.</li>
   <li>The listing does not imply review, certification or availability the platform does not provide.</li>
 </ul>
