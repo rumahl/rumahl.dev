@@ -8,10 +8,10 @@ request-time server.
 
 ```sh
 pnpm build       # or: node build.mjs
-pnpm preview     # or: python3 -m http.server 4300 --directory .
+pnpm preview     # builds, then serves on the first free port from 4300
 ```
 
-Open <http://localhost:4300>. Re-run `node build.mjs` after editing content.
+Open the URL printed by the preview command (usually <http://127.0.0.1:4300>). If that port is busy, the preview server automatically tries the next one. Re-run `node build.mjs` after editing content.
 
 ## Design
 

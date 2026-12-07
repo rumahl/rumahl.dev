@@ -5,6 +5,6 @@
   "description": "Developer documentation and API reference for rumahl OS.",
   "scripts": {
     "build": "node build.mjs",
-    "preview": "node build.mjs && python3 -m http.server 4300 --directory ."
+    "preview": "node build.mjs && node scripts/preview.mjs"
   }
 }

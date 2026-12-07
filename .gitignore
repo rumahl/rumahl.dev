@@ -5,3 +5,6 @@ shots/
 
 # Vercel build output (RUMAHL_OUT=dist).
 /dist/
+
+# pnpm
+node_modules/
