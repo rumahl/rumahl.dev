@@ -1774,6 +1774,8 @@ A container package can declare `runtime.services[]` instead of one embedded `co
 | serviceKind | Stable upstream kind, for example postgresql, valkey or minio. |
 | sharing | optional (default) or unsupported for an app that needs its private service. |
 | sharingEnv | Environment names a shared provider fills in: host, port, database, user and password. |
+| minVersion | Optional minimum provider version, for example 17.0.0. |
+| fixedVersion | Optional exact provider version, for example 19.0.0. Mutually exclusive with minVersion. |
 | environment[] | Literal value or a per-installation secret name. |
 | volumes[] | Stable data name and absolute container path. |
 | dependsOn[] | Start-order dependencies inside the stack. |
@@ -1859,6 +1861,8 @@ A standalone service package marks itself as a provider with `app.service`. It h
 
 > **Sharing is a user choice, with an app opt-out**
 > An app that can run against a shared provider leaves sharing at optional and maps its connection variables in sharingEnv. The user decides at install whether to reuse a provider or keep a private copy. Apps that need a custom image, extension or pinned fork set sharing: "unsupported". Existing installations keep the mode they were installed with.
+
+A consumer can also constrain the provider version. `fixedVersion` requires exactly that release; `minVersion` accepts that release or newer. Both are optional and mutually exclusive. Service packages can be installed in several versions next to each other, so PostgreSQL 17, 18 and 19 can coexist. The supervisor prefers a running provider that satisfies the constraint, then the newest installed one. With no constraint it prefers the newest running provider, then the newest installed provider, and the store offers the newest release when nothing is installed yet.
 
 The supervisor connects the provider to the consumer network, injects the connection values and provisions an isolated database/role or cache keyspace. A provider cannot be uninstalled while another installation uses it. The runtime page has the full lifecycle and status matrix.
 
@@ -2340,7 +2344,7 @@ A service can name a stable `serviceKind` such as `postgresql` or `valkey` and s
 - `keyspace`: the provider gives each app a separate cache keyspace.
 
 
-When the user allows shared services, the supervisor finds a running provider of the same kind, removes the consumer's private service from its stack, connects the provider to the consumer network under the consumer service id and injects the connection values. PostgreSQL gets a deterministic database, role and password; Valkey gets a deterministic database index. Apps that need a custom image or extension declare `unsupported` and keep their private service. An existing installation keeps the mode it was installed with, so an update does not silently switch it.
+When the user allows shared services, the supervisor finds a compatible provider of the same kind, removes the consumer's private service from its stack, connects the provider to the consumer network under the consumer service id and injects the connection values. PostgreSQL gets a deterministic database, role and password; Valkey gets a deterministic database index. A consumer may require a `minVersion` or an exact `fixedVersion`; without one the supervisor prefers the newest running provider, then the newest installed one. Service packages can be installed in several versions side by side, so PostgreSQL 17, 18 and 19 can coexist and a `fixedVersion` can select one of them. Apps that need a custom image or extension declare `unsupported` and keep their private service. An existing installation keeps the mode it was installed with, so an update does not silently switch it.
 
 Service packages are normal signed app packages with `lifecycle: always-on` and no HTTP entrypoint. They appear in the Store as installable service listings and are not launchable windows.
 

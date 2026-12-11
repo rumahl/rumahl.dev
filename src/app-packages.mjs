@@ -103,6 +103,8 @@ ${table(['Service field', 'Purpose'], [
   ['<code>serviceKind</code>', 'Stable upstream kind, for example <code>postgresql</code>, <code>valkey</code> or <code>minio</code>.'],
   ['<code>sharing</code>', '<code>optional</code> (default) or <code>unsupported</code> for an app that needs its private service.'],
   ['<code>sharingEnv</code>', 'Environment names a shared provider fills in: host, port, database, user and password.'],
+  ['<code>minVersion</code>', 'Optional minimum provider version, for example <code>17.0.0</code>.'],
+  ['<code>fixedVersion</code>', 'Optional exact provider version, for example <code>19.0.0</code>. Mutually exclusive with <code>minVersion</code>.'],
   ['<code>environment[]</code>', 'Literal value or a per-installation <code>secret</code> name.'],
   ['<code>volumes[]</code>', 'Stable data name and absolute container path.'],
   ['<code>dependsOn[]</code>', 'Start-order dependencies inside the stack.'],
@@ -165,6 +167,7 @@ ${code('json', `"app": {
 }`, 'service provider manifest excerpt')}
 <p><code>isolation</code> is <code>database</code> for a server that gives each app its own database and role, or <code>keyspace</code> for a cache that gives each app its own namespace. The Store lists service packages as installable services; the OS never launches them as app windows.</p>
 ${callout('important', 'Sharing is a user choice, with an app opt-out', 'An app that can run against a shared provider leaves <code>sharing</code> at <code>optional</code> and maps its connection variables in <code>sharingEnv</code>. The user decides at install whether to reuse a provider or keep a private copy. Apps that need a custom image, extension or pinned fork set <code>sharing: "unsupported"</code>. Existing installations keep the mode they were installed with.')}
+<p>A consumer can also constrain the provider version. <code>fixedVersion</code> requires exactly that release; <code>minVersion</code> accepts that release or newer. Both are optional and mutually exclusive. Service packages can be installed in several versions next to each other, so PostgreSQL 17, 18 and 19 can coexist. The supervisor prefers a running provider that satisfies the constraint, then the newest installed one. With no constraint it prefers the newest running provider, then the newest installed provider, and the store offers the newest release when nothing is installed yet.</p>
 <p>The supervisor connects the provider to the consumer network, injects the connection values and provisions an isolated database/role or cache keyspace. A provider cannot be uninstalled while another installation uses it. The runtime page has the full lifecycle and status matrix.</p>
 
 <h2 id="manifest">Manifest fields</h2>
