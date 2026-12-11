@@ -73,13 +73,29 @@
 
 <section class="changelog-body">
   <div class="changelog-summary">
-    <span class="changelog-count" data-changelog-count>14 entries</span>
+    <span class="changelog-count" data-changelog-count>15 entries</span>
     <span class="changelog-summary-note">Filter in the sidebar</span>
   </div>
 
   <div class="changelog-list">
-    <article class="changelog-item" id="2026-12-11-release-lines" data-categories="apps stores platform docs">
+    <article class="changelog-item" id="2026-12-11-search-tags" data-categories="apps stores docs">
       <div class="changelog-meta"><time datetime="2026-12-11">11 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Apps</span><span>Stores</span><span>Docs</span></div>
+        <h2>Search tags, fuzzy search and version filters</h2>
+        <p>The store search now understands typos, missing letters, missing spaces and partial words, and apps can publish up to 16 search tags. The version dialog is wider and filters by line, security patch or the current release.</p>
+        <ul>
+          <li><code>searchTags</code> in a listing is exported as <code>searchTags[]</code>; the store and the later OS app directory rank it next to the title.</li>
+          <li>The live search and the full app list share one matcher: exact words, prefixes and substrings first, then concatenated words such as <code>smarthome</code>, then small edit distances.</li>
+          <li>The version dialog follows the release lines and offers a line dropdown, a version search and filters for security patches or the current release.</li>
+          <li>Home Assistant now carries tags such as Smart Home, Light Control and Local Smart Home; the runtime is listed as the upcoming rumahl Linux Runtime with the rumahl Display Engine.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/publish/#search-tags">Search tags <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/storefront/#index">Catalog fields <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/publish/#release-lines">Release lines <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+      </div>
+    </article>
+
+    <article class="changelog-item" id="2026-12-11-release-lines" data-categories="apps stores platform docs">
+      <div class="changelog-meta"><time datetime="2026-12-11">11 Dec 2026</time></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Apps</span><span>Stores</span><span>Platform</span><span>Docs</span></div>
         <h2>Release lines, update kinds and security patches</h2>

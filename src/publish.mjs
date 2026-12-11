@@ -107,6 +107,17 @@ ${code('json', `{
 }`, 'security release')}
 <p>Security metadata is display and update-policy information. It is not a signature, an independent security certification or a support promise.</p>
 <p><code>auto-update.mjs --history</code> publishes every stable upstream release since <code>historySince</code> (default <code>2026-08-01</code>) that has no signed package, so the version history has no gaps. <code>--backfill</code> dispatches each app once for that catch-up.</p>
+<h3 id="search-tags">Search tags</h3>
+<p>Add up to 16 short <code>searchTags</code> to a listing. The store search and the later OS app directory use them next to the title, categories and description. Tags should describe how people look for the app, not repeat its category.</p>
+${code('json', `{
+  "searchTags": [
+    "Smart Home",
+    "Home",
+    "Light Control",
+    "Local Smart Home"
+  ]
+}`, 'search tags')}
+<p>The search tolerates typos, missing letters, missing spaces and partial words. It matches exact words, prefixes and substrings first, then concatenated words such as <code>smarthome</code>, and finally small edit distances. Every query term has to match somewhere. The store uses the same tags in the live search preview and the full app list; the OS app directory reads them from the same catalog field.</p>
 
 <h2 id="front-page">4. Appear on the storefront</h2>
 <p>The front page is assembled from source metadata, not custom source HTML. Set <code>featured: true</code> to be preferred for the cover and The Edit; add categories, a real rating and a screenshot-led presentation. The chart and registry remain download/rating-driven.</p>

@@ -128,13 +128,39 @@ Product, documentation and site changes. This page tracks the developer site, th
 
 
 
- 14 entries
+ 15 entries
  Filter in the sidebar
 
 
 
 
  11 Dec 2026 Latest
+
+ Apps Stores Docs
+
+
+## Search tags, fuzzy search and version filters
+
+
+
+The store search now understands typos, missing letters, missing spaces and partial words, and apps can publish up to 16 search tags. The version dialog is wider and filters by line, security patch or the current release.
+
+
+
+- `searchTags` in a listing is exported as `searchTags[]`; the store and the later OS app directory rank it next to the title.
+
+- The live search and the full app list share one matcher: exact words, prefixes and substrings first, then concatenated words such as `smarthome`, then small edit distances.
+
+- The version dialog follows the release lines and offers a line dropdown, a version search and filters for security patches or the current release.
+
+- Home Assistant now carries tags such as Smart Home, Light Control and Local Smart Home; the runtime is listed as the upcoming rumahl Linux Runtime with the rumahl Display Engine.
+
+ [Search tags](/docs/publish/#search-tags)[Catalog fields](/docs/storefront/#index)[Release lines](/docs/publish/#release-lines)
+
+
+
+
+ 11 Dec 2026
 
  Apps Stores Platform Docs
 
@@ -5161,7 +5187,9 @@ store.example
 
 If your website is on a different origin from the index, serve CORS headers that allow `GET`. If you cannot allow CORS, proxy the index through your own server and validate the response before rendering it.
 
-The catalog also carries the current container services, maintained release lines and version history. Use `services[]` to show what an app installs, `service` to identify a standalone service package, `releaseLines[]` for the head of each maintained line and channel, and `versionHistory[].publishedAt`, `versionHistory[].line`, `versionHistory[].channel` and `versionHistory[].security` for the per-release metadata. A service entry’s `shareable` flag describes capability only; whether an app uses a shared provider is chosen by the user in rumahl OS. There is no storefront install path that can make that choice for them.
+The catalog also carries the current container services, maintained release lines, search tags and version history. Use `services[]` to show what an app installs, `service` to identify a standalone service package, `releaseLines[]` for the head of each maintained line and channel, `searchTags[]` for discovery, and `versionHistory[].publishedAt`, `versionHistory[].line`, `versionHistory[].channel` and `versionHistory[].security` for the per-release metadata. A service entry’s `shareable` flag describes capability only; whether an app uses a shared provider is chosen by the user in rumahl OS. There is no storefront install path that can make that choice for them.
+
+Search can be exact or fuzzy. A storefront should match title and `searchTags[]` first, then categories, summary and description, and should tolerate missing spaces, partial words and small typos. The official storefront and the rumahl OS app directory implement the same ranking.
 
 ## Read the index
 
@@ -6287,6 +6315,29 @@ To mark a release as a security patch, add a `securityReleases` entry. The catal
 Security metadata is display and update-policy information. It is not a signature, an independent security certification or a support promise.
 
 `auto-update.mjs --history` publishes every stable upstream release since `historySince` (default `2026-08-01`) that has no signed package, so the version history has no gaps. `--backfill` dispatches each app once for that catch-up.
+
+### Search tags
+
+Add up to 16 short `searchTags` to a listing. The store search and the later OS app directory use them next to the title, categories and description. Tags should describe how people look for the app, not repeat its category.
+
+
+
+**search tags**
+
+```
+{
+  "searchTags": [
+    "Smart Home",
+    "Home",
+    "Light Control",
+    "Local Smart Home"
+  ]
+}
+```
+
+
+
+The search tolerates typos, missing letters, missing spaces and partial words. It matches exact words, prefixes and substrings first, then concatenated words such as `smarthome`, and finally small edit distances. Every query term has to match somewhere. The store uses the same tags in the live search preview and the full app list; the OS app directory reads them from the same catalog field.
 
 ## 4. Appear on the storefront
 
