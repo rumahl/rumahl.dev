@@ -27,13 +27,29 @@ export const changelog = {
 
 <section class="changelog-body">
   <div class="changelog-summary">
-    <span class="changelog-count" data-changelog-count>13 entries</span>
+    <span class="changelog-count" data-changelog-count>14 entries</span>
     <span class="changelog-summary-note">Filter in the sidebar</span>
   </div>
 
   <div class="changelog-list">
+    <article class="changelog-item" id="2026-12-11-release-lines" data-categories="apps stores platform docs">
+      <div class="changelog-meta"><time datetime="2026-12-11">11 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Apps</span><span>Stores</span><span>Platform</span><span>Docs</span></div>
+        <h2>Release lines, update kinds and security patches</h2>
+        <p>The catalog can offer several maintained lines and channels at once. rumahl OS keeps an installation on its line, classifies updates as major, minor or patch and asks before a major upgrade.</p>
+        <ul>
+          <li><code>releaseMeta</code> and <code>lineInfo</code> declare lines, channels and LTS windows; the catalog exports <code>releaseLines</code> with the head of each line.</li>
+          <li>The store shows maintained lines as a choice and tags each version with its line, channel and security patch.</li>
+          <li>The updater publishes every stable upstream release since 2026-08-01; a new <code>--backfill</code> pass seeded the existing version histories.</li>
+          <li>Security releases carry an advisory and severity; the store labels them and the OS treats a move to another line as a consent-gated major upgrade.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/publish/#release-lines">Release lines ${icon('arrow-right')}</a><a href="/docs/storefront/#index">Catalog fields ${icon('arrow-right')}</a><a href="/docs/publish/#release-dates">Release dates ${icon('arrow-right')}</a></div>
+      </div>
+    </article>
+
     <article class="changelog-item" id="2026-12-07-shared-services" data-categories="apps stores platform docs">
-      <div class="changelog-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-meta"><time datetime="2026-12-07">7 Dec 2026</time></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Apps</span><span>Stores</span><span>Platform</span><span>Docs</span></div>
         <h2>Shared container services, release dates and service apps</h2>

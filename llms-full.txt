@@ -128,13 +128,39 @@ Product, documentation and site changes. This page tracks the developer site, th
 
 
 
- 13 entries
+ 14 entries
  Filter in the sidebar
 
 
 
 
- 7 Dec 2026 Latest
+ 11 Dec 2026 Latest
+
+ Apps Stores Platform Docs
+
+
+## Release lines, update kinds and security patches
+
+
+
+The catalog can offer several maintained lines and channels at once. rumahl OS keeps an installation on its line, classifies updates as major, minor or patch and asks before a major upgrade.
+
+
+
+- `releaseMeta` and `lineInfo` declare lines, channels and LTS windows; the catalog exports `releaseLines` with the head of each line.
+
+- The store shows maintained lines as a choice and tags each version with its line, channel and security patch.
+
+- The updater publishes every stable upstream release since 2026-08-01; a new `--backfill` pass seeded the existing version histories.
+
+- Security releases carry an advisory and severity; the store labels them and the OS treats a move to another line as a consent-gated major upgrade.
+
+ [Release lines](/docs/publish/#release-lines)[Catalog fields](/docs/storefront/#index)[Release dates](/docs/publish/#release-dates)
+
+
+
+
+ 7 Dec 2026
 
  Apps Stores Platform Docs
 
@@ -5135,7 +5161,7 @@ store.example
 
 If your website is on a different origin from the index, serve CORS headers that allow `GET`. If you cannot allow CORS, proxy the index through your own server and validate the response before rendering it.
 
-The catalog also carries the current container services and version history. Use `services[]` to show what an app installs, `service` to identify a standalone service package, and `versionHistory[].publishedAt` to show release dates. A service entry’s `shareable` flag describes capability only; whether an app uses a shared provider is chosen by the user in rumahl OS. There is no storefront install path that can make that choice for them.
+The catalog also carries the current container services, maintained release lines and version history. Use `services[]` to show what an app installs, `service` to identify a standalone service package, `releaseLines[]` for the head of each maintained line and channel, and `versionHistory[].publishedAt`, `versionHistory[].line`, `versionHistory[].channel` and `versionHistory[].security` for the per-release metadata. A service entry’s `shareable` flag describes capability only; whether an app uses a shared provider is chosen by the user in rumahl OS. There is no storefront install path that can make that choice for them.
 
 ## Read the index
 
@@ -6210,6 +6236,57 @@ Record the upstream publication date in `apps/ /listing.json` as a `releaseDates
 
 
 `auto-update.mjs` records the date of every new upstream release. For existing releases, run `scripts/backfill-release-dates.mjs`; it reads the GitHub release dates and fills the map without touching the signed packages. A date is display metadata, not part of the signature: never use it to infer trust or compatibility.
+
+### Release lines, channels and security releases
+
+An app can keep several maintained lines at the same time, for example `1.x LTS` next to `2.x`, and expose a beta channel next to stable. Declare the line and channel per release in `releaseMeta` and label the lines in `lineInfo`. Releases without an entry follow the longest declared line that prefixes their version, otherwise the major number; calendar versions such as `2026.12.2` fall into the `2026.12` line.
+
+
+
+**release lines**
+
+```
+{
+  "release": "2.1.0",
+  "releaseMeta": {
+    "2.1.0": {"line": "2", "channel": "stable"},
+    "1.9.4": {"line": "1", "channel": "stable"},
+    "2.2.0-beta.1": {"line": "2", "channel": "beta"}
+  },
+  "lineInfo": {
+    "2": {"label": "2.x", "status": "active"},
+    "1": {"label": "1.x LTS", "status": "lts", "until": "2027-06-30"}
+  }
+}
+```
+
+
+
+The catalog exports `releaseLines` with the newest release of every line and channel and tags each `versionHistory` entry with its `line` and `channel`. `listing.release` is the recommended version; the store shows the other maintained lines as a choice. rumahl OS follows the installed line for automatic updates. A move to another line is a major upgrade and needs a confirmation.
+
+To mark a release as a security patch, add a `securityReleases` entry. The catalog exposes it as `versionHistory[].security` and the store labels the version. The dispatch handler accepts an optional `security` payload from a vulnerability feed and records the advisory on the published release.
+
+
+
+**security release**
+
+```
+{
+  "securityReleases": {
+    "2.1.0": {
+      "advisory": "GHSA-xxxx-xxxx-xxxx",
+      "severity": "high",
+      "summary": "Fixes an authentication bypass"
+    }
+  }
+}
+```
+
+
+
+Security metadata is display and update-policy information. It is not a signature, an independent security certification or a support promise.
+
+`auto-update.mjs --history` publishes every stable upstream release since `historySince` (default `2026-08-01`) that has no signed package, so the version history has no gaps. `--backfill` dispatches each app once for that catch-up.
 
 ## 4. Appear on the storefront
 

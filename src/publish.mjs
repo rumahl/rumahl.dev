@@ -80,6 +80,34 @@ ${code('json', `{
 }`, 'listing release dates')}
 <p><code>auto-update.mjs</code> records the date of every new upstream release. For existing releases, run <code>scripts/backfill-release-dates.mjs</code>; it reads the GitHub release dates and fills the map without touching the signed packages. A date is display metadata, not part of the signature: never use it to infer trust or compatibility.</p>
 
+<h3 id="release-lines">Release lines, channels and security releases</h3>
+<p>An app can keep several maintained lines at the same time, for example <code>1.x LTS</code> next to <code>2.x</code>, and expose a beta channel next to stable. Declare the line and channel per release in <code>releaseMeta</code> and label the lines in <code>lineInfo</code>. Releases without an entry follow the longest declared line that prefixes their version, otherwise the major number; calendar versions such as <code>2026.12.2</code> fall into the <code>2026.12</code> line.</p>
+${code('json', `{
+  "release": "2.1.0",
+  "releaseMeta": {
+    "2.1.0": {"line": "2", "channel": "stable"},
+    "1.9.4": {"line": "1", "channel": "stable"},
+    "2.2.0-beta.1": {"line": "2", "channel": "beta"}
+  },
+  "lineInfo": {
+    "2": {"label": "2.x", "status": "active"},
+    "1": {"label": "1.x LTS", "status": "lts", "until": "2027-06-30"}
+  }
+}`, 'release lines')}
+<p>The catalog exports <code>releaseLines</code> with the newest release of every line and channel and tags each <code>versionHistory</code> entry with its <code>line</code> and <code>channel</code>. <code>listing.release</code> is the recommended version; the store shows the other maintained lines as a choice. rumahl OS follows the installed line for automatic updates. A move to another line is a major upgrade and needs a confirmation.</p>
+<p>To mark a release as a security patch, add a <code>securityReleases</code> entry. The catalog exposes it as <code>versionHistory[].security</code> and the store labels the version. The dispatch handler accepts an optional <code>security</code> payload from a vulnerability feed and records the advisory on the published release.</p>
+${code('json', `{
+  "securityReleases": {
+    "2.1.0": {
+      "advisory": "GHSA-xxxx-xxxx-xxxx",
+      "severity": "high",
+      "summary": "Fixes an authentication bypass"
+    }
+  }
+}`, 'security release')}
+<p>Security metadata is display and update-policy information. It is not a signature, an independent security certification or a support promise.</p>
+<p><code>auto-update.mjs --history</code> publishes every stable upstream release since <code>historySince</code> (default <code>2026-08-01</code>) that has no signed package, so the version history has no gaps. <code>--backfill</code> dispatches each app once for that catch-up.</p>
+
 <h2 id="front-page">4. Appear on the storefront</h2>
 <p>The front page is assembled from source metadata, not custom source HTML. Set <code>featured: true</code> to be preferred for the cover and The Edit; add categories, a real rating and a screenshot-led presentation. The chart and registry remain download/rating-driven.</p>
 ${callout('note', 'No arbitrary storefront code', 'A source cannot inject JavaScript, CSS or layout. It supplies bounded metadata; the Store owns the presentation. This is what keeps a source from becoming a second shell.')}
