@@ -2,27 +2,30 @@ import {callout, code, table} from './ui.mjs';
 
 export const shellUi = {
   title: 'Shell and UI contracts — rumahl.dev',
-  description: 'One address, two presentations, route ownership, shell snapshots, preferences and theme contracts.',
+  description: 'One address, three presentations, route ownership, shell snapshots, preferences and theme contracts.',
   slug: 'shell-ui',
   active: 'shell-ui',
   canonical: '/docs/shell-ui/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Shell & UI</span></div>
 <p class="eyebrow">Platform · frontend</p>
-<h1>One shell. Two presentations.</h1>
-<p class="doc-lead">The rumahl OS shell owns OS-level navigation, window behavior and preference state. Apps provide content through explicit contracts; they do not take over the shell.</p>
-<div class="doc-meta"><span>7 min read</span><span>Updated 24 November 2026</span><span>Shell contracts</span></div>
+<h1>One shell. Three presentations.</h1>
+<p class="doc-lead">The rumahl OS shell owns OS-level navigation, window behavior, notifications, the file picker and preference state. Apps provide content through explicit contracts; they do not take over the shell. For the user-facing guide see <a href="/docs/os-desktop/">Desktop, launcher and windows</a>.</p>
+<div class="doc-meta"><span>8 min read</span><span>Updated 26 December 2026</span><span>Shell contracts</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
-<h2 id="address">One address, two presentations</h2>
-<p>The same HTTPS origin serves the authenticated desktop shell and the login/SSR entry. The gateway preserves the exact origin for session and CSRF checks. The shell can render desktop and launcher modes without changing the platform boundary.</p>
+<h2 id="address">One address, three presentations</h2>
+<p>The same origin serves the authenticated shell over HTTP or HTTPS and the login/setup/SSR entry. The gateway preserves the request origin for session, cookie and CSRF checks. Desktop, Launcher and Mobile are presentation modes of the same shell and platform boundary; on phones the Mobile shell is the default and the experimental desktop opens after rotation.</p>
 ${table(['Route area', 'Owner'], [
   ['<code>/</code>', 'Shell document and client router'],
-  ['<code>/app/:appId/*</code>', 'Installed app host, resolved by the platform'],
-  ['<code>/settings/*</code>', 'Shell settings surfaces'],
-  ['<code>/recovery</code>', 'Separate recovery environment served by Rust'],
+  ['<code>/app/:appId/*</code>', 'Installed app host or first-party app window resolved by the platform'],
+  ['<code>/settings/*</code>', 'Shell settings surfaces (account, personalization, apps, updates, OS mode, system, administration)'],
+  ['<code>/activity</code>', 'Activitys: events, system journal, container archive, app logs and app operations'],
+  ['<code>/recovery</code>', 'Separate Live/Boot Recovery Environment served independently of the shell bundles'],
+  ['<code>/setup</code>, <code>/login</code>', 'First-run web setup and sign-in served by the gateway'],
   ['<code>/api/v1/*</code>', 'Platform API, never app-rendered'],
 ])}
+<p>First-party apps and installed apps share the same window chrome. First-party apps may declare a <code>customTopbar</code> so their search, actions and titles live in the native titlebar while dragging, window controls and fullscreen remain owned by the shell. When fullscreen hides the titlebar, those actions move into the app surface. The shell also intercepts browser file inputs from web and server apps and opens the rumahl OS file picker instead of a native OS dialog.</p>
 
 <h2 id="snapshot">Snapshot contracts</h2>
 <p>Rust is authoritative for the shell snapshot and authorization. The frontend consumes a bounded snapshot; it does not derive permission from a visible control or a local preference.</p>
@@ -71,6 +74,8 @@ ${callout('warning', 'No direct app-to-app calls', 'Apps must not open a direct 
 
 <h2 id="next">Next</h2>
 <ul>
+  <li><a href="/docs/os-desktop/">Desktop, launcher and windows</a> — the user-facing shell guide.</li>
+  <li><a href="/docs/os-settings/">Settings reference</a> — themes, accessibility, OS mode and administration.</li>
   <li><a href="/docs/app-hosting/">Hosting and bridge</a> — launch leases and isolation.</li>
   <li><a href="/docs/testing/">Testing and release</a> — browser and shell checks.</li>
   <li><a href="/docs/api/">API reference</a> — shell and preference routes.</li>

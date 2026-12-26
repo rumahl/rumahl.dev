@@ -19,17 +19,21 @@ This is the documentation surface for LLMs and AI coding assistants. It is gener
 - Web, container and native apps are available. Container apps launch through an HTTP app-host proxy; native apps run headless in a bubblewrap sandbox under a default-deny policy. Apps and themes are distributed through the public store at store.rumahl.com; package downloads and updates come from github.com/rumahl/apps.
 - A signed package and a GitHub-verified developer identity are not an independent security certification, a review or an endorsement.
 - An app talks to the OS through the bridge. Apps do not call each other directly.
+- The operating system uses its own layout (/user, /apps, /system, /system/root), shells rsh/rumahl/rml and rml install; there is no apt or dpkg. Never describe rumahl OS as a Linux distribution with Debian tooling.
 - Use the exact route, bridge method, version or path when answering. Do not invent endpoints or fields.
 - Never claim an independent security certification, a support promise or a general self-service submission flow exists. GitHub developer verification exists in the store.
 - The public store is store.rumahl.com; its catalog API is at /api/catalog and is separate from github.com/rumahl/apps, which serves downloads and updates. Themes use the same store.
+- rumahl OS is a full browser-based desktop OS over Linux. The user guide for the desktop, built-in apps, Store, Activity Manager, Settings, recovery and updates lives in the rumahl OS area at /docs/os/; developer contracts stay in Apps, Stores, Themes and Platform.
+- The operating system uses its own layout (/user, /apps, /system, /system/root), shells rsh/rumahl/rml and rml install; there is no apt or dpkg. Never describe rumahl OS as a Linux distribution with Debian tooling.
 - If a page labels something as unavailable, repeat that limit in the answer.
 
 ## Current status
 
-rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity.
+rumahl OS is in development; the current development image is 1.0.32. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container, native and rumahl Linux Runtime (RLR) apps are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI disk image can be flashed with flash.sh and boots into a console setup screen and a five-step web setup wizard; there is no production installer media yet. The image has local Linux accounts shared with tty1, Desktop/Launcher/Mobile shell modes, built-in Files, Editor, Terminal, Store, Activity Manager, Activitys and Settings apps, shared service providers (PostgreSQL and Valkey), HTTP/HTTPS on 80 and 443 in parallel, always-available Live Recovery with a web-guard fallback and a Boot Recovery Environment with root console and web root terminal, signed A/B update bundles with schema backup, sequential update chains, explicit restart and rollback, and a 20 GiB data partition that grows automatically. Hardware acceptance, full-disk encryption, Secure Boot enforcement, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity.
 
 ## Documentation areas
 
+- rumahl OS: setup and networking, desktop, files, editor, terminal, Store and apps, Activity Manager and logs, Settings, recovery, storage and updates.
 - Apps: build, package, host, connect, APIs and SDKs.
 - Stores: sources, custom storefronts, publishing and trust.
 - Themes: RUI theme authoring, tokens, packaging and install.
@@ -51,7 +55,7 @@ export const agents = {
 <p class="eyebrow">For LLMs</p>
 <h1>Agent documentation.</h1>
 <p class="doc-lead">A separate, model-readable documentation surface. Same source as the human docs, but generated as one corpus with explicit grounding rules.</p>
-<div class="doc-meta"><span>LLM guide</span><span>Updated 2 December 2026</span><span>Same source · separate format</span></div>
+<div class="doc-meta"><span>LLM guide</span><span>Updated 26 December 2026</span><span>Same source · separate format</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="read">Read it</h2>
@@ -72,15 +76,17 @@ ${callout('important', 'A separate contract, not a separate product', 'The agent
   <li>Use the exact route, bridge method, version or path when answering. Do not invent endpoints or fields.</li>
   <li>Never claim an independent security certification, a support promise or a general self-service submission flow exists. GitHub developer verification exists in the store.</li>
   <li>The public store is store.rumahl.com; its catalog API is at /api/catalog and is separate from github.com/rumahl/apps, which serves downloads and updates. Themes use the same store.</li>
+  <li>rumahl OS is a full browser-based desktop OS over Linux. The user guide for the desktop, built-in apps, Store, Activity Manager, Settings, recovery and updates lives in the rumahl OS area at /docs/os/; developer contracts stay in Apps, Stores, Themes and Platform.</li>
   <li>If a page labels something as unavailable, repeat that limit in the answer.</li>
 </ul>
 
 <h2 id="status">Current status</h2>
-<p>rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity.</p>
+<p>rumahl OS is in development; the current development image is 1.0.32. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container, native and rumahl Linux Runtime (RLR) apps are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI disk image can be flashed with <code>flash.sh</code> and boots into a console setup screen and a five-step web setup wizard; there is no production installer media yet. The image has local Linux accounts shared with <code>tty1</code>, Desktop/Launcher/Mobile shell modes, built-in Files, Editor, Terminal, Store, Activity Manager, Activitys and Settings apps, shared service providers (PostgreSQL and Valkey), HTTP/HTTPS on 80 and 443 in parallel, always-available Live Recovery with a web-guard fallback and a Boot Recovery Environment with root console and web root terminal, signed A/B update bundles with schema backup, sequential update chains, explicit restart and rollback, and a 20 GiB data partition that grows automatically. Hardware acceptance, full-disk encryption, Secure Boot enforcement, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity.</p>
 
 <h2 id="areas">Documentation areas</h2>
 ${table(['Area', 'What it covers'], [
-  ['<a href="/docs/apps/">Apps</a>', 'Build, package, host, connect, APIs and SDKs — the largest area'],
+  ['<a href="/docs/os/">rumahl OS</a>', 'Setup and networking, desktop, files, editor, terminal, Store and apps, Activity Manager and logs, Settings, recovery, storage and updates'],
+  ['<a href="/docs/apps/">Apps</a>', 'Build, package, host, connect, APIs and SDKs — the largest developer area'],
   ['<a href="/docs/stores/">Stores</a>', 'Sources, custom storefronts, publishing and trust'],
   ['<a href="/docs/themes/">Themes</a>', 'RUI authoring, tokens, packaging and install'],
   ['<a href="/docs/platform/">Platform</a>', 'Architecture, identity, data and shell contracts'],

@@ -4,6 +4,15 @@ import {page, navGroups} from './src/layout.mjs';
 import {home} from './src/home.mjs';
 import {docsIndex} from './src/docs-index.mjs';
 import {agents, agentsMarkdown} from './src/agents.mjs';
+import {os} from './src/os.mjs';
+import {osDesktop} from './src/os-desktop.mjs';
+import {osFiles} from './src/os-files.mjs';
+import {osEditor} from './src/os-editor.mjs';
+import {osTerminal} from './src/os-terminal.mjs';
+import {osStore} from './src/os-store.mjs';
+import {osActivity} from './src/os-activity.mjs';
+import {osSettings} from './src/os-settings.mjs';
+import {osRecovery} from './src/os-recovery.mjs';
 import {apps} from './src/apps.mjs';
 import {stores} from './src/stores.mjs';
 import {platform} from './src/platform.mjs';
@@ -58,7 +67,7 @@ if (resolve(out) !== resolve(root)) {
   await cp(join(root, 'assets'), join(out, 'assets'), {recursive: true});
 }
 const written = [];
-const docs = [docsIndex, agents, apps, stores, themes, platform, status, deviceSetup, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
+const docs = [docsIndex, agents, os, osDesktop, osFiles, osEditor, osTerminal, osStore, osActivity, osSettings, osRecovery, apps, stores, themes, platform, status, deviceSetup, quickstart, architecture, buildApp, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);
@@ -82,7 +91,7 @@ const search = [
     title: doc.title.replace(' — rumahl.dev', ''),
     description: doc.description,
     href: doc.slug === 'overview' ? '/docs/' : doc.slug === 'changelog' ? '/changelog/' : `/docs/${doc.slug}/`,
-    group: doc.slug === 'overview' ? 'Docs' : doc.slug === 'changelog' ? 'Changelog' : doc.slug === 'api' || doc.slug === 'sdks' ? 'Reference' : doc.slug === 'build-an-app' ? 'Tutorial' : 'Guide',
+    group: doc.slug === 'overview' ? 'Docs' : doc.slug === 'changelog' ? 'Changelog' : doc.slug?.startsWith('os') ? 'rumahl OS' : doc.slug === 'api' || doc.slug === 'sdks' ? 'Reference' : doc.slug === 'build-an-app' ? 'Tutorial' : 'Guide',
     keywords: strip(doc.content).slice(0, 1600),
   })),
 ];
@@ -169,7 +178,7 @@ for (const group of groupedPages) {
 
 const compactIndex = `# rumahl.dev
 
-> Developer documentation and API reference for rumahl OS, a local-first open-source platform for home apps and services.
+> rumahl OS user guide, developer documentation and API reference for a local-first open-source operating system for home apps and services.
 
 Canonical site: https://rumahl.dev/
 Documentation: https://rumahl.dev/docs/
@@ -183,7 +192,7 @@ ${groupedPages.filter((group) => group.docs.length).map((group) => `## ${group.l
 - [Full documentation](https://rumahl.dev/llms-full.txt): Every page in one text file.
 - [Sitemap](https://rumahl.dev/sitemap.xml): Canonical URLs.
 
-The project is in active development. The public app catalog and storefront are live. A UEFI image can be flashed, but there is no production installer, A/B system update/rollback, Secure Boot or support promise yet.
+The project is in active development. The public app catalog and storefront are live. A UEFI disk image can be flashed; rumahl OS 1.0.32 includes the five-step web setup, local Linux accounts, the Store and Activity Manager, Live and Boot recovery environments, and signed A/B system updates with schema backup and rollback. Hardware acceptance, a production installer, full-disk encryption, Secure Boot enforcement and a support promise are still pending.
 `;
 await write('llms.txt', compactIndex);
 

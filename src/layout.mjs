@@ -11,6 +11,14 @@ const assetVersion = (() => {
 })();
 
 export const docsSections = {
+  os: {
+    label: 'rumahl OS',
+    href: '/docs/os/',
+    slugs: [
+      'os', 'os-desktop', 'os-files', 'os-editor', 'os-terminal', 'os-store',
+      'os-activity', 'os-settings', 'os-recovery',
+    ],
+  },
   apps: {
     label: 'Apps',
     href: '/docs/apps/',
@@ -45,6 +53,20 @@ function sectionFor(active) {
 }
 
 export const navGroups = [
+  {
+    label: 'rumahl OS',
+    links: [
+      {href: '/docs/os/', label: 'rumahl OS overview', slug: 'os'},
+      {href: '/docs/os-desktop/', label: 'Desktop, launcher & windows', slug: 'os-desktop'},
+      {href: '/docs/os-files/', label: 'Files & file picker', slug: 'os-files'},
+      {href: '/docs/os-editor/', label: 'Text Editor', slug: 'os-editor'},
+      {href: '/docs/os-terminal/', label: 'Terminal', slug: 'os-terminal'},
+      {href: '/docs/os-store/', label: 'Store & installed apps', slug: 'os-store'},
+      {href: '/docs/os-activity/', label: 'Activity Manager & Activitys', slug: 'os-activity'},
+      {href: '/docs/os-settings/', label: 'Settings reference', slug: 'os-settings'},
+      {href: '/docs/os-recovery/', label: 'Recovery environment', slug: 'os-recovery'},
+    ],
+  },
   {
     label: 'Apps',
     links: [
@@ -104,6 +126,41 @@ export const navGroups = [
 ];
 
 const areaGroups = {
+  os: [
+    {
+      label: 'Get started',
+      icon: 'settings',
+      links: [
+        {href: '/docs/os/', label: 'rumahl OS overview', slug: 'os', icon: 'book'},
+        {href: '/docs/os-desktop/', label: 'Desktop, launcher & windows', slug: 'os-desktop', icon: 'layer'},
+      ],
+    },
+    {
+      label: 'Workspace',
+      icon: 'file',
+      links: [
+        {href: '/docs/os-files/', label: 'Files & file picker', slug: 'os-files', icon: 'copy'},
+        {href: '/docs/os-editor/', label: 'Text Editor', slug: 'os-editor', icon: 'pencil'},
+        {href: '/docs/os-terminal/', label: 'Terminal', slug: 'os-terminal', icon: 'terminal'},
+      ],
+    },
+    {
+      label: 'Apps & system',
+      icon: 'apps',
+      links: [
+        {href: '/docs/os-store/', label: 'Store & installed apps', slug: 'os-store', icon: 'package'},
+        {href: '/docs/os-activity/', label: 'Activity Manager & Activitys', slug: 'os-activity', icon: 'search'},
+        {href: '/docs/os-settings/', label: 'Settings reference', slug: 'os-settings', icon: 'code'},
+      ],
+    },
+    {
+      label: 'Recovery',
+      icon: 'shield',
+      links: [
+        {href: '/docs/os-recovery/', label: 'Recovery environment', slug: 'os-recovery', icon: 'shield'},
+      ],
+    },
+  ],
   apps: [
     {
       label: 'Get started',
@@ -229,7 +286,7 @@ function sidebar(active) {
   const current = sectionFor(active);
   const groups = current ? areaGroups[current] : [utilityGroup];
   const areaLabel = current ? docsSections[current].label : 'Start here';
-  const areaIcon = current ? {apps: 'apps', stores: 'store', themes: 'theme', platform: 'platform'}[current] : 'reference';
+  const areaIcon = current ? {os: 'browser', apps: 'apps', stores: 'store', themes: 'theme', platform: 'platform'}[current] : 'reference';
   return `<aside class="sidebar" id="sidebar" data-sheet aria-label="Documentation navigation">
     <div class="sheet-grab" data-sheet-grab aria-hidden="true"></div>
     <div class="sidebar-inner">
@@ -323,7 +380,7 @@ function homeMenu(title = 'Explore rumahl.dev') {
         </div>
       </nav>
       <div class="sidebar-foot">
-        <p>Developer docs, API reference and the current project status.</p>
+        <p>rumahl OS guide, developer docs and API reference.</p>
         <a href="/docs/status/">Project status ${icon('arrow-right')}</a>
       </div>
     </div>
@@ -361,6 +418,7 @@ function footer() {
         <p>An independent open-source platform for local apps and home services. Built in public.</p>
       </div>
       <div class="footer-cols">
+        <div><p>rumahl OS</p><a href="/docs/os/">OS overview</a><a href="/docs/os-desktop/">Desktop &amp; windows</a><a href="/docs/os-files/">Files</a><a href="/docs/os-store/">Store &amp; apps</a><a href="/docs/os-settings/">Settings</a><a href="/docs/os-recovery/">Recovery</a></div>
         <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
@@ -387,6 +445,7 @@ function changelogSidebar() {
     ['all', 'All entries'],
     ['site', 'Site'],
     ['docs', 'Docs'],
+    ['os', 'OS'],
     ['apps', 'Apps'],
     ['stores', 'Stores'],
     ['themes', 'Themes'],
@@ -417,7 +476,7 @@ export function page({title, description, active = '', content, tocContent = con
   const isSectionLanding = layout === 'section';
   const isChangelog = layout === 'changelog';
   const section = sectionFor(active);
-  const pixel = {apps: 'apps', stores: 'store', themes: 'theme', platform: 'platform'}[section] ?? 'reference';
+  const pixel = {os: 'browser', apps: 'apps', stores: 'store', themes: 'theme', platform: 'platform'}[section] ?? 'reference';
   const articleContent = active && !isHome && !isDocsHome && !isSectionLanding
     ? content.replace('<p class="eyebrow">', `<p class="eyebrow"><span class="eyebrow-pixel">${pixelIcon(pixel, 20)}</span>`)
     : content;

@@ -2,85 +2,90 @@ import {callout, code, step, table} from './ui.mjs';
 
 export const deviceSetup = {
   title: 'Device setup and network — rumahl.dev',
-  description: 'Set up a rumahl OS device in the browser: flash or install the image, account, DHCP, static and Wi-Fi networking, session lock, the default firewall, Secure Boot and A/B updates.',
+  description: 'Set up a flashed rumahl OS device: UEFI disk image, first boot, the five-step web setup wizard, Linux console accounts, persistent networking, HTTP/HTTPS and recovery.',
   slug: 'device-setup',
   active: 'device-setup',
   canonical: '/docs/device-setup/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/platform/">Platform</a><span>/</span><span>Device setup</span></div>
 <p class="eyebrow">Platform · operations</p>
-<h1>Set up the device in the browser.</h1>
-<p class="doc-lead">A rumahl OS device boots into a browser setup, not a console wizard. This page covers the UEFI image and the installer, the three setup steps, automatic, static and Wi-Fi networking, the default firewall, Secure Boot and A/B system updates.</p>
-<div class="doc-meta"><span>10 min read</span><span>Updated 2 December 2026</span><span>UEFI image · web setup · A/B updates</span></div>
+<h1>Set up rumahl OS on the device.</h1>
+<p class="doc-lead">A flashed rumahl OS device boots to a console address screen and a browser-based setup, not a text-mode wizard. This page covers the UEFI disk image, first boot, the five-step setup wizard, local Linux accounts, persistent networking, HTTP/HTTPS and updates.</p>
+<div class="doc-meta"><span>10 min read</span><span>Updated 26 December 2026</span><span>UEFI image · web setup · Linux accounts</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 ${callout('important', 'This is not the developer server', 'The local setup guide runs the developer server on loopback. This page describes a flashed rumahl OS image on a device. Never expose the developer server as the public OS interface.')}
 
 <h2 id="image">1. Flash the image</h2>
-<p>The real-hardware target is an x86-64 UEFI image with a read-only system partition and a persistent data partition. Build it with <code>rumahl_x86_64_uefi_defconfig</code>, then write the whole disk image:</p>
-${code('bash', `sudo platform-buildroot/image/flash.sh \\
-  build/uefi-output/images/rumahl-disk.img /dev/sdX --grow`, 'flash the whole device')}
-<p><code>--grow</code> expands the data partition to fill the target. Back up anything on the device first; flashing erases it. Boot the device in UEFI mode. Secure Boot must be disabled for the current image because the boot chain is not signed.</p>
-<p>The same medium is also the installer. Boot it from USB, open the setup page on the device and choose <strong>Install on this device</strong> in the welcome step. The installer writes a GPT disk with an ESP, two root slots and a fresh data partition, copies the running image into both slots, installs GRUB and reboots into the internal disk. Every file on the selected disk is erased; the installer refuses the disk it is running from and any disk smaller than 8 GiB.</p>
+<p>The real-hardware target is an x86-64 UEFI GPT disk image with a boot partition, two read-only system slots (<code>root_a</code> and <code>root_b</code>) with their own kernels, and a 20 GiB persistent <code>rumahl-data</code> partition. Build it with <code>rumahl_x86_64_uefi_defconfig</code>, then write the whole disk image:</p>
+${code('bash', `platform-buildroot/image/build.sh \\
+  --defconfig rumahl_x86_64_uefi_defconfig \\
+  --output buildroot/uefi-output \\
+  --artifacts buildroot/uefi-artifacts \\
+  --trust-store platform-buildroot/deployment/package-trust-store.json
 
-<h2 id="first-boot">2. First boot and the setup URL</h2>
-<p>The first-boot unit creates the persistent directories, device CA, TLS certificate and the TPM-sealed secret-store key when a TPM exists. It does not block the console waiting for input. Instead, the console and the login page show the addresses where setup is available:</p>
-${code('text', `https://<device-ip>/
-https://rumahl.local/   (mDNS, when available)`, 'console hint')}
-<p>Open the address in a browser. The certificate is device-generated and self-signed; accept it once. The setup page is available only while no account exists.</p>
+sudo platform-buildroot/image/flash.sh \\
+  buildroot/uefi-output/images/rumahl-disk.img /dev/sdX --grow`, 'build and flash the UEFI disk image')}
+<p>Flashing erases everything on the target device. Boot the device in UEFI mode with Secure Boot disabled for the current image, because the boot chain is not signed yet. <code>--grow</code> expands the data partition immediately; normally it is not required because the OS also grows the last partition and its ext4 filesystem automatically at boot and online when the disk is larger than the image.</p>
 
-<h2 id="wizard">3. The three setup steps</h2>
-<div class="step"><span class="step-number">1</span><div class="step-body"><h3>Account</h3><p>Create the first administrator. It becomes the device owner. The username must start and end with a letter or digit; the password is at least six characters. Inline errors stay next to the field and entered values are kept.</p></div></div>
-<div class="step"><span class="step-number">2</span><div class="step-body"><h3>Network</h3><p>The page reports the current DHCP or self-assigned address, gateway and DNS. Choose <strong>Scan for networks</strong> to join a Wi-Fi network: pick an SSID, enter the WPA passphrase and the device connects before setup continues. The same controls are in Settings → System → Network.</p></div></div>
-<div class="step"><span class="step-number">3</span><div class="step-body"><h3>Device</h3><p>Name the device. The name appears on the login screen and in the local network. Leave it empty to keep the first-boot default.</p></div></div>
-<p>After <strong>Create device</strong>, the setup signs in automatically and opens the desktop with the first-run welcome. There is no second login. The welcome covers personalization, the Store and system updates; it can be replayed from <strong>Settings → System → About</strong>.</p>
+<h2 id="first-boot">2. First boot and the setup screen</h2>
+<p>On first boot the bootstrap creates the persistent directories, the device CA and initial TLS certificate, and — when a TPM 2.0 device is present — a sealed secret-store key. There is no console login while the device is unprovisioned: <strong>rumahl-setup-screen</strong> owns <code>tty1</code> and the optional serial console and shows the rumahl ASCII logo, every current global IPv4/IPv6 address and the browser instruction. If no address is available yet it waits for DHCP and redraws when a lease appears.</p>
+<p>Open one of the shown addresses in a browser:</p>
+${code('text', `https://<device-ip>/`, 'setup URL shown on the console')}
+<p>The certificate is device-generated and self-signed, so accept it once. A link to download <code>/device-ca.pem</code> is offered on the setup page, the completion page and the sign-in page so client devices can trust HTTPS properly. The setup page is available only while no account exists.</p>
+${callout('note', 'Setup is not interrupted by recovery', 'The web availability guard treats any platform gateway response below HTTP 500 as proof that the service is running. A first-run setup is therefore never mistaken for a failed platform and pushed into emergency recovery.')}
 
-<h2 id="network">4. Network modes</h2>
-${table(['Mode', 'Behaviour'], [
-  ['DHCP', 'Tried first. The device gets its address, gateway and DNS from the network.'],
-  ['Self-assigned', 'If no DHCP server answers, systemd-networkd assigns a tested 169.254.0.0/16 link-local address so the setup page stays reachable.'],
-  ['Wi-Fi (iwd)', 'Scan and join from the setup page or Settings. The root broker writes the iwd profile with mode 0600; passphrases are never stored by the platform. Only printable-ASCII SSIDs without =, / or \\ are accepted.'],
-  ['Static IPv4', 'Set in Settings → System → Network. The platform validates the address, gateway, subnet and DNS and asks the privileged host-config broker to write the systemd-networkd configuration and reconfigure the interface.'],
-])}
-<p>Static configuration is an administrator action. The platform service never writes network files itself; the root broker owns the interface. A change can briefly drop the connection and is applied immediately.</p>
+<h2 id="wizard">3. The five-step setup wizard</h2>
+<p>Setup runs in a modern rumahl OS window with a short logo splash and a five-step wizard. The wizard has a progress bar, Back/Next navigation and inline validation; without JavaScript the same form still submits as one complete page.</p>
+${step(1, 'Language &amp; region', '<p>Choose German or English as the interface language, then the country, time zone and keyboard layout for the device. Changing the country proposes a matching default time zone, and the selected locale is kept for the completion screen.</p>')}
+${step(2, 'Account &amp; device', '<p>Create the primary administrator account: username, display name and device name. The username becomes the real Linux login name and the device name is used for the hostname and mDNS (<code>&lt;device-name&gt;.local</code>).</p>')}
+${step(3, 'Security', '<p>Choose the account password and a separate recovery password. Both must contain at least 15 characters and be typed twice. The administrator password unlocks the device and its Linux console; the recovery password is independent of every account and only opens the Recovery Environment.</p>')}
+${step(4, 'Accessibility', '<p>Adjust text size and switches for stronger secondary text, a stronger focus outline, underlined links, reduced motion and reduced transparency. The preview updates immediately and these choices are saved with the device preferences.</p>')}
+${step(5, 'Review', '<p>Check language, region, account, device name and accessibility, then finish setup. The completion page offers <strong>Go to sign in</strong> and a separate <strong>Restart device</strong> button.</p>')}
+<p>Setup writes the owner account, the hostname, the Linux login record and <code>device-preferences.json</code> on the persistent data volume. It marks the device provisioned and <strong>does not reboot on its own</strong>; the administrator can sign in immediately or trigger the restart from the completion page. The owner account has the Administrator role and cannot be reassigned.</p>
 
-<h2 id="session">5. Session lock and power</h2>
+<h2 id="linux-login">4. Linux accounts and the console</h2>
+<p>Every rumahl OS account is also a real Linux account. This is not a separate user database that happens to look similar:</p>
 <ul>
-  <li><strong>Lock</strong> in the quick settings hides the desktop. Unlocking asks for the account password again; the attempt is audited. The lock survives reloads and new tabs.</li>
-  <li><strong>Restart</strong> and <strong>shut down</strong> require an administrator and a confirmation. They call the recovery host broker.</li>
-  <li><strong>Sign out</strong> ends the session and clears the lock state for the next login.</li>
+  <li><strong>Home and shell:</strong> each account gets <code>/user/&lt;username&gt;</code> with the standard folders (Desktop, Documents, Downloads, Music, Pictures, Shared, Templates, Videos) and a Linux shell. The home is owned by the Linux user and carries POSIX ACLs so the browser Files app and console edit the same files without exposing them to other accounts.</li>
+  <li><strong>Same credentials:</strong> account creation, password resets, profile/status changes and deletions in web administration update <code>/var/lib/rumahl/linux-login.tsv</code>. At boot the Linux authentication service merges it into persistent passwd/shadow/group copies on the data volume before any login starts; disabled accounts get a locked entry and deleted accounts are removed.</li>
+  <li><strong>tty1 login:</strong> after provisioning, <code>getty@tty1</code> (and the optional serial getty) provides a normal Linux login prompt. The login banner shows the device hostname and its current IP addresses, refreshed when DHCP changes the address. Before provisioning this getty stays disabled and the setup screen owns the console.</li>
+  <li><strong>Layout:</strong> <code>/user/&lt;name&gt;</code> for homes, <code>/user/shared</code> for the shared folder, <code>/apps/&lt;appId&gt;</code> for app data and <code>/system</code> (with <code>/system/root</code>) as the read-only system tree. There is no <code>apt</code> or <code>dpkg</code>; apps are installed through the Store or <code>rml install</code>.</li>
+  <li><strong>Session lock and power:</strong> the lock in quick settings survives reloads and asks for the account password on unlock. Restart and shut down require an administrator and confirmation, stop running apps cleanly first and hand browsers over to the restart/shutdown screen.</li>
 </ul>
 
-<h2 id="updates">6. Updates and recovery</h2>
-<p>System updates come from <code>github.com/rumahl/rumahl</code> with stable and beta channels. Releases publish a signed A/B bundle; the platform downloads it, an administrator confirms, and the root updater writes the inactive slot and its kernel.</p>
-<div class="step"><span class="step-number">1</span><div class="step-body"><h3>Verify</h3><p>The bundle manifest carries an Ed25519 signature over the version and both payload digests. Unknown keys, a modified manifest or a digest mismatch are rejected before anything is written.</p></div></div>
-<div class="step"><span class="step-number">2</span><div class="step-body"><h3>Write the inactive slot</h3><p>The running slot is never touched. The update writes the new root filesystem and <code>bzImage</code> into the other slot and sets <code>next_entry</code> in the GRUB environment block.</p></div></div>
-<div class="step"><span class="step-number">3</span><div class="step-body"><h3>Boot and confirm</h3><p>GRUB boots the new slot once. <code>rumahl-boot-ok.service</code> marks the boot successful after the platform and nginx start. If the new slot does not get that far, the second start switches back to the previous slot automatically.</p></div></div>
-<p>The release workflow can only build the bundle as <code>rumahl-update-&lt;version&gt;.tar.zst.unsigned</code>; the signing key never reaches CI. A maintainer signs it offline with <code>scripts/sign-system-update.sh</code> and attaches the signed name. A release without that asset offers no in-place update.</p>
-${callout('warning', 'A/B is implemented, hardware acceptance is pending', 'The slot switch and rollback logic are in the image and covered by unit tests. Run the A/B items in the real-hardware acceptance checklist before relying on OTA in production.')}
-
-<h2 id="firewall">7. Default firewall</h2>
-<p>The image loads an nftables policy at boot: every new inbound connection is dropped except loopback, established/related traffic, ICMP, DHCP, mDNS, HTTPS (443) and the per-installation app host ports. The privileged broker replaces the <code>app_ports</code> set whenever an app route is allocated or released. Container apps publish their declared ports on <code>127.0.0.1</code> only; LAN access goes through the authenticated nginx app host.</p>
-<p>Verify the policy on the device with <code>nft list ruleset</code> and a LAN port scan. nginx has an ordering dependency on <code>nftables.service</code>, so the HTTPS listener never starts before the policy is loaded.</p>
-
-<h2 id="secure-boot">8. Secure Boot</h2>
-<p>Secure Boot signing is opt-in. A build with <code>RUMAHL_SECURE_BOOT_KEY</code> and <code>RUMAHL_SECURE_BOOT_CERT</code> signs the GRUB EFI binary and both slot kernels with <code>sbsign</code> and publishes the certificate on the ESP. Enroll that certificate in the firmware <code>db</code> to boot with Secure Boot enabled.</p>
-<p>Settings → System → About reports the firmware state and whether the running image is unsigned, signed or enforcing. Without the key pair the image is unsigned and Secure Boot must stay disabled; GRUB does not enforce kernel signatures yet.</p>
-
-<h2 id="missing">What is still missing</h2>
+<h2 id="network">5. Network, web access and persistence</h2>
+<p>The first boot brings up wired networking through systemd-networkd. DHCP is tried first. The device keeps a persistent identity and network settings on the data volume, so a reboot does not present itself as a new client:</p>
 <ul>
-  <li>A supported hardware list and a graphical disk picker beyond the setup page; the installer runs from the flashed medium.</li>
-  <li>Secure Boot enforcement of kernel signatures and a TPM PCR policy.</li>
-  <li>Encryption of the data partition at rest.</li>
-  <li>Hardware acceptance of the installer, A/B rollback and the firewall.</li>
+  <li><strong>Persistent DHCP identity:</strong> the machine ID and DHCP client identifier/DUID live on the persistent data volume, and the last valid IPv4 address is requested again on the next lease. Changing the device name updates the live kernel hostname, mDNS and the device certificate names without changing the DHCP client identifier.</li>
+  <li><strong>Static IPv4:</strong> in Settings → Network an administrator can switch a wired adapter from automatic DHCP to manual/static and enter address, subnet prefix, gateway and DNS servers. Values are validated inline; applying briefly interrupts the connection and updates the persistent network profile through the privileged host broker.</li>
+  <li><strong>Wi-Fi:</strong> Settings → Network manages wireless networks through iwd. Scan and join WPA2/WPA3 or open networks, add hidden SSIDs, and forget saved networks with confirmation. Profiles are stored with owner-only permissions and passphrases are never kept by the platform service.</li>
+  <li><strong>HTTP and HTTPS in parallel:</strong> rumahl OS listens on port 80 and port 443 at the same time. There is no forced redirect and no HSTS header; app frames, session cookies and app hosts follow the protocol of the request. Settings → Network → Web access offers <strong>Redirect HTTP to HTTPS</strong>, which is off by default and forwards HTTP shell and app addresses when enabled.</li>
+  <li><strong>Service worker:</strong> browsers only register the offline service worker on trusted HTTPS. Trust the device certificate via <code>/device-ca.pem</code> on client devices; over HTTP the OS works without a service worker and the boot/recovery screen still functions.</li>
+  <li><strong>Device name:</strong> the chosen name is published over mDNS as <code>&lt;device-name&gt;.local</code>, and the settings page lists all access addresses for other displays and devices.</li>
+</ul>
+
+<h2 id="recovery">6. Recovery password and Recovery Environment</h2>
+<p>Setup stores only an Argon2id verifier for the recovery password in the recovery authentication file. It is separate from the account password and is required for both the Live and Boot Recovery Environment. If it was not saved, it can be provisioned again from the host console or an administrative host using the recovery password helper. Recovery access and the difference between the always-available Live environment and the Boot environment with root are described in <a href="/docs/os-recovery/">Recovery environment</a>.</p>
+
+<h2 id="updates">7. Boot menu, updates and storage</h2>
+<p>The GRUB boot menu lists the active slot as <strong>rumahl OS</strong>, the other slot as <strong>rumahl OS (Backup)</strong> and the dedicated <strong>rumahl Recovery Environment</strong> entry. System updates use signed A/B bundles, write only the inactive slot, back up the state databases before a schema migration and automatically fall back after failed boot attempts. Applying an update never reboots the device by itself: the update page shows an explicit restart button and waits for the device to return.</p>
+<p>The data partition starts at 20 GiB and grows automatically to fill a larger disk. Storage warnings appear at 90 % and become critical at 95 %, with the global toast reserved for the critical threshold. Details are in <a href="/docs/storage-updates/">Storage &amp; updates</a>.</p>
+
+<h2 id="limits">What is not part of the image yet</h2>
+<ul>
+  <li>There is no graphical installer or installer media; write the disk image to the device and boot it.</li>
+  <li>Secure Boot signing and enforcement, TPM PCR/measured-boot binding of the update policy and full-disk encryption are still open. Personal file content is encrypted at rest with a TPM-backed or local key.</li>
+  <li>Physical hardware acceptance of installation, A/B rollback and recovery remains pending; there is no support promise.</li>
+  <li>A signed release bundle is produced by the build with a maintainer-held key; an image without the update helper reports system updates as unsupported.</li>
 </ul>
 
 <h2 id="next">Next</h2>
 <ul>
-  <li><a href="/docs/quickstart/">Local setup</a> — run the developer server and import your first app.</li>
-  <li><a href="/docs/runtime-kinds/">Runtime kinds</a> — what apps can do on the device.</li>
-  <li><a href="/docs/storage-updates/">Storage & updates</a> — data and update boundaries.</li>
-  <li><a href="/docs/troubleshooting/">Troubleshooting</a> — setup, network and install failures.</li>
+  <li><a href="/docs/os/">rumahl OS overview</a> — desktop, apps, recovery and settings.</li>
+  <li><a href="/docs/storage-updates/">Storage &amp; updates</a> — data growth, thresholds, signed bundles and rollback.</li>
+  <li><a href="/docs/os-recovery/">Recovery environment</a> — Live and Boot recovery tools.</li>
+  <li><a href="/docs/quickstart/">Local setup</a> — run the developer server on loopback.</li>
 </ul>
 </div>`,
 };

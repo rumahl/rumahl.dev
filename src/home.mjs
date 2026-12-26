@@ -1,28 +1,49 @@
 import {code, icon, pixelScene} from './ui.mjs';
 
 export const home = {
-  title: 'rumahl.dev — Build for rumahl OS',
-  description: 'Developer documentation for rumahl OS: build signed apps, publish a store, author a theme, connect services and use the bridge and platform APIs.',
+  title: 'rumahl.dev — rumahl OS guides and developer documentation',
+  description: 'Guides for using rumahl OS on real hardware and developer documentation to build signed apps, publish a store, author a theme, connect services and use the bridge and platform APIs.',
   slug: 'home',
   bodyClass: 'home',
   canonical: '/',
   content: `<section class="page-header home-page-header">
   <div class="page-header-inner">
     <div class="page-header-copy">
-      <span class="content-eyebrow">${icon('terminal')} rumahl developers</span>
-      <h1>Build for <span class="gradient-text">rumahl OS.</span></h1>
-      <p class="lead">Build apps for a home server, distribute signed packages through store.rumahl.com or create a theme for the shell. These guides take you from running rumahl locally to integrating with its platform APIs.</p>
+      <span class="content-eyebrow">${icon('terminal')} rumahl OS</span>
+      <h1>Run rumahl OS.<br /><span class="gradient-text">Build for it.</span></h1>
+      <p class="lead">Use rumahl OS on real hardware — desktop, Files, Text Editor, Terminal, Store, Activity Manager, Settings, recovery and A/B updates — or build signed apps, stores and themes for it. These guides cover both sides of the system.</p>
       <div class="page-actions">
-        <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Build your first app</a>
+        <a class="rwds-button" data-variant="primary" href="/docs/os/">Explore rumahl OS</a>
+        <a class="rwds-button" data-variant="secondary" href="/docs/build-an-app/">Build your first app</a>
         <a class="rwds-button" data-variant="secondary" href="/docs/">Browse the docs</a>
       </div>
       <div class="page-tags">
-        <span class="rwds-tag">rumahl OS 0.8 · in development</span>
+        <span class="rwds-tag">rumahl OS 1.0.32 · in development</span>
         <span class="rwds-tag">Apache-2.0</span>
         <span class="rwds-tag">npm · 0.1.0</span>
       </div>
     </div>
     <div class="entry-art">${pixelScene('workbench', 576)}</div>
+  </div>
+</section>
+
+<section class="content-section" id="os">
+  <div class="asset-feature">
+    <div class="asset-feature-visual">
+      <div class="asset-feature-scene">${pixelScene('workbench', 520)}</div>
+      <div class="asset-feature-caption"><span>rumahl OS 1.0.32</span><span>Desktop · apps · recovery</span></div>
+    </div>
+    <div class="asset-feature-copy">
+      <span class="content-eyebrow">The operating system</span>
+      <h3>Everything people see on the device.</h3>
+      <p>rumahl OS boots into a five-step web setup, creates a real Linux account for every user, and opens a browser-based desktop with its own apps, Store, Activity Manager and Settings. Live recovery stays available at all times; Boot recovery from the GRUB menu provides the full root console and root web terminal.</p>
+      <ul class="asset-feature-list">
+        <li><strong>Get started:</strong> <a href="/docs/device-setup/">device setup &amp; network</a>, <a href="/docs/storage-updates/">storage, A/B updates &amp; boot menu</a>.</li>
+        <li><strong>Use the OS:</strong> <a href="/docs/os-desktop/">desktop &amp; windows</a>, <a href="/docs/os-files/">Files</a>, <a href="/docs/os-editor/">Text Editor</a>, <a href="/docs/os-terminal/">Terminal</a>.</li>
+        <li><strong>Apps &amp; control:</strong> <a href="/docs/os-store/">Store &amp; installed apps</a>, <a href="/docs/os-activity/">Activity Manager &amp; Activitys</a>, <a href="/docs/os-settings/">Settings</a>, <a href="/docs/os-recovery/">Recovery environment</a>.</li>
+      </ul>
+      <a class="rwds-link" href="/docs/os/">Open the rumahl OS guide ${icon('arrow-right')}</a>
+    </div>
   </div>
 </section>
 
@@ -204,6 +225,7 @@ POST /api/v1/shell/apps/{id}/launch
         </div>
       </div>
       <div class="home-rules-links">
+        <a class="rwds-link" href="/docs/os/#dos-and-donts">OS rules ${icon('arrow-right')}</a>
         <a class="rwds-link" href="/docs/apps/#dos-and-donts">Apps rules ${icon('arrow-right')}</a>
         <a class="rwds-link" href="/docs/themes/#dos-and-donts">Themes rules ${icon('arrow-right')}</a>
         <a class="rwds-link" href="/docs/stores/#dos-and-donts">Stores rules ${icon('arrow-right')}</a>

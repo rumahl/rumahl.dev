@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>rumahl.dev — Build for rumahl OS</title>
-  <meta name="description" content="Developer documentation for rumahl OS: build signed apps, publish a store, author a theme, connect services and use the bridge and platform APIs." />
+  <title>rumahl.dev — rumahl OS guides and developer documentation</title>
+  <meta name="description" content="Guides for using rumahl OS on real hardware and developer documentation to build signed apps, publish a store, author a theme, connect services and use the bridge and platform APIs." />
   <meta name="theme-color" content="#0b2244" />
-  <meta property="og:title" content="rumahl.dev — Build for rumahl OS" />
-  <meta property="og:description" content="Developer documentation for rumahl OS: build signed apps, publish a store, author a theme, connect services and use the bridge and platform APIs." />
+  <meta property="og:title" content="rumahl.dev — rumahl OS guides and developer documentation" />
+  <meta property="og:description" content="Guides for using rumahl OS on real hardware and developer documentation to build signed apps, publish a store, author a theme, connect services and use the bridge and platform APIs." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rumahl.dev/" />
   <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://rumahl.dev/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=397f97832a6f" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=397f97832a6f" />
-  <link rel="stylesheet" href="/assets/site.css?v=397f97832a6f" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=8f0a2f3264c5" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=8f0a2f3264c5" />
+  <link rel="stylesheet" href="/assets/site.css?v=8f0a2f3264c5" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="home">
@@ -27,7 +27,7 @@
         <span class="brand-name">rumahl<span class="brand-dot">.dev</span></span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
+        <a href="/docs/os/">rumahl OS</a><a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
         <a href="/changelog/">Changelog</a>
       </nav>
       <div class="site-actions">
@@ -46,31 +46,52 @@
       <nav class="docs-nav" aria-label="Documentation sections">
         <div class="nav-group">
           <p class="nav-label">Docs and project</p>
-          <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/apps/">Apps</a></li><li><a href="/docs/stores/">Stores</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/platform/">Platform</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="https://store.rumahl.com">Public store</a></li></ul>
+          <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/os/">rumahl OS</a></li><li><a href="/docs/apps/">Apps</a></li><li><a href="/docs/stores/">Stores</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/platform/">Platform</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="https://store.rumahl.com">Public store</a></li></ul>
         </div>
       </nav>
       <div class="sidebar-foot">
-        <p>Developer docs, API reference and the current project status.</p>
+        <p>rumahl OS guide, developer docs and API reference.</p>
         <a href="/docs/status/">Project status <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
       </div>
     </div>
   </aside><main id="main" class="site-main"><section class="page-header home-page-header">
   <div class="page-header-inner">
     <div class="page-header-copy">
-      <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="6" width="24" height="4"/><rect x="4" y="10" width="4" height="16"/><rect x="24" y="10" width="4" height="16"/><rect x="4" y="24" width="24" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="16" y="20" width="8" height="4"/></g></svg> rumahl developers</span>
-      <h1>Build for <span class="gradient-text">rumahl OS.</span></h1>
-      <p class="lead">Build apps for a home server, distribute signed packages through store.rumahl.com or create a theme for the shell. These guides take you from running rumahl locally to integrating with its platform APIs.</p>
+      <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="6" width="24" height="4"/><rect x="4" y="10" width="4" height="16"/><rect x="24" y="10" width="4" height="16"/><rect x="4" y="24" width="24" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="16" y="20" width="8" height="4"/></g></svg> rumahl OS</span>
+      <h1>Run rumahl OS.<br /><span class="gradient-text">Build for it.</span></h1>
+      <p class="lead">Use rumahl OS on real hardware — desktop, Files, Text Editor, Terminal, Store, Activity Manager, Settings, recovery and A/B updates — or build signed apps, stores and themes for it. These guides cover both sides of the system.</p>
       <div class="page-actions">
-        <a class="rwds-button" data-variant="primary" href="/docs/build-an-app/">Build your first app</a>
+        <a class="rwds-button" data-variant="primary" href="/docs/os/">Explore rumahl OS</a>
+        <a class="rwds-button" data-variant="secondary" href="/docs/build-an-app/">Build your first app</a>
         <a class="rwds-button" data-variant="secondary" href="/docs/">Browse the docs</a>
       </div>
       <div class="page-tags">
-        <span class="rwds-tag">rumahl OS 0.8 · in development</span>
+        <span class="rwds-tag">rumahl OS 1.0.32 · in development</span>
         <span class="rwds-tag">Apache-2.0</span>
         <span class="rwds-tag">npm · 0.1.0</span>
       </div>
     </div>
     <div class="entry-art"><svg class="pixel-scene" width="576" height="432" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v5h-46zM3 5h2v4h-2zM51 5h2v5h-2zM5 8h15v1h-15zM40 8h11v2h-11zM3 9h1v5h-1zM19 9h1v12h-1zM40 10h5v2h-5zM46 10h6v2h-6zM52 11h1v19h-1zM40 12h2v12h-2zM51 12h1v18h-1zM3 15h1v15h-1zM4 21h15v1h-15zM33 21h4v3h-4zM4 22h13v8h-13zM17 24h2v2h-2zM41 24h1v2h-1zM40 25h1v1h-1zM17 26h1v4h-1zM21 27h7v1h-7zM32 27h7v1h-7zM21 28h3v2h-3zM36 28h3v2h-3zM18 29h3v1h-3zM24 29h12v1h-12zM39 29h12v1h-12zM3 32h2v4h-2zM51 32h2v1h-2zM51 33h1v3h-1zM52 34h1v2h-1zM5 36h2v2h-2zM9 36h38v2h-38zM49 36h2v2h-2zM7 37h2v1h-2zM47 37h2v1h-2z"/><path class="p-f" d="M20 8h20v2h-20zM4 9h15v2h-15zM20 10h2v11h-2zM38 10h2v16h-2zM4 11h2v2h-2zM17 11h2v10h-2zM42 12h9v1h-9zM5 13h1v1h-1zM42 13h1v16h-1zM50 13h1v16h-1zM4 14h1v7h-1zM5 15h1v6h-1zM6 19h11v2h-11zM21 21h1v6h-1zM19 23h2v3h-2zM22 24h16v2h-16zM22 26h6v1h-6zM32 26h7v1h-7zM43 28h1v1h-1zM49 28h1v1h-1z"/><path class="p-b" d="M53 9h1v1h-1zM52 10h1v1h-1zM28 12h9v2h-9zM4 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 16h2v1h-2zM33 16h4v4h-4zM48 16h1v1h-1zM48 20h1v1h-1zM17 22h2v2h-2zM48 24h1v1h-1zM48 28h1v1h-1zM3 30h50v1h-50zM52 33h1v1h-1z"/><path class="p-s" d="M22 10h16v1h-16zM22 11h1v13h-1zM27 11h11v1h-11zM27 12h1v12h-1zM37 12h1v12h-1zM10 13h5v1h-5zM43 13h7v2h-7zM28 14h9v2h-9zM43 15h1v13h-1zM49 15h1v13h-1zM32 16h1v8h-1zM44 17h5v2h-5zM28 20h4v1h-4zM33 20h4v1h-4zM44 21h5v2h-5zM23 23h4v1h-4zM44 25h5v2h-5z"/><path class="p-g" d="M45 10h1v2h-1zM10 16h4v1h-4zM40 24h1v1h-1z"/><path class="p-d" d="M6 11h11v2h-11zM6 13h1v6h-1zM9 13h1v6h-1zM15 13h2v6h-2zM7 14h2v2h-2zM10 14h5v2h-5zM46 15h3v1h-3zM14 16h1v3h-1zM44 16h4v1h-4zM7 17h2v2h-2zM10 17h4v2h-4zM46 19h3v1h-3zM44 20h4v1h-4zM46 23h3v1h-3zM44 24h4v1h-4zM28 26h4v3h-4zM46 27h3v1h-3zM24 28h4v1h-4zM32 28h4v1h-4zM44 28h4v1h-4zM3 31h50v1h-50zM7 32h2v5h-2zM47 32h2v5h-2z"/><path class="p-l" d="M23 11h4v12h-4zM28 21h4v3h-4zM5 32h2v4h-2zM9 32h38v4h-38zM49 32h2v4h-2z"/><path class="p-a" d="M7 13h2v1h-2zM44 15h2v1h-2zM28 16h4v4h-4zM44 19h2v1h-2zM19 21h2v2h-2zM44 23h2v1h-2zM44 27h2v1h-2z"/><path class="p-w" d="M18 26h3v3h-3zM39 26h3v3h-3z"/></svg></div>
+  </div>
+</section>
+
+<section class="content-section" id="os">
+  <div class="asset-feature">
+    <div class="asset-feature-visual">
+      <div class="asset-feature-scene"><svg class="pixel-scene" width="520" height="390" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v5h-46zM3 5h2v4h-2zM51 5h2v5h-2zM5 8h15v1h-15zM40 8h11v2h-11zM3 9h1v5h-1zM19 9h1v12h-1zM40 10h5v2h-5zM46 10h6v2h-6zM52 11h1v19h-1zM40 12h2v12h-2zM51 12h1v18h-1zM3 15h1v15h-1zM4 21h15v1h-15zM33 21h4v3h-4zM4 22h13v8h-13zM17 24h2v2h-2zM41 24h1v2h-1zM40 25h1v1h-1zM17 26h1v4h-1zM21 27h7v1h-7zM32 27h7v1h-7zM21 28h3v2h-3zM36 28h3v2h-3zM18 29h3v1h-3zM24 29h12v1h-12zM39 29h12v1h-12zM3 32h2v4h-2zM51 32h2v1h-2zM51 33h1v3h-1zM52 34h1v2h-1zM5 36h2v2h-2zM9 36h38v2h-38zM49 36h2v2h-2zM7 37h2v1h-2zM47 37h2v1h-2z"/><path class="p-f" d="M20 8h20v2h-20zM4 9h15v2h-15zM20 10h2v11h-2zM38 10h2v16h-2zM4 11h2v2h-2zM17 11h2v10h-2zM42 12h9v1h-9zM5 13h1v1h-1zM42 13h1v16h-1zM50 13h1v16h-1zM4 14h1v7h-1zM5 15h1v6h-1zM6 19h11v2h-11zM21 21h1v6h-1zM19 23h2v3h-2zM22 24h16v2h-16zM22 26h6v1h-6zM32 26h7v1h-7zM43 28h1v1h-1zM49 28h1v1h-1z"/><path class="p-b" d="M53 9h1v1h-1zM52 10h1v1h-1zM28 12h9v2h-9zM4 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 16h2v1h-2zM33 16h4v4h-4zM48 16h1v1h-1zM48 20h1v1h-1zM17 22h2v2h-2zM48 24h1v1h-1zM48 28h1v1h-1zM3 30h50v1h-50zM52 33h1v1h-1z"/><path class="p-s" d="M22 10h16v1h-16zM22 11h1v13h-1zM27 11h11v1h-11zM27 12h1v12h-1zM37 12h1v12h-1zM10 13h5v1h-5zM43 13h7v2h-7zM28 14h9v2h-9zM43 15h1v13h-1zM49 15h1v13h-1zM32 16h1v8h-1zM44 17h5v2h-5zM28 20h4v1h-4zM33 20h4v1h-4zM44 21h5v2h-5zM23 23h4v1h-4zM44 25h5v2h-5z"/><path class="p-g" d="M45 10h1v2h-1zM10 16h4v1h-4zM40 24h1v1h-1z"/><path class="p-d" d="M6 11h11v2h-11zM6 13h1v6h-1zM9 13h1v6h-1zM15 13h2v6h-2zM7 14h2v2h-2zM10 14h5v2h-5zM46 15h3v1h-3zM14 16h1v3h-1zM44 16h4v1h-4zM7 17h2v2h-2zM10 17h4v2h-4zM46 19h3v1h-3zM44 20h4v1h-4zM46 23h3v1h-3zM44 24h4v1h-4zM28 26h4v3h-4zM46 27h3v1h-3zM24 28h4v1h-4zM32 28h4v1h-4zM44 28h4v1h-4zM3 31h50v1h-50zM7 32h2v5h-2zM47 32h2v5h-2z"/><path class="p-l" d="M23 11h4v12h-4zM28 21h4v3h-4zM5 32h2v4h-2zM9 32h38v4h-38zM49 32h2v4h-2z"/><path class="p-a" d="M7 13h2v1h-2zM44 15h2v1h-2zM28 16h4v4h-4zM44 19h2v1h-2zM19 21h2v2h-2zM44 23h2v1h-2zM44 27h2v1h-2z"/><path class="p-w" d="M18 26h3v3h-3zM39 26h3v3h-3z"/></svg></div>
+      <div class="asset-feature-caption"><span>rumahl OS 1.0.32</span><span>Desktop · apps · recovery</span></div>
+    </div>
+    <div class="asset-feature-copy">
+      <span class="content-eyebrow">The operating system</span>
+      <h3>Everything people see on the device.</h3>
+      <p>rumahl OS boots into a five-step web setup, creates a real Linux account for every user, and opens a browser-based desktop with its own apps, Store, Activity Manager and Settings. Live recovery stays available at all times; Boot recovery from the GRUB menu provides the full root console and root web terminal.</p>
+      <ul class="asset-feature-list">
+        <li><strong>Get started:</strong> <a href="/docs/device-setup/">device setup &amp; network</a>, <a href="/docs/storage-updates/">storage, A/B updates &amp; boot menu</a>.</li>
+        <li><strong>Use the OS:</strong> <a href="/docs/os-desktop/">desktop &amp; windows</a>, <a href="/docs/os-files/">Files</a>, <a href="/docs/os-editor/">Text Editor</a>, <a href="/docs/os-terminal/">Terminal</a>.</li>
+        <li><strong>Apps &amp; control:</strong> <a href="/docs/os-store/">Store &amp; installed apps</a>, <a href="/docs/os-activity/">Activity Manager &amp; Activitys</a>, <a href="/docs/os-settings/">Settings</a>, <a href="/docs/os-recovery/">Recovery environment</a>.</li>
+      </ul>
+      <a class="rwds-link" href="/docs/os/">Open the rumahl OS guide <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+    </div>
   </div>
 </section>
 
@@ -264,6 +285,7 @@ POST /api/v1/shell/apps/{id}/launch
         </div>
       </div>
       <div class="home-rules-links">
+        <a class="rwds-link" href="/docs/os/#dos-and-donts">OS rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
         <a class="rwds-link" href="/docs/apps/#dos-and-donts">Apps rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
         <a class="rwds-link" href="/docs/themes/#dos-and-donts">Themes rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
         <a class="rwds-link" href="/docs/stores/#dos-and-donts">Stores rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
@@ -311,6 +333,7 @@ POST /api/v1/shell/apps/{id}/launch
         <p>An independent open-source platform for local apps and home services. Built in public.</p>
       </div>
       <div class="footer-cols">
+        <div><p>rumahl OS</p><a href="/docs/os/">OS overview</a><a href="/docs/os-desktop/">Desktop &amp; windows</a><a href="/docs/os-files/">Files</a><a href="/docs/os-store/">Store &amp; apps</a><a href="/docs/os-settings/">Settings</a><a href="/docs/os-recovery/">Recovery</a></div>
         <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
@@ -327,6 +350,6 @@ POST /api/v1/shell/apps/{id}/launch
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=397f97832a6f" defer></script>
+  <script src="/assets/site.js?v=8f0a2f3264c5" defer></script>
 </body>
 </html>

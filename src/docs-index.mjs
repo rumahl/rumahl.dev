@@ -2,7 +2,7 @@ import {icon, pixelIcon, pixelScene} from './ui.mjs';
 
 export const docsIndex = {
   title: 'Documentation — rumahl.dev',
-  description: 'Developer documentation for rumahl OS: build apps, publish a store, author a theme, connect services and use the platform APIs.',
+  description: 'Documentation for rumahl OS: use the desktop, apps, Store, Activity Manager, Settings and recovery, and build apps, stores and themes on the platform.',
   slug: 'overview',
   active: 'overview',
   canonical: '/docs/',
@@ -10,9 +10,9 @@ export const docsIndex = {
   content: `<section class="page-header docs-page-header">
   <div class="page-header-inner">
     <div class="page-header-copy">
-      <span class="content-eyebrow">${icon('book')} rumahl developers</span>
-      <h1>Developer <span class="gradient-text">documentation.</span></h1>
-      <p class="lead">Set up rumahl OS on your computer, build your first app or look up a specific API. The guides cover the full workflow from local development to publishing a signed package.</p>
+      <span class="content-eyebrow">${icon('book')} rumahl OS documentation</span>
+      <h1>rumahl OS <span class="gradient-text">documentation.</span></h1>
+      <p class="lead">Set up a real device, use the desktop and built-in apps, run recovery and updates, or build your first app and publish a signed package. The rumahl OS area covers the operating system from setup to recovery; Apps, Stores, Themes and Platform document the developer contracts.</p>
       <button class="content-search" type="button" data-search-open>${icon('search')}<span>Search guides, APIs and contracts…</span><kbd>⌘K</kbd></button>
     </div>
     <div class="entry-art">${pixelScene('library', 576)}</div>
@@ -24,8 +24,8 @@ export const docsIndex = {
     <div>
       <span class="content-eyebrow">New to rumahl?</span>
       <h2>Run, build and connect</h2>
-      <p>Start the developer server and sign in to the shell. Then package a Notes app and launch it locally. Once it is running, use the bridge to connect an app feature to the platform.</p>
-      <p>Before a release, check each area’s Dos and don’ts: <a href="/docs/apps/#dos-and-donts">Apps</a>, <a href="/docs/themes/#dos-and-donts">Themes</a>, <a href="/docs/stores/#dos-and-donts">Stores</a> and <a href="/docs/platform/#dos-and-donts">Platform</a>.</p>
+      <p>Flash a device and follow the <a href="/docs/device-setup/">setup guide</a>, or start the developer server and sign in to the shell. From there, package a Notes app, launch it locally and use the bridge to connect an app feature to the platform.</p>
+      <p>Before a release, check each area’s Dos and don’ts: <a href="/docs/os/#dos-and-donts">rumahl OS</a>, <a href="/docs/apps/#dos-and-donts">Apps</a>, <a href="/docs/themes/#dos-and-donts">Themes</a>, <a href="/docs/stores/#dos-and-donts">Stores</a> and <a href="/docs/platform/#dos-and-donts">Platform</a>.</p>
     </div>
   </div>
   <div class="content-grid docs-onboarding">
@@ -91,10 +91,27 @@ export const docsIndex = {
 
 <section class="content-section" id="paths">
   <div class="content-head">
-    <h2>Explore the four areas</h2>
-    <a class="rwds-link" href="/docs/quickstart/">Set up locally ${icon('arrow-right')}</a>
+    <h2>Explore the five areas</h2>
+    <a class="rwds-link" href="/docs/os/">Open the rumahl OS guide ${icon('arrow-right')}</a>
   </div>
   <div class="docs-category-tiles">
+    <article class="docs-category-tile">
+      <div class="docs-tile-scene">${pixelScene('workbench', 280)}</div>
+      <span class="content-area-label">rumahl OS</span>
+      <h3>Use the operating system</h3>
+      <p>Set up a device, work in the desktop and built-in apps, manage apps and storage, and repair a device with the Recovery Environment.</p>
+      <ul>
+        <li><a href="/docs/os/">rumahl OS overview</a></li>
+        <li><a href="/docs/device-setup/">Device setup &amp; network</a></li>
+        <li><a href="/docs/os-desktop/">Desktop, launcher &amp; windows</a></li>
+        <li><a href="/docs/os-store/">Store &amp; installed apps</a></li>
+        <li><a href="/docs/os-activity/">Activity Manager &amp; Activitys</a></li>
+        <li><a href="/docs/os-settings/">Settings reference</a></li>
+        <li><a href="/docs/os-recovery/">Recovery environment</a></li>
+        <li><a href="/docs/storage-updates/">Storage, updates &amp; boot menu</a></li>
+      </ul>
+      <a class="docs-tile-link" href="/docs/os/">Explore rumahl OS ${icon('arrow-right')}</a>
+    </article>
     <article class="docs-category-tile">
       <div class="docs-tile-scene">${pixelScene('apps', 280)}</div>
       <span class="content-area-label">Apps</span>
@@ -257,7 +274,7 @@ export const docsIndex = {
     </div>
   </div>
   <div class="content-grid home-reference-grid">
-    <a class="rwds-card content-card home-reference" href="/docs/api/">${icon('code')}<span><strong>HTTP API</strong><small>All 72 routes in the current release</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/api/">${icon('code')}<span><strong>HTTP API</strong><small>All 101 routes in the current release</small></span>${icon('arrow-right')}</a>
     <a class="rwds-card content-card home-reference" href="/docs/api-guide/">${icon('terminal')}<span><strong>API guide</strong><small>Sessions, limits, examples and status codes</small></span>${icon('arrow-right')}</a>
     <a class="rwds-card content-card home-reference" href="/docs/app-packages/">${icon('package')}<span><strong>Package manifest</strong><small>Runtime kinds, settings, permissions and limits</small></span>${icon('arrow-right')}</a>
     <a class="rwds-card content-card home-reference" href="/docs/versioning/">${icon('layer')}<span><strong>Versions</strong><small>Package, store, bridge and API compatibility</small></span>${icon('arrow-right')}</a>
@@ -281,6 +298,20 @@ export const docsIndex = {
         <li><a href="/docs/agents/">Agent documentation</a></li>
         <li><a href="/changelog/">Changelog</a></li>
         <li><a href="/docs/contributing/">Contributing</a></li>
+      </ul>
+    </div>
+    <div class="docs-all-group">
+      <h3>rumahl OS</h3>
+      <ul>
+        <li><a href="/docs/os/">rumahl OS overview</a></li>
+        <li><a href="/docs/os-desktop/">Desktop, launcher &amp; windows</a></li>
+        <li><a href="/docs/os-files/">Files &amp; file picker</a></li>
+        <li><a href="/docs/os-editor/">Text Editor</a></li>
+        <li><a href="/docs/os-terminal/">Terminal</a></li>
+        <li><a href="/docs/os-store/">Store &amp; installed apps</a></li>
+        <li><a href="/docs/os-activity/">Activity Manager &amp; Activitys</a></li>
+        <li><a href="/docs/os-settings/">Settings reference</a></li>
+        <li><a href="/docs/os-recovery/">Recovery environment</a></li>
       </ul>
     </div>
     <div class="docs-all-group">
