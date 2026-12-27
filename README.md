@@ -27,16 +27,28 @@ it does not fork component CSS.
 
 ## Documentation areas
 
-The docs are split into four product areas, each with its own landing page:
+The home page is a developer portal: choose Apps, Stores, Themes or Integrations,
+start the local shell, compare runtimes and jump into task recipes or reference
+tables. The docs are split into four product areas, each with its own landing
+page, plus two cross-cutting entry points:
 
-- **Apps** — the largest area: build, package, host, connect, API and SDKs.
+- **Apps** — build, package, host, connect, API and SDKs.
+- **Guides** — task-oriented how-to guides with copyable code: send
+  notifications, save settings and secrets, call a service over HTTP and share
+  data between apps.
+- **Reference** — fast lookup tables for bridge methods, permission IDs, HTTP
+  route groups, manifest fields, limits and error codes, linking to the full
+  API, bridge and package reference pages.
 - **Stores** — sources, custom storefronts, publishing and trust.
 - **Themes** — RUI tokens, authoring, parameters, packaging and install.
 - **Platform** — architecture, identity, data and shell contracts.
+- **rumahl OS** — the user guide for setup, desktop, built-in apps, Store,
+  recovery and updates.
 
-The docs start page lives at `/docs/` and is reached through the wordmark. Each
-navbar area has its own scoped sidebar. Changelog is a fifth nav item with its
-own sidebar and category filters. API, bridge and SDK docs belong to Apps.
+The docs start page lives at `/docs/` and is reached from the top navigation
+or the footer. Each area has its own scoped sidebar; guide and reference pages
+also expose quick links to both hubs. Changelog keeps its own sidebar and
+category filters. API, bridge and SDK docs belong to the Reference group.
 
 The SDK page documents the three public npm packages (`@rumahl/ui`,
 `@rumahl/bridge-client`, `@rumahl/contracts`) and the workspace-only shell and
@@ -82,7 +94,11 @@ it after editing content; do not edit generated HTML by hand.
 
 - `build.mjs` — writes the HTML, search index, sitemap and robots file
 - `src/layout.mjs` — header, sidebar, footer, search dialog and page shell
-- `src/home.mjs`, `src/*.mjs` — page content
+- `src/home.mjs`, `src/docs-index.mjs` — the developer portal and docs hub
+- `src/guides.mjs`, `src/notifications.mjs`, `src/settings-secrets.mjs`,
+  `src/network-requests.mjs`, `src/app-to-app.mjs` — task-oriented guides
+- `src/reference.mjs` — the reference lookup hub
+- `src/*.mjs` — remaining page content
 - `src/pixel-art.mjs` — the 56×42 pixel-art illustrations used by the large scenes
 - `src/changelog.mjs` — the dedicated `/changelog/` page with its own sidebar and filters
 - `src/rules.mjs` — the green Do / red Don’t rule cards used on each area page

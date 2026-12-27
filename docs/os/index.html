@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>rumahl OS — rumahl.dev</title>
+  <meta name="description" content="User guide to rumahl OS: desktop, windows, Files, Text Editor, Terminal, Store, Activity Manager, Settings, recovery environment, setup and system updates." />
+  <meta name="theme-color" content="#0b2244" />
+  <meta property="og:title" content="rumahl OS — rumahl.dev" />
+  <meta property="og:description" content="User guide to rumahl OS: desktop, windows, Files, Text Editor, Terminal, Store, Activity Manager, Settings, recovery environment, setup and system updates." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/docs/os/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/docs/os/" />
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=e6138815673f" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=e6138815673f" />
+  <link rel="stylesheet" href="/assets/site.css?v=e6138815673f" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-name">rumahl<span class="brand-dot">.dev</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/">Docs</a>
+        <a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a><a href="/docs/os/" aria-current="page">rumahl OS</a>
+        <a href="/changelog/">Changelog</a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd data-search-kbd>⌘K</kbd></button>
+        <a class="site-icon site-github" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="4" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="4" y="8" width="24" height="12"/><rect x="8" y="20" width="16" height="8"/><rect x="4" y="28" width="4" height="4"/><rect x="24" y="28" width="4" height="4"/><rect x="10" y="12" width="4" height="4" fill="var(--surface)"/><rect x="18" y="12" width="4" height="4" fill="var(--surface)"/><rect x="14" y="20" width="4" height="4" fill="var(--surface)"/></g></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="12" width="8" height="8"/><rect x="12" y="2" width="8" height="4"/><rect x="12" y="26" width="8" height="4"/><rect x="2" y="12" width="4" height="8"/><rect x="26" y="12" width="4" height="8"/><rect x="6" y="6" width="4" height="4"/><rect x="22" y="6" width="4" height="4"/><rect x="6" y="22" width="4" height="4"/><rect x="22" y="22" width="4" height="4"/></g></svg><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="20" height="16"/><rect x="8" y="24" width="16" height="4"/><rect x="16" y="8" width="8" height="12" fill="var(--surface)"/></g></svg></button>
+      </div>
+    </div>
+  </header>
+  <button class="site-menu site-menu--dock" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false"><span class="site-menu-open"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="8" width="24" height="4"/><rect x="4" y="14" width="24" height="4"/><rect x="4" y="20" width="24" height="4"/></g></svg><span class="site-menu-label">Menu</span></span><span class="site-menu-close"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="7" y="7" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="19" y="19" width="4" height="4"/><rect x="23" y="23" width="4" height="4"/><rect x="23" y="7" width="4" height="4"/><rect x="19" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="11" y="19" width="4" height="4"/><rect x="7" y="23" width="4" height="4"/></g></svg><span class="site-menu-label">Close</span></span></button>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell"><aside class="sidebar" id="sidebar" data-sheet aria-label="Documentation navigation">
+    <div class="sheet-grab" data-sheet-grab aria-hidden="true"></div>
+    <div class="sidebar-inner">
+      <div class="sidebar-title"><svg class="pixel-icon" width="22" height="22" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="4" y="5" width="24" height="22"/><rect class="p-s" fill="var(--surface)" x="6" y="7" width="20" height="18"/><rect class="p-a" fill="var(--accent)" x="6" y="7" width="20" height="4"/><rect class="p-s" fill="var(--surface)" x="8" y="8" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="12" y="8" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="9" y="14" width="14" height="3"/><rect class="p-f" fill="var(--foreground)" x="9" y="19" width="10" height="2"/></svg><span>rumahl OS</span></div>
+      <label class="sidebar-filter"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
+      <nav class="sidebar-shortcuts" aria-label="Quick links">
+        <a href="/docs/guides/"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="6" width="24" height="4"/><rect x="4" y="10" width="4" height="16"/><rect x="24" y="10" width="4" height="16"/><rect x="4" y="24" width="24" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="16" y="20" width="8" height="4"/></g></svg> How-to guides</a>
+        <a href="/docs/reference/"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="4" width="20" height="4"/><rect x="6" y="8" width="4" height="20"/><rect x="22" y="8" width="4" height="20"/><rect x="6" y="26" width="20" height="4"/><rect x="10" y="10" width="10" height="4"/><rect x="10" y="16" width="8" height="4"/><rect x="10" y="22" width="12" height="4"/></g></svg> Reference</a>
+      </nav>
+      <nav class="sidebar-areas" aria-label="Documentation areas">
+        <a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a><a href="/docs/os/" aria-current="page">rumahl OS</a>
+        <a href="/changelog/">Changelog</a>
+      </nav>
+      <nav class="docs-nav" aria-label="Documentation sections">
+      <details class="nav-group" open>
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="12" y="3" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="12" y="25" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="3" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="25" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="7" y="7" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="21" y="7" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="7" y="21" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="21" y="21" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="10" y="10" width="12" height="12"/><rect class="p-s" fill="var(--surface)" x="14" y="14" width="4" height="4"/></svg><span>Get started</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/os/" class="active" aria-current="page"><span class="nav-link-icon"><svg class="icon icon-pixel" width="14" height="14" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="4" width="20" height="4"/><rect x="6" y="8" width="4" height="20"/><rect x="22" y="8" width="4" height="20"/><rect x="6" y="26" width="20" height="4"/><rect x="10" y="10" width="10" height="4"/><rect x="10" y="16" width="8" height="4"/><rect x="10" y="22" width="12" height="4"/></g></svg></span>rumahl OS overview</a></li><li><a href="/docs/os-desktop/"><span class="nav-link-icon"><svg class="icon icon-pixel" width="14" height="14" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="8" height="4"/><rect x="4" y="8" width="24" height="4"/><rect x="12" y="12" width="8" height="4"/><rect x="4" y="16" width="24" height="4"/><rect x="12" y="20" width="8" height="4"/><rect x="4" y="24" width="24" height="4"/></g></svg></span>Desktop, launcher & windows</a></li></ul>
+          </details><details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="7" y="4" width="18" height="24"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="14" height="20"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="10" width="10" height="2"/><rect class="p-f" fill="var(--foreground)" x="11" y="15" width="10" height="2"/><rect class="p-f" fill="var(--foreground)" x="11" y="20" width="7" height="2"/></svg><span>Workspace</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/os-files/"><span class="nav-link-icon"><svg class="icon icon-pixel" width="14" height="14" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg></span>Files & file picker</a></li><li><a href="/docs/os-editor/"><span class="nav-link-icon"><svg class="icon icon-pixel" width="14" height="14" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg></span>Text Editor</a></li><li><a href="/docs/os-terminal/"><span class="nav-link-icon"><svg class="icon icon-pixel" width="14" height="14" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="6" width="24" height="4"/><rect x="4" y="10" width="4" height="16"/><rect x="24" y="10" width="4" height="16"/><rect x="4" y="24" width="24" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="16" y="20" width="8" height="4"/></g></svg></span>Terminal</a></li></ul>
+          </details><details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg><span>Apps & system</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/os-store/"><span class="nav-link-icon"><svg class="icon icon-pixel" width="14" height="14" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="24" height="4"/><rect x="6" y="12" width="4" height="16"/><rect x="22" y="12" width="4" height="16"/><rect x="6" y="26" width="20" height="4"/><rect x="14" y="8" width="4" height="22"/></g></svg></span>Store & installed apps</a></li><li><a href="/docs/os-activity/"><span class="nav-link-icon"><svg class="icon icon-pixel" width="14" height="14" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg></span>Activity Manager & Activitys</a></li><li><a href="/docs/os-settings/"><span class="nav-link-icon"><svg class="icon icon-pixel" width="14" height="14" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="8" width="4" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="4" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="24" width="4" height="4"/><rect x="16" y="8" width="4" height="4"/><rect x="20" y="12" width="4" height="4"/><rect x="24" y="16" width="4" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="16" y="24" width="4" height="4"/></g></svg></span>Settings reference</a></li></ul>
+          </details><details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="8" y="4" width="16" height="4"/><rect class="p-a" fill="var(--accent)" x="5" y="8" width="22" height="7"/><rect class="p-a" fill="var(--accent)" x="6" y="15" width="20" height="6"/><rect class="p-a" fill="var(--accent)" x="9" y="21" width="14" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="25" width="6" height="3"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="9" y="9" width="14" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="13" width="4" height="4"/></svg><span>Recovery</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/os-recovery/"><span class="nav-link-icon"><svg class="icon icon-pixel" width="14" height="14" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="4" width="12" height="4"/><rect x="6" y="8" width="4" height="4"/><rect x="22" y="8" width="4" height="4"/><rect x="6" y="12" width="4" height="8"/><rect x="22" y="12" width="4" height="8"/><rect x="8" y="20" width="4" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="12" y="24" width="8" height="4"/><rect x="14" y="28" width="4" height="4"/><rect x="12" y="12" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/></g></svg></span>Recovery environment</a></li></ul>
+          </details>
+      </nav>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a>
+      </div>
+    </div>
+  </aside><main id="main" class="docs-main docs-section-main"><section class="section-hero">
+  <div class="section-hero-copy">
+    <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="24" height="4"/><rect x="6" y="12" width="4" height="16"/><rect x="22" y="12" width="4" height="16"/><rect x="6" y="26" width="20" height="4"/><rect x="14" y="8" width="4" height="22"/></g></svg> rumahl OS</span>
+    <h1>The desktop, apps and system <span class="gradient-text">in one place.</span></h1>
+    <p class="lead">rumahl OS boots into a browser-based desktop with your local accounts, files, apps, settings and recovery tools. This guide maps every built-in page and function: from the launcher and windows to the Text Editor, Terminal, Store, Activity Manager, Settings, updates and the two recovery environments.</p>
+    <div class="page-actions">
+      <a class="rwds-button" data-variant="primary" href="/docs/device-setup/">Set up a device <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+      <a class="rwds-button" data-variant="secondary" href="/docs/os-desktop/">Explore the desktop</a>
+    </div>
+    <div class="page-tags">
+      <span class="rwds-tag" data-tone="accent">rumahl OS 1.0.32 · in development</span>
+      <span class="rwds-tag">Local accounts</span>
+      <span class="rwds-tag">A/B updates</span>
+      <span class="rwds-tag">Live &amp; boot recovery</span>
+      <span class="rwds-tag">Desktop, launcher, mobile</span>
+    </div>
+  </div>
+  <div class="entry-art"><svg class="pixel-scene" width="576" height="432" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v5h-46zM3 5h2v4h-2zM51 5h2v5h-2zM5 8h15v1h-15zM40 8h11v2h-11zM3 9h1v5h-1zM19 9h1v12h-1zM40 10h5v2h-5zM46 10h6v2h-6zM52 11h1v19h-1zM40 12h2v12h-2zM51 12h1v18h-1zM3 15h1v15h-1zM4 21h15v1h-15zM33 21h4v3h-4zM4 22h13v8h-13zM17 24h2v2h-2zM41 24h1v2h-1zM40 25h1v1h-1zM17 26h1v4h-1zM21 27h7v1h-7zM32 27h7v1h-7zM21 28h3v2h-3zM36 28h3v2h-3zM18 29h3v1h-3zM24 29h12v1h-12zM39 29h12v1h-12zM3 32h2v4h-2zM51 32h2v1h-2zM51 33h1v3h-1zM52 34h1v2h-1zM5 36h2v2h-2zM9 36h38v2h-38zM49 36h2v2h-2zM7 37h2v1h-2zM47 37h2v1h-2z"/><path class="p-f" d="M20 8h20v2h-20zM4 9h15v2h-15zM20 10h2v11h-2zM38 10h2v16h-2zM4 11h2v2h-2zM17 11h2v10h-2zM42 12h9v1h-9zM5 13h1v1h-1zM42 13h1v16h-1zM50 13h1v16h-1zM4 14h1v7h-1zM5 15h1v6h-1zM6 19h11v2h-11zM21 21h1v6h-1zM19 23h2v3h-2zM22 24h16v2h-16zM22 26h6v1h-6zM32 26h7v1h-7zM43 28h1v1h-1zM49 28h1v1h-1z"/><path class="p-b" d="M53 9h1v1h-1zM52 10h1v1h-1zM28 12h9v2h-9zM4 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 16h2v1h-2zM33 16h4v4h-4zM48 16h1v1h-1zM48 20h1v1h-1zM17 22h2v2h-2zM48 24h1v1h-1zM48 28h1v1h-1zM3 30h50v1h-50zM52 33h1v1h-1z"/><path class="p-s" d="M22 10h16v1h-16zM22 11h1v13h-1zM27 11h11v1h-11zM27 12h1v12h-1zM37 12h1v12h-1zM10 13h5v1h-5zM43 13h7v2h-7zM28 14h9v2h-9zM43 15h1v13h-1zM49 15h1v13h-1zM32 16h1v8h-1zM44 17h5v2h-5zM28 20h4v1h-4zM33 20h4v1h-4zM44 21h5v2h-5zM23 23h4v1h-4zM44 25h5v2h-5z"/><path class="p-g" d="M45 10h1v2h-1zM10 16h4v1h-4zM40 24h1v1h-1z"/><path class="p-d" d="M6 11h11v2h-11zM6 13h1v6h-1zM9 13h1v6h-1zM15 13h2v6h-2zM7 14h2v2h-2zM10 14h5v2h-5zM46 15h3v1h-3zM14 16h1v3h-1zM44 16h4v1h-4zM7 17h2v2h-2zM10 17h4v2h-4zM46 19h3v1h-3zM44 20h4v1h-4zM46 23h3v1h-3zM44 24h4v1h-4zM28 26h4v3h-4zM46 27h3v1h-3zM24 28h4v1h-4zM32 28h4v1h-4zM44 28h4v1h-4zM3 31h50v1h-50zM7 32h2v5h-2zM47 32h2v5h-2z"/><path class="p-l" d="M23 11h4v12h-4zM28 21h4v3h-4zM5 32h2v4h-2zM9 32h38v4h-38zM49 32h2v4h-2z"/><path class="p-a" d="M7 13h2v1h-2zM44 15h2v1h-2zM28 16h4v4h-4zM44 19h2v1h-2zM19 21h2v2h-2zM44 23h2v1h-2zM44 27h2v1h-2z"/><path class="p-w" d="M18 26h3v3h-3zM39 26h3v3h-3z"/></svg></div>
+</section>
+
+<section class="docs-section-body">
+  <aside class="rwds-callout"><strong>What this area covers</strong><p>These pages describe the operating system people use every day. Developer contracts for building and publishing apps, stores and themes live in the <a href="/docs/apps/">Apps</a>, <a href="/docs/stores/">Stores</a> and <a href="/docs/themes/">Themes</a> areas.</p></aside>
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">Start here</span>
+      <h2>A short tour of the OS.</h2>
+      <p>The shell has a desktop and a launcher presentation. Built-in apps run in the same window system, and Settings ties accounts, appearance, apps, storage, updates and administration together under one address.</p>
+    </div>
+  </div>
+  <div class="content-grid docs-start-grid">
+    <a class="rwds-card content-card docs-start-card" href="/docs/os-desktop/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="12" y="3" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="12" y="25" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="3" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="25" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="7" y="7" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="21" y="7" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="7" y="21" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="21" y="21" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="10" y="10" width="12" height="12"/><rect class="p-s" fill="var(--surface)" x="14" y="14" width="4" height="4"/></svg></span>
+    <span class="content-area-label">Shell</span>
+    <h3>Desktop, launcher &amp; windows</h3>
+    <p>Windows, dock, widgets, notifications, search, lock screen, keyboard shortcuts, mobile layout and offline PWA support.</p>
+    <b>Open the desktop guide <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/os-files/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="7" y="4" width="18" height="24"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="14" height="20"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="10" width="10" height="2"/><rect class="p-f" fill="var(--foreground)" x="11" y="15" width="10" height="2"/><rect class="p-f" fill="var(--foreground)" x="11" y="20" width="7" height="2"/></svg></span>
+    <span class="content-area-label">Files</span>
+    <h3>Files &amp; file picker</h3>
+    <p>Personal folders, uploads, search, views, move and delete, Open With, properties and the OS file selector.</p>
+    <b>Open Files <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/os-editor/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="14" y="4" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="10" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="18" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="12" width="4" height="16"/><rect class="p-a" fill="var(--accent)" x="22" y="12" width="4" height="16"/><rect class="p-b" fill="var(--accent-secondary)" x="10" y="18" width="12" height="4"/></svg></span>
+    <span class="content-area-label">Editor</span>
+    <h3>Text Editor</h3>
+    <p>Plain text and Markdown, live preview, formatting ribbon, tabs, save-as and editing history.</p>
+    <b>Open the Text Editor guide <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/os-terminal/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="2" y="5" width="28" height="22"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="5" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="4" y="9" width="24" height="16"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="13" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="9" y="15" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="17" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="13" y="19" width="6" height="2"/></svg></span>
+    <span class="content-area-label">Shell</span>
+    <h3>Terminal</h3>
+    <p>The signed-in Linux account shell, tabs, copy and paste, keyboard controls, rsh, rumahl and rml commands.</p>
+    <b>Open Terminal <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/os-store/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="3" y="4" width="26" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="7" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="15" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="4" width="4" height="7"/><rect class="p-f" fill="var(--foreground)" x="5" y="11" width="22" height="17"/><rect class="p-s" fill="var(--surface)" x="7" y="13" width="18" height="13"/><rect class="p-a" fill="var(--accent)" x="8" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="18" width="6" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="19" width="4" height="2"/></svg></span>
+    <span class="content-area-label">Apps</span>
+    <h3>Store &amp; installed apps</h3>
+    <p>Discover, install, update and remove apps; app details, variables, ports, shared services, memory and background behaviour.</p>
+    <b>Open Store &amp; apps <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/os-activity/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="4" y="5" width="24" height="22"/><rect class="p-s" fill="var(--surface)" x="6" y="7" width="20" height="18"/><rect class="p-a" fill="var(--accent)" x="6" y="7" width="20" height="4"/><rect class="p-s" fill="var(--surface)" x="8" y="8" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="12" y="8" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="9" y="14" width="14" height="3"/><rect class="p-f" fill="var(--foreground)" x="9" y="19" width="10" height="2"/></svg></span>
+    <span class="content-area-label">Activity</span>
+    <h3>Activity Manager &amp; logs</h3>
+    <p>Running programs and services, resources, Activitys, failures, app logs and storage or memory warnings.</p>
+    <b>Open Activity Manager <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/os-settings/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="12" y="3" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="12" y="25" width="8" height="4"/><rect class="p-a" fill="var(--accent)" x="3" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="25" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="7" y="7" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="21" y="7" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="7" y="21" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="21" y="21" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="10" y="10" width="12" height="12"/><rect class="p-s" fill="var(--surface)" x="14" y="14" width="4" height="4"/></svg></span>
+    <span class="content-area-label">Settings</span>
+    <h3>All settings pages</h3>
+    <p>Account, display, accessibility, app and store settings, updates, OS mode, system, network, storage and administration.</p>
+    <b>Open Settings reference <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/os-recovery/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="8" y="4" width="16" height="4"/><rect class="p-a" fill="var(--accent)" x="5" y="8" width="22" height="7"/><rect class="p-a" fill="var(--accent)" x="6" y="15" width="20" height="6"/><rect class="p-a" fill="var(--accent)" x="9" y="21" width="14" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="25" width="6" height="3"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="9" y="9" width="14" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="13" width="4" height="4"/></svg></span>
+    <span class="content-area-label">Recovery</span>
+    <h3>Recovery environment</h3>
+    <p>Live recovery while rumahl OS runs, the boot recovery entry with full root access, backups, repair and reset tools.</p>
+    <b>Open Recovery <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+  </div>
+</section>
+
+<section class="docs-section-body" id="desktop">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">The system at a glance</span>
+      <h2>One OS, one set of rules.</h2>
+      <p>Everything in rumahl OS runs under the same local account and permission model. Apps are isolated, personal files live in real home folders and system changes go through the privileged host layer.</p>
+    </div>
+    <a class="rwds-link" href="/docs/shell-ui/">Developer shell contracts <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+  </div>
+  <div class="content-grid docs-start-grid">
+    <a class="rwds-card content-card docs-start-card" href="/docs/device-setup/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="10" y="5" width="12" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="9" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="22" y="9" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="10" y="21" width="12" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="18" y="2" width="4" height="6"/><rect class="p-b" fill="var(--accent-secondary)" x="22" y="6" width="4" height="4"/></svg></span>
+    <span class="content-area-label">Setup</span>
+    <h3>Setup, network &amp; first boot</h3>
+    <p>The five-step setup wizard, language and region, accessibility, DHCP/static/Wi-Fi, Linux console login and persistent IP.</p>
+    <b>Open setup <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/storage-updates/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="10" width="22" height="17"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="5" width="16" height="6"/><rect class="p-f" fill="var(--foreground)" x="8" y="22" width="16" height="3"/><rect class="p-s" fill="var(--surface)" x="14" y="6" width="4" height="5"/><rect class="p-s" fill="var(--surface)" x="14" y="17" width="4" height="5"/><rect class="p-f" fill="var(--foreground)" x="5" y="14" width="22" height="3"/></svg></span>
+    <span class="content-area-label">System</span>
+    <h3>Storage, updates &amp; boot menu</h3>
+    <p>A/B slots, signed bundles, sequential updates, 20 GiB auto-growing data partition and rollback.</p>
+    <b>Read storage &amp; updates <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/app-lifecycle/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="6" y="5" width="20" height="8"/><rect class="p-a" fill="var(--accent)" x="8" y="7" width="16" height="4"/><rect class="p-f" fill="var(--foreground)" x="6" y="14" width="20" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="16" width="16" height="4"/><rect class="p-f" fill="var(--foreground)" x="6" y="23" width="20" height="5"/><rect class="p-s" fill="var(--surface)" x="8" y="24" width="6" height="2"/><rect class="p-a" fill="var(--accent)" x="22" y="24" width="2" height="2"/></svg></span>
+    <span class="content-area-label">Apps</span>
+    <h3>App lifecycle &amp; shared services</h3>
+    <p>Always-on or on-demand apps, environment variables, service ports, PostgreSQL and Valkey sharing.</p>
+    <b>Read the app lifecycle <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/status/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="8" y="4" width="16" height="4"/><rect class="p-a" fill="var(--accent)" x="4" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="24" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="4" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="24" y="12" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="4" y="20" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="24" y="20" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="8" y="24" width="16" height="4"/><rect class="p-f" fill="var(--foreground)" x="14" y="10" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="14" y="16" width="4" height="8"/></svg></span>
+    <span class="content-area-label">Project</span>
+    <h3>Current project status</h3>
+    <p>What is implemented, what is verified and what is still missing before a public release.</p>
+    <b>Check status <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+  </div>
+</section>
+
+<section class="docs-section-body" id="built-in">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">Built-in experience</span>
+      <h2>Pages you can open from the launcher.</h2>
+      <p>First-party apps use the same window, theme, notification and permission shell as installed apps. System surfaces such as Settings, updates and the recovery environment stay available even when third-party apps are stopped.</p>
+    </div>
+  </div>
+  <ul class="theme-facts">
+    <li><strong>Desktop &amp; launcher</strong><span>Desktop mode with widgets and free placement, launcher pages, app drawer, cards, folders, status dots and mobile mode.</span></li>
+    <li><strong>Files, Editor, Terminal</strong><span>Daily workspace apps with the same titlebar, context menus, tabs, keyboard shortcuts and OS file picker.</span></li>
+    <li><strong>Store &amp; Activity Manager</strong><span>Install and manage apps, shared services, variables, ports and storage; watch processes, resources, logs and failures.</span></li>
+    <li><strong>Settings</strong><span>Personalisation, accessibility, accounts and sessions, network, storage, updates, OS mode, system information and admin policies.</span></li>
+    <li><strong>Pets</strong><span>Optional companion overlay and desktop surface with appearance and accessory choices.</span></li>
+    <li><strong>Recovery</strong><span>Always-available live recovery and the boot-menu recovery environment with root console and root terminal.</span></li>
+  </ul>
+</section>
+
+<section class="docs-section-body" id="accounts">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">Accounts &amp; Linux</span>
+      <h2>The browser and Linux console share accounts.</h2>
+      <p>Every rumahl account is also a real Linux account under <code>/user/&lt;name&gt;</code> with <code>/bin/sh</code>. Passwords and home folders stay in sync between the web OS, the Terminal app and the local <code>tty1</code> login.</p>
+    </div>
+  </div>
+  <div class="asset-feature">
+    <div class="asset-feature-visual">
+      <div class="asset-feature-scene"><svg class="pixel-scene" width="520" height="390" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v4h-46zM3 5h2v3h-2zM51 5h2v7h-2zM6 7h45v1h-45zM3 8h1v28h-1zM5 8h1v23h-1zM7 8h44v1h-44zM4 9h1v27h-1zM6 9h1v22h-1zM40 9h11v1h-11zM40 10h2v2h-2zM50 10h1v2h-1zM42 12h8v3h-8zM52 12h1v7h-1zM40 15h1v13h-1zM42 15h4v1h-4zM47 15h3v3h-3zM51 15h1v13h-1zM42 16h1v2h-1zM44 16h1v1h-1zM46 16h1v4h-1zM43 17h1v1h-1zM45 17h1v3h-1zM44 18h1v2h-1zM47 18h1v2h-1zM41 20h2v8h-2zM49 20h2v8h-2zM52 20h1v16h-1zM43 23h2v5h-2zM47 23h2v5h-2zM45 25h2v3h-2zM5 36h35v2h-35zM40 37h11v1h-11z"/><path class="p-b" d="M5 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 10h31v2h-31zM53 18h1v1h-1zM34 19h1v1h-1zM36 19h1v1h-1zM38 19h1v1h-1zM52 19h1v1h-1zM10 25h2v1h-2zM49 30h1v1h-1zM5 31h35v1h-35zM49 32h1v1h-1zM51 34h1v1h-1z"/><path class="p-f" d="M7 9h33v1h-33zM7 10h1v21h-1zM39 10h1v21h-1zM8 12h1v19h-1zM38 12h1v7h-1zM38 20h1v11h-1zM40 28h12v1h-12zM9 29h29v2h-29zM40 29h1v8h-1zM51 29h1v5h-1zM51 35h1v2h-1zM41 36h10v1h-10z"/><path class="p-a" d="M42 10h8v2h-8zM40 12h2v3h-2zM50 12h2v3h-2zM10 14h2v2h-2zM41 15h1v5h-1zM46 15h1v1h-1zM50 15h1v5h-1zM43 16h1v1h-1zM45 16h1v1h-1zM44 17h1v1h-1zM42 18h2v2h-2zM48 18h2v2h-2zM10 19h2v1h-2zM43 20h6v3h-6zM10 22h2v1h-2zM45 23h2v2h-2zM42 30h6v1h-6z"/><path class="p-d" d="M9 12h29v2h-29zM9 14h1v15h-1zM12 14h1v15h-1zM22 14h16v5h-16zM13 15h9v1h-9zM10 16h2v3h-2zM18 16h4v3h-4zM13 17h5v2h-5zM21 19h13v3h-13zM35 19h1v10h-1zM37 19h1v10h-1zM10 20h2v2h-2zM13 20h8v2h-8zM34 20h1v9h-1zM36 20h1v9h-1zM24 22h10v7h-10zM10 23h2v2h-2zM13 23h11v2h-11zM19 25h5v4h-5zM10 26h2v3h-2zM13 26h6v3h-6z"/><path class="p-s" d="M13 14h9v1h-9zM41 29h10v1h-10zM41 30h1v6h-1zM48 30h1v6h-1zM50 30h1v6h-1zM42 31h6v1h-6zM49 31h1v1h-1zM46 32h2v4h-2zM42 33h4v3h-4zM49 33h1v3h-1z"/><path class="p-g" d="M13 16h5v1h-5zM13 19h8v1h-8zM13 22h11v1h-11zM13 25h6v1h-6zM42 32h4v1h-4z"/><path class="p-l" d="M5 32h35v4h-35z"/></svg></div>
+      <div class="asset-feature-caption"><span>Local account</span><span>Browser · Terminal · tty1</span></div>
+    </div>
+    <div class="asset-feature-copy">
+      <h3>Your account follows you across the device.</h3>
+      <p>Setup creates the owner account and an independent recovery password. The same credentials work at the sign-in page, in the native Terminal and at the Linux console login. The console banner shows the current IP address of the device.</p>
+      <ul class="asset-feature-list">
+        <li><strong>Homes:</strong> <code>/user/&lt;username&gt;</code> with Desktop, Documents, Downloads, Music, Pictures, Shared, Templates and Videos.</li>
+        <li><strong>Shared:</strong> <code>/user/shared/</code> is the OS-wide folder visible to every account.</li>
+        <li><strong>Admin roles:</strong> owner and administrator accounts manage users, policies, updates and recovery maintenance.</li>
+      </ul>
+      <a class="rwds-link" href="/docs/device-setup/#linux-login">Read about Linux login <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="docs-section-body rules-section" id="dos-and-donts">
+  <div class="rules-head">
+    <div class="rules-head-copy">
+      <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="18" width="4" height="4"/><rect x="8" y="22" width="4" height="4"/><rect x="12" y="18" width="4" height="4"/><rect x="16" y="14" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="24" y="6" width="4" height="4"/></g></svg> Dos and don’ts</span>
+      <h2>Rules for using rumahl OS.</h2>
+      <p>rumahl OS is a shared local system. Treat accounts, user files, app data and recovery access as real system boundaries rather than browser conveniences.</p>
+    </div>
+    <div class="rules-head-scene"><svg class="pixel-scene" width="360" height="270" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v5h-46zM3 5h2v4h-2zM51 5h2v5h-2zM5 8h15v1h-15zM40 8h11v2h-11zM3 9h1v5h-1zM19 9h1v12h-1zM40 10h5v2h-5zM46 10h6v2h-6zM52 11h1v19h-1zM40 12h2v12h-2zM51 12h1v18h-1zM3 15h1v15h-1zM4 21h15v1h-15zM33 21h4v3h-4zM4 22h13v8h-13zM17 24h2v2h-2zM41 24h1v2h-1zM40 25h1v1h-1zM17 26h1v4h-1zM21 27h7v1h-7zM32 27h7v1h-7zM21 28h3v2h-3zM36 28h3v2h-3zM18 29h3v1h-3zM24 29h12v1h-12zM39 29h12v1h-12zM3 32h2v4h-2zM51 32h2v1h-2zM51 33h1v3h-1zM52 34h1v2h-1zM5 36h2v2h-2zM9 36h38v2h-38zM49 36h2v2h-2zM7 37h2v1h-2zM47 37h2v1h-2z"/><path class="p-f" d="M20 8h20v2h-20zM4 9h15v2h-15zM20 10h2v11h-2zM38 10h2v16h-2zM4 11h2v2h-2zM17 11h2v10h-2zM42 12h9v1h-9zM5 13h1v1h-1zM42 13h1v16h-1zM50 13h1v16h-1zM4 14h1v7h-1zM5 15h1v6h-1zM6 19h11v2h-11zM21 21h1v6h-1zM19 23h2v3h-2zM22 24h16v2h-16zM22 26h6v1h-6zM32 26h7v1h-7zM43 28h1v1h-1zM49 28h1v1h-1z"/><path class="p-b" d="M53 9h1v1h-1zM52 10h1v1h-1zM28 12h9v2h-9zM4 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 16h2v1h-2zM33 16h4v4h-4zM48 16h1v1h-1zM48 20h1v1h-1zM17 22h2v2h-2zM48 24h1v1h-1zM48 28h1v1h-1zM3 30h50v1h-50zM52 33h1v1h-1z"/><path class="p-s" d="M22 10h16v1h-16zM22 11h1v13h-1zM27 11h11v1h-11zM27 12h1v12h-1zM37 12h1v12h-1zM10 13h5v1h-5zM43 13h7v2h-7zM28 14h9v2h-9zM43 15h1v13h-1zM49 15h1v13h-1zM32 16h1v8h-1zM44 17h5v2h-5zM28 20h4v1h-4zM33 20h4v1h-4zM44 21h5v2h-5zM23 23h4v1h-4zM44 25h5v2h-5z"/><path class="p-g" d="M45 10h1v2h-1zM10 16h4v1h-4zM40 24h1v1h-1z"/><path class="p-d" d="M6 11h11v2h-11zM6 13h1v6h-1zM9 13h1v6h-1zM15 13h2v6h-2zM7 14h2v2h-2zM10 14h5v2h-5zM46 15h3v1h-3zM14 16h1v3h-1zM44 16h4v1h-4zM7 17h2v2h-2zM10 17h4v2h-4zM46 19h3v1h-3zM44 20h4v1h-4zM46 23h3v1h-3zM44 24h4v1h-4zM28 26h4v3h-4zM46 27h3v1h-3zM24 28h4v1h-4zM32 28h4v1h-4zM44 28h4v1h-4zM3 31h50v1h-50zM7 32h2v5h-2zM47 32h2v5h-2z"/><path class="p-l" d="M23 11h4v12h-4zM28 21h4v3h-4zM5 32h2v4h-2zM9 32h38v4h-38zM49 32h2v4h-2z"/><path class="p-a" d="M7 13h2v1h-2zM44 15h2v1h-2zM28 16h4v4h-4zM44 19h2v1h-2zM19 21h2v2h-2zM44 23h2v1h-2zM44 27h2v1h-2z"/><path class="p-w" d="M18 26h3v3h-3zM39 26h3v3h-3z"/></svg></div>
+  </div>
+  <div class="rules-columns">
+    <div class="rules-column do">
+      <div class="rules-column-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="18" width="4" height="4"/><rect x="8" y="22" width="4" height="4"/><rect x="12" y="18" width="4" height="4"/><rect x="16" y="14" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="24" y="6" width="4" height="4"/></g></svg><span>Do</span><small>6</small></div>
+      <article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="10" y="4" width="12" height="4"/><rect class="p-a" fill="var(--accent)" x="8" y="8" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="20" y="8" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="6" y="16" width="20" height="12"/><rect class="p-s" fill="var(--surface)" x="14" y="19" width="4" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="23" width="4" height="3"/></svg></span>
+  <p>Use a separate account per person and keep the recovery password somewhere safe and offline.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="8" y="4" width="16" height="4"/><rect class="p-a" fill="var(--accent)" x="5" y="8" width="22" height="7"/><rect class="p-a" fill="var(--accent)" x="6" y="15" width="20" height="6"/><rect class="p-a" fill="var(--accent)" x="9" y="21" width="14" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="25" width="6" height="3"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="9" y="9" width="14" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="13" width="4" height="4"/></svg></span>
+  <p>Review app permissions, background services and network ports before starting an app you do not know.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="10" y="5" width="12" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="9" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="22" y="9" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="10" y="21" width="12" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="18" y="2" width="4" height="6"/><rect class="p-b" fill="var(--accent-secondary)" x="22" y="6" width="4" height="4"/></svg></span>
+  <p>Install updates from the update center, read the release notes and restart when the new system slot is ready.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="7" y="4" width="18" height="24"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="14" height="20"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="10" width="10" height="2"/><rect class="p-f" fill="var(--foreground)" x="11" y="15" width="10" height="2"/><rect class="p-f" fill="var(--foreground)" x="11" y="20" width="7" height="2"/></svg></span>
+  <p>Keep personal work in your home folders and use Shared when another account on the device needs access.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="6" y="5" width="20" height="8"/><rect class="p-a" fill="var(--accent)" x="8" y="7" width="16" height="4"/><rect class="p-f" fill="var(--foreground)" x="6" y="14" width="20" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="16" width="16" height="4"/><rect class="p-f" fill="var(--foreground)" x="6" y="23" width="20" height="5"/><rect class="p-s" fill="var(--surface)" x="8" y="24" width="6" height="2"/><rect class="p-a" fill="var(--accent)" x="22" y="24" width="2" height="2"/></svg></span>
+  <p>Use Settings → Storage and Activity Manager to watch memory and free disk space before installing large apps.</p>
+</article><article class="rule-card do">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="2" y="5" width="28" height="22"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="5" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="4" y="9" width="24" height="16"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="13" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="9" y="15" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="17" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="13" y="19" width="6" height="2"/></svg></span>
+  <p>Use the live recovery environment for repairs while rumahl OS is running; use the boot recovery entry for full root access.</p>
+</article>
+    </div>
+    <div class="rules-column dont">
+      <div class="rules-column-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="7" y="7" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="19" y="19" width="4" height="4"/><rect x="23" y="23" width="4" height="4"/><rect x="23" y="7" width="4" height="4"/><rect x="19" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="11" y="19" width="4" height="4"/><rect x="7" y="23" width="4" height="4"/></g></svg><span>Don’t</span><small>6</small></div>
+      <article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="14" y="4" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="10" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="18" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="12" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="22" y="12" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="4" y="16" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="24" y="16" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="4" y="28" width="24" height="4"/><rect class="p-f" fill="var(--foreground)" x="14" y="10" width="4" height="10"/><rect class="p-f" fill="var(--foreground)" x="14" y="22" width="4" height="4"/></svg></span>
+  <p>Share the owner or administrator account just to give someone access to one app.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="10" width="12" height="4"/><rect class="p-a" fill="var(--accent)" x="3" y="14" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="5" y="22" width="12" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="14" width="4" height="8"/><rect class="p-s" fill="var(--surface)" x="6" y="15" width="6" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="14" width="12" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="25" y="18" width="4" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="21" y="18" width="2" height="3"/></svg></span>
+  <p>Store the recovery password in a browser profile or inside an app.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="10" y="7" width="12" height="4"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="6" y="11" width="20" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="19" width="16" height="4"/><rect class="p-f" fill="var(--foreground)" x="4" y="24" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="8" y="20" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="12" y="16" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="16" y="12" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="20" y="8" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="24" y="4" width="4" height="4"/></svg></span>
+  <p>Expect apps or personal files to be available offline unless the browser already installed the offline kit.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="10" y="4" width="12" height="4"/><rect class="p-a" fill="var(--accent)" x="8" y="8" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="20" y="8" width="4" height="8"/><rect class="p-a" fill="var(--accent)" x="6" y="16" width="20" height="12"/><rect class="p-s" fill="var(--surface)" x="14" y="19" width="4" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="23" width="4" height="3"/></svg></span>
+  <p>Leave the device on a shared admin session or disable the lock screen before handing it over.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="10" y="5" width="12" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="9" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="22" y="9" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="10" y="21" width="12" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="18" y="2" width="4" height="6"/><rect class="p-b" fill="var(--accent-secondary)" x="22" y="6" width="4" height="4"/></svg></span>
+  <p>Cut power while an update is writing the inactive slot or a backup is running.</p>
+</article><article class="rule-card dont">
+  <span class="rule-card-icon"><svg class="pixel-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="14" y="4" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="10" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="18" y="8" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="12" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="22" y="12" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="4" y="16" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="24" y="16" width="4" height="12"/><rect class="p-a" fill="var(--accent)" x="4" y="28" width="24" height="4"/><rect class="p-f" fill="var(--foreground)" x="14" y="10" width="4" height="10"/><rect class="p-f" fill="var(--foreground)" x="14" y="22" width="4" height="4"/></svg></span>
+  <p>Assume the live recovery tools or the boot recovery console are interchangeable: their access level is deliberately different.</p>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="docs-section-body">
+  <div class="callout-next">
+    <div>
+      <span class="content-eyebrow">Next</span>
+      <h2>Set up a device or build an app?</h2>
+      <p>Use the setup guide for a flashed rumahl OS image, or switch to Apps if you want to package, host and publish software for the OS.</p>
+    </div>
+    <a class="rwds-button" data-variant="primary" href="/docs/os-desktop/">Open the desktop guide <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+  </div>
+</section></main></div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark" role="img" aria-label="rumahl">rumahl</span>
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>rumahl OS</p><a href="/docs/os/">OS overview</a><a href="/docs/os-desktop/">Desktop &amp; windows</a><a href="/docs/os-files/">Files</a><a href="/docs/os-store/">Store &amp; apps</a><a href="/docs/os-settings/">Settings</a><a href="/docs/os-recovery/">Recovery</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/guides/">How-to guides</a><a href="/docs/reference/">Reference</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=e6138815673f" defer></script>
+</body>
+</html>

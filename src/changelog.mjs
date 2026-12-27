@@ -14,7 +14,7 @@ export const changelog = {
     <div class="changelog-hero-inner">
       <span class="content-eyebrow">${icon('terminal')} Changelog</span>
       <h1>What’s new on <span class="gradient-text">rumahl.dev.</span></h1>
-      <p class="lead">Product, documentation and site changes. This page tracks the developer site, the docs and the published npm packages — not rumahl OS releases.</p>
+      <p class="lead">Product, documentation and site changes for rumahl.dev, including the rumahl OS user guide, the developer docs and the published npm packages. This is not the rumahl OS release feed.</p>
       <div class="page-tags">
         <span class="rwds-tag" data-tone="accent">Developer platform</span>
         <span class="rwds-tag">Newest first</span>
@@ -27,11 +27,28 @@ export const changelog = {
 
 <section class="changelog-body">
   <div class="changelog-summary">
-    <span class="changelog-count" data-changelog-count>15 entries</span>
+    <span class="changelog-count" data-changelog-count>16 entries</span>
     <span class="changelog-summary-note">Filter in the sidebar</span>
   </div>
 
   <div class="changelog-list">
+    <article class="changelog-item" id="2026-12-26-os-guide" data-categories="site docs os platform">
+      <div class="changelog-meta"><time datetime="2026-12-26">26 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Site</span><span>Docs</span><span>rumahl OS</span><span>Platform</span></div>
+        <h2>The rumahl OS guide, current setup, storage and recovery</h2>
+        <p>rumahl.dev now mirrors the operating system people actually use in rumahl OS 1.0.32, with a dedicated rumahl OS documentation area and corrected setup, storage, update and recovery pages.</p>
+        <ul>
+          <li>New rumahl OS area with overview, desktop/launcher/windows, Files and file picker, Text Editor, Terminal, Store and installed apps, Activity Manager and Activitys, Settings reference and Recovery environment.</li>
+          <li>Setup now documents the console address screen, the five-step wizard (language and region, account and device, security, accessibility, review), real Linux accounts shared with <code>tty1</code>, persistent DHCP identity, Wi-Fi, HTTP/HTTPS dual operation and the explicit restart instead of an automatic reboot.</li>
+          <li>Storage and updates now describe the 20 GiB data partition growth, 90 %/95 % storage warnings, dynamic app budgets and memory limits, signed A/B bundles, schema backups, sequential update chains, administrator version choice, rollback and the three-entry GRUB boot menu.</li>
+          <li>New recovery documentation separates the always-available Live rumahl Recovery Environment (with its web-guard fallback) from the Boot Recovery Environment with root console on <code>tty1</code> and root web terminal.</li>
+          <li>Updated home, docs overview, project status, shell contracts, agent grounding and <code>llms.txt</code> so they no longer claim A/B updates, recovery or the setup wizard are missing.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/os/">rumahl OS overview ${icon('arrow-right')}</a><a href="/docs/device-setup/">Device setup ${icon('arrow-right')}</a><a href="/docs/storage-updates/">Storage &amp; updates ${icon('arrow-right')}</a><a href="/docs/os-recovery/">Recovery environment ${icon('arrow-right')}</a></div>
+      </div>
+    </article>
+
     <article class="changelog-item" id="2026-12-11-search-tags" data-categories="apps stores docs">
       <div class="changelog-meta"><time datetime="2026-12-11">11 Dec 2026</time><span class="changelog-badge">Latest</span></div>
       <div class="changelog-card">
@@ -90,10 +107,8 @@ export const changelog = {
         <p>The device can join Wi-Fi during setup, the image ships a default-deny inbound policy, and system updates have two slots with signed bundles and rollback.</p>
         <ul>
           <li>Setup and Settings scan for Wi-Fi networks and join them through iwd; the root broker writes the profile with mode 0600.</li>
-          <li>nftables drops new inbound connections except HTTPS, app host ports, DHCP, mDNS and ICMP. Container ports publish on loopback only.</li>
-          <li>The setup wizard installs the running image to a disk: GPT with ESP, two 1536 MiB root slots and a fresh data partition.</li>
-          <li>System updates use a signed bundle, write the inactive slot and kernel, and roll back after two unsuccessful starts.</li>
-          <li>Secure Boot signing is an opt-in build step; the settings page reports the firmware and image state.</li>
+          <li>The UEFI disk image uses GPT with an ESP, two read-only root slots and a data partition; the image is written with <code>flash.sh</code>.</li>
+          <li>System updates use a signed bundle, write the inactive slot and kernel, and roll back automatically after failed boot attempts; later work adds schema backups, manual rollback and explicit restart.</li>
         </ul>
         <div class="changelog-links"><a href="/docs/device-setup/">Device setup ${icon('arrow-right')}</a><a href="/docs/storage-updates/">Storage & updates ${icon('arrow-right')}</a></div>
       </div>

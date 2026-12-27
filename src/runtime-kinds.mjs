@@ -2,15 +2,15 @@ import {callout, code, table} from './ui.mjs';
 
 export const runtimeKinds = {
   title: 'Runtime kinds — rumahl.dev',
-  description: 'How web, container and native apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing.',
+  description: 'How web, container, native and rumahl Linux Runtime apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing.',
   slug: 'runtime-kinds',
   active: 'runtime-kinds',
   canonical: '/docs/runtime-kinds/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Runtime kinds</span></div>
 <p class="eyebrow">Apps · runtimes</p>
-<h1>Web, container, native — and how each one runs.</h1>
-<p class="doc-lead">All three runtimes ship with an install and launch path. They differ in isolation, launch surface and operational contract. This page states what ships for each runtime, then lists the platform programs that are still missing.</p>
+<h1>Web, container, native, RLR — and how each one runs.</h1>
+<p class="doc-lead">Web, container and native apps share signed packages and the OS Store, while rumahl Linux Runtime (RLR) is an optional system runtime for classic Linux apps. They differ in isolation, launch surface and operational contract. This page states what ships for each runtime, then lists the platform programs that are still missing.</p>
 <div class="doc-meta"><span>12 min read</span><span>Updated 7 December 2026</span><span>Current release</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
@@ -21,6 +21,7 @@ ${table(['Runtime', 'Status', 'What that means'], [
   ['<code>web</code>', '<strong>available</strong>', 'Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at <code>store.rumahl.com</code>; the installer runs from the setup page, and a support period is a separate program.'],
   ['<code>container</code>', '<strong>available</strong>', 'Signed package with one embedded image or digest-pinned <code>runtime.services</code>, per-app Docker network, HTTP endpoint readiness, app-host launch and shared service providers. A general non-HTTP action bridge is still missing.'],
   ['<code>native</code>', '<strong>available</strong>', 'Signed executable, admin opt-in, publisher allowlist, one-time consent, supervisor staging, bubblewrap sandbox and headless start/stop. Brokered capabilities and syscall hardening are still missing.'],
+  ['rumahl Linux Runtime', '<strong>system runtime</strong>', 'RLR packages ship as a system runtime for classic Linux apps. Store entries can list Linux Runtime apps in the alpha catalog with source, licence, download source and provenance before install is enabled; windows run through the Display Engine. There is no stable third-party RLR SDK yet.'],
   ['Themes', '<strong>available</strong>', 'Theme packages install and run locally and are distributed through the same public store as apps. Independent theme certification and support rules are still missing.'],
   ['Store', '<strong>available</strong>', 'The public storefront and catalog API live at <code>store.rumahl.com</code> (<code>/api/catalog</code>). Package downloads and updates resolve to <code>github.com/rumahl/apps</code>; the store implementation is <code>github.com/rumahl/store.rumahl.com</code>.'],
   ['Trust', '<strong>revocation</strong>', 'Signed packages, publisher identity and GitHub developer verification exist. Publisher and signing-key revocation block install, update and launch. There is no independent security certification, review authority or support promise.'],
@@ -166,6 +167,16 @@ ${callout('warning', 'Native is not a permission bypass', 'The sandbox is the bo
 </ul>
 <p>Native packages are distributed through the same public store as web, container and theme packages.</p>
 
+<h2 id="linux-runtime">rumahl Linux Runtime — optional system runtime</h2>
+<p>rumahl Linux Runtime (RLR) runs classic graphical Linux applications and streams their windows through the rumahl Display Engine. It is a system component rather than an app SDK, and it does not use the web bridge, container stack or native bubblewrap runtime.</p>
+<ul>
+  <li><strong>Discovery:</strong> Store entries can offer Linux Runtime apps and show them in the alpha catalog with source, licence, download source and provenance before installation is enabled.</li>
+  <li><strong>Window hosting:</strong> Streamed apps and RLR apps run their windows through the Display Engine, labelled as such in app details.</li>
+  <li><strong>Not an app tile:</strong> RLR itself is a system runtime; apps appear as their own Store and launcher entries.</li>
+  <li><strong>Current boundary:</strong> third-party authoring, packaging and compatibility promises for RLR are not documented as a stable public contract yet. Build new apps for web, container or native unless you are specifically working on the runtime.</li>
+</ul>
+${callout('warning', 'Do not mix RLR with the web bridge', 'RLR apps do not receive <code>rumahl.bridge.v1</code> or the web manifest permission model. If you need notifications, settings, capabilities or brokered HTTP, choose the web runtime.')}
+
 <h2 id="themes">Themes — distributed through the public store</h2>
 <p>RUI theme packages install and run locally: tokens, modes, parameters, code layers and consent are documented in the theme guides. Distributed themes use the same public marketplace as apps: the catalog and storefront are at <code>store.rumahl.com</code>, and downloads and updates resolve to <code>github.com/rumahl/apps</code>.</p>
 <p>Local package installation remains for development, offline use and private themes.</p>
@@ -200,6 +211,7 @@ ${table(['If you need…', 'Choose'], [
   ['An always-on service with or without an HTTP endpoint', 'Container'],
   ['A shared PostgreSQL or Valkey provider', 'Container service package (always-on, no HTTP endpoint)'],
   ['A headless signed executable under an administrator policy', 'Native'],
+  ['A classic Linux GUI application in the alpha catalog', 'rumahl Linux Runtime (system runtime, early)'],
   ['Direct host integration', 'Not available through an app; use an isolated platform service by design'],
   ['A theme for the shell', 'The public store at store.rumahl.com, or a local package'],
 ])}

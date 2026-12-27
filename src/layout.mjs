@@ -16,7 +16,8 @@ export const docsSections = {
     href: '/docs/apps/',
     slugs: [
       'apps', 'quickstart', 'build-an-app', 'app-packages', 'app-hosting', 'app-lifecycle',
-      'runtime-kinds', 'integrations', 'permissions', 'api', 'api-guide',
+      'runtime-kinds', 'integrations', 'permissions', 'guides', 'notifications',
+      'settings-secrets', 'network-requests', 'app-to-app', 'reference', 'api', 'api-guide',
       'bridge-reference', 'sdks', 'versioning',
     ],
   },
@@ -35,8 +36,15 @@ export const docsSections = {
     href: '/docs/platform/',
     slugs: ['platform', 'architecture', 'device-setup', 'identity', 'secrets', 'storage-updates', 'shell-ui', 'testing', 'troubleshooting'],
   },
+  os: {
+    label: 'rumahl OS',
+    href: '/docs/os/',
+    slugs: [
+      'os', 'os-desktop', 'os-files', 'os-editor', 'os-terminal', 'os-store',
+      'os-activity', 'os-settings', 'os-recovery',
+    ],
+  },
 };
-
 function sectionFor(active) {
   for (const [key, section] of Object.entries(docsSections)) {
     if (section.slugs.includes(active)) return key;
@@ -46,16 +54,46 @@ function sectionFor(active) {
 
 export const navGroups = [
   {
+    label: 'rumahl OS',
+    links: [
+      {href: '/docs/os/', label: 'rumahl OS overview', slug: 'os'},
+      {href: '/docs/os-desktop/', label: 'Desktop, launcher & windows', slug: 'os-desktop'},
+      {href: '/docs/os-files/', label: 'Files & file picker', slug: 'os-files'},
+      {href: '/docs/os-editor/', label: 'Text Editor', slug: 'os-editor'},
+      {href: '/docs/os-terminal/', label: 'Terminal', slug: 'os-terminal'},
+      {href: '/docs/os-store/', label: 'Store & installed apps', slug: 'os-store'},
+      {href: '/docs/os-activity/', label: 'Activity Manager & Activitys', slug: 'os-activity'},
+      {href: '/docs/os-settings/', label: 'Settings reference', slug: 'os-settings'},
+      {href: '/docs/os-recovery/', label: 'Recovery environment', slug: 'os-recovery'},
+    ],
+  },
+  {
     label: 'Apps',
     links: [
       {href: '/docs/apps/', label: 'Apps overview', slug: 'apps'},
-      {href: '/docs/quickstart/', label: 'Local setup', slug: 'quickstart'},
+      {href: '/docs/quickstart/', label: 'Quickstart', slug: 'quickstart'},
       {href: '/docs/build-an-app/', label: 'Build your first app', slug: 'build-an-app'},
       {href: '/docs/app-packages/', label: 'App packages', slug: 'app-packages'},
       {href: '/docs/app-hosting/', label: 'Hosting & bridge', slug: 'app-hosting'},
       {href: '/docs/app-lifecycle/', label: 'Lifecycle & data', slug: 'app-lifecycle'},
       {href: '/docs/runtime-kinds/', label: 'Runtime kinds', slug: 'runtime-kinds'},
       {href: '/docs/integrations/', label: 'Connect a service', slug: 'integrations'},
+    ],
+  },
+  {
+    label: 'Guides',
+    links: [
+      {href: '/docs/guides/', label: 'How-to guides', slug: 'guides'},
+      {href: '/docs/notifications/', label: 'Send notifications', slug: 'notifications'},
+      {href: '/docs/settings-secrets/', label: 'Save settings & secrets', slug: 'settings-secrets'},
+      {href: '/docs/network-requests/', label: 'Call a service over HTTP', slug: 'network-requests'},
+      {href: '/docs/app-to-app/', label: 'Share data between apps', slug: 'app-to-app'},
+    ],
+  },
+  {
+    label: 'Reference',
+    links: [
+      {href: '/docs/reference/', label: 'Reference hub', slug: 'reference'},
       {href: '/docs/permissions/', label: 'Permissions & capabilities', slug: 'permissions'},
       {href: '/docs/api/', label: 'API reference', slug: 'api'},
       {href: '/docs/api-guide/', label: 'HTTP API guide', slug: 'api-guide'},
@@ -104,14 +142,60 @@ export const navGroups = [
 ];
 
 const areaGroups = {
+  os: [
+    {
+      label: 'Get started',
+      icon: 'settings',
+      links: [
+        {href: '/docs/os/', label: 'rumahl OS overview', slug: 'os', icon: 'book'},
+        {href: '/docs/os-desktop/', label: 'Desktop, launcher & windows', slug: 'os-desktop', icon: 'layer'},
+      ],
+    },
+    {
+      label: 'Workspace',
+      icon: 'file',
+      links: [
+        {href: '/docs/os-files/', label: 'Files & file picker', slug: 'os-files', icon: 'copy'},
+        {href: '/docs/os-editor/', label: 'Text Editor', slug: 'os-editor', icon: 'pencil'},
+        {href: '/docs/os-terminal/', label: 'Terminal', slug: 'os-terminal', icon: 'terminal'},
+      ],
+    },
+    {
+      label: 'Apps & system',
+      icon: 'apps',
+      links: [
+        {href: '/docs/os-store/', label: 'Store & installed apps', slug: 'os-store', icon: 'package'},
+        {href: '/docs/os-activity/', label: 'Activity Manager & Activitys', slug: 'os-activity', icon: 'search'},
+        {href: '/docs/os-settings/', label: 'Settings reference', slug: 'os-settings', icon: 'code'},
+      ],
+    },
+    {
+      label: 'Recovery',
+      icon: 'shield',
+      links: [
+        {href: '/docs/os-recovery/', label: 'Recovery environment', slug: 'os-recovery', icon: 'shield'},
+      ],
+    },
+  ],
   apps: [
     {
       label: 'Get started',
       icon: 'apps',
       links: [
         {href: '/docs/apps/', label: 'Apps overview', slug: 'apps'},
-        {href: '/docs/quickstart/', label: 'Local setup', slug: 'quickstart'},
+        {href: '/docs/quickstart/', label: 'Quickstart', slug: 'quickstart'},
         {href: '/docs/build-an-app/', label: 'Build your first app', slug: 'build-an-app'},
+      ],
+    },
+    {
+      label: 'How-to guides',
+      icon: 'terminal',
+      links: [
+        {href: '/docs/guides/', label: 'All guides', slug: 'guides'},
+        {href: '/docs/notifications/', label: 'Send notifications', slug: 'notifications'},
+        {href: '/docs/settings-secrets/', label: 'Save settings & secrets', slug: 'settings-secrets'},
+        {href: '/docs/network-requests/', label: 'Call a service over HTTP', slug: 'network-requests'},
+        {href: '/docs/app-to-app/', label: 'Share data between apps', slug: 'app-to-app'},
       ],
     },
     {
@@ -133,9 +217,10 @@ const areaGroups = {
       ],
     },
     {
-      label: 'API & SDK',
-      icon: 'terminal',
+      label: 'Reference',
+      icon: 'book',
       links: [
+        {href: '/docs/reference/', label: 'Reference hub', slug: 'reference'},
         {href: '/docs/api/', label: 'API reference', slug: 'api'},
         {href: '/docs/api-guide/', label: 'HTTP API guide', slug: 'api-guide'},
         {href: '/docs/bridge-reference/', label: 'Bridge SDK', slug: 'bridge-reference'},
@@ -229,12 +314,16 @@ function sidebar(active) {
   const current = sectionFor(active);
   const groups = current ? areaGroups[current] : [utilityGroup];
   const areaLabel = current ? docsSections[current].label : 'Start here';
-  const areaIcon = current ? {apps: 'apps', stores: 'store', themes: 'theme', platform: 'platform'}[current] : 'reference';
+  const areaIcon = current ? {os: 'browser', apps: 'apps', stores: 'store', themes: 'theme', platform: 'platform'}[current] : 'reference';
   return `<aside class="sidebar" id="sidebar" data-sheet aria-label="Documentation navigation">
     <div class="sheet-grab" data-sheet-grab aria-hidden="true"></div>
     <div class="sidebar-inner">
       <div class="sidebar-title">${pixelIcon(areaIcon, 22)}<span>${areaLabel}</span></div>
       <label class="sidebar-filter">${icon('search')}<input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
+      <nav class="sidebar-shortcuts" aria-label="Quick links">
+        <a href="/docs/guides/"${['guides', 'notifications', 'settings-secrets', 'network-requests', 'app-to-app'].includes(active) ? ' aria-current="page"' : ''}>${icon('terminal')} How-to guides</a>
+        <a href="/docs/reference/"${active === 'reference' ? ' aria-current="page"' : ''}>${icon('book')} Reference</a>
+      </nav>
       <nav class="sidebar-areas" aria-label="Documentation areas">
         ${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}
         <a href="/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a>
@@ -308,6 +397,8 @@ function feedback() {
 function homeMenu(title = 'Explore rumahl.dev') {
   const links = [
     ['Documentation', '/docs/'],
+    ['How-to guides', '/docs/guides/'],
+    ['Reference', '/docs/reference/'],
     ...Object.entries(docsSections).map(([, section]) => [section.label, section.href]),
     ['Changelog', '/changelog/'],
     ['Public store', 'https://store.rumahl.com'],
@@ -323,7 +414,7 @@ function homeMenu(title = 'Explore rumahl.dev') {
         </div>
       </nav>
       <div class="sidebar-foot">
-        <p>Developer docs, API reference and the current project status.</p>
+        <p>rumahl OS guide, developer docs and API reference.</p>
         <a href="/docs/status/">Project status ${icon('arrow-right')}</a>
       </div>
     </div>
@@ -337,15 +428,16 @@ function dockMenu() {
 function header(active = '') {
   return `<header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="/docs/" aria-label="rumahl.dev documentation">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
         <span class="brand-name">rumahl<span class="brand-dot">.dev</span></span>
       </a>
       <nav class="site-nav" aria-label="Main">
+        <a href="/docs/"${active === 'overview' ? ' aria-current="page"' : ''}>Docs</a>
         ${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}
         <a href="/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a>
       </nav>
       <div class="site-actions">
-        <button class="site-search" type="button" data-search-open>${icon('search')}<span>Search docs</span><kbd>⌘K</kbd></button>
+        <button class="site-search" type="button" data-search-open>${icon('search')}<span>Search docs</span><kbd data-search-kbd>⌘K</kbd></button>
         <a class="site-icon site-github" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository">${icon('github')}</a>
         <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme">${icon('sun')}${icon('moon')}</button>
       </div>
@@ -361,7 +453,8 @@ function footer() {
         <p>An independent open-source platform for local apps and home services. Built in public.</p>
       </div>
       <div class="footer-cols">
-        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>rumahl OS</p><a href="/docs/os/">OS overview</a><a href="/docs/os-desktop/">Desktop &amp; windows</a><a href="/docs/os-files/">Files</a><a href="/docs/os-store/">Store &amp; apps</a><a href="/docs/os-settings/">Settings</a><a href="/docs/os-recovery/">Recovery</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/guides/">How-to guides</a><a href="/docs/reference/">Reference</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
@@ -387,6 +480,7 @@ function changelogSidebar() {
     ['all', 'All entries'],
     ['site', 'Site'],
     ['docs', 'Docs'],
+    ['os', 'OS'],
     ['apps', 'Apps'],
     ['stores', 'Stores'],
     ['themes', 'Themes'],
@@ -417,7 +511,7 @@ export function page({title, description, active = '', content, tocContent = con
   const isSectionLanding = layout === 'section';
   const isChangelog = layout === 'changelog';
   const section = sectionFor(active);
-  const pixel = {apps: 'apps', stores: 'store', themes: 'theme', platform: 'platform'}[section] ?? 'reference';
+  const pixel = {os: 'browser', apps: 'apps', stores: 'store', themes: 'theme', platform: 'platform'}[section] ?? 'reference';
   const articleContent = active && !isHome && !isDocsHome && !isSectionLanding
     ? content.replace('<p class="eyebrow">', `<p class="eyebrow"><span class="eyebrow-pixel">${pixelIcon(pixel, 20)}</span>`)
     : content;
@@ -451,7 +545,7 @@ export function page({title, description, active = '', content, tocContent = con
     isHome
       ? `${homeMenu()}<main id="main" class="site-main">${content}</main>`
       : isDocsHome
-        ? `${homeMenu('Documentation')}<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections">${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}<a href="/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a></nav>${content}</main>`
+        ? `${homeMenu('Documentation')}<main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections"><a href="/docs/"${active === 'overview' ? ' aria-current="page"' : ''}>Docs</a>${Object.entries(docsSections).map(([key, section]) => `<a href="${section.href}"${sectionFor(active) === key ? ' aria-current="page"' : ''}>${section.label}</a>`).join('')}<a href="/changelog/"${active === 'changelog' ? ' aria-current="page"' : ''}>Changelog</a></nav>${content}</main>`
         : isChangelog
         ? `<div class="docs-shell changelog-shell">${changelogSidebar()}<main id="main" class="changelog-main">${content}</main></div>`
         : isSectionLanding

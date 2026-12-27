@@ -1,5 +1,9 @@
 (() => {
   const root = document.documentElement;
+  const applePlatform = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
+  document.querySelectorAll('[data-search-kbd]').forEach((node) => {
+    node.textContent = applePlatform ? '⌘K' : 'Ctrl+K';
+  });
   const themeToggle = document.querySelector('[data-theme-toggle]');
   const setTheme = (theme) => {
     root.dataset.theme = theme;

@@ -2,7 +2,7 @@ import {callout, code, icon, step, table, pixelScene} from './ui.mjs';
 
 export const buildApp = {
   title: 'Build your first app — rumahl.dev',
-  description: 'A complete guide to packaging, signing, importing and launching a web app on rumahl OS.',
+  description: 'A complete, working guide to bundling, signing, importing and launching a web app on rumahl OS.',
   slug: 'build-an-app',
   active: 'build-an-app',
   canonical: '/docs/build-an-app/',
@@ -11,7 +11,7 @@ export const buildApp = {
 <p class="eyebrow">Apps · tutorial</p>
 <h1>Build your first app.</h1>
 <p class="doc-lead">Build a small Notes app that runs in the rumahl shell. You’ll sign and import a web package, use the bridge to expose search to other apps and check what happens when the user denies access.</p>
-<div class="doc-meta"><span>25 min</span><span>Updated 26 November 2026</span><span>Web runtime</span></div>
+<div class="doc-meta"><span>25 min</span><span>Updated 27 December 2026</span><span>Web runtime</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <p>Before starting, open the shell and sign in with the test account from the <a href="/docs/quickstart/">local setup guide</a>.</p>
@@ -40,13 +40,15 @@ ${callout('important', 'A working app is more than a page', 'The platform does n
 
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
-  <li>A running developer server, as described in <a href="/docs/quickstart/">local setup</a>.</li>
-  <li>The rumahl source checkout with the package CLI available.</li>
-  <li>A terminal and a browser profile that trusts the development certificate.</li>
-  <li>No published npm package is required; the CLI runs from the repository.</li>
+  <li>A running developer server, as described in <a href="/docs/quickstart/">quickstart</a>.</li>
+  <li>The rumahl source checkout for the <code>rumahl-package</code> signing CLI.</li>
+  <li>Node.js 22+ and pnpm for the app project and its bundler.</li>
+  <li>A terminal and a dedicated browser profile that trusts the development certificate.</li>
 </ul>
+<p>The app project uses the published npm packages for the bridge and contracts, and <code>esbuild</code> to produce one local bundle. The signing CLI is still built from the rumahl repository; the guide shows the exact command.</p>
 
-${callout('note', 'First time here?', 'Complete <a href="/docs/quickstart/">Local setup</a> first. You need a running developer server and a browser profile that trusts the local certificate before the import steps will work.')}
+${callout('note', 'First time here?', 'Complete <a href="/docs/quickstart/">Quickstart</a> first. You need a running developer server and a browser profile that trusts the local certificate before the import steps will work.')}
+${callout('note', 'Using an existing rumahl OS device?', 'This tutorial imports a local test package through the developer server. A real device installs signed packages through the Store; use the developer server for building and testing the package before you publish it.')}
 
 <h2 id="boundaries">Understand the three boundaries</h2>
 <h3>The package boundary</h3>
@@ -67,11 +69,15 @@ ${callout('note', 'First time here?', 'Complete <a href="/docs/quickstart/">Loca
   </div>
 </div>
 
-<h2 id="scaffold">1. Create the package</h2>
-<p>Start with a clean directory outside the shell source. The name of the folder is not the app identity; the manifest decides that.</p>
-${code('bash', `mkdir -p notes-app/dist/notes
+<h2 id="scaffold">1. Create the app project</h2>
+<p>Start with a clean directory outside the shell source. The folder name is not the app identity; the manifest decides that. Keep source files in <code>src/</code> and the signed package in <code>dist/notes/</code>.</p>
+${code('bash', `mkdir -p notes-app/src notes-app/dist/notes
 cd notes-app
-cat > dist/notes/index.html <<'HTML'
+pnpm init
+pnpm add @rumahl/bridge-client@0.1.0 @rumahl/contracts@0.1.0
+pnpm add -D esbuild
+
+cat > src/index.html <<'HTML'
 <!doctype html>
 <html lang="en">
   <head>
@@ -90,7 +96,7 @@ cat > dist/notes/index.html <<'HTML'
 </html>
 HTML
 
-cat > dist/notes/style.css <<'CSS'
+cat > src/style.css <<'CSS'
 body {
   margin: 0;
   font: 16px/1.6 system-ui, sans-serif;
@@ -100,7 +106,7 @@ body {
 .notes { max-width: 38rem; margin: 3rem auto; padding: 0 1.25rem; }
 .notes ul { padding-left: 1.1rem; }
 CSS`, 'shell')}
-<p>Keep every URL relative. The app is served under a lease path, not at the host root, and navigation must not assume a fixed mount point. The tutorial keeps the package at <code>dist/notes/</code> so the signing command and the manifest refer to the same root.</p>
+<p>Keep every URL relative. The app is served under a lease path, not at the host root, and navigation must not assume a fixed mount point. The build copies only the public output into <code>dist/notes/</code>.</p>
 
 <h2 id="manifest">2. Write the manifest</h2>
 <p>The manifest is the contract. It declares the app identity, runtime, entrypoint, lifecycle, requested permissions and the settings the app can persist.</p>
@@ -136,13 +142,10 @@ ${code('json', `{
       }
     ]
   },
-  "files": [
-    { "path": "index.html", "size": 512, "sha256": "<hex digest>" },
-    { "path": "style.css", "size": 420, "sha256": "<hex digest>" },
-    { "path": "main.js", "size": 1300, "sha256": "<hex digest>" }
-  ]
-}`, 'dist/notes/package.json')}
-${callout('note', 'The digest values are not placeholders in a real package', 'The signing and verification CLI computes and checks the exact bytes. Generate the final manifest from your build rather than hand-editing digests.')}
+  "files": []
+}`, 'manifest.template.json')}
+<p>Write this as <code>notes-app/manifest.template.json</code>, outside the package root. The signing command below reads the template, hashes every payload file in <code>dist/notes/</code>, writes the final <code>dist/notes/package.json</code> and creates <code>dist/notes/package.sig.json</code>.</p>
+${callout('note', 'The signer owns the file list', 'Do not hand-edit digests. <code>rumahl-package sign</code> recomputes every file size and SHA-256 digest and replaces <code>files[]</code> in the signed manifest.')}
 <h3>What each field means</h3>
 ${table(['Field', 'Why it exists'], [
   ['<code>formatVersion</code>', 'Allows the package format to evolve without ambiguity.'],
@@ -154,59 +157,98 @@ ${table(['Field', 'Why it exists'], [
   ['<code>providedCapabilities</code>', 'Names the operations this app can serve to other apps.'],
 ])}
 
-<h2 id="settings">3. Add the app logic</h2>
-<p>The app must not fetch the shell API with a session cookie it does not have. It talks through the bridge, and the platform decides what the app is allowed to do.</p>
-${code('js', `import { connectRumahlBridge } from "@rumahl/bridge-client";
+<h2 id="settings">3. Add the app logic and bundle it</h2>
+<p>The app must not fetch the shell API with a session cookie it does not have. It talks through the bridge, and the platform decides what the app is allowed to do. Because the bridge client is an npm package, bundle it into a local file before signing.</p>
+${code('bash', `cat > src/main.js <<'JS'
+import { connectRumahlBridge } from "@rumahl/bridge-client";
 
 const rumahl = connectRumahlBridge();
-await rumahl.ready();
+if (rumahl.available) await rumahl.ready();
 
 const notes = [
-  { id: '1', title: 'Buy oats', body: 'The good ones, not the dust.' },
-  { id: '2', title: 'Water the monstera', body: 'Every second Tuesday.' }
+  { id: "1", title: "Buy oats", body: "The good ones, not the dust." },
+  { id: "2", title: "Water the monstera", body: "Every second Tuesday." }
 ];
 
 // Publish a capability. The platform decides whether a caller may invoke it.
-rumahl.provide('com.example.notes.search', async (invocation) => {
-  const query = String(invocation.resource?.key ?? '').toLowerCase();
+rumahl.provide("com.example.notes.search", async (invocation) => {
+  const query = String(invocation.resource?.key ?? "").toLowerCase();
   return notes
-    .filter((note) => \`\${note.title} \${note.body}\`.toLowerCase().includes(query))
+    .filter((note) => (note.title + " " + note.body).toLowerCase().includes(query))
     .map((note) => ({ id: note.id, title: note.title }));
-});`, 'dist/notes/main.js')}
-<p>The client is framework-agnostic and safe outside rumahl OS: when there is no parent shell, <code>available</code> is <code>false</code> and calls reject. It performs the <code>hello</code>/<code>welcome</code> handshake before exposing typed helpers.</p>
+});
+JS
+
+pnpm exec esbuild src/main.js --bundle --format=esm --outfile=dist/notes/main.js
+cp src/index.html src/style.css dist/notes/`, 'shell')}
+<p>Now <code>dist/notes/</code> contains <code>index.html</code>, <code>style.css</code> and the bundled <code>main.js</code>. The import uses relative paths only. If you need to change the UI, edit <code>src/</code> and rerun the build and sign steps.</p>
+<p>The client is framework-agnostic and safe outside rumahl OS: when there is no parent shell, <code>available</code> is <code>false</code> and calls reject instead of hanging. It performs the <code>hello</code>/<code>welcome</code> handshake before exposing typed helpers.</p>
 <p>Keep the return shape of a capability stable and document it with the app. A caller receives the result through the platform, not through a direct app-to-app channel.</p>
 
 <h2 id="sign">4. Sign and verify</h2>
-<p>Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets.</p>
-${code('bash', `cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \\
+<p>Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets. Build the package CLI once from your rumahl checkout, then use the binary from <code>notes-app</code>.</p>
+${code('bash', `# Run from the rumahl repository checkout.
+cargo build --release -p rumahl-app-packages --bin rumahl-package
+
+# Back in notes-app, point at the built binary.
+export RUMAHL_REPO=/path/to/rumahl
+export RPKG="$RUMAHL_REPO/target/release/rumahl-package"
+
+"$RPKG" keygen \\
   --key-id example-1 \\
   --publisher com.example \\
-  --keystore keys/example.json
+  --keystore keys/example.json \\
+  --trust-store trust.json
 
-cargo run -p rumahl-app-packages --bin rumahl-package -- sign \\
+"$RPKG" sign \\
   --package dist/notes \\
-  --manifest dist/notes/package.json \\
+  --manifest manifest.template.json \\
   --keystore keys/example.json
 
-cargo run -p rumahl-app-packages --bin rumahl-package -- verify \\
+"$RPKG" verify \\
   --package dist/notes \\
   --trust-store trust.json`, 'shell')}
 <p>A successful verify proves the manifest bytes and every listed payload file are intact. It does not prove the app is safe, useful or compatible with the current OS build.</p>
+<p>After signing, <code>dist/notes/</code> contains <code>package.json</code>, <code>package.sig.json</code>, <code>index.html</code>, <code>style.css</code> and <code>main.js</code>. Keep <code>keys/</code> and <code>trust.json</code> outside the package root.</p>
 
 <h2 id="import">5. Import the package</h2>
-<p>Use a live shell session and the exact shell origin. The import endpoint is a mutating request and requires the same-origin check.</p>
+<p>Use a live shell session and the exact shell origin. The import endpoint is a mutating request and requires the same-origin check. It accepts a JSON envelope, not a raw archive, and the Rust importer checks the signature and every digest again.</p>
+<p>You need two values from your signed-in local browser: the session cookie and the browser profile id. In the browser console on <code>https://localhost:8443</code>, print the profile id:</p>
+${code('js', `localStorage.getItem("rumahl.browser-profile.v1")`, 'browser console')}
+<p>Copy the <code>__Host-rumahl_session</code> cookie from the same dedicated browser profile into a local <code>session.txt</code> cookie jar. Never commit the cookie or the jar.</p>
+${code('bash', `export RUMAHL=https://localhost:8443
+export RUMAHL_DEVICE="<browser-profile-id-from-the-console>"`, 'terminal')}
+<p>Generate a complete envelope from every file in the package root, including <code>style.css</code>:</p>
+${code('bash', `node <<'NODE'
+const fs = require("node:fs");
+const path = require("node:path");
+
+const dir = "dist/notes";
+const files = ["package.json", "package.sig.json", "index.html", "style.css", "main.js"];
+const document = {
+  importVersion: 1,
+  files: files.map((file) => ({
+    path: file,
+    content: fs.readFileSync(path.join(dir, file)).toString("base64")
+  })),
+  device: process.env.RUMAHL_DEVICE,
+  installOrigin: "store"
+};
+fs.writeFileSync("import.json", JSON.stringify(document));
+NODE`, 'shell')}
+${code('bash', `curl --cookie session.txt \\
+  -H "Origin: $RUMAHL" \\
+  -H "Content-Type: application/json" \\
+  --data-binary @import.json \\
+  "$RUMAHL/api/v1/shell/apps/import"`, 'shell')}
 ${code('json', `{
   "importVersion": 1,
-  "files": [
-    { "path": "package.json", "content": "<base64>" },
-    { "path": "package.sig.json", "content": "<base64>" },
-    { "path": "index.html", "content": "<base64>" },
-    { "path": "main.js", "content": "<base64>" }
-  ],
-  "device": "<device-id>",
-  "installOrigin": "store"
-}`, 'POST /api/v1/shell/apps/import')}
-<p>The import endpoint accepts a JSON envelope, not a raw archive. The shell sends the same verified files it received from a package document; the Rust importer checks the signature and every digest again. The request body is capped at 32 MiB.</p>
+  "id": "com.example.notes",
+  "installationId": "0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f",
+  "title": "Notes",
+  "version": "0.1.0"
+}`, 'import response')}
+<p>The import endpoint accepts up to 32 MiB. If you add another asset, add it to the <code>files</code> array and to the manifest entrypoint tree; an unlisted file inside the package is rejected by verification.</p>
 <p>The successful response contains the installation identity. Keep that value: launch, settings and data routes are scoped to the installation, not just the app ID.</p>
 ${callout('warning', 'Import is not installation consent', 'The importer verifies the package. It does not grant network origins, file access or every capability the app declares. Those are separate consent decisions.')}
 
@@ -250,7 +292,7 @@ ${callout('important', 'Consent is per installation, user and origin', 'A durabl
 <h2 id="capabilities">8. Expose and invoke a capability</h2>
 <p>A capability is an operation, not a permission. First-party and third-party apps use the same contract.</p>
 ${code('js', `const rumahl = connectRumahlBridge();
-await rumahl.ready();
+if (rumahl.available) await rumahl.ready();
 
 // Provider: register a handler inside the hosted app.
 rumahl.provide('com.example.notes.search', async (invocation) => {
@@ -273,7 +315,7 @@ ${table(['Check', 'Expected result'], [
   ['Wrong or expired lease', 'Frame rejected; renewal or retry required'],
   ['Unknown bridge method', 'Refused, never silently executed'],
   ['Settings secret read', 'Never returned as plaintext'],
-  ['Network request without consent', '403 with <code>approval-required</code>'],
+  ['Network request without consent', 'Consent dialog opens; declining leaves the feature unavailable'],
   ['Uninstall', 'Grants and consents are revoked; data follows the retention policy'],
   ['A second account', 'Sees only its own catalog, grants and settings'],
 ])}
@@ -295,6 +337,7 @@ ${callout('warning', 'The store is available; the support program is not', 'Sign
 
 <h2 id="next">Where to go next</h2>
 <ul>
+  <li><a href="/docs/guides/">How-to guides</a> — send notifications, save settings, call a service or share data between apps.</li>
   <li><a href="/docs/app-packages/">App packages and manifest</a> — every field, limit and runtime kind.</li>
   <li><a href="/docs/app-hosting/">Hosting and bridge</a> — leases, isolation and the complete method surface.</li>
   <li><a href="/docs/integrations/">Connectors and identity</a> — external services and OIDC.</li>

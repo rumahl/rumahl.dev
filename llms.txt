@@ -1,6 +1,6 @@
 # rumahl.dev
 
-> Developer documentation and API reference for rumahl OS, a local-first open-source platform for home apps and services.
+> rumahl OS user guide, developer documentation and API reference for a local-first open-source operating system for home apps and services.
 
 Canonical site: https://rumahl.dev/
 Documentation: https://rumahl.dev/docs/
@@ -9,21 +9,45 @@ Full documentation: https://rumahl.dev/llms-full.txt
 
 ## Start here
 
-- [Documentation](https://rumahl.dev/docs/): Developer documentation for rumahl OS: build apps, publish a store, author a theme, connect services and use the platform APIs.
+- [Documentation](https://rumahl.dev/docs/): Developer documentation for rumahl OS: quickstart, task guides, reference contracts and the full rumahl OS user guide.
 - [Agent documentation](https://rumahl.dev/docs/agents/): A separate documentation surface for LLMs and AI agents: compact index, full text, grounding rules and current rumahl OS limits.
 - [Changelog](https://rumahl.dev/changelog/): Product, documentation and site changes for rumahl.dev and the rumahl developer platform.
 - [Contributing](https://rumahl.dev/docs/contributing/): How to prepare a focused change, run the checks, sign off commits and review documentation against the implementation.
 
+## rumahl OS
+
+- [rumahl OS](https://rumahl.dev/docs/os/): User guide to rumahl OS: desktop, windows, Files, Text Editor, Terminal, Store, Activity Manager, Settings, recovery environment, setup and system updates.
+- [Desktop, launcher and windows](https://rumahl.dev/docs/os-desktop/): Use the rumahl OS shell: desktop and launcher, windows, dock, widgets, notifications, search, lock screen, power, keyboard shortcuts, mobile layout and offline support.
+- [Files and file picker](https://rumahl.dev/docs/os-files/): Use the rumahl OS Files app: home folders, views, uploads, search, drag and drop, context menus, Open With, properties and the OS file selector.
+- [Text Editor](https://rumahl.dev/docs/os-editor/): Use the rumahl OS Text Editor: plain text and Markdown, visual and source modes, formatting, tabs, Save as, opening history and context menus.
+- [Terminal](https://rumahl.dev/docs/os-terminal/): Use the rumahl OS Terminal: account shells without a second login, tabs, copy and paste, context menu, colours and glass settings, rsh, rumahl and rml commands.
+- [Store and installed apps](https://rumahl.dev/docs/os-store/): Use the rumahl OS Store and app management: discover, install, update and remove apps; app details, variables, environment, ports, shared services, resources and logs.
+- [Activity Manager and Activitys](https://rumahl.dev/docs/os-activity/): Use the rumahl OS Activity Manager and Activitys: live usage, processes, running programs, background services, resource history, logs and failure causes.
+- [Settings reference](https://rumahl.dev/docs/os-settings/): Every rumahl OS Settings page: account, personalization, dock, accessibility, mobile, apps, store sources, updates, OS mode, hardware, network, storage, system, client, administration and policies.
+- [Recovery environment](https://rumahl.dev/docs/os-recovery/): The rumahl Recovery Environment: the always-available Live recovery while rumahl OS runs and the Boot recovery environment with full root access, diagnostics, backups and repair tools.
+
 ## Apps
 
 - [Apps](https://rumahl.dev/docs/apps/): Build, package, host and connect apps for rumahl OS: signed web, container and native packages, the bridge, permissions, settings and local services.
-- [Local setup](https://rumahl.dev/docs/quickstart/): Install the rumahl OS developer environment, trust the local certificate and open your first local session.
-- [Build your first app](https://rumahl.dev/docs/build-an-app/): A complete guide to packaging, signing, importing and launching a web app on rumahl OS.
+- [Quickstart — run the rumahl shell](https://rumahl.dev/docs/quickstart/): Quickstart for rumahl OS: start the developer shell in a few commands, trust the local certificate, sign in and move on to your first app.
+- [Build your first app](https://rumahl.dev/docs/build-an-app/): A complete, working guide to bundling, signing, importing and launching a web app on rumahl OS.
 - [App packages and manifest](https://rumahl.dev/docs/app-packages/): The signed app package, manifest fields, runtime kinds, settings, permissions and the signing CLI.
 - [Hosting and bridge](https://rumahl.dev/docs/app-hosting/): Catalog, launch authority, isolated app origins, leases, the rumahl.bridge.v1 protocol and capability channels.
 - [App lifecycle and data](https://rumahl.dev/docs/app-lifecycle/): The durable install and uninstall journal, app databases, secrets, OIDC registration and crash recovery.
-- [Runtime kinds](https://rumahl.dev/docs/runtime-kinds/): How web, container and native apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing.
+- [Runtime kinds](https://rumahl.dev/docs/runtime-kinds/): How web, container, native and rumahl Linux Runtime apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing.
 - [Connect a service](https://rumahl.dev/docs/integrations/): Integration levels, connector bundles, brokered network access and OpenID Connect for local services.
+
+## Guides
+
+- [How-to guides and examples](https://rumahl.dev/docs/guides/): Task-oriented guides for rumahl OS app development: send notifications, save settings and secrets, call a local service, share data between apps and ship a package.
+- [Send notifications](https://rumahl.dev/docs/notifications/): How to send app notifications in rumahl OS: declare the permission, call rumahl.notify, handle buttons, progress and emergency notifications, and debug failures.
+- [Save settings and secrets](https://rumahl.dev/docs/settings-secrets/): How to declare app settings, persist values per installation, store write-only API secrets and read them back safely in rumahl OS.
+- [Call a service over HTTP](https://rumahl.dev/docs/network-requests/): How to call a local or remote HTTP service from a rumahl OS web app with the brokered network client, consent, stored secrets and safe error handling.
+- [Share data between apps](https://rumahl.dev/docs/app-to-app/): How to provide and invoke a capability between two rumahl OS apps through the platform bridge, with manifest declarations, result handling and denial cases.
+
+## Reference
+
+- [Reference hub](https://rumahl.dev/docs/reference/): Look up rumahl OS bridge methods, permissions, HTTP API routes, manifest fields, limits and error codes from one reference page.
 - [Permissions and capabilities](https://rumahl.dev/docs/permissions/): Permission scopes, grants, the OS catalog, bridge capabilities and app-to-app communication through the platform.
 - [API reference](https://rumahl.dev/docs/api/): The current rumahl OS route catalog: shell, apps, files, streams, consent, admin, recovery, OIDC and the bridge.
 - [HTTP API guide](https://rumahl.dev/docs/api-guide/): How to call the rumahl OS HTTP API: sessions, origin checks, request bodies, response shapes, limits, errors and complete examples for apps, settings, capabilities and the store.
@@ -52,13 +76,13 @@ Full documentation: https://rumahl.dev/llms-full.txt
 ## Platform
 
 - [Platform](https://rumahl.dev/docs/platform/): The rumahl OS platform: architecture, local identity, themes, secrets, storage, shell contracts and release checks.
-- [Project status](https://rumahl.dev/docs/status/): rumahl OS is bootable. What works today, what still needs hardware evidence and what is missing for a public release.
+- [Project status](https://rumahl.dev/docs/status/): rumahl OS 1.0.32 status: what works today on the development image, what still needs physical hardware acceptance and what is missing for a public release.
 - [Architecture](https://rumahl.dev/docs/architecture/): The platform invariants, repository boundaries and request path from the OS shell to the Rust domain core.
-- [Device setup and network](https://rumahl.dev/docs/device-setup/): Set up a rumahl OS device in the browser: flash or install the image, account, DHCP, static and Wi-Fi networking, session lock, the default firewall, Secure Boot and A/B updates.
+- [Device setup and network](https://rumahl.dev/docs/device-setup/): Set up a flashed rumahl OS device: UEFI disk image, first boot, the five-step web setup wizard, Linux console accounts, persistent networking, HTTP/HTTPS and recovery.
 - [Identity and OpenID Connect](https://rumahl.dev/docs/identity/): Local accounts, sessions, the OpenID Provider and consent for installed applications.
 - [Secrets and storage](https://rumahl.dev/docs/secrets/): How app secrets are sealed at rest, delivered to the runtime and kept out of logs, bundles and the frontend.
-- [Storage and updates](https://rumahl.dev/docs/storage-updates/): Volumes, private state, schema safety and the current boundary around system updates.
-- [Shell and UI contracts](https://rumahl.dev/docs/shell-ui/): One address, two presentations, route ownership, shell snapshots, preferences and theme contracts.
+- [Storage and updates](https://rumahl.dev/docs/storage-updates/): Volumes, the 20 GiB auto-growing data partition, storage budgets and warnings, schema backup, signed A/B system updates, rollback and the boot menu.
+- [Shell and UI contracts](https://rumahl.dev/docs/shell-ui/): One address, three presentations, route ownership, shell snapshots, preferences and theme contracts.
 - [Testing and release](https://rumahl.dev/docs/testing/): The frontend, Rust, browser, shell and Buildroot checks expected before shipping a rumahl change.
 - [Troubleshooting](https://rumahl.dev/docs/troubleshooting/): Diagnose package import, app launch, bridge, store source, certificate, network consent and settings failures in rumahl OS.
 
@@ -67,4 +91,4 @@ Full documentation: https://rumahl.dev/llms-full.txt
 - [Full documentation](https://rumahl.dev/llms-full.txt): Every page in one text file.
 - [Sitemap](https://rumahl.dev/sitemap.xml): Canonical URLs.
 
-The project is in active development. The public app catalog and storefront are live. A UEFI image can be flashed, but there is no production installer, A/B system update/rollback, Secure Boot or support promise yet.
+The project is in active development. The public app catalog and storefront are live. A UEFI disk image can be flashed; rumahl OS 1.0.32 includes the five-step web setup, local Linux accounts, the Store and Activity Manager, Live and Boot recovery environments, and signed A/B system updates with schema backup and rollback. Hardware acceptance, a production installer, full-disk encryption, Secure Boot enforcement and a support promise are still pending.

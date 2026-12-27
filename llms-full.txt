@@ -53,12 +53,16 @@ A separate, model-readable documentation surface. Same source as the human docs,
 
 - The public store is store.rumahl.com; its catalog API is at /api/catalog and is separate from github.com/rumahl/apps, which serves downloads and updates. Themes use the same store.
 
+- rumahl OS is a full browser-based desktop OS over Linux. The user guide for the desktop, built-in apps, Store, Activity Manager, Settings, recovery and updates lives in the rumahl OS area at /docs/os/; developer contracts stay in Apps, Stores, Themes and Platform.
+
 - If a page labels something as unavailable, repeat that limit in the answer.
+
+- Task guides are at `/docs/guides/` and exact lookup tables are at `/docs/reference/`.
 
 
 ## Current status
 
-rumahl OS is in development. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and native runtimes are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI image can be flashed or installed from the setup page. It has A/B slots, signed update bundles with automatic rollback and an optional Secure Boot signing step; hardware acceptance, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity.
+rumahl OS is in development; the current development image is 1.0.32. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container, native and rumahl Linux Runtime (RLR) apps are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI disk image can be flashed with `flash.sh` and boots into a console setup screen and a five-step web setup wizard; there is no production installer media yet. The image has local Linux accounts shared with `tty1`, Desktop/Launcher/Mobile shell modes, built-in Files, Editor, Terminal, Store, Activity Manager, Activitys and Settings apps, shared service providers (PostgreSQL and Valkey), HTTP/HTTPS on 80 and 443 in parallel, always-available Live Recovery with a web-guard fallback and a Boot Recovery Environment with root console and web root terminal, signed A/B update bundles with schema backup, sequential update chains, explicit restart and rollback, and a 20 GiB data partition that grows automatically. Hardware acceptance, full-disk encryption, Secure Boot enforcement, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity.
 
 ## Documentation areas
 
@@ -66,7 +70,10 @@ rumahl OS is in development. The developer server runs the real Rust platform an
 
 | Area | What it covers |
 | --- | --- |
-| Apps | Build, package, host, connect, APIs and SDKs — the largest area |
+| rumahl OS | Setup and networking, desktop, files, editor, terminal, Store and apps, Activity Manager and logs, Settings, recovery, storage and updates |
+| Apps | Build, package, host, connect, APIs and SDKs — the largest developer area |
+| Guides | Task recipes: notifications, settings and secrets, HTTP requests, app-to-app capabilities |
+| Reference | Lookup tables for bridge methods, permissions, manifest fields, routes, limits and errors |
 | Stores | Sources, custom storefronts, publishing and trust |
 | Themes | RUI authoring, tokens, packaging and install |
 | Platform | Architecture, identity, data and shell contracts |
@@ -114,7 +121,7 @@ Changelog
 
 
 
-Product, documentation and site changes. This page tracks the developer site, the docs and the published npm packages — not rumahl OS releases.
+Product, documentation and site changes for rumahl.dev, including the rumahl OS user guide, the developer docs and the published npm packages. This is not the rumahl OS release feed.
 
 
  Developer platform
@@ -128,8 +135,36 @@ Product, documentation and site changes. This page tracks the developer site, th
 
 
 
- 15 entries
+ 16 entries
  Filter in the sidebar
+
+
+
+
+ 26 Dec 2026 Latest
+
+ Site Docs rumahl OS Platform
+
+
+## The rumahl OS guide, current setup, storage and recovery
+
+
+
+rumahl.dev now mirrors the operating system people actually use in rumahl OS 1.0.32, with a dedicated rumahl OS documentation area and corrected setup, storage, update and recovery pages.
+
+
+
+- New rumahl OS area with overview, desktop/launcher/windows, Files and file picker, Text Editor, Terminal, Store and installed apps, Activity Manager and Activitys, Settings reference and Recovery environment.
+
+- Setup now documents the console address screen, the five-step wizard (language and region, account and device, security, accessibility, review), real Linux accounts shared with `tty1`, persistent DHCP identity, Wi-Fi, HTTP/HTTPS dual operation and the explicit restart instead of an automatic reboot.
+
+- Storage and updates now describe the 20 GiB data partition growth, 90 %/95 % storage warnings, dynamic app budgets and memory limits, signed A/B bundles, schema backups, sequential update chains, administrator version choice, rollback and the three-entry GRUB boot menu.
+
+- New recovery documentation separates the always-available Live rumahl Recovery Environment (with its web-guard fallback) from the Boot Recovery Environment with root console on `tty1` and root web terminal.
+
+- Updated home, docs overview, project status, shell contracts, agent grounding and `llms.txt` so they no longer claim A/B updates, recovery or the setup wizard are missing.
+
+ [rumahl OS overview](/docs/os/)[Device setup](/docs/device-setup/)[Storage & updates](/docs/storage-updates/)[Recovery environment](/docs/os-recovery/)
 
 
 
@@ -231,13 +266,9 @@ The device can join Wi-Fi during setup, the image ships a default-deny inbound p
 
 - Setup and Settings scan for Wi-Fi networks and join them through iwd; the root broker writes the profile with mode 0600.
 
-- nftables drops new inbound connections except HTTPS, app host ports, DHCP, mDNS and ICMP. Container ports publish on loopback only.
+- The UEFI disk image uses GPT with an ESP, two read-only root slots and a data partition; the image is written with `flash.sh`.
 
-- The setup wizard installs the running image to a disk: GPT with ESP, two 1536 MiB root slots and a fresh data partition.
-
-- System updates use a signed bundle, write the inactive slot and kernel, and roll back after two unsuccessful starts.
-
-- Secure Boot signing is an opt-in build step; the settings page reports the firmware and image state.
+- System updates use a signed bundle, write the inactive slot and kernel, and roll back automatically after failed boot attempts; later work adds schema backups, manual rollback and explicit restart.
 
  [Device setup](/docs/device-setup/)[Storage & updates](/docs/storage-updates/)
 
@@ -653,6 +684,1432 @@ Report suspected vulnerabilities through the private security process at [rumahl
 
 ---
 
+# rumahl OS
+
+## rumahl OS
+
+URL: https://rumahl.dev/docs/os/
+
+User guide to rumahl OS: desktop, windows, Files, Text Editor, Terminal, Store, Activity Manager, Settings, recovery environment, setup and system updates.
+
+rumahl OS
+
+
+
+rumahl OS boots into a browser-based desktop with your local accounts, files, apps, settings and recovery tools. This guide maps every built-in page and function: from the launcher and windows to the Text Editor, Terminal, Store, Activity Manager, Settings, updates and the two recovery environments.
+
+
+ [Set up a device](/docs/device-setup/)
+ [Explore the desktop](/docs/os-desktop/)
+
+
+ rumahl OS 1.0.32 · in development
+ Local accounts
+ A/B updates
+ Live & boot recovery
+ Desktop, launcher, mobile
+
+
+
+
+
+
+
+
+> **What this area covers**
+> These pages describe the operating system people use every day. Developer contracts for building and publishing apps, stores and themes live in the Apps, Stores and Themes areas.
+
+
+
+ Start here
+
+
+## A short tour of the OS.
+
+
+
+The shell has a desktop and a launcher presentation. Built-in apps run in the same window system, and Settings ties accounts, appearance, apps, storage, updates and administration together under one address.
+
+
+
+
+ [Shell ### Desktop, launcher & windows Windows, dock, widgets, notifications, search, lock screen, keyboard shortcuts, mobile layout and offline PWA support. Open the desktop guide](/docs/os-desktop/)
+ [Files ### Files & file picker Personal folders, uploads, search, views, move and delete, Open With, properties and the OS file selector. Open Files](/docs/os-files/)
+ [Editor ### Text Editor Plain text and Markdown, live preview, formatting ribbon, tabs, save-as and editing history. Open the Text Editor guide](/docs/os-editor/)
+ [Shell ### Terminal The signed-in Linux account shell, tabs, copy and paste, keyboard controls, rsh, rumahl and rml commands. Open Terminal](/docs/os-terminal/)
+ [Apps ### Store & installed apps Discover, install, update and remove apps; app details, variables, ports, shared services, memory and background behaviour. Open Store & apps](/docs/os-store/)
+ [Activity ### Activity Manager & logs Running programs and services, resources, Activitys, failures, app logs and storage or memory warnings. Open Activity Manager](/docs/os-activity/)
+ [Settings ### All settings pages Account, display, accessibility, app and store settings, updates, OS mode, system, network, storage and administration. Open Settings reference](/docs/os-settings/)
+ [Recovery ### Recovery environment Live recovery while rumahl OS runs, the boot recovery entry with full root access, backups, repair and reset tools. Open Recovery](/docs/os-recovery/)
+
+
+
+
+
+
+ The system at a glance
+
+
+## One OS, one set of rules.
+
+
+
+Everything in rumahl OS runs under the same local account and permission model. Apps are isolated, personal files live in real home folders and system changes go through the privileged host layer.
+
+
+ [Developer shell contracts](/docs/shell-ui/)
+
+
+ [Setup ### Setup, network & first boot The five-step setup wizard, language and region, accessibility, DHCP/static/Wi-Fi, Linux console login and persistent IP. Open setup](/docs/device-setup/)
+ [System ### Storage, updates & boot menu A/B slots, signed bundles, sequential updates, 20 GiB auto-growing data partition and rollback. Read storage & updates](/docs/storage-updates/)
+ [Apps ### App lifecycle & shared services Always-on or on-demand apps, environment variables, service ports, PostgreSQL and Valkey sharing. Read the app lifecycle](/docs/app-lifecycle/)
+ [Project ### Current project status What is implemented, what is verified and what is still missing before a public release. Check status](/docs/status/)
+
+
+
+
+
+
+ Built-in experience
+
+
+## Pages you can open from the launcher.
+
+
+
+First-party apps use the same window, theme, notification and permission shell as installed apps. System surfaces such as Settings, updates and the recovery environment stay available even when third-party apps are stopped.
+
+
+
+
+
+- **Desktop & launcher** Desktop mode with widgets and free placement, launcher pages, app drawer, cards, folders, status dots and mobile mode.
+
+- **Files, Editor, Terminal** Daily workspace apps with the same titlebar, context menus, tabs, keyboard shortcuts and OS file picker.
+
+- **Store & Activity Manager** Install and manage apps, shared services, variables, ports and storage; watch processes, resources, logs and failures.
+
+- **Settings** Personalisation, accessibility, accounts and sessions, network, storage, updates, OS mode, system information and admin policies.
+
+- **Pets** Optional companion overlay and desktop surface with appearance and accessory choices.
+
+- **Recovery** Always-available live recovery and the boot-menu recovery environment with root console and root terminal.
+
+
+
+
+
+
+ Accounts & Linux
+
+
+## The browser and Linux console share accounts.
+
+
+
+Every rumahl account is also a real Linux account under `/user/ ` with `/bin/sh`. Passwords and home folders stay in sync between the web OS, the Terminal app and the local `tty1` login.
+
+
+
+
+
+
+ Local account Browser · Terminal · tty1
+
+
+
+
+### Your account follows you across the device.
+
+
+
+Setup creates the owner account and an independent recovery password. The same credentials work at the sign-in page, in the native Terminal and at the Linux console login. The console banner shows the current IP address of the device.
+
+
+
+- **Homes:** `/user/ ` with Desktop, Documents, Downloads, Music, Pictures, Shared, Templates and Videos.
+
+- **Shared:** `/user/shared/` is the OS-wide folder visible to every account.
+
+- **Admin roles:** owner and administrator accounts manage users, policies, updates and recovery maintenance.
+
+ [Read about Linux login](/docs/device-setup/#linux-login)
+
+
+
+
+
+
+
+ Dos and don’ts
+
+
+## Rules for using rumahl OS.
+
+
+
+rumahl OS is a shared local system. Treat accounts, user files, app data and recovery access as real system boundaries rather than browser conveniences.
+
+
+
+
+
+
+ Do 6
+
+
+
+
+Use a separate account per person and keep the recovery password somewhere safe and offline.
+
+
+
+
+
+Review app permissions, background services and network ports before starting an app you do not know.
+
+
+
+
+
+Install updates from the update center, read the release notes and restart when the new system slot is ready.
+
+
+
+
+
+Keep personal work in your home folders and use Shared when another account on the device needs access.
+
+
+
+
+
+Use Settings → Storage and Activity Manager to watch memory and free disk space before installing large apps.
+
+
+
+
+
+Use the live recovery environment for repairs while rumahl OS is running; use the boot recovery entry for full root access.
+
+
+
+
+ Don’t 6
+
+
+
+
+Share the owner or administrator account just to give someone access to one app.
+
+
+
+
+
+Store the recovery password in a browser profile or inside an app.
+
+
+
+
+
+Expect apps or personal files to be available offline unless the browser already installed the offline kit.
+
+
+
+
+
+Leave the device on a shared admin session or disable the lock screen before handing it over.
+
+
+
+
+
+Cut power while an update is writing the inactive slot or a backup is running.
+
+
+
+
+
+Assume the live recovery tools or the boot recovery console are interchangeable: their access level is deliberately different.
+
+
+
+
+
+
+
+
+
+ Next
+
+
+## Set up a device or build an app?
+
+
+
+Use the setup guide for a flashed rumahl OS image, or switch to Apps if you want to package, host and publish software for the OS.
+
+
+ [Open the desktop guide](/docs/os-desktop/)
+
+---
+
+## Desktop, launcher and windows
+
+URL: https://rumahl.dev/docs/os-desktop/
+
+Use the rumahl OS shell: desktop and launcher, windows, dock, widgets, notifications, search, lock screen, power, keyboard shortcuts, mobile layout and offline support.
+
+The rumahl OS shell owns the desktop, app windows, dock, launcher, notifications, lock screen and presentation modes. Apps open inside that shell instead of replacing it.
+
+
+
+## Desktop, launcher and mobile
+
+The same account can use the desktop shell in three layouts. The shell mode is a presentation preference, not a different OS:
+
+
+
+| Mode | What it shows |
+| --- | --- |
+| Desktop | A wallpaper with desktop icons, optional widgets, a top bar and a dock or taskbar. Windows float, snap or maximize inside the workspace. |
+| Launcher | A phone/tablet-style home surface with pages, folders, an app drawer and card view. Apps still run in the same window layer. |
+| Mobile | A compact layout with touch-sized controls and a bottom navigation island. It adapts the same apps and settings pages to small screens. |
+
+
+
+Change the mode in **Settings → Display**. Widgets, folders, pinned items and window placement are saved as workspace preferences on the device or account.
+
+## Windows and multitasking
+
+
+
+- **Move and resize:** drag a window by its titlebar; resize from the rounded corner grips. Double-click the titlebar to maximize or restore.
+
+- **Window controls:** minimize, maximize/restore and close. The always-on window menu offers close, resize, snap and management actions without hiding the titlebar.
+
+- **Snapping and placement:** snap windows left or right, keep a floating size or maximize to the workspace. Available space respects widgets and the dock clearance setting.
+
+- **Task switching:** use the dock or taskbar and its window previews to focus open windows; minimizing hides a window without stopping the app.
+
+- **Custom titlebars:** first-party apps such as Files, Editor, Terminal, Store and Activity Manager render their quick actions into the shell titlebar. When fullscreen hides the bar, those actions move into the app surface.
+
+- **System apps and services:** system components without a window (background apps and shared services) stay visible in Settings → Apps and Activity Manager instead of appearing as dead app tiles.
+
+
+> **Agents and dialogs**
+> Dialogs stay above the window that opened them, trap keyboard focus and close with Escape. Right-click context menus work in the desktop, files, editor, terminal and supported apps.
+
+## Desktop, dock and launcher
+
+
+
+- **Desktop shortcuts:** open an app, open a folder or create app folders. Show or hide shortcuts from the desktop menu and reset the arrangement if needed.
+
+- **Widgets:** desktop widgets include the clock and extension widgets. Free-placement grids let widgets and shortcuts share the widget area; widgets can be resized and hidden.
+
+- **Dock:** pinned and running apps, window groups with hover previews, notification badges and status indicators. Pinned apps, open-app grouping and the dock layout are configured in Settings → Personalization → Dock and Start Menu.
+
+- **Launcher:** folders, pages, app search, recently used apps, app drawer and cards views. App icons consistently use the app’s real artwork.
+
+- **App icons:** first-party apps use their bundled icon everywhere (launcher, dock, activity manager, files, settings and window switcher); installed apps reuse the cached Store artwork.
+
+
+## Notifications and app badges
+
+Notifications from the OS and apps collect in the notification center and appear as toasts above the desktop. Repeated messages with the same id stack into a deck with a count badge, expire in order and can be dismissed, opened or expanded without losing the burst.
+
+
+
+- **Runtime notifications:** container and streamed apps can send desktop notifications that open or focus the matching app window.
+
+- **PWA badges:** installed web app shortcuts and the rumahl OS PWA show unread counts on app icons and the OS badge counter.
+
+- **Control center:** quick controls for appearance, lock and power live in the top bar islands. Critical notifications stay once globally instead of repeating on every screen.
+
+- **Mobile:** notifications open as a sheet or page and respect touch targets and safe areas.
+
+
+## Search, command palette and shortcuts
+
+The shell search and command palette find apps, settings pages and commands from the keyboard. Press `⌘K`/`Ctrl+K` or the search button to find apps and pages. Outside a text field, pressing `r` opens the in-shell command palette with commands such as **Open Settings**, **Switch to desktop**, **Switch to launcher**, **Open Activity Manager**, **Go home** and **RRE · rumahl Recovery Environment**.
+
+
+
+| Action | Where to find it |
+| --- | --- |
+| Open app/page search | ⌘K or Ctrl+K, or the top-bar search button |
+| Open in-shell command palette | r outside a text field |
+| Open recovery tools | Ctrl+Alt+E, Ctrl+Alt+Del, Ctrl+Shift+Esc or /recovery |
+| Show desktop | Dock / taskbar action or the desktop menu |
+| Escape / close dialogs | Esc closes menus, dialogs and overlays |
+| External restart / shutdown | On the device console, Ctrl+Alt+Del, the ACPI power button, reboot / poweroff and systemctl use the same handover and stop apps first |
+| Desktop widgets | Clock and extension widgets in the desktop widget area; widgets can be resized and hidden |
+
+
+
+## Sign-in, lock screen and power
+
+
+
+- **Sign-in:** choose an account, enter its password and continue to the requested deep link. The login page adapts to small screens and download links for the device certificate live on the setup and sign-in pages.
+
+- **Lock:** quick settings locks the desktop. The lock survives reloads and new tabs and asks for the password again before unlocking; the attempt is audited.
+
+- **Sessions:** Settings → Account → Sessions and the admin session list show device/browser, IP address, MAC address and last-seen time, updated while the session is active. End single or all other sessions there.
+
+- **Sign out:** ends the browser session and clears the lock state for the next login.
+
+- **Restart / shut down:** administrator action with confirmation. All running apps are stopped cleanly first; open browsers receive a restart or shutdown handover and show progress until the device is ready or off.
+
+- **External power requests:** systemd, `reboot`, `shutdown`, `Ctrl+Alt+Del` and the power button use the same handover and app-shutdown hook.
+
+
+## Appearance, accessibility and themes
+
+Settings → Display controls light/dark mode, theme, wallpaper, typography, window materials, dock placement, fullscreen chrome and desktop widgets. Settings → Accessibility adds larger text, stronger secondary text, a stronger focus outline, underlined links, reduced motion, reduced transparency and still backgrounds.
+
+
+
+- Reduced motion is honoured by shell animations, login transitions and setup; reduced transparency switches surfaces to solid materials.
+
+- Themes apply RUI tokens across shell and apps; theme packages install from the Store or local packages.
+
+- Accessibility choices made during setup are remembered in the browser and the device preferences file; they can be changed at any time in Settings.
+
+
+## PWA, offline kit and updates
+
+rumahl OS can be installed as a Progressive Web App with its own window, dock icon, shortcuts and badge counters. The service worker caches only the public offline kit and splash screen; private files, sessions and app content are never cached offline. HTTP connections do not register a service worker, so the offline kit needs a trusted HTTPS certificate.
+
+Settings → System → This device shows browser, display mode, standalone state, offline kit version, cached resources, registration status and app installation state. It also offers app installation and update checks. Failed registration is retryable, and new worker versions activate immediately to avoid a stuck old offline worker.
+
+> **Offline is a recovery page, not an offline desktop**
+> When the network drops, the OS shows the offline/recovery handover page and reconnects when the device returns. Sign-in, private files and apps still require the device.
+
+## Boot screen and handover
+
+While the platform gateway starts, nginx or the web guard serves the self-contained rumahl OS boot screen. It polls the readiness endpoint and redirects to the shell, setup, login or recovery screen when ready. If the platform service fails, the web guard takes over with the live Recovery Environment; if the desktop renderer disappears, browser navigation hands over to recovery after a short grace period.
+
+## Next
+
+
+
+- [Files](/docs/os-files/) — personal folders, uploads and the file picker.
+
+- [Settings](/docs/os-settings/) — every preference page and admin tool.
+
+- [Recovery environment](/docs/os-recovery/) — live and boot recovery tools.
+
+---
+
+## Files and file picker
+
+URL: https://rumahl.dev/docs/os-files/
+
+Use the rumahl OS Files app: home folders, views, uploads, search, drag and drop, context menus, Open With, properties and the OS file selector.
+
+Files is the file browser for the account’s Linux home and, in advanced mode, the protected system and app data areas. It is also the file picker used by the OS and installed apps.
+
+
+
+## Locations
+
+
+
+| Location | What it contains |
+| --- | --- |
+| My files / Home | /user/ with the real folders Desktop, Documents, Downloads (shown as Download), Music, Pictures, Shared, Templates and Videos. |
+| Desktop | The real /user/ /Desktop folder shown on the desktop. |
+| Shared | /user/shared/, the OS-wide folder available to every account. |
+| Storage | Mounted personal volumes and the home folder; file and account limits are unlimited by default and bounded by free disk unless an administrator sets a limit. |
+| Apps (advanced mode) | Read-only view of /apps and installed app data directories. |
+| System (advanced mode) | Read-only views of /system, /etc and /usr; the protected /system/root stays hidden. |
+
+
+
+Folders are shown with friendly labels (`Desktop` as Desktop, `Downloads` as Download, `Shared` as Shared; this mapping can be switched off in Developer OS mode) while the address bar always shows the real path. The address editor accepts `/`, `/user/`, `/user/shared/`, `/user/ /…`, `/apps` and `/system`.
+
+## Views, navigation and search
+
+
+
+- **Grid and list views:** switch from the toolbar; the choice is remembered per browser. Mobile defaults to list view.
+
+- **History and path bar:** back, forward, up, clickable breadcrumbs and an editable address field with validation and clear errors for denied, missing or invalid paths.
+
+- **Search:** filter the current folder by name from the topbar. Pagination keeps large folders responsive; older entries stay reachable through pages.
+
+- **Selection:** click, `Ctrl/⌘`-click, `Shift`-click, marquee selection and select-all. Selected items expose bulk actions.
+
+- **Drag and drop:** drag files or folders into a folder or onto the desktop to move them; dropping files from the operating system uploads them to a writable folder.
+
+
+## Create, edit and manage
+
+
+
+| Action | Details |
+| --- | --- |
+| Upload | Use the upload button, drag files from the desktop or use the topbar action. Progress is shown for each upload; files must match the active selection filter when one is used. |
+| New folder / new file | Create directly in the current writable folder. Inline rename keeps the extension selected when appropriate. |
+| Rename, move, delete | Context menu, desktop drag or keyboard shortcuts. Deletes ask for confirmation; non-empty folders are not removed silently. |
+| Download | Download a file from personal storage to the browser. |
+| Details | Type, location, size, item count, created/opened/modified dates, permissions and app metadata. |
+| Permissions | Read/write/execute bits are editable for personal files by the owner; system views stay read-only. |
+
+
+
+Keyboard shortcuts include `F2` rename, `Delete` delete, `Ctrl/⌘+A` select all, `Ctrl/⌘+X`/`V` cut and paste, `F5` refresh and `Enter` open. Escape closes menus and dialogs.
+
+## Opening files and Open With
+
+Opening a file uses the OS file opener: the default app for that file type or the app chosen in **Open With**. The picker lists available programs (for example Text Editor, image viewer, media player or PDF viewer) and marks not-installed programs. The chosen app association can be remembered per extension. If no program is registered, Files explains the missing association instead of failing silently.
+
+> **Personal storage is the source of truth**
+> Files, the Text Editor and apps read the same account home. Saving a file in the editor makes it immediately visible in Files and in the corresponding folder in the Linux console.
+
+## The rumahl OS file picker
+
+When a web app or server app opens a browser file input, the shell intercepts the native picker and opens the rumahl OS file selector instead. This keeps the experience consistent and allows server-side apps such as Immich to select from the user’s rumahl files.
+
+
+
+- **Browse and select:** a file, a folder or either, depending on what the app requested; single or multiple selection and file size/extension limits are enforced.
+
+- **Filter dropdown:** choose All files, Images, Images and video, Folders only or a custom filter in the same RUI menu style as the rest of the OS.
+
+- **Custom extensions:** edit a comma-separated list of allowed extensions. A leading dot is optional; invalid or empty lists are rejected before applying.
+
+- **Upload:** upload a new file from the device into the chosen folder and select it without leaving the picker. Uploaded files appear immediately in Files.
+
+- **Errors:** a file that fails the active filter or upload is rejected with the filter name instead of silently accepting the wrong type.
+
+
+## Storage and access boundaries
+
+
+
+- Personal files are stored under `/user/ ` with owner ownership and POSIX ACLs shared with the platform service, so the browser Files app and Linux login see the same files.
+
+- Other accounts cannot read your home. The OS-wide Shared folder is the explicit collaboration location.
+
+- Personal file content is encrypted at rest (TPM-backed where available, with a local key fallback); file operations are logged in Activitys when they change host data.
+
+- App data directories are measured and removed through the privileged host broker; deleting an app’s data is separate from uninstalling the app.
+
+- If the data volume is nearly full, Files reports a storage limit error and Settings/Activity Manager show the storage warning.
+
+
+## Next
+
+
+
+- [Text Editor](/docs/os-editor/) — edit text and Markdown files from Files.
+
+- [Terminal](/docs/os-terminal/) — the same home folder in the Linux shell.
+
+- [Store & installed apps](/docs/os-store/) — inspect app storage and data.
+
+---
+
+## Text Editor
+
+URL: https://rumahl.dev/docs/os-editor/
+
+Use the rumahl OS Text Editor: plain text and Markdown, visual and source modes, formatting, tabs, Save as, opening history and context menus.
+
+Text Editor is the first-party writing app for rumahl OS. It edits files in your personal storage, shows a visual Markdown editor or the raw source, and saves back to the same home folder you see in Files and the Terminal.
+
+
+
+## Opening and saving
+
+Open the editor from the launcher, from Files with **Open With**, or through the editor’s own **Open file** action, which uses the rumahl OS file picker. Each window keeps its own tabs, so you can edit several files side by side or in separate windows.
+
+
+
+- **New / New window:** start an untitled plain-text or Markdown document, or open a second editor window.
+
+- **Save / Save as:** write back to the current file or choose a name and folder in your personal storage. A name that is already taken is rejected with an inline message.
+
+- **Reload:** discard unsaved edits and load the saved file again. The editor asks before throwing changes away.
+
+- **Close tab / Close window:** if a document is unsaved, you choose between keeping it open and discarding it.
+
+- **Errors:** missing files, files that are not plain text, files that are too large and storage failures appear as a clear message instead of an empty document.
+
+
+> **Files are the source of truth**
+> The editor reads and writes your real home folder under /user/ . A file saved here appears immediately in Files and at the same path in the Terminal.
+
+## Plain text, Markdown and view modes
+
+Untitled documents can be created as **Plain text** or **Markdown**. The type is detected when opening an existing file from its extension. Markdown files switch between four views from the titlebar:
+
+
+
+| Mode | What you see |
+| --- | --- |
+| Visual editor | A formatted rich-text surface with the formatting ribbon, suitable for writing Markdown without markup in the way. |
+| Source + preview | Markdown source and rendered preview next to each other, both updating as you type. |
+| Preview | Only the rendered Markdown output. |
+| Markdown source | The raw Markdown text with line numbers, word wrap and spell check. |
+
+
+
+Plain-text documents stay in the source view. Line numbers, word wrap and spell check are toggled from the editor options; the status line shows the current line and column, character and word count, and whether the document is saved or has unsaved changes.
+
+## Formatting ribbon
+
+The formatting ribbon is available in the visual Markdown editor and groups the actions the way a writing app expects:
+
+
+
+- **History:** undo and redo.
+
+- **Paragraph style:** paragraph, heading levels 1 to 6 and block formats.
+
+- **Text style:** bold, italic, strikethrough, inline code and links with a URL prompt.
+
+- **Lists and blocks:** bulleted and numbered lists, task lists, quotes, code blocks, horizontal rules, tables and images with a URL and alt description.
+
+- **More menu:** the less frequent block actions stay one level down so the ribbon remains calm on small windows.
+
+
+Links can be opened from the document, removed again, and images are previewed inside the editor. When a Markdown file has no changes, the preview and source always render the same document; switching modes never rewrites the file on disk until you save.
+
+## Tabs and multiple windows
+
+Tabs in one window share the editor window and are switchable with the keyboard; the tab strip also offers a new tab and a new window. A separate window is useful when you want to compare two files or keep reference notes visible while writing. Each tab tracks its own saved path and unsaved state, so closing one tab never closes another or hides its changes.
+
+## Context menu and keyboard
+
+Right-click inside the editor opens the editor actions menu with the usual editing controls, disabled automatically when they do not apply (for example Cut and Paste on a read-only preview):
+
+
+
+| Action | Shortcut | Notes |
+| --- | --- | --- |
+| Undo / Redo | Ctrl+Z / Ctrl+Shift+Z | Works on the active editable surface. |
+| Cut | Ctrl+X | Requires a selection and an editable document. |
+| Copy | Ctrl+C | Copies the current selection. |
+| Paste | Ctrl+V | Requires clipboard permission from the browser. |
+| Select all | Ctrl+A | Selects the document content. |
+| Save | Ctrl+S | Saves the active tab; unavailable when there is nothing to save or the document is read-only. |
+
+
+
+The File, Edit and View menus in the titlebar offer the same actions plus new tab, new window, open, save as, reload, close tab, line numbers, word wrap and spell check. Escape closes menus and dialogs before the window itself.
+
+## Access and limits
+
+
+
+- The editor works on personal files for the signed-in account. Files opened from system or app areas in advanced mode are loaded read-only.
+
+- A file that the account cannot write opens read-only and clearly says so in the status line; the save actions are disabled.
+
+- Secrets and application data are managed in Settings → Apps and are not edited through the personal file paths.
+
+- Because the editor uses the account’s existing storage limits, a full data volume or a configured personal storage limit is reported as a save error instead of silently losing content.
+
+
+## Next
+
+
+
+- [Files](/docs/os-files/) — browse, upload and organise the same folders.
+
+- [Terminal](/docs/os-terminal/) — edit with shell tools and run `rumahl` / `rsh` commands.
+
+- [Settings](/docs/os-settings/) — themes, fonts and accessibility preferences.
+
+---
+
+## Terminal
+
+URL: https://rumahl.dev/docs/os-terminal/
+
+Use the rumahl OS Terminal: account shells without a second login, tabs, copy and paste, context menu, colours and glass settings, rsh, rumahl and rml commands.
+
+Terminal connects a browser tab to a real command shell. Native tabs use the account that is already signed in to rumahl OS, so opening or reconnecting never asks for the password again.
+
+
+
+## Two kinds of terminal tab
+
+
+
+| Tab type | What it runs |
+| --- | --- |
+| Native host access | A shell for your signed-in rumahl OS account with its normal permissions. The working directory starts in your home folder and there is no separate sign-in prompt. |
+| Isolated shell | A Bash session in a separate container, when this device configures the sandbox image. The button is disabled with an explanation when it is not configured. |
+
+
+
+Opening Terminal in a new tab or reconnecting never re-prompts for the password: the browser session is already authenticated and the platform resolves the account from it. Each terminal tab starts its own shell process and keeps its own scrollback, and up to six tabs can be open in one window.
+
+Terminal is part of **Settings → OS mode**. It is available in Developer mode when the device enables host access. If you enable **Keep Terminal in other modes** while in Developer mode, the Terminal stays available after lowering your mode for this account in this browser; permissions and the account shell stay the same. A device override can apply the same policy to every account on the device, and administrators can restrict advanced or developer modes by policy.
+
+## Your home, the OS layout and Linux login
+
+The native shell runs as your real Linux account. The username, home directory, ownership and password are the same as for the web sign-in and the local console login on `tty1`:
+
+
+
+| Path | Contents |
+| --- | --- |
+| /user/ | Your home folder with Desktop, Documents, Downloads, Music, Pictures, Shared, Templates and Videos. |
+| /user/shared | The shared folder visible to every account. |
+| /apps | Installed application storage and data directories. |
+| /system | Read-only OS tree; /system/root is the protected administrator home. |
+
+
+
+There is no `apt` or `dpkg` in rumahl OS and the system tree is read-only at runtime. Install software with the Store or `rml install`. Native data lives on the separate data volume and survives system updates.
+
+> **No root in a normal session**
+> A normal Terminal is never a root shell. Root access is reserved for the boot Recovery Environment, reached from the device boot menu or its dedicated web terminal.
+
+## rumahl, rml and rsh
+
+The native shell puts the rumahl OS tools on `PATH`, both in the full Bash shell and in the built-in Rumahl Shell fallback. `rml` is an alias for `rumahl`; `rsh` is the Rumahl Shell.
+
+
+
+**rumahl OS command line**
+
+```
+rumahl help              # overview of every command
+rumahl help install      # help for one command
+rumahl info              # version, account, machine, home and shell
+rumahl version
+rumahl whoami
+rumahl cli               # list available rumahl OS CLIs
+rumahl search <query>    # search the configured Store
+rumahl list              # installed apps
+rumahl install <app|file> [--source URL] [--file PATH] [--allow-unsigned] [--update]
+rumahl start <app>
+rumahl stop <app>
+rumahl update [app]
+rumahl remove <app>
+rumahl run FILE.rux [args]   # run a native rumahl OS program
+rumahl shell                 # open the Rumahl Shell (same as rsh)
+```
+
+
+
+`rumahl install` accepts a Store app id, slug or title as well as a local package directory or ZIP. `rumahl start`, `stop`, `remove` and `update` talk to the local platform, and failures report the concrete reason from the OS instead of a generic shell error. `rumahl run` only runs files with the native `.rux` extension.
+
+`rsh` is useful on minimal images where common coreutils are not installed. Its own commands cover files and folders (`pwd`, `cd`, `ls`, `cat`, `head`, `tail`, `mkdir`, `rmdir`, `rm`, `touch`, `cp`, `mv`, `wc`, `find`), text and tools (`echo`, `grep`, `clear`, `whoami`, `hostname`, `date`, `uname`, `env`, `which`) and the rumahl commands above, with simple redirection, pipes and command sequences. `help` lists everything, `help ` explains one command, and `exit` / `quit` closes the shell.
+
+## Copy, paste, keys and context menu
+
+Right-click in the terminal opens the terminal actions menu with **Copy**, **Paste**, **Select all** and **Clear terminal**. The same actions are on the keyboard:
+
+
+
+| Action | Keys |
+| --- | --- |
+| Copy selection | Ctrl+Shift+C, ⌘+C, Ctrl+Insert (or Ctrl+C when text is selected) |
+| Paste | Ctrl+Shift+V, ⌘+V, Shift+Insert, or the browser paste event |
+| Interrupt the running command | Ctrl+C with no selection |
+| Select all | Terminal actions menu or normal terminal selection |
+| New tab / close tab | Ctrl+Shift+T / Ctrl+Shift+W |
+
+
+
+Paste works for small and large clipboard blocks and respects the browser’s clipboard permission. Tab, arrows, Home/End, Page Up/Down, function keys and modifier combinations are forwarded to the shell as terminal input; the terminal has its own scrollback history and keeps the screen layout stable while resizing the window.
+
+## Colours, text and glass
+
+Open the terminal settings from the gear button in the terminal titlebar (or **Settings → Apps → System apps → Terminal**). Preferences are saved for this browser profile:
+
+
+
+- **Colour schemes:** Midnight, Graphite, Ocean, Forest, Amber, Light or Custom.
+
+- **Custom colours:** background, text colour, cursor and glow colour, and an optional soft background glow.
+
+- **Glass:** translucent terminal background using the OS glass style, with the Glass Engine, SVG refraction or CSS blur, plus background opacity and blur strength.
+
+- **Text:** font size, blinking cursor and scrollback line count.
+
+- **Reset appearance:** returns colours, glass and text controls to their defaults.
+
+
+Starting a shell, reconnecting and opening a new tab all use the same saved appearance. A command that is not installed prints the shell’s normal error, and external programs are used when they are present in the image; the built-in `rsh` commands work without them.
+
+## Next
+
+
+
+- [Files](/docs/os-files/) — upload, download and manage the same home folder visually.
+
+- [Text Editor](/docs/os-editor/) — write files that appear in the shell immediately.
+
+- [Settings](/docs/os-settings/) — OS mode and Terminal availability.
+
+- [Recovery environment](/docs/os-recovery/) — the only place with a root terminal.
+
+---
+
+## Store and installed apps
+
+URL: https://rumahl.dev/docs/os-store/
+
+Use the rumahl OS Store and app management: discover, install, update and remove apps; app details, variables, environment, ports, shared services, resources and logs.
+
+The Store is a native rumahl OS app, and installed apps are managed under Settings → Apps. Together they cover installing signed packages, updating them, configuring app variables and ports and understanding what an app stores and runs.
+
+
+
+## Inside the Store
+
+Open the Store from the launcher, the app grid or Settings → Store sources. It uses the shell titlebar for the Store name, global search and refresh; while fullscreen hides the titlebar, those actions move into a compact toolbar.
+
+
+
+| Store area | What it does |
+| --- | --- |
+| Discover | Featured apps, popular apps, categories, collections, recently updated apps and Store themes from your enabled sources. |
+| All apps | Every catalog entry with category filters, an installable filter, sorting and the number of listings. |
+| Categories | Browse all categories across sources with app counts. |
+| Search | Search names, publishers and categories across enabled sources, tolerating small typos and partial words. |
+| Installed Apps | Apps installed on this device, active installs and updates under “In progress”, and the Install ZIP action for a local package. |
+| Installations | Running app actions with progress and step details, plus a filterable history of finished, failed and successful operations. |
+| Sources | Your enabled sources with status and app counts, and a link to Settings → Store sources. |
+
+
+
+App detail pages show screenshots, the app description, developer information, version, runtime type, licence, distribution and download source, signed-by information, declared permissions, lifecycle (always on or on demand), requirements, related apps and links to source code, package JSON and terms. Installing never opens a remote page in place of the Store; signed packages and their files are verified before install.
+
+> **Install progress lives under Installed Apps**
+> App details do not show a separate installing panel. Opening an app or starting an install puts progress under Installed Apps → In progress and in Installations, where you can open the app details while it continues in the background.
+
+## Installing, updating and removing
+
+
+
+- **Install:** choose an app and press Install. Signed packages are checked (manifest signature and every payload file) before the platform stages the app, its runtime and its data.
+
+- **Update:** an installed app with a newer version shows Update. Updates keep app data and use the same operation journal and progress view.
+
+- **Open / Manage:** installed apps show Open when they have a window; background and server apps open their management page in Settings → Apps instead of a dead tile.
+
+- **Uninstall:** removes the app, its runtime and its private data. If other apps depend on a shared service provider, the confirmation lists them first; a provider in use cannot be removed underneath its consumers.
+
+- **Install ZIP:** install a local package from Installed Apps. The Store warns that custom apps are not checked by a marketplace, asks you to confirm, and rejects invalid, too-large or unsigned packages with a clear reason.
+
+- **Disabled or unavailable:** OS policies can disable app installs; a mode or missing source shows a clear explanation instead of a silent failure.
+
+
+App updates and OS updates are separate. Automatic app updates are configured in Settings → Updates, and a catalog/store certificate must be trusted before an update from that source can be installed.
+
+## App management: Info & Control
+
+Select an app in Settings → Apps to open its management page. The page has three real top-level tabs that stay usable on narrow displays: **Info & Control**, **Settings** and **Logs**.
+
+**Info & Control** contains the app identity, what kind of app it is, its running state and the everyday controls:
+
+
+
+| Section | Details |
+| --- | --- |
+| General | Version, installation ID, type, enable switch and — for compatible apps — the always-on switch. Types are shown in plain language: Native app, Server app, Background app, Linux Runtime app, System app and System service. |
+| Control | Start, stop and restart for server and background apps, plus the current runtime state and uptime. |
+| Start behaviour | Always active starts the app at system start and restarts it after crashes; switched off, the app starts only when you open it. The choice is stored per installation and overrides the manifest lifecycle. |
+| Resources | Live memory and CPU use for the app and the host resource cards (CPU, memory, temperature). |
+| Connections | External network origins this app may reach, with session or durable consent and a Revoke button. |
+| Sub-apps | Streamed Linux Runtime sub-applications appear as their own entries with their own desktop shortcut setting. |
+
+
+
+For apps without a window (for example a VPN or a database provider), the tile is hidden from desktop, launcher, dock and Files. It stays visible here and in Activity Manager as a background app or service, and is monitored and self-healed like other always-on services.
+
+## Variables, secrets and custom environment
+
+The **Settings** tab groups the per-install configuration of a server or container app. **App variables** come from the signed package manifest. Each declared setting has a title, description, type badge and, where declared, a container environment name and a signed default value:
+
+
+
+| Control | Use |
+| --- | --- |
+| Text / Number | Free-form value with validation against the declared type. |
+| On/off | Switch control for boolean flags. |
+| Choice | Select from the allowed options declared by the app. |
+| Secret | Masked dots once configured; the value is write-only and never returned to the browser. Entering a new value replaces it; Clear removes it. |
+
+
+
+Variables marked with an environment name are passed into the app’s container and override package/image defaults. Changing a value that affects the container environment starts a running app automatically so the new value takes effect; values are saved per installation.
+
+Below the manifest options, **Environment variables** let you add up to 64 custom name/value pairs for this installation. Custom variables override app variables and package defaults with the same name, are validated (letters, numbers and underscores, starting with a letter or underscore; no line breaks), and take effect after the app starts or restarts. A save that needs a restart restarts a running app for you, while a stopped app picks the values up on its next start.
+
+> **Secrets are write-only**
+> A configured secret is shown only as masked dots. rumahl OS encrypts stored secrets and never sends the clear value back to the browser; the container receives it through its environment at start.
+
+## Network ports
+
+When a container app declares service ports, rumahl OS assigns a fixed host port on this device for each declared port and protocol. The app’s requested port is only a hint shown in the app settings; it is not bound automatically.
+
+
+
+- **Automatic ports:** OS-assigned ports stay in the unprivileged range `20000–29999` and avoid every other app’s ports, the OS shell ports and app proxy ports. Each port supports TCP and UDP as declared, and an app can declare several ports.
+
+- **Manual ports:** in the app’s **Settings → Network ports** you can replace an automatic assignment with a manual port between 1 and 65535, including ports below 1024 when the OS permits it. Ports 80 and 443 are reserved for the OS and rejected. A manual choice is stored per installation; **Use automatic** returns to the OS-assigned port.
+
+- **Apply immediately:** saving ports restarts a running app so the forwarding changes at once. Invalid input is rejected before saving.
+
+- **No declared ports:** the section explains that the app declares none rather than showing an empty form.
+
+
+## Shared services
+
+Some server apps need a database or cache. Instead of forcing every app to carry its own copy, rumahl OS supports **shared service providers** — signed standalone apps such as `service.postgresql` and `service.valkey`. A provider is an always-on app with no window, managed under Settings → Apps and Activity Manager like any other service.
+
+
+
+| Step | What happens |
+| --- | --- |
+| Manifest declares a service kind | A container app declares its service with serviceKind, sharing, optional sharingEnv, minVersion and fixedVersion. sharing: "unsupported" always keeps a private copy. |
+| Provider is selected | If a compatible provider is installed and running (respecting minimum/fixed versions), the app prefers it over its own private service copy; otherwise the private service is prepared as before. |
+| Per-app isolation | The provider container joins each consumer’s private app network under the service alias the app expects (for example database or cache ). Networks of different apps stay isolated from each other. |
+| Databases and caches | For shared PostgreSQL, MariaDB and MySQL providers, the runtime creates the database and user declared by the app idempotently. Valkey/Redis providers are used directly as cache without a private copy. |
+| Cleanup | Removing a consumer detaches the shared provider from that app’s network before the network is removed. A provider in use cannot be uninstalled until its consumers release it. |
+
+
+
+Store listings show what a container app installs (services, roles and project links), and standalone service packages can also be installed directly from the Store. Existing installations keep their chosen private or shared mode across updates. The Apps and Activity Manager views follow the same naming rule as the rest of the OS: service providers are shown by name rather than internal identifiers.
+
+## Resources, storage and logs
+
+### Memory
+
+The memory card shows current usage and the configured limit. The automatic budget is the device’s RAM minus a reserved part for rumahl OS (25 % of RAM, clamped between 512 MiB and 2 GiB), so a large app can use more than 16 GiB on a device with enough RAM without a manual change. A custom limit is adjustable by administrators; if the app reaches 75 % of a smaller custom limit, the limit grows automatically toward the app budget without restarting the app and without taking the OS reserve.
+
+### Storage
+
+Each app’s private data budget starts from a baseline (16 GiB) and grows dynamically with the free space on the data volume, so large libraries are not blocked by a fixed wall. The card shows used and effective budget; in advanced mode, the App data browser lets you inspect the app’s folder read-only. Uninstalling the app can remove its data.
+
+### Container image and network access
+
+The settings tab lists the container image, its recorded image environment, and every network origin the app has consent to reach. Origins are labelled as public internet or local network, with their expiry and a Revoke action; a revoked origin is no longer reachable through the broker.
+
+### Logs
+
+The **Logs** tab has three segmented views: **Live log** (streaming container output), **History log** (older container output with paging) and **Activity** (app events, permission decisions and failures). Filters cover level, source, output channel (standard output or standard error), a search box and **Hide routine** for startup noise; errors and warnings always stay visible. Entries show a level colour edge, context and full cleaned message, can be expanded, and the view supports pause, resume and export. Terminal escape codes are stripped and common log formats (NestJS, JSON/Pino and generic level prefixes) are parsed into level, context and message.
+
+## Background apps and rumahl Linux Runtime
+
+
+
+- **Background apps:** container apps without a window (for example Tailscale) are managed only in Settings → Apps and Activity Manager, and appear in the background services list.
+
+- **rumahl Linux Runtime (RLR):** Store entries can offer Linux Runtime apps and view them in the alpha catalog with their source, licence, download source and provenance before installation is enabled. RLR itself is a system runtime, not an app tile.
+
+- **Display Engine:** streamed apps and RLR apps run their windows through the Display Engine, labelled as such in app details rather than with technical jargon.
+
+- **Disabled apps:** disabling an app hides it from Apps, the launcher and the dock without erasing its data; system apps and the OS core are managed separately and cannot be stopped like an ordinary container.
+
+
+## Next
+
+
+
+- [Activity Manager & Activitys](/docs/os-activity/) — running processes, services, resource history and the full log.
+
+- [App lifecycle and data](/docs/app-lifecycle/) — the install journal, update contract and provider model.
+
+- [App packages](/docs/app-packages/) — manifest fields, services, ports and permissions.
+
+- [Settings](/docs/os-settings/) — Store sources, Updates and storage limits.
+
+---
+
+## Activity Manager and Activitys
+
+URL: https://rumahl.dev/docs/os-activity/
+
+Use the rumahl OS Activity Manager and Activitys: live usage, processes, running programs, background services, resource history, logs and failure causes.
+
+Activity Manager is the first-party task manager. It shows live usage, the process list, running programs and windows, background services and current operations. Activitys is the companion log app with events, the system journal, container output and app logs.
+
+
+
+## Activity Manager pages
+
+Open Activity Manager from the launcher or from Settings → System. It shares the OS window chrome and titlebar, with search, a live “Updated” timestamp and refresh in the titlebar. On narrow screens every page turns into touch-sized cards and the filter/sort controls stay reachable.
+
+
+
+| Page | What it shows |
+| --- | --- |
+| Overview | Summary cards for running programs, open windows, active services and processes; a storage warning banner; current actions with live progress; quick usage cards; latest problems from the activity log. |
+| Usage | Live resource history for CPU load, memory, temperature, network throughput and disk activity, plus per-core CPU charts, host name, cores, uptime and active services. |
+| Processes | Every running process with PID, user, state, threads, live CPU and memory use, and network counters. |
+| Programs | Apps and open windows with their state (running, open, minimized, idle), allowing you to open, show, close or restart them. |
+| Background services | The OS services that keep rumahl OS and apps running, with their live state and a link to System status. |
+
+
+
+> **Plain service names**
+> Internal OS services appear with readable names such as System Monitor, Diagnostics, Account Sync and rumahl Update Service, not as technical unit names. The OS core is protected: core processes cannot be stopped one by one from the process list and can only be restarted or shut down as a whole.
+
+## Overview
+
+The overview is the first page after opening Activity Manager. It reports the current state of the device from real backend data, not placeholder values:
+
+
+
+- **Current actions:** installations, updates and app control operations with their reported progress. If nothing is running, the section stays quiet.
+
+- **Status and usage:** live resource cards and a link into the full Usage page.
+
+- **Latest problems:** recent failures and denied actions from the activity log, with a button to open Activitys for the full history.
+
+- **Storage banner:** when a volume is at or above the warning threshold, a banner appears at the top of the overview with the used percentage, free space and a direct link to Settings → Storage. The same thresholds drive the warning marker on Settings → System → Storage and on individual volumes.
+
+
+## Usage and processes
+
+The Usage page plots live samples with newest values on the right. Each metric card shows the current value, low, high and average over the visible window. CPU includes per-core cards for every logical core. Network shows receive/send rates and disk shows read/write activity.
+
+
+
+| Process filter | Meaning |
+| --- | --- |
+| All | Every reported process on the device. |
+| Active | Processes currently consuming CPU or running. |
+| Services | System services and daemons. |
+| Core | Protected OS core processes. |
+| Suspended | Stopped or traced processes. |
+| Mine | Processes owned by your signed-in account. |
+
+
+
+Click a process to select it; `Ctrl/⌘`-click extends the selection and `Shift`-click selects a range. Sort by CPU, memory, threads or network. The process action menu offers **End task**, **Force quit**, **Suspend** and **Resume**, with confirmation for multi-process actions. If the selection contains a protected core process, the action is refused with an explanation that core processes can only be stopped by restarting or shutting down the whole OS. Failed actions are reported with the count and are also written to the activity log.
+
+The Programs page lists running apps and their windows. **Open** launches an app that is not running, **Show** focuses or restores its window, **Close** closes the window and **Restart** closes and starts the app fresh. The Background services page reports the Shell, System service, Window renderer, Activitys, App supervisor, System Monitor, Diagnostics, Account Sync and rumahl Update Service with states such as Running, Active, Checking, Unknown or Unavailable.
+
+## Activitys: the activity log
+
+Activitys has its own window at `/activity` and is also linked from Activity Manager and Settings → System. The source selector switches between five channels; administrators see all of them while other accounts see Events, App logs and App operations:
+
+
+
+| Channel | Contents |
+| --- | --- |
+| Events | The durable security and OS activity log: sign-ins, permission decisions, administration, app install/update/remove, file operations, OS actions and failures. |
+| System journal | Recent system log entries from the device service journal, newest first, with level and source filters. |
+| Container archive | Container runtime output for installed container apps. |
+| App logs | Per-app output with an app selector, output channel (standard output / standard error), level filter, search and routine-noise toggle. |
+| App operations | The platform app-operation history with each step and its result. |
+
+
+
+The log is built to answer “what happened and why”, not only to show success:
+
+
+
+- Failed and denied write actions are recorded even if the browser report never arrives, including the HTTP status and the concrete error code or detail from the response. A failed app launch appears as an app launch failure with the app, status and cause, and duplicate reports are merged.
+
+- A generic “action failed” entry always includes the request method and path plus the cause instead of a blank message.
+
+- Personal file operations (upload, create, write, rename/move, delete, permissions) are logged with file name and outcome.
+
+- Terminal colour codes and control characters are stripped. NestJS, JSON/Pino and generic log lines are parsed into level, context and message so they stay readable.
+
+- Routine startup messages are collapsed by default with a counter and a “show routine” switch; errors and warnings always remain visible.
+
+- Entries can be searched, filtered by level/source/time and opened for full details including the original entry. The log supports live pause/resume, older/newer navigation, a stale-connection notice and JSON export.
+
+- On phones the channel selector, filters and event cards stack into a touch-friendly layout without horizontal scrolling.
+
+
+## Storage warnings and notifications
+
+Storage thresholds are based on the real data volume usage:
+
+
+
+| Usage | Level | Behaviour |
+| --- | --- | --- |
+| Below 90 % | Normal | No storage warning. |
+| 90 % and above | Warning | Warning in Settings → System → Storage, a marker on the system volume and affected volumes, and the Activity Manager overview banner. Warnings stay visible in place without a global toast on every screen. |
+| 95 % and above | Critical | The critical storage message appears in Storage settings, Activity Manager and the affected volumes, and one global toast is shown until the condition clears. The toast offers “Manage storage” and “Later”; after dismissal it does not return for the same condition. Installations and updates that need space are refused with the free-space reason. |
+
+
+
+App memory and storage budgets are not fixed walls: the automatic app memory budget uses the device’s RAM minus the OS reserve, and custom limits grow automatically when an app reaches 75 % of a smaller limit, without restarting it or reducing the RAM reserved for rumahl OS services. Free-space checks run before app installs and system updates so a large app or update fails early with a clear message instead of filling the disk.
+
+## Where else to look
+
+
+
+- **Settings → Apps → Logs:** the same log streams scoped to one app, with Live log, History log and Activity tabs.
+
+- **Recovery Environment → Logs and Activity:** platform and system logs plus RRE activity with filters for action, result, actor and target, available even when the normal shell is unavailable.
+
+- **Settings → Administration → Audit log:** a focused view of security and administration events across accounts.
+
+
+## Next
+
+
+
+- [Store & installed apps](/docs/os-store/) — app resources, logs, ports and data.
+
+- [Settings](/docs/os-settings/) — storage details, updates and administration.
+
+- [Recovery environment](/docs/os-recovery/) — diagnostics and repair when the shell is down.
+
+---
+
+## Settings reference
+
+URL: https://rumahl.dev/docs/os-settings/
+
+Every rumahl OS Settings page: account, personalization, dock, accessibility, mobile, apps, store sources, updates, OS mode, hardware, network, storage, system, client, administration and policies.
+
+Settings is a native window with its own resizable navigation and search. It groups personal preferences, app management, system resources, updates and administration so the same pages work on a desktop and a phone.
+
+
+
+## Overview and search
+
+Open Settings from the launcher, the dock or the command palette. The start page lists every available group with a title and short description; the navigation can be resized by dragging its handle (double-click resets it), and the search field filters pages and rows by name or description. On mobile, the navigation becomes a sheet and each group opens as a list of rows. Administrators additionally see the **Administration** group.
+
+The System area also links to **About**, **Activity Manager**, **Activitys** and **Licenses**, so logs and diagnostics are never more than one step away. The same storage warning marker appears next to Settings → System → Storage when a volume crosses the warning threshold.
+
+## Account
+
+Shows your display name, language, role and the current session, with shortcuts to manage sessions and sign out.
+
+
+
+- **Sessions:** each signed-in browser session lists device, browser, last IP address, MAC address (when known), creation/expiry and **Last seen**, which updates while the session is active. Active and revoked sessions are listed; you can end single sessions or all other sessions. Ending a session signs that browser out immediately.
+
+- **Sign out:** ends this browser session and clears the local lock state for the next sign-in.
+
+- **Lock:** the quick-settings lock hides the desktop and survives reloads and new tabs; unlocking asks for your account password again and records the attempt in the activity log.
+
+
+## Personalization
+
+The Personalization page collects appearance, layout and workspace preferences. Changes can be scoped to your account or to the device, with explicit precedence between user, device and inherited defaults.
+
+
+
+| Section | Options |
+| --- | --- |
+| Shell mode | Desktop, Launcher or Mobile (phones default to Mobile). The mode changes the presentation, not the platform. |
+| Theme | Gallery of built-in, installed and Store themes with preview; apply, export, remove and install a theme package (JSON or ZIP with theme.json ). Themes may include code: sandboxed code is the default, while full system access is a separate explicit choice with a warning and can be disabled by device policy. |
+| Colour mode | Automatic, light or dark, depending on what the active theme supports. |
+| Wallpaper | Bundled wallpapers, solid colours and your own pictures or videos chosen from Files (JPEG, PNG, WebP, MP4, WebM or MOV; videos under 250 MB). Your collection is saved for later reuse. |
+| Typography | Font presets, text size presets, a custom size from 75 % to 200 % and adaptive sizing that fits 100 % to the current display. |
+| Surface effects | Transparency and glass materials, wallpaper tinting, animated backgrounds, glass technique (automatic, SVG refraction, WebGL, CSS blur), quality, refraction, colour fringes, tint, saturation and test image/video. |
+| Performance | Performance mode, animation switch, and a warning banner when glass effects were reduced automatically for performance, with an Undo action. |
+| Surface overrides and material tune | Optional fine-tuning for panel, text and material values; automatic values are the default. |
+| Workspace and windows | Fullscreen chrome behavior (hide top bar, hide dock, keep dock clearance) and app folders; preferences are saved per account or device. |
+
+
+
+> **Accessibility still wins**
+> Accessibility settings such as reduced motion, reduced transparency and text size override theme and performance choices. A theme cannot force motion or transparency against those preferences.
+
+## Dock and Start Menu
+
+Customize the dock by dragging apps from Settings into the real dock, reordering them directly or with the keyboard (arrow keys to reorder, Delete to remove), and dragging dock icons back into Settings to unpin them. Settings stays pinned so you can always return to the layout. Reset restores the default arrangement. Open apps can be shown as a separate group, alongside pinned apps or hidden while editing; the preview updates live.
+
+The Start menu section controls how recent apps and folders appear in the menu, with a reset for the defaults.
+
+## Accessibility
+
+
+
+- **Text size:** a slider with a live preview and an Apply button; the chosen size affects the whole shell.
+
+- **Reading and display:** stronger secondary text, reduced transparency and still backgrounds.
+
+- **Keyboard and links:** stronger focus outline, underlined links and reduced motion.
+
+- **System motion:** if your operating system requests reduced motion, the page notes it and the shell honours it.
+
+- **Scope:** text contrast, focus outlines and link underlines are saved in this browser; the rest follows the device preferences.
+
+
+The same options appear in the setup wizard and are saved to the device preferences file, so a choice made during setup is available immediately after first sign-in.
+
+## Mobile
+
+Visible when the shell is in Mobile mode. It explains the phone shell and offers the short tour again, the app-switcher overview, the SVG glass navigation-bar switch and the experimental desktop mode: enabling it keeps the Mobile shell in portrait and opens the desktop after rotating the phone to landscape.
+
+## Apps and Store sources
+
+**Settings → Apps** lists installed apps, runtime sub-apps and system apps with enable/disable switches, status (running, disabled, background), and links into each app’s management page. App status dots in the launcher can be toggled here.
+
+**Settings → Store sources** manages the catalogs the Store reads. The official rumahl Store is available as a source, and you can add, enable, disable or remove custom sources. A source’s trust is checked before packages from it are installed; source failures and unavailable stores appear in the Store instead of hiding apps silently. App installation, automatic app updates and removal can be restricted by administrator policy.
+
+## Updates
+
+The Updates page checks the web frontend, the rumahl OS system image, apps and themes. “Check for updates” runs all checks and shows the last checked time and separate results.
+
+
+
+| Area | What you can do |
+| --- | --- |
+| rumahl OS | Choose stable or beta releases, enable automatic download of stable updates and enable sequential installation of intermediate versions. Check the system, choose among offered versions (patch, minor or major) and read “What’s new” from the release description. Download shows received bytes and progress; download can be deleted before install. Installing and rolling back require an administrator. |
+| Restart to finish | After an update is written to the inactive slot, the page shows a clear restart-required state with an explicit Restart rumahl OS button. The frontend waits and reconnects when the device is back; it never reboots automatically. |
+| Rollback | When a previous slot and a pre-update state backup exist, an administrator can roll back to the previous version and its data state. |
+| Apps | Installed apps and system components with installed version, available update and individual Update actions. Automatic app updates can be enabled. A missing store certificate or unreachable source is reported per app. |
+| Themes | Installed theme packages with their available updates, managed from here or the theme manager. |
+
+
+
+System updates are verified signed A/B bundles: the signature is checked before writing, the running slot is never modified, a schema check and database backup run before the update, and GRUB boots the new slot with retry protection and automatic fallback. The full release workflow and recovery behaviour are covered in [Storage & updates](/docs/storage-updates/).
+
+## OS mode
+
+OS mode controls how much of the system is exposed to this account. Raising the mode above Guided requires the account password; lowering it does not.
+
+
+
+| Mode | Exposure |
+| --- | --- |
+| Guided | Everything is handled for you — the safe default for everyday use. Terminal and advanced system views are hidden. |
+| Advanced | Most of the system without developer tools; system and app data views become available in Files. |
+| Developer | Full access plus Terminal, SSH and web console where enabled. Additional options appear here: keep Terminal in other modes for this browser, and friendly folder names in Files (Desktop, Documents, Download, Shared instead of raw folder names). |
+
+
+
+The mode is stored per account in this browser by default; a device override can apply a mode to every profile on the device, and administrators can both switch off advanced mode and restrict device overrides by policy.
+
+## Hardware
+
+Shows attached devices (disks and partitions with filesystem and mount state), processor model, memory and ZRAM swap, live CPU load, temperature, and per-disk/volume storage cards. Storage warning markers and per-volume warning text appear directly on the affected device or partition, matching the warning level in Storage settings.
+
+## Network
+
+A status card shows connected/disconnected state, the active adapter and its IP address. Below it are:
+
+
+
+- **Connectivity test:** checks gateway reachability, DNS server, name resolution and internet reachability separately.
+
+- **Web access:** a switch for **Redirect HTTP to HTTPS**. It is off by default; when off, port 80 and port 443 serve rumahl OS and app hosts in parallel with no forced redirect or HSTS. Turning it on forwards HTTP requests (including app HTTP addresses) to HTTPS.
+
+- **Wired connection:** automatic (DHCP) or manual/static IPv4 with address, subnet prefix, gateway and DNS servers. Validation errors are shown inline; applying briefly interrupts the connection and is an administrator action.
+
+- **Wi-Fi networks:** saved networks with security type and hidden flag, join a WPA2/WPA3 or open network (including hidden SSIDs), and forget saved networks with confirmation. If no Wi-Fi adapter is detected, saved networks are kept for when one appears.
+
+- **Connection details and adapters:** hostname, gateway, DNS servers and search domains; each interface shows addresses, MAC/hardware address, MTU, link speed, received and sent traffic.
+
+- **Access addresses:** the addresses other devices can use to open rumahl OS; each address has its own sign-in.
+
+
+## Storage
+
+Storage is the detailed view of the data volume and all attached disks. The page shows:
+
+
+
+- **Drives and volumes:** system volume, drives, partitions and other volumes with usage bars, used/available/capacity and warning markers at 90 % and 95 %.
+
+- **Personal files:** space used by your documents in Files, your storage limit (unlimited by default, bounded by free disk) and an **Open Files** button.
+
+- **Storage breakdown:** Apps, Personal files, and System and other, each with its own usage.
+
+- **App data:** a searchable list of installed apps with used space, effective app-data budget and a link to manage the app. Budgets grow automatically with free disk space.
+
+- **Storage limits (administrators):** set a personal files limit in GB or leave it unlimited, and set a minimum app-data budget in MiB; the effective budget still grows with free space.
+
+
+The data partition is created at 20 GiB and grows automatically at boot and online when the underlying disk is larger. Free space is checked before installs and updates, and the page warns once via the global toast only at the critical threshold.
+
+## System, client and about
+
+
+
+| Page | Contents |
+| --- | --- |
+| System | Operating system version, build, revision, host name, kernel, language, CPU cores, uptime, memory, sensors, status, protection, installed apps and last activity, with links into hardware, network, storage, client, releases, About, Activity Manager, Activitys and Licenses. |
+| Client | What this display device is using: browser and display mode, standalone/PWA state, offline kit version and cached resources, service-worker registration state and app installation/update checks. |
+| About | Version, session summary, licence (Apache 2.0), copyright, website and source links, and third-party component notices. |
+| Licenses | License notices and the open-source components rumahl OS builds on. |
+| Software releases | Stable or beta channel, automatic download and sequential update installation; reachable from System and Updates. |
+
+
+
+## Administration
+
+Only administrators and the owner see the Administration group:
+
+
+
+| Page | What it manages |
+| --- | --- |
+| Users | Create accounts (full name, username, temporary password, role), change display name and username, enable or disable access, reset passwords (which signs out existing sessions), review sessions, and remove accounts while keeping personal files. Roles are Standard, Manager, Administrator and Owner. At least one administrator must remain. |
+| Policies | Rules for the device, a group or a single account, with user values winning over group and group over device. Categories include passwords and lockout (minimum length, character classes, failed attempts, lockout duration), session lifetime, operating system (advanced mode, full-access themes), home directories, personal files (quota, largest file), apps (install/uninstall allowed, durable grants, app-data budget, trusted publishers, native apps and publisher list), and cross-user read for administrators. Each rule has a clear help text, an inherited default, and can be cleared back to the default. |
+| Groups | Create groups, add or remove members, and use a group as the subject of shared policy rules. |
+| Audit log | Recent security, application and administration events across accounts, newest first. |
+
+
+
+Account changes update the Linux console login database on the data volume, so user names, enabled/disabled state and passwords stay in sync between the web OS, Terminal and `tty1`.
+
+## Next
+
+
+
+- [Device setup & network](/docs/device-setup/) — first boot, console and the setup wizard.
+
+- [Storage & updates](/docs/storage-updates/) — volumes, A/B updates and rollback.
+
+- [Recovery environment](/docs/os-recovery/) — live and boot recovery tools.
+
+- [Identity & OIDC](/docs/identity/) — accounts, roles and sessions in depth.
+
+---
+
+## Recovery environment
+
+URL: https://rumahl.dev/docs/os-recovery/
+
+The rumahl Recovery Environment: the always-available Live recovery while rumahl OS runs and the Boot recovery environment with full root access, diagnostics, backups and repair tools.
+
+The Recovery Environment (RRE) is a separate, independent surface for diagnosing and repairing the device when rumahl OS or an app is not working. It exists in two deliberately different forms: Live recovery while rumahl OS is running, and Boot recovery with full root access from the boot menu.
+
+
+
+## Opening recovery
+
+Open the Recovery Environment from the command palette with **RRE · rumahl Recovery Environment**, from the `Ctrl+Alt+E` shortcut, or directly at `/recovery`. When rumahl OS fails during start, shutdown or a platform outage, the browser is sent there automatically.
+
+Recovery has its own password, chosen during device setup and independent of every rumahl OS account. Keep it somewhere offline: the recovery password is the only key to the Recovery Environment, and it is not the same as your administrator password. Recovery sessions are separate cookies with a lockout after too many wrong attempts, and **Lock recovery session** ends the current session.
+
+## Live and Boot recovery
+
+
+
+| Area | Live rumahl Recovery Environment | Boot rumahl Recovery Environment |
+| --- | --- | --- |
+| When it runs | While rumahl OS is running, available at all times, and automatically served when the platform service or its web frontend fails. | Only when the rumahl Recovery Environment entry is chosen in the device boot menu (kernel argument rumahl.recovery=1 ). |
+| Access level | Limited recovery access with the independent recovery password; enough to diagnose, restart services, read logs, restore backups and start the platform again. | Full system access with root; the dedicated recovery boot. |
+| Console | No root console. | A root console on tty1 in addition to the web interface. |
+| Web terminal | Not available; the Terminal tool stays hidden. | A web root terminal in the Terminal tool using xterm, connected to a root shell. |
+| Normal boots | A normal rumahl OS boot never exposes root or a root terminal and cannot grant root access. | Only the explicit boot-menu entry sets the recovery kernel argument. |
+
+
+
+> **The two modes are not interchangeable**
+> Live recovery is for repairing a running system; Boot recovery is for a device that cannot reach its normal OS or for operations that genuinely need root. The normal OS never offers the root terminal, and the Live environment refuses root-only work with a clear message.
+
+## Always reachable
+
+The Recovery Environment is deliberately independent of the shell and its bundles, so it does not depend on the same service it is meant to repair:
+
+
+
+- **Web availability guard:** a small guard runs in front of nginx. It keeps login, setup, recovery and the core OS APIs reachable. If nginx or the platform proxy fails, the guard opens the listening ports itself and serves the Live Recovery Environment with its authentication, diagnostics, logs and host actions.
+
+- **Platform failure:** when the platform service stops or fails its health probe, the guard switches into emergency mode and serves Live recovery. From there an administrator can press **Start platform service**; the guard waits until the platform is back and reloads the normal OS.
+
+- **Renderer failure:** if the desktop renderer disappears, browser navigation hands over to Live recovery after a short grace period (about 20 seconds) instead of leaving a blank window.
+
+- **Setup is protected:** a health probe treats any gateway response below HTTP 500 as proof that the platform is alive, so a first-run setup is never interrupted or mistaken for a failed service and pushed into emergency recovery.
+
+- **Power and restart handover:** shutdown and restart set a lifecycle state before services stop; open browsers move to the recovery/shutdown screen, wait for the device, and return after a healthy boot instead of hanging.
+
+- **Mobile and PWA:** the recovery surface is responsive and works as a standalone page without loading the shell; the service worker is optional and never traps phones in a stale offline page.
+
+
+## Recovery tools
+
+Both environments use the same desktop-style RRE interface with a dock of recovery tools. Each tool opens in its own window, can be moved and resized, and refreshes its data from the real host.
+
+
+
+| Tool | What it shows and does |
+| --- | --- |
+| Overview | Health summary with a live status chip, findings from system diagnostics, system checks (platform, renderer, activity log, app supervisor, resources), resource readings, storage usage, and Download diagnostic report (JSON). Quick actions: start platform service, restart network services, restart in safe mode and open backups. |
+| Apps | System services with state, memory/CPU use and available actions (open desktop, start platform, restart container runtime, restart network services); installed applications with built-in/application/background-service role, runtime state and Start / Stop / Restart; crash history with Restart and Disable for apps that stopped unexpectedly or hung. |
+| Storage | Disks, partitions, usage and filesystem checks with fsck and fsck repair actions. SMART tests only run when host support is present, and starting one is reported as started rather than as disk health confirmation. |
+| Network | Interfaces, addresses, gateway, DNS, connectivity test (short TCP checks, no data sent) and restart network services. |
+| Logs | Recent platform or system log entries, newest first, limited by system permissions. |
+| Boot | Failed services and errors from the current boot — often the reason recovery was needed. |
+| Activity | System events and recorded recovery/maintenance actions with filters for action, result, actor and target. |
+| Backups | Create a complete state backup (accounts, personal data, apps and container state), list saved backups with compatibility state, restore a backup, and configure automatic backups (interval 6/12/24 hours or weekly; retention 1–10). |
+| System | System version, build, kernel, hostname and current recovery mode; safe mode status; automatic crash repair switch; lock recovery session; restart normally or in safe mode; restore newest backup; factory reset; reinstall; power off. |
+| Terminal | Web root terminal, shown only in Boot recovery. Live recovery keeps the tool hidden and closes any terminal when the mode changes. |
+
+
+
+Host maintenance and power actions use the privileged recovery broker with an explicit operator allowlist, so a browsing session alone never grants maintenance rights. On the development server, host maintenance actions are intentionally unavailable and explain that a real rumahl OS image is required.
+
+## Backups, restore and safe mode
+
+
+
+- **Complete state backup:** stops system services and containers briefly for a consistent snapshot, then starts them again; save unsaved work first. Backups are stored locally on the device.
+
+- **Restore:** requires a compatible backup for the same device, configuration and system build. The current state is first saved as an extra backup, then replaced, the device reboots in safe mode and all previous login sessions are invalidated. A restore interrupted mid-way keeps the device locked for manual maintenance instead of continuing with half-written data.
+
+- **Automatic backups:** schedule complete backups at a chosen interval and retention count; the device is briefly unavailable while a backup runs.
+
+- **Restore newest backup:** replaces the current state with the newest compatible backup and reboots in safe mode. The OS image itself is not changed.
+
+- **Safe mode:** the next boot disables the app supervisor and container engine, so third-party apps stay stopped while the system stabilises. Safe mode stays active until a normal restart. New app starts are blocked while safe mode is active, and a restored backup reboots into safe mode deliberately.
+
+- **Automatic repair:** when enabled, recovery attempts to restart crashed apps using your permissions. Disabled apps are never restarted automatically.
+
+- **Factory reset and reinstall:** erase accounts, personal data and apps and reboot; both are irreversible and require explicit confirmation.
+
+
+## Boot menu
+
+GRUB shows three entries, always naming the active slot, the inactive slot and the recovery boot clearly:
+
+
+
+| Entry | Boots |
+| --- | --- |
+| rumahl OS | The active confirmed system slot (A or B). |
+| rumahl OS (Backup) | The other slot, kept as the automatic fallback and rollback target. |
+| rumahl Recovery Environment | The active slot with the recovery kernel argument, giving Boot recovery with the root console and root web terminal. |
+
+
+
+During a system update GRUB is armed with the new slot, a fallback slot and three boot attempts. If the new slot does not complete its boot confirmation within those attempts, GRUB automatically boots the confirmed fallback slot again. The full update and slot flow is documented in [Storage & updates](/docs/storage-updates/).
+
+## Limits
+
+
+
+- Live recovery cannot run a root terminal or repair everything a root boot can. Root-only operations require restarting into Boot recovery from the device.
+
+- Recovery access depends on the recovery password being configured; if it is missing, the page explains how to configure it from device setup or the host console.
+
+- Backups currently require the same device/configuration/build; they are not portable system images.
+
+- SMART tests and some host tools need hardware support and report when it is missing.
+
+
+## Next
+
+
+
+- [Storage & updates](/docs/storage-updates/) — A/B slots, signed bundles and rollback.
+
+- [Device setup](/docs/device-setup/) — recovery password and first boot.
+
+- [Settings](/docs/os-settings/) — Activitys, audit log and storage warnings.
+
+- [Troubleshooting](/docs/troubleshooting/) — common failure causes and checks.
+
+---
+
 # Apps
 
 ## Apps
@@ -935,17 +2392,17 @@ Stores publish the signed packages you build here. The OS Store frontend stays t
 
 ---
 
-## Local setup
+## Quickstart — run the rumahl shell
 
 URL: https://rumahl.dev/docs/quickstart/
 
-Install the rumahl OS developer environment, trust the local certificate and open your first local session.
+Quickstart for rumahl OS: start the developer shell in a few commands, trust the local certificate, sign in and move on to your first app.
 
-Run the rumahl OS developer server on Linux or WSL2. You’ll trust the local HTTPS certificate, open the shell in your browser and create a test account you can use to import your first app.
+Run the rumahl OS developer server on Linux or WSL2 in a few commands. Trust the local HTTPS certificate, open the shell in your browser and sign in with the generated test account. Then continue to your first app.
 
 
 
-Once you can sign in to the local shell, you’re ready to [build and import the Notes app](/docs/build-an-app/).
+Once you can sign in to the local shell, you’re ready to [build and import the Notes app](/docs/build-an-app/). If you only want to click around first, open the [browser demo](https://demo.rumahl.com).
 
 
 
@@ -1122,6 +2579,8 @@ Sign out, sign in again, then restart the server. Local accounts and sessions li
 
 - [Build your first app](/docs/build-an-app/) — package, sign, import and launch your first app.
 
+- [How-to guides](/docs/guides/) — send notifications, save settings, call a service or share data between apps.
+
 - [Apps overview](/docs/apps/) — the full app development path.
 
 - [Troubleshooting](/docs/troubleshooting/) — diagnostics for import, launch, bridge and consent.
@@ -1132,7 +2591,7 @@ Sign out, sign in again, then restart the server. Local accounts and sessions li
 
 URL: https://rumahl.dev/docs/build-an-app/
 
-A complete guide to packaging, signing, importing and launching a web app on rumahl OS.
+A complete, working guide to bundling, signing, importing and launching a web app on rumahl OS.
 
 Build a small Notes app that runs in the rumahl shell. You’ll sign and import a web package, use the bridge to expose search to other apps and check what happens when the user denies access.
 
@@ -1183,17 +2642,22 @@ You do not need to publish this app to a store yet. The goal is to understand th
 
 
 
-- A running developer server, as described in [local setup](/docs/quickstart/).
+- A running developer server, as described in [quickstart](/docs/quickstart/).
 
-- The rumahl source checkout with the package CLI available.
+- The rumahl source checkout for the `rumahl-package` signing CLI.
 
-- A terminal and a browser profile that trusts the development certificate.
+- Node.js 22+ and pnpm for the app project and its bundler.
 
-- No published npm package is required; the CLI runs from the repository.
+- A terminal and a dedicated browser profile that trusts the development certificate.
 
+
+The app project uses the published npm packages for the bridge and contracts, and `esbuild` to produce one local bundle. The signing CLI is still built from the rumahl repository; the guide shows the exact command.
 
 > **First time here?**
-> Complete Local setup first. You need a running developer server and a browser profile that trusts the local certificate before the import steps will work.
+> Complete Quickstart first. You need a running developer server and a browser profile that trusts the local certificate before the import steps will work.
+
+> **Using an existing rumahl OS device?**
+> This tutorial imports a local test package through the developer server. A real device installs signed packages through the Store; use the developer server for building and testing the package before you publish it.
 
 ## Understand the three boundaries
 
@@ -1221,18 +2685,22 @@ The shell asks the platform to launch the app. Rust re-reads the live account, s
 
 
 
-## 1. Create the package
+## 1. Create the app project
 
-Start with a clean directory outside the shell source. The name of the folder is not the app identity; the manifest decides that.
+Start with a clean directory outside the shell source. The folder name is not the app identity; the manifest decides that. Keep source files in `src/` and the signed package in `dist/notes/`.
 
 
 
 **shell**
 
 ```
-mkdir -p notes-app/dist/notes
+mkdir -p notes-app/src notes-app/dist/notes
 cd notes-app
-cat > dist/notes/index.html <<'HTML'
+pnpm init
+pnpm add @rumahl/bridge-client@0.1.0 @rumahl/contracts@0.1.0
+pnpm add -D esbuild
+
+cat > src/index.html <<'HTML'
 <!doctype html>
 <html lang="en">
   <head>
@@ -1251,7 +2719,7 @@ cat > dist/notes/index.html <<'HTML'
 </html>
 HTML
 
-cat > dist/notes/style.css <<'CSS'
+cat > src/style.css <<'CSS'
 body {
   margin: 0;
   font: 16px/1.6 system-ui, sans-serif;
@@ -1265,7 +2733,7 @@ CSS
 
 
 
-Keep every URL relative. The app is served under a lease path, not at the host root, and navigation must not assume a fixed mount point. The tutorial keeps the package at `dist/notes/` so the signing command and the manifest refer to the same root.
+Keep every URL relative. The app is served under a lease path, not at the host root, and navigation must not assume a fixed mount point. The build copies only the public output into `dist/notes/`.
 
 ## 2. Write the manifest
 
@@ -1273,7 +2741,7 @@ The manifest is the contract. It declares the app identity, runtime, entrypoint,
 
 
 
-**dist/notes/package.json**
+**manifest.template.json**
 
 ```
 {
@@ -1308,18 +2776,16 @@ The manifest is the contract. It declares the app identity, runtime, entrypoint,
       }
     ]
   },
-  "files": [
-    { "path": "index.html", "size": 512, "sha256": "<hex digest>" },
-    { "path": "style.css", "size": 420, "sha256": "<hex digest>" },
-    { "path": "main.js", "size": 1300, "sha256": "<hex digest>" }
-  ]
+  "files": []
 }
 ```
 
 
 
-> **The digest values are not placeholders in a real package**
-> The signing and verification CLI computes and checks the exact bytes. Generate the final manifest from your build rather than hand-editing digests.
+Write this as `notes-app/manifest.template.json`, outside the package root. The signing command below reads the template, hashes every payload file in `dist/notes/`, writes the final `dist/notes/package.json` and creates `dist/notes/package.sig.json`.
+
+> **The signer owns the file list**
+> Do not hand-edit digests. rumahl-package sign recomputes every file size and SHA-256 digest and replaces files[] in the signed manifest.
 
 ### What each field means
 
@@ -1337,60 +2803,75 @@ The manifest is the contract. It declares the app identity, runtime, entrypoint,
 
 
 
-## 3. Add the app logic
+## 3. Add the app logic and bundle it
 
-The app must not fetch the shell API with a session cookie it does not have. It talks through the bridge, and the platform decides what the app is allowed to do.
-
-
-
-**dist/notes/main.js**
-
-```
-import { connectRumahlBridge } from "@rumahl/bridge-client";
-
-const rumahl = connectRumahlBridge();
-await rumahl.ready();
-
-const notes = [
-  { id: '1', title: 'Buy oats', body: 'The good ones, not the dust.' },
-  { id: '2', title: 'Water the monstera', body: 'Every second Tuesday.' }
-];
-
-// Publish a capability. The platform decides whether a caller may invoke it.
-rumahl.provide('com.example.notes.search', async (invocation) => {
-  const query = String(invocation.resource?.key ?? '').toLowerCase();
-  return notes
-    .filter((note) => `${note.title} ${note.body}`.toLowerCase().includes(query))
-    .map((note) => ({ id: note.id, title: note.title }));
-});
-```
-
-
-
-The client is framework-agnostic and safe outside rumahl OS: when there is no parent shell, `available` is `false` and calls reject. It performs the `hello`/`welcome` handshake before exposing typed helpers.
-
-Keep the return shape of a capability stable and document it with the app. A caller receives the result through the platform, not through a direct app-to-app channel.
-
-## 4. Sign and verify
-
-Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets.
+The app must not fetch the shell API with a session cookie it does not have. It talks through the bridge, and the platform decides what the app is allowed to do. Because the bridge client is an npm package, bundle it into a local file before signing.
 
 
 
 **shell**
 
 ```
-cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \
+cat > src/main.js <<'JS'
+import { connectRumahlBridge } from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+if (rumahl.available) await rumahl.ready();
+
+const notes = [
+  { id: "1", title: "Buy oats", body: "The good ones, not the dust." },
+  { id: "2", title: "Water the monstera", body: "Every second Tuesday." }
+];
+
+// Publish a capability. The platform decides whether a caller may invoke it.
+rumahl.provide("com.example.notes.search", async (invocation) => {
+  const query = String(invocation.resource?.key ?? "").toLowerCase();
+  return notes
+    .filter((note) => (note.title + " " + note.body).toLowerCase().includes(query))
+    .map((note) => ({ id: note.id, title: note.title }));
+});
+JS
+
+pnpm exec esbuild src/main.js --bundle --format=esm --outfile=dist/notes/main.js
+cp src/index.html src/style.css dist/notes/
+```
+
+
+
+Now `dist/notes/` contains `index.html`, `style.css` and the bundled `main.js`. The import uses relative paths only. If you need to change the UI, edit `src/` and rerun the build and sign steps.
+
+The client is framework-agnostic and safe outside rumahl OS: when there is no parent shell, `available` is `false` and calls reject instead of hanging. It performs the `hello`/`welcome` handshake before exposing typed helpers.
+
+Keep the return shape of a capability stable and document it with the app. A caller receives the result through the platform, not through a direct app-to-app channel.
+
+## 4. Sign and verify
+
+Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets. Build the package CLI once from your rumahl checkout, then use the binary from `notes-app`.
+
+
+
+**shell**
+
+```
+# Run from the rumahl repository checkout.
+cargo build --release -p rumahl-app-packages --bin rumahl-package
+
+# Back in notes-app, point at the built binary.
+export RUMAHL_REPO=/path/to/rumahl
+export RPKG="$RUMAHL_REPO/target/release/rumahl-package"
+
+"$RPKG" keygen \
   --key-id example-1 \
   --publisher com.example \
-  --keystore keys/example.json
+  --keystore keys/example.json \
+  --trust-store trust.json
 
-cargo run -p rumahl-app-packages --bin rumahl-package -- sign \
+"$RPKG" sign \
   --package dist/notes \
-  --manifest dist/notes/package.json \
+  --manifest manifest.template.json \
   --keystore keys/example.json
 
-cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
+"$RPKG" verify \
   --package dist/notes \
   --trust-store trust.json
 ```
@@ -1399,31 +2880,96 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
 
 A successful verify proves the manifest bytes and every listed payload file are intact. It does not prove the app is safe, useful or compatible with the current OS build.
 
+After signing, `dist/notes/` contains `package.json`, `package.sig.json`, `index.html`, `style.css` and `main.js`. Keep `keys/` and `trust.json` outside the package root.
+
 ## 5. Import the package
 
-Use a live shell session and the exact shell origin. The import endpoint is a mutating request and requires the same-origin check.
+Use a live shell session and the exact shell origin. The import endpoint is a mutating request and requires the same-origin check. It accepts a JSON envelope, not a raw archive, and the Rust importer checks the signature and every digest again.
+
+You need two values from your signed-in local browser: the session cookie and the browser profile id. In the browser console on `https://localhost:8443`, print the profile id:
 
 
 
-**POST /api/v1/shell/apps/import**
+**browser console**
+
+```
+localStorage.getItem("rumahl.browser-profile.v1")
+```
+
+
+
+Copy the `__Host-rumahl_session` cookie from the same dedicated browser profile into a local `session.txt` cookie jar. Never commit the cookie or the jar.
+
+
+
+**terminal**
+
+```
+export RUMAHL=https://localhost:8443
+export RUMAHL_DEVICE="<browser-profile-id-from-the-console>"
+```
+
+
+
+Generate a complete envelope from every file in the package root, including `style.css`:
+
+
+
+**shell**
+
+```
+node <<'NODE'
+const fs = require("node:fs");
+const path = require("node:path");
+
+const dir = "dist/notes";
+const files = ["package.json", "package.sig.json", "index.html", "style.css", "main.js"];
+const document = {
+  importVersion: 1,
+  files: files.map((file) => ({
+    path: file,
+    content: fs.readFileSync(path.join(dir, file)).toString("base64")
+  })),
+  device: process.env.RUMAHL_DEVICE,
+  installOrigin: "store"
+};
+fs.writeFileSync("import.json", JSON.stringify(document));
+NODE
+```
+
+
+
+
+
+**shell**
+
+```
+curl --cookie session.txt \
+  -H "Origin: $RUMAHL" \
+  -H "Content-Type: application/json" \
+  --data-binary @import.json \
+  "$RUMAHL/api/v1/shell/apps/import"
+```
+
+
+
+
+
+**import response**
 
 ```
 {
   "importVersion": 1,
-  "files": [
-    { "path": "package.json", "content": "<base64>" },
-    { "path": "package.sig.json", "content": "<base64>" },
-    { "path": "index.html", "content": "<base64>" },
-    { "path": "main.js", "content": "<base64>" }
-  ],
-  "device": "<device-id>",
-  "installOrigin": "store"
+  "id": "com.example.notes",
+  "installationId": "0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f",
+  "title": "Notes",
+  "version": "0.1.0"
 }
 ```
 
 
 
-The import endpoint accepts a JSON envelope, not a raw archive. The shell sends the same verified files it received from a package document; the Rust importer checks the signature and every digest again. The request body is capped at 32 MiB.
+The import endpoint accepts up to 32 MiB. If you add another asset, add it to the `files` array and to the manifest entrypoint tree; an unlisted file inside the package is rejected by verification.
 
 The successful response contains the installation identity. Keep that value: launch, settings and data routes are scoped to the installation, not just the app ID.
 
@@ -1522,7 +3068,7 @@ A capability is an operation, not a permission. First-party and third-party apps
 
 ```
 const rumahl = connectRumahlBridge();
-await rumahl.ready();
+if (rumahl.available) await rumahl.ready();
 
 // Provider: register a handler inside the hosted app.
 rumahl.provide('com.example.notes.search', async (invocation) => {
@@ -1555,7 +3101,7 @@ Test the app in the same order the platform checks it. A successful page load is
 | Wrong or expired lease | Frame rejected; renewal or retry required |
 | Unknown bridge method | Refused, never silently executed |
 | Settings secret read | Never returned as plaintext |
-| Network request without consent | 403 with approval-required |
+| Network request without consent | Consent dialog opens; declining leaves the feature unavailable |
 | Uninstall | Grants and consents are revoked; data follows the retention policy |
 | A second account | Sees only its own catalog, grants and settings |
 
@@ -1593,6 +3139,8 @@ Test the app in the same order the platform checks it. A successful page load is
 ## Where to go next
 
 
+
+- [How-to guides](/docs/guides/) — send notifications, save settings, call a service or share data between apps.
 
 - [App packages and manifest](/docs/app-packages/) — every field, limit and runtime kind.
 
@@ -2247,9 +3795,9 @@ A web or container app may register as an OIDC relying party during installation
 
 URL: https://rumahl.dev/docs/runtime-kinds/
 
-How web, container and native apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing.
+How web, container, native and rumahl Linux Runtime apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing.
 
-All three runtimes ship with an install and launch path. They differ in isolation, launch surface and operational contract. This page states what ships for each runtime, then lists the platform programs that are still missing.
+Web, container and native apps share signed packages and the OS Store, while rumahl Linux Runtime (RLR) is an optional system runtime for classic Linux apps. They differ in isolation, launch surface and operational contract. This page states what ships for each runtime, then lists the platform programs that are still missing.
 
 
 
@@ -2265,6 +3813,7 @@ All three runtimes ship with an install and launch path. They differ in isolatio
 | web | available | Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at store.rumahl.com; the installer runs from the setup page, and a support period is a separate program. |
 | container | available | Signed package with one embedded image or digest-pinned runtime.services, per-app Docker network, HTTP endpoint readiness, app-host launch and shared service providers. A general non-HTTP action bridge is still missing. |
 | native | available | Signed executable, admin opt-in, publisher allowlist, one-time consent, supervisor staging, bubblewrap sandbox and headless start/stop. Brokered capabilities and syscall hardening are still missing. |
+| rumahl Linux Runtime | system runtime | RLR packages ship as a system runtime for classic Linux apps. Store entries can list Linux Runtime apps in the alpha catalog with source, licence, download source and provenance before install is enabled; windows run through the Display Engine. There is no stable third-party RLR SDK yet. |
 | Themes | available | Theme packages install and run locally and are distributed through the same public store as apps. Independent theme certification and support rules are still missing. |
 | Store | available | The public storefront and catalog API live at store.rumahl.com ( /api/catalog ). Package downloads and updates resolve to github.com/rumahl/apps; the store implementation is github.com/rumahl/store.rumahl.com. |
 | Trust | revocation | Signed packages, publisher identity and GitHub developer verification exist. Publisher and signing-key revocation block install, update and launch. There is no independent security certification, review authority or support promise. |
@@ -2502,6 +4051,24 @@ A native app declares exactly one signed `native-artifact`: a package-relative e
 
 Native packages are distributed through the same public store as web, container and theme packages.
 
+## rumahl Linux Runtime — optional system runtime
+
+rumahl Linux Runtime (RLR) runs classic graphical Linux applications and streams their windows through the rumahl Display Engine. It is a system component rather than an app SDK, and it does not use the web bridge, container stack or native bubblewrap runtime.
+
+
+
+- **Discovery:** Store entries can offer Linux Runtime apps and show them in the alpha catalog with source, licence, download source and provenance before installation is enabled.
+
+- **Window hosting:** Streamed apps and RLR apps run their windows through the Display Engine, labelled as such in app details.
+
+- **Not an app tile:** RLR itself is a system runtime; apps appear as their own Store and launcher entries.
+
+- **Current boundary:** third-party authoring, packaging and compatibility promises for RLR are not documented as a stable public contract yet. Build new apps for web, container or native unless you are specifically working on the runtime.
+
+
+> **Do not mix RLR with the web bridge**
+> RLR apps do not receive rumahl.bridge.v1 or the web manifest permission model. If you need notifications, settings, capabilities or brokered HTTP, choose the web runtime.
+
 ## Themes — distributed through the public store
 
 RUI theme packages install and run locally: tokens, modes, parameters, code layers and consent are documented in the theme guides. Distributed themes use the same public marketplace as apps: the catalog and storefront are at `store.rumahl.com`, and downloads and updates resolve to `github.com/rumahl/apps`.
@@ -2560,6 +4127,7 @@ See [Review](/docs/review/), [Certification and trust](/docs/certification/) and
 | An always-on service with or without an HTTP endpoint | Container |
 | A shared PostgreSQL or Valkey provider | Container service package (always-on, no HTTP endpoint) |
 | A headless signed executable under an administrator policy | Native |
+| A classic Linux GUI application in the alpha catalog | rumahl Linux Runtime (system runtime, early) |
 | Direct host integration | Not available through an app; use an isolated platform service by design |
 | A theme for the shell | The public store at store.rumahl.com, or a local package |
 
@@ -2700,6 +4268,1080 @@ rumahl OS is its own standards-compliant OpenID Provider for installed applicati
 - [App packages](/docs/app-packages/) — manifest fields and signing.
 
 - [API reference](/docs/api/) — consent and network routes.
+
+---
+
+# Guides
+
+## How-to guides and examples
+
+URL: https://rumahl.dev/docs/guides/
+
+Task-oriented guides for rumahl OS app development: send notifications, save settings and secrets, call a local service, share data between apps and ship a package.
+
+Short, complete recipes for the things apps actually do: notify the user, remember settings, call a service and talk to another app. Each guide names the manifest change, shows the code and links to the exact reference when you need every field.
+
+
+
+> **Looking for the exact contract instead?**
+> Use the reference hub for bridge methods, permissions, HTTP routes, manifest fields, limits and error codes.
+
+## Choose by task
+
+
+
+| I want to… | Declare in manifest | Call from the app |
+| --- | --- | --- |
+| Send a notification or progress update | com.rumahl.os.notification | rumahl.notify(...) / os.notification |
+| Send an urgent, persistent notification | com.rumahl.os.notification + com.rumahl.os.emergency | rumahl.notify({ emergency: true, … }) |
+| Remember a URL, preference or secret | com.rumahl.os.settings + settings[] | rumahl.settings() / rumahl.setSettings() |
+| Call a local or remote HTTP service | com.rumahl.os.network | rumahl.requestNetwork(...) |
+| Let another app call this app | providedCapabilities[] | rumahl.provide(...) |
+| Call another app from this app | com.rumahl.os.capabilities | rumahl.invokeCapability(...) |
+| Read a theme in the app UI | com.rumahl.os.theme | rumahl.watchTheme(...) |
+
+
+
+## Guides
+
+
+ [5 min · Notifications ### Send notifications Show success, warning, progress and emergency notifications, add action buttons and respond to clicks safely. Read the guide](/docs/notifications/)
+ [5 min · Settings ### Save settings and secrets Declare app settings, persist preferences per installation and keep API tokens write-only. Read the guide](/docs/settings-secrets/)
+ [7 min · Network ### Call a service over HTTP Reach Home Assistant, Nextcloud or another local service through the consented network broker. Read the guide](/docs/network-requests/)
+ [6 min · Capabilities ### Share data between apps Expose a capability, call it through the platform and handle denial or a missing provider. Read the guide](/docs/app-to-app/)
+ [Full guide · Tutorial ### Build your first app Bundle a web app, sign the manifest, import it into a running shell and launch it. Open the tutorial](/docs/build-an-app/)
+ [Guide · Distribution ### Publish an app Prepare the listing, package metadata and submission path for the public store. Open the guide](/docs/publish/)
+
+
+## What the examples look like
+
+Every guide is self-contained and uses the published `@rumahl/bridge-client` package. This is the shape of a notification call; the guide covers the manifest permission, buttons and error handling.
+
+
+
+**notification example**
+
+```
+import { connectRumahlBridge } from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+if (rumahl.available) await rumahl.ready();
+
+await rumahl.notify({
+  title: "Backup complete",
+  message: "42 files copied to the NAS.",
+  variant: "success",
+  duration: 5000
+});
+```
+
+
+
+
+
+ App → bridge → shell Only declared abilities are exposed
+
+
+## When to use a guide or a reference
+
+
+ [Start here ### Run the developer stack Install the tools, trust the local certificate and sign in to the local shell. Open quickstart](/docs/quickstart/)
+ [Choose a runtime ### Web, container, native or RLR? Compare isolation, capabilities and launch behaviour before writing the manifest. Compare runtimes](/docs/runtime-kinds/)
+ [Look it up ### Exact contracts Bridge methods, route prefixes, permissions, limits and error codes in one place. Open reference](/docs/reference/)
+ [Debug ### Something failed? Diagnose import, launch, bridge, consent and store failures. Open troubleshooting](/docs/troubleshooting/)
+
+---
+
+## Send notifications
+
+URL: https://rumahl.dev/docs/notifications/
+
+How to send app notifications in rumahl OS: declare the permission, call rumahl.notify, handle buttons, progress and emergency notifications, and debug failures.
+
+Notifying the user takes three steps: declare the notification capability in the signed manifest, connect to the bridge and call `rumahl.notify()`. The shell renders the notification with the app’s identity.
+
+
+
+> **Quick answer**
+> Add com.rumahl.os.notification with scope user-own to the manifest, then call await rumahl.notify({ message: "Saved", variant: "success" }). Buttons, progress and urgent emergency notifications are optional fields on the same call.
+
+## 1. Declare the permission
+
+Add the notification capability to your manifest template before signing. Installation alone does not grant it; the platform checks the declared capability on every call.
+
+
+
+**package manifest excerpt**
+
+```
+{
+  "app": {
+    "permissions": [
+      {
+        "id": "com.rumahl.os.notification",
+        "scope": "user-own",
+        "required": true,
+        "reason": "Notify when a backup or sync finishes"
+      }
+    ]
+  }
+}
+```
+
+
+
+If the notification is optional for the app, set `required` to `false` and handle a `denied` error gracefully. For urgent alerts, declare the separate `com.rumahl.os.emergency` permission as well; see [Emergency notifications](#emergency).
+
+## 2. Install the bridge client
+
+Web apps talk to the shell through `@rumahl/bridge-client`. The package is published on npm and performs the handshake with the parent shell.
+
+
+
+**terminal**
+
+```
+pnpm add @rumahl/bridge-client@0.1.0 @rumahl/contracts@0.1.0
+```
+
+
+
+Bundle the dependency into your app before signing so the installed package contains no remote script. The [first-app tutorial](/docs/build-an-app/) shows a complete esbuild setup.
+
+## 3. Connect and send
+
+Connect once when the app starts. Check `available` before awaiting the handshake so a plain browser preview does not wait forever for a parent shell.
+
+
+
+**src/main.ts**
+
+```
+import { connectRumahlBridge } from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+
+if (rumahl.available) {
+  await rumahl.ready();
+
+  await rumahl.notify({
+    title: "Backup complete",
+    message: "42 files copied to the NAS.",
+    description: "Last run took 18 seconds.",
+    variant: "success",
+    duration: 5000
+  });
+} else {
+  // Standalone browser preview: render your own inline status.
+  showInlineStatus("Backup complete");
+}
+```
+
+
+
+Outside the shell, `rumahl.available` is `false` and bridge calls reject with `not-embedded`. Use that to keep a standalone preview usable.
+
+## Fields and limits
+
+
+
+| Field | Type | Rule / meaning |
+| --- | --- | --- |
+| message | string | Required. 1–512 characters. |
+| title | string | Optional heading, up to 128 characters. |
+| description | string | Optional secondary line, up to 512 characters. |
+| variant | success \| warning \| info \| error \| loading | Visual tone. Errors and loading notifications stay until dismissed unless duration is set. |
+| duration | number \| null | Milliseconds before auto-dismiss (0–3,600,000) or null to stay open. |
+| progress | number | 0 to 1; renders a progress bar for uploads or background jobs. |
+| image | string | Optional HTTPS or data:image/ URL up to 2048 characters. |
+| meta | string | Optional small label up to 64 characters. Defaults to the app title. |
+| buttons | { id, label }[] | Optional, at most two buttons. IDs must match [A-Za-z0-9._-]{1,64}; labels are up to 64 characters. |
+| emergency | boolean | Persistent, high-contrast alert. Requires com.rumahl.os.emergency. |
+
+
+
+Notifications are rendered by the shell with the app’s icon and title. There is no bridge method to list, update or dismiss an existing notification in v1; each `notify()` call is a new notification (identical consecutive messages may be grouped by the shell).
+
+## Show progress
+
+Use `variant: "loading"` with `progress` and `duration: null` for a long-running job. Send a final success or error notification when the job completes.
+
+
+
+**src/backup.ts**
+
+```
+await rumahl.notify({
+  title: "Uploading backups",
+  message: "3 of 12 files",
+  variant: "loading",
+  progress: 0.25,
+  duration: null
+});
+
+// Later, after the job finishes:
+await rumahl.notify({
+  title: "Backup complete",
+  message: "12 files copied to the NAS.",
+  variant: "success",
+  progress: 1,
+  duration: 5000
+});
+```
+
+
+
+## Action buttons
+
+Add up to two buttons to offer a quick action. The shell sends an `os.notification.action` event to the app that created the notification.
+
+
+
+**src/main.ts**
+
+```
+import type { BridgeNotificationAction } from "@rumahl/contracts/bridge";
+
+const stop = rumahl.on("os.notification.action", (payload) => {
+  const action = payload as BridgeNotificationAction;
+  if (action.actionId === "open") openBackupFolder();
+  if (action.actionId === "dismiss") stop();
+});
+
+await rumahl.notify({
+  title: "Backup complete",
+  message: "42 files copied to the NAS.",
+  variant: "success",
+  buttons: [
+    { id: "open", label: "Open folder" },
+    { id: "dismiss", label: "Dismiss" }
+  ]
+});
+```
+
+
+
+> **Buttons need a live app window**
+> The action event is delivered to the app’s running frame. If the window is already closed, the button has nowhere to deliver the event. Use notifications for lightweight acknowledgements rather than as a background job queue.
+
+## Emergency notifications
+
+An emergency notification is persistent, uses the error treatment and is announced as an alert. It requires the separate `com.rumahl.os.emergency` capability with scope `user-own`:
+
+
+
+**manifest excerpt**
+
+```
+{
+  "permissions": [
+    { "id": "com.rumahl.os.notification", "scope": "user-own", "required": true },
+    { "id": "com.rumahl.os.emergency", "scope": "user-own", "required": true }
+  ]
+}
+```
+
+
+
+
+
+**urgent alert**
+
+```
+await rumahl.notify({
+  title: "Leak detected",
+  message: "Water sensor 2 reports a leak.",
+  description: "Check the laundry room immediately.",
+  variant: "error",
+  emergency: true,
+  duration: null
+});
+```
+
+
+
+> **Request emergency access only when you need it**
+> Without com.rumahl.os.emergency, a call with emergency: true is rejected with denied. Never use emergency alerts for routine errors or marketing.
+
+## Handle errors
+
+
+
+**src/main.ts**
+
+```
+import { RumahlBridgeError } from "@rumahl/bridge-client";
+
+try {
+  await rumahl.notify({ message: "Saved", variant: "success" });
+} catch (error) {
+  if (error instanceof RumahlBridgeError) {
+    if (error.code === "not-embedded") showInlineStatus("Saved");
+    else if (error.code === "denied") showMissingPermissionHelp();
+    else if (error.code === "invalid-params") console.error("Check notification fields", error.message);
+    else if (error.code === "timeout") retryOrReport();
+  }
+}
+```
+
+
+
+
+
+| Error code | Likely cause | What to do |
+| --- | --- | --- |
+| not-embedded | Opened outside the rumahl shell | Use the standalone fallback |
+| denied | Manifest does not declare the capability (or emergency permission is missing) | Add the permission, sign and install the updated package |
+| invalid-params | Missing message or a field outside its limit | Fix the payload |
+| timeout | The shell did not answer in time | Retry or show a connection state |
+| disposed | The bridge was disposed | Create a new bridge after remounting |
+
+
+
+## Troubleshooting checklist
+
+
+
+- **Nothing appears:** verify the signed manifest declares `com.rumahl.os.notification` and the app version was reinstalled after changing the manifest.
+
+- **Buttons do nothing:** check the listener is registered before the click and the app window is still open.
+
+- **Notification disappears too soon:** set `duration: null` or a larger millisecond value.
+
+- **Emergency call returns denied:** declare `com.rumahl.os.emergency` and update the package.
+
+- **Works only in the shell:** that is expected; check `rumahl.available` for standalone previews.
+
+
+## Next
+
+
+
+- [Bridge reference: notifications](/docs/bridge-reference/#notification) — full type and event reference.
+
+- [Save settings and secrets](/docs/settings-secrets/) — remember the user’s notification preferences.
+
+- [Reference hub](/docs/reference/) — permissions, methods and limits.
+
+---
+
+## Save settings and secrets
+
+URL: https://rumahl.dev/docs/settings-secrets/
+
+How to declare app settings, persist values per installation, store write-only API secrets and read them back safely in rumahl OS.
+
+Keep server URLs, preferences and API tokens scoped to one installation. Plain settings are readable; secrets are write-only, sealed by the platform and never returned to the app.
+
+
+
+> **Quick answer**
+> Declare com.rumahl.os.settings with scope app-private and add a settings[] schema to the manifest. Read with rumahl.settings() and write with rumahl.setSettings({ values: { … } }). Secret values are sent in values but only their configured keys are returned.
+
+## 1. Declare the schema
+
+A setting must be declared in the manifest before the app can read or write it. Settings are bound to the installation, so a reinstall starts with defaults and an update keeps them.
+
+
+
+**package manifest excerpt**
+
+```
+{
+  "app": {
+    "permissions": [
+      {
+        "id": "com.rumahl.os.settings",
+        "scope": "app-private",
+        "required": true,
+        "reason": "Remember the connected server and sync interval"
+      }
+    ],
+    "settings": [
+      {
+        "key": "server.url",
+        "title": "Server address",
+        "description": "Example: https://nas.local",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "server.token",
+        "title": "Access token",
+        "description": "Stored encrypted and never shown again",
+        "type": "secret",
+        "required": true
+      },
+      {
+        "key": "sync.interval",
+        "title": "Sync interval in minutes",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "sync.enabled",
+        "title": "Automatic sync",
+        "type": "boolean",
+        "required": false
+      }
+    ]
+  }
+}
+```
+
+
+
+Supported setting types are `text`, `number`, `boolean`, `select` and `secret`. Secret settings are write-only and do not accept `options`.
+
+## 2. Read current values
+
+
+
+**src/settings.ts**
+
+```
+import { connectRumahlBridge } from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+if (rumahl.available) await rumahl.ready();
+
+const current = await rumahl.settings();
+// {
+//   values: { "server.url": "https://nas.local", "sync.enabled": true },
+//   secrets: ["server.token"]
+// }
+
+const needsSetup = !current.values["server.url"] || !current.secrets.includes("server.token");
+```
+
+
+
+`values` contains non-secret values only. `secrets` lists the keys that have a stored value; the plaintext is never returned.
+
+## 3. Write values and secrets
+
+
+
+**src/settings.ts**
+
+```
+await rumahl.setSettings({
+  values: {
+    "server.url": "https://nas.local",
+    "server.token": "new-token-from-the-user",
+    "sync.interval": 15,
+    "sync.enabled": true
+  }
+});
+
+// Clear an optional value with null.
+await rumahl.setSettings({ values: { "sync.interval": null } });
+```
+
+
+
+> **Existing secrets can stay untouched**
+> Only send a secret key when the user entered a new value. Omitting it keeps the stored secret; sending an empty string clears it. A required setting must be present after the write or the platform rejects the request.
+
+## Limits and validation
+
+
+
+| Rule | Value |
+| --- | --- |
+| Declared settings per app | 64 |
+| Plain value size | 64 KiB |
+| Secret value size | 16 KiB |
+| Settings per write | 64 |
+| Setting key format | [a-z0-9._-]{1,64} |
+| Required settings | Must be present after every write |
+| Secret plaintext read-back | Never returned |
+| Uninstall | Removes all values for that installation |
+
+
+
+## 4. Use a secret in a network request
+
+Never read a secret into JavaScript and build an `Authorization` header yourself. Name the secret in a brokered network request; the platform decrypts it server-side and adds the bearer token.
+
+
+
+**manifest excerpt**
+
+```
+"permissions": [
+  { "id": "com.rumahl.os.settings", "scope": "app-private", "required": true },
+  { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true }
+]
+```
+
+
+
+
+
+**src/api.ts**
+
+```
+const response = await rumahl.requestNetwork({
+  url: "https://homeassistant.local:8123/api/states",
+  method: "GET",
+  headers: { Accept: "application/json" },
+  secret: "server.token"
+});
+```
+
+
+
+See [Call a service over HTTP](/docs/network-requests/) for consent, response limits and error handling.
+
+## Errors
+
+
+
+| Error code | Cause | Fix |
+| --- | --- | --- |
+| denied | Missing com.rumahl.os.settings or the settings backend is unavailable | Declare the permission and reinstall the package |
+| invalid-params | Unknown key, wrong value type, too many entries or missing required value | Match the manifest schema and limits |
+| not-embedded | App opened outside the shell | Keep a local preview fallback |
+| failed | Storage or validation failed | Surface the error and let the user retry |
+
+
+
+## Next
+
+
+
+- [Bridge reference: settings](/docs/bridge-reference/#settings) — complete type reference.
+
+- [Call a service over HTTP](/docs/network-requests/) — use stored secrets server-side.
+
+- [Secrets & storage](/docs/secrets/) — platform encryption and delivery model.
+
+---
+
+## Call a service over HTTP
+
+URL: https://rumahl.dev/docs/network-requests/
+
+How to call a local or remote HTTP service from a rumahl OS web app with the brokered network client, consent, stored secrets and safe error handling.
+
+Connect to Home Assistant, Nextcloud or another local service without getting a socket, a cookie jar or the API token. The app asks the platform to perform the request to an origin the user approved.
+
+
+
+> **Quick answer**
+> Declare com.rumahl.os.network ( user-selected ) and the settings you need, then call rumahl.requestNetwork({ url, headers, secret }). On first use the shell shows the exact origin and asks for session or durable consent.
+
+## 1. Declare network and settings
+
+
+
+**package manifest excerpt**
+
+```
+{
+  "app": {
+    "permissions": [
+      { "id": "com.rumahl.os.settings", "scope": "app-private", "required": true },
+      { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true }
+    ],
+    "settings": [
+      { "key": "server.url", "title": "Server address", "type": "text", "required": true },
+      { "key": "server.token", "title": "Access token", "type": "secret", "required": true }
+    ]
+  }
+}
+```
+
+
+
+Keep the base URL in a plain setting and the credential in a `secret` setting. For narrower scopes such as `com.rumahl.os.network.local` or `.internet`, check the [permission catalog](/docs/permissions/).
+
+## 2. Ask and understand consent
+
+The broker consent unit is one origin: `scheme://host[:port]`. A path, query or fragment is not part of the approval. The user can grant a session-only consent or a durable one, and can revoke it later in the app’s settings.
+
+
+
+- Your app calls `requestNetwork` with the target URL.
+
+- If the origin has no consent yet, the shell opens its consent dialog showing the exact origin and app title.
+
+- If the user approves, the request is retried through the platform broker.
+
+- If the user declines, the call fails; offer a short explanation instead of looping.
+
+
+> **Local and private origins are explicit**
+> Private and loopback destinations require the private-network option in the consent dialog. Link-local, unspecified, broadcast and multicast targets are always refused. An administrator can also restrict durable grants to session-only.
+
+## 3. Make the request
+
+
+
+**src/home-assistant.ts**
+
+```
+import {
+  connectRumahlBridge,
+  RumahlBridgeError
+} from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+if (rumahl.available) await rumahl.ready();
+
+const settings = await rumahl.settings();
+const baseUrl = String(settings.values["server.url"] ?? "");
+
+if (!baseUrl || !settings.secrets.includes("server.token")) {
+  showSetupRequired();
+} else {
+  try {
+    const response = await rumahl.requestNetwork({
+      url: new URL("/api/states", baseUrl).toString(),
+      method: "GET",
+      headers: { Accept: "application/json" },
+      secret: "server.token",
+      maxBytes: 512 * 1024
+    });
+
+    if (response.status === 401) {
+      showTokenPrompt();
+    } else if (response.status >= 400) {
+      throw new Error("Service returned HTTP " + response.status);
+    } else {
+      const states = JSON.parse(response.body);
+      renderStates(states);
+    }
+  } catch (error) {
+    if (error instanceof RumahlBridgeError) {
+      if (error.code === "denied") showPermissionHelp();
+      else if (error.code === "failed") showConnectionHelp();
+      else if (error.code === "invalid-params") console.error(error.message);
+      else throw error;
+    } else {
+      showConnectionHelp();
+    }
+  }
+}
+```
+
+
+
+The platform adds `Authorization: Bearer ` after decrypting the named secret setting. The app never sees the token, the cookie jar or a socket.
+
+## Request and transport rules
+
+
+
+| Rule | Value |
+| --- | --- |
+| Schemes | HTTP and HTTPS only; no credentials or fragments in the URL |
+| Methods | GET, POST, PUT, PATCH, DELETE, HEAD |
+| Request body | Up to 256 KiB, only on mutating methods |
+| Response body | Up to 2 MiB, additionally clamped by maxBytes |
+| Timeout | 20 seconds total, 10 seconds connect |
+| Headers | Up to 16 from an allow-list: Accept, Content-Type, Cache-Control, If-None-Match, If-Modified-Since |
+| Forbidden headers | Authorization, Cookie, Host, Origin |
+| Redirects | Not followed; a 3xx response is returned as-is |
+| Cookies | Never sent; Set-Cookie is never exposed |
+| WebSocket / SSE | Not available through the bridge yet; poll instead |
+
+
+
+## Response shape
+
+
+
+**response example**
+
+```
+const response = await rumahl.requestNetwork({ url: "https://service.local/api" });
+// {
+//   status: 200,
+//   headers: { "content-type": "application/json" },
+//   body: "{\"ok\":true}",
+//   truncated: false
+// }
+```
+
+
+
+`status` is the upstream HTTP status. Check it explicitly: the bridge call succeeds even when the service answered 404 or 500. If `truncated` is true, the response exceeded `maxBytes` or the 2 MiB cap; request a smaller range or use pagination.
+
+## Handle errors
+
+
+
+| Error code | Cause | What to do |
+| --- | --- | --- |
+| denied | Network capability not declared or request refused | Declare com.rumahl.os.network; explain consent in the UI |
+| invalid-params | Bad URL, method, header, body or maxBytes | Validate against the rules above |
+| failed | Consent declined, upstream failed, blocked target or transport error | Show the failure and let the user retry; do not loop silently |
+| not-embedded | Opened outside the shell | Use a local demo or fixture in standalone preview |
+| timeout | Shell did not answer in time | Retry once, then show diagnostics |
+
+
+
+> **Do not rely on a particular failure code for consent**
+> The shell can surface a declined consent or a transport problem as failed. Always show a clear retry or settings path rather than assuming the request succeeded.
+
+## Next
+
+
+
+- [Save settings and secrets](/docs/settings-secrets/) — store the base URL and token first.
+
+- [Connect a service](/docs/integrations/) — integration levels, connectors and OIDC.
+
+- [Bridge reference: network](/docs/bridge-reference/#network) — request type and limits.
+
+- [HTTP API guide](/docs/api-guide/#settings) — consent routes and broker internals.
+
+---
+
+## Share data between apps
+
+URL: https://rumahl.dev/docs/app-to-app/
+
+How to provide and invoke a capability between two rumahl OS apps through the platform bridge, with manifest declarations, result handling and denial cases.
+
+Apps never open a direct channel to each other. A provider declares a capability and registers a handler; a caller asks the platform to invoke it. The platform checks the live installation, account and grants on every call.
+
+
+
+> **Quick answer**
+> The provider lists its operation in providedCapabilities and calls rumahl.provide(id, handler). The caller declares com.rumahl.os.capabilities and calls rumahl.invokeCapability(id, resource).
+
+## 1. Provide a capability
+
+Use your publisher namespace for the capability id. Declaration says what the app can serve; it does not grant another app access to it.
+
+
+
+**provider manifest excerpt**
+
+```
+{
+  "app": {
+    "appId": "com.example.notes",
+    "providedCapabilities": ["com.example.notes.search"]
+  }
+}
+```
+
+
+
+
+
+**provider/src/main.ts**
+
+```
+import { connectRumahlBridge } from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+if (rumahl.available) await rumahl.ready();
+
+const unregister = rumahl.provide(
+  "com.example.notes.search",
+  async (invocation) => {
+    const key = String(invocation.resource?.key ?? "").toLowerCase();
+    return notes
+      .filter((note) => note.title.toLowerCase().includes(key))
+      .map((note) => ({ id: note.id, title: note.title }));
+  }
+);
+
+// Call when the app unmounts or the provider stops offering the operation.
+// unregister();
+```
+
+
+
+A provider can return JSON-serializable data or throw an error. Keep the result shape and error behaviour stable so callers can rely on it.
+
+## 2. Call the capability
+
+
+
+**caller manifest excerpt**
+
+```
+{
+  "app": {
+    "permissions": [
+      {
+        "id": "com.rumahl.os.capabilities",
+        "scope": "user-own",
+        "required": true,
+        "reason": "Search notes provided by an installed notes app"
+      }
+    ]
+  }
+}
+```
+
+
+
+
+
+**caller/src/main.ts**
+
+```
+const result = await rumahl.invokeCapability(
+  "com.example.notes.search",
+  { namespace: "com.example.notes", kind: "query", key: "monstera" }
+);
+
+if (result.outcome === "invoked") {
+  console.log(result.result);
+} else {
+  showUnavailable(result.outcome);
+}
+```
+
+
+
+
+
+**BridgeCapabilityResult**
+
+```
+{
+  "capability": "com.example.notes.search",
+  "outcome": "invoked",
+  "result": [{ "id": "2", "title": "Water the monstera" }]
+}
+```
+
+
+
+A resource has the optional fields `namespace`, `kind` and `key`. Use them to describe the query or operation; do not pass host file paths or credentials.
+
+## How delivery works
+
+
+
+- The shell asks the platform for the capability. The platform checks the caller’s installation, account, session and permission.
+
+- For a running web provider, the platform returns a browser delivery instruction. The shell delivers `provider.invoke` to the provider’s frame and returns the result to the caller.
+
+- Always-on container services use the persistent `rumahl.channel.v1` loopback channel instead of an iframe.
+
+- Apps never learn each other’s iframe references, origins or storage.
+
+
+> **The provider must be available**
+> A web capability handler exists only while the provider window is mounted and has completed its bridge handshake. If the provider is closed, the call fails with a missing-provider error; open the provider or offer an inline fallback.
+
+## Errors and denial
+
+
+
+| Symptom | Cause | What to do |
+| --- | --- | --- |
+| denied | Caller did not declare com.rumahl.os.capabilities, or the live check refused the call | Declare the permission and explain the denial to the user |
+| invalid-params | Missing capability id or malformed resource | Send a capability string and valid resource fields |
+| no-provider / no provider handler | Provider is not installed, not running or did not register the handler | Offer a retry or open the provider app |
+| failed | Provider handler threw or the platform operation failed | Show the message and keep the caller usable |
+| timeout | Provider did not answer within the bridge timeout | Retry with a clear pending state |
+
+
+
+A disabled button or hidden menu is not authorization. The platform rechecks every invocation, so a caller that saw a capability in the UI can still be refused.
+
+## Next
+
+
+
+- [Permissions and capabilities](/docs/permissions/) — scopes, grants and consent.
+
+- [Bridge reference: capabilities](/docs/bridge-reference/#capabilities) — full result types.
+
+- [Reference hub](/docs/reference/) — all bridge methods and permissions.
+
+---
+
+# Reference
+
+## Reference hub
+
+URL: https://rumahl.dev/docs/reference/
+
+Look up rumahl OS bridge methods, permissions, HTTP API routes, manifest fields, limits and error codes from one reference page.
+
+The fast lookup for the exact contract: bridge methods, permission ids, HTTP route groups, manifest fields, limits and error codes. Follow a row to the full page when you need examples or every field.
+
+
+
+> **Prefer a task?**
+> If you know what you want to build but not which method to use, open the how-to guides or search with Ctrl+K / ⌘K.
+
+## Find the contract
+
+
+
+| Question | Where to look |
+| --- | --- |
+| Which bridge method or helper do I call? | Bridge methods · Bridge SDK reference |
+| Which permission id and scope does it need? | Permissions · Permissions & capabilities |
+| Which HTTP route or request shape exists? | HTTP API reference · HTTP API guide |
+| What can I put in the manifest? | Manifest fields · App packages |
+| What are the size, time or count limits? | Limits |
+| What does this error code mean? | Bridge errors · Troubleshooting |
+| Which runtime should I choose? | Runtime kinds |
+| Which version am I targeting? | Versions & compatibility |
+
+
+
+## Bridge methods
+
+Web apps reach the shell through `rumahl.bridge.v1` over `window.postMessage`. A method is refused unless the signed manifest declares the capability in the last column.
+
+
+
+| Method | Typed helper | Capability | What it does |
+| --- | --- | --- | --- |
+| os.info | rumahl.info() | com.rumahl.os.info | Bounded app, account and presentation mode |
+| os.theme.get / os.theme.changed | rumahl.theme() / watchTheme() | com.rumahl.os.theme | Read and follow the semantic palette |
+| os.notification | rumahl.notify() | com.rumahl.os.notification | Send a notification; emergency also needs com.rumahl.os.emergency |
+| os.window.close / minimize / focus | rumahl.window.* | com.rumahl.os.window | Control the app’s own window |
+| os.settings.get / set | rumahl.settings() / setSettings() | com.rumahl.os.settings | Read or write the app’s own settings; secrets are write-only |
+| os.net.request | rumahl.requestNetwork() | com.rumahl.os.network | Brokered HTTP(S) request to a consented origin |
+| os.capabilities.invoke | rumahl.invokeCapability() | com.rumahl.os.capabilities | Call another app’s provided capability |
+| provider.invoke (shell → provider) | rumahl.provide() | providedCapabilities[] | Handle a capability invocation inside the provider app |
+| os.files.request / read / write | rumahl.call(...) | rumahl.files.read / write | Consented personal-file access |
+| os.warnings.register / publish / test / clear | rumahl.call(...) | com.rumahl.os.warnings | Register as an OS weather-warning source |
+| pets.state / interact / action.register / action.unregister | rumahl.call(...) | com.rumahl.pets.interact | Optional pet surface interactions |
+
+
+
+> **Bridge is a web-app contract**
+> Container apps are reached over HTTP through the app host and have no general action bridge. Native apps are headless and have no bridge, app database, OIDC client or runtime secret in this release.
+
+## Permissions
+
+
+
+| Permission id | Allowed scope | Allows |
+| --- | --- | --- |
+| com.rumahl.os.network | user-selected | Brokered HTTP(S), public and private origins |
+| com.rumahl.os.network.internet | user-selected | Public origins only |
+| com.rumahl.os.network.local | user-selected | Private/local origins only |
+| com.rumahl.os.settings | app-private | Own settings; secrets stay write-only |
+| com.rumahl.os.notification | user-own | Show notifications |
+| com.rumahl.os.emergency | user-own | Mark a notification as an emergency |
+| com.rumahl.os.warnings | user-own | Register as a weather-warning source and publish warnings |
+| com.rumahl.os.window | user-own | Close, minimize and focus its own window |
+| com.rumahl.os.info | user-own | Read app, account and mode information |
+| com.rumahl.os.theme | user-own | Read active theme values |
+| com.rumahl.os.capabilities | user-own | Invoke another app’s capability |
+| com.rumahl.os.clipboard | user-own | Read and write plain-text clipboard |
+| com.rumahl.os.apps | user-own | List launchable apps |
+| com.rumahl.os.storage | app-private | Read its own data usage and quota |
+| rumahl.files.read | user-selected, explicit | Read selected personal files |
+| rumahl.files.write | user-selected, explicit | Write selected personal files |
+| rumahl.apps.launch | user-own | Launch an app as the signed-in user |
+| com.rumahl.pets.interact | user-own | Read the active pet and interact with it |
+
+
+
+Unknown OS-owned permission ids are rejected. Installation is not a grant; the live account, session, installation and consent are checked on each call. See [Permissions & capabilities](/docs/permissions/) for grants, scopes and denial rules.
+
+## Manifest fields
+
+
+
+| Field | Purpose |
+| --- | --- |
+| formatVersion | Must be 1 |
+| publisherId | Trust-store publisher identity |
+| app.appId / version / displayName | Stable app identity and display metadata |
+| app.runtime.kind | web, container or native |
+| app.runtime.entrypoints[] | web-asset, container-artifact, native-artifact or endpoint |
+| app.runtime.services[] | Container images, secrets, volumes, ports and shared-service metadata |
+| app.service | Standalone shared service provider: kind and isolation |
+| app.lifecycle | on-demand or always-on |
+| app.permissions[] | Permission id, scope, required flag and optional reason |
+| app.settings[] | Manifest-declared settings and write-only secrets |
+| app.providedCapabilities[] | Operations the app serves to other apps |
+| app.connectors[] | External service target plus container entrypoint |
+| app.surfaces[] | Shell widget or companion surfaces |
+| app.databases[] | Logical app database declarations |
+| files[] | Generated by rumahl-package sign: path, size, SHA-256 for every payload file |
+
+
+
+> **Unknown manifest fields are rejected**
+> Use the documented fields only. Do not add custom top-level metadata; put listing disclosures in the store listing and app UI.
+
+## HTTP API quick index
+
+
+
+| Prefix / route | What it covers | Full list |
+| --- | --- | --- |
+| /api/v1/shell/apps | Catalog, launch, settings, runtime, import, uninstall | API: Apps |
+| /api/v1/shell/apps/{id}/grants | Permission grants and consent | API: Consent |
+| /api/v1/shell/apps/{id}/network/request | Brokered HTTP(S) request and network consent | API: Consent |
+| /api/v1/shell/capabilities/invoke | Invoke a declared capability | API: Apps |
+| /api/v1/shell/store/... | Fetch source index, image proxy, trust and update policy | API: Store |
+| /api/v1/shell/apps/install | OS-owned install job preview, start, confirm and poll | API: Store |
+| /api/v1/shell/fs / /api/v1/files | Shell workspace and personal files | API: Files |
+| /api/v1/shell/warnings | Weather warning registration and publishing | API: Warnings |
+| /api/v1/recovery/... | Recovery status, diagnostics, backups and host actions | API: Recovery |
+| /.well-known/openid-configuration | OpenID Provider metadata, authorize, token, JWKS | API: OIDC |
+
+
+
+The browser shell uses a same-origin session cookie; installed apps use the bridge instead. Mutating requests require the exact shell origin. See the [complete API reference](/docs/api/) and [HTTP API guide](/docs/api-guide/) for bodies and response shapes.
+
+## Limits
+
+
+
+| Area | Limit |
+| --- | --- |
+| Manifest | 1 MiB, unknown fields rejected |
+| Package files | 2,048 files; 64 MiB per file; 256 MiB total payload |
+| Import request body | 32 MiB |
+| Launch lease | 90 seconds; renewable while the window stays open |
+| Settings | 64 settings per app; 64 KiB plain; 16 KiB secret; 64 keys per write |
+| Network request | 20 s total / 10 s connect; 256 KiB body; 2 MiB response cap; 16 allowlisted headers; no redirects or cookies |
+| Notification | Message 512, title 128, description 512, image URL 2048, meta 64, 2 buttons, button label 64 |
+| Bridge request timeout | 5 seconds by default (client option timeoutMs ) |
+| Store index fetch | 15 s timeout; 32 MiB document; HTTPS only; no redirects |
+
+
+
+## Bridge errors
+
+
+
+| Code | Meaning |
+| --- | --- |
+| not-embedded | The page is not running inside a rumahl shell frame |
+| denied | Capability missing or policy/consent refusal |
+| invalid-params | The request payload does not match the schema |
+| no-provider | A capability handler was not registered |
+| unknown-method | Method is not part of the v1 bridge surface |
+| timeout | No response within the bridge timeout |
+| failed | The platform or provider operation failed |
+| disposed | The client was disposed before the call completed |
+
+
+
+## Full reference pages
+
+
+ [### HTTP API reference All documented shell, app, store, recovery and OIDC routes. Open](/docs/api/)
+ [### HTTP API guide Sessions, origin checks, examples, limits and status codes. Open](/docs/api-guide/)
+ [### Bridge SDK reference Wire protocol, methods, types, settings, network and capabilities. Open](/docs/bridge-reference/)
+ [### App packages Manifest fields, asset rules, service stacks and signing. Open](/docs/app-packages/)
+ [### Permissions & capabilities Scopes, grants, consent and app-to-app calls. Open](/docs/permissions/)
+ [### SDKs & npm Published packages, workspace packages and package CLI. Open](/docs/sdks/)
+ [### Versions & compatibility Package, bridge, store and API compatibility promises. Open](/docs/versioning/)
+ [### Runtime kinds Web, container, native and Linux Runtime contracts. Open](/docs/runtime-kinds/)
 
 ---
 
@@ -3598,13 +6240,13 @@ const rumahl = connectRumahlBridge({
   handshakeRetryMs: 600
 });
 
-// The shell must acknowledge the handshake before app identity is known.
+if (!rumahl.available) {
+  // Standalone browser preview: ready() never settles without a parent shell.
+}
+
+// Inside the shell, wait for the handshake before using app identity.
 const welcome = await rumahl.ready();
 // { appId: "com.example.notes", methods: ["os.info", "os.theme.get", ...] }
-
-if (!rumahl.available) {
-  // Standalone browser preview.
-}
 
 rumahl.appId; // string | null
 
@@ -3781,6 +6423,8 @@ const stop = rumahl.watchTheme((next) => {
 
 
 ## Notifications
+
+For a task-oriented walkthrough including manifest changes, buttons and error handling, see the [send notifications guide](/docs/notifications/).
 
 
 
@@ -7940,14 +10584,14 @@ Apps consume the platform contracts; the Apps area has the package, API and brid
 
 URL: https://rumahl.dev/docs/status/
 
-rumahl OS is bootable. What works today, what still needs hardware evidence and what is missing for a public release.
+rumahl OS 1.0.32 status: what works today on the development image, what still needs physical hardware acceptance and what is missing for a public release.
 
-The current image reaches the web setup and the shell. This page separates what is implemented and verified from what still needs hardware evidence, and from what is intentionally left for later.
+The current development image reaches the five-step web setup, the desktop shell, the Store and Activity Manager, both Recovery Environments and the signed A/B update path. This page separates what is implemented from what still needs physical hardware evidence and from what is intentionally left for later.
 
 
 
 > **Bootable is not the same as safe to ship**
-> The image starts. Full install, update, rollback, recovery and hardware acceptance are still open, and the data disk is not encrypted yet.
+> The image starts, provisions local accounts and supports app installs, recovery and A/B updates in development. Physical hardware acceptance, installer media, full-disk encryption, Secure Boot enforcement and a support promise remain open.
 
 ## Works today
 
@@ -7955,28 +10599,35 @@ The current image reaches the web setup and the shell. This page separates what 
 
 | Area | Implemented |
 | --- | --- |
-| System | Buildroot image, A/B slots, per-slot kernels, GRUB switch, automatic rollback; browser installer and flash.sh media writer; default-deny nftables firewall with scoped container egress; Settings storage page for system, account, app and container-image usage. |
-| Setup | Web setup for accounts, DHCP/static networking, Wi-Fi and NTP; lock, power and recovery. |
-| Platform | Local accounts and OIDC, sessions, roles/policies, audit log; web, container and policy-gated native runtimes; per-app data, quotas, encrypted personal files and SQLite backups. |
-| Bridge | Notifications, window controls, theme, settings, brokered network (public/private/local), weather warnings, files, capabilities, pets, clipboard, app list and own storage usage. Every method is capability-gated. |
-| Store | Signed catalog and root-signed trust metadata, key rotation without an OS image, unsigned packages only with explicit consent, GitHub developer verification and a bot-maintained catalog; container services, standalone service providers and release dates are in the catalog. |
+| System and boot | Buildroot x86_64 UEFI GPT image with a boot partition, two read-only A/B slots with per-slot kernels and a 20 GiB data partition that grows automatically at boot and online. GRUB boot menu with rumahl OS, rumahl OS (Backup) and rumahl Recovery Environment; three boot attempts with automatic fallback and panic=10. Per-slot read-only system tree, persistent /etc overlay, ZRAM, TUN device for container VPNs, persistent machine ID and DHCP client identity, Linux login on tty1 with an address banner. |
+| Setup and accounts | Console setup screen with all current addresses, then a five-step web wizard (language and region, account and device, security, accessibility, review) with a logo splash and a no-JavaScript form fallback. Every account is a real Linux account under /user/ with synchronized password and home; the owner account cannot be reassigned; the recovery password is independent and Argon2id-verified. Setup completes without an automatic reboot and offers a separate restart button. |
+| Networking | DHCP with a persistent client identifier and previous IPv4 request, link-local fallback, static IPv4 with validation and Wi-Fi via iwd (including hidden networks) in Settings → Network. HTTP and HTTPS serve shell and apps in parallel on 80 and 443 with no forced redirect or HSTS; optional “Redirect HTTP to HTTPS” is off by default. Device certificate download at /device-ca.pem, mDNS device name, connectivity tests and access addresses. |
+| Shell and built-in apps | Desktop, Launcher and Mobile presentations; movable, resizable, minimizable, maximizable and snappable windows with custom titlebars; dock with pinned/grouped open apps; widgets, notifications, command palette and keyboard shortcuts; lock screen and admin-confirmed restart/shutdown handover. Files and the OS file picker, Text Editor, Terminal ( rumahl, rml, rsh ), Store, Activity Manager, Activitys, Settings and Pets. Real app icons everywhere; custom shell error screens instead of proxy/iframe error pages; right-click menus in Files, Editor and Terminal. |
+| Apps, Store and services | Web, container, native and rumahl Linux Runtime (RLR) packages; signed Store packages and catalogs; install/update/remove journal; app details with Info & Control, Settings and Logs; typed app variables with env/default and masked secrets; custom per-app environment variables; fixed OS ports per declared port (automatic 20000–29999, manual override, TCP/UDP); always-on or on-demand lifecycle and background apps; shared service providers such as service.postgresql and service.valkey with per-app databases and isolated networks; app data cleanup; dynamic storage and memory budgets with automatic growth; shared services and app logs with live/history/activity filters. |
+| Activity and diagnostics | Activity Manager with overview, live usage and per-core history, processes, running programs and background services; protected OS core processes; current actions and latest problems; storage banner at warning/critical levels. Activitys with Events, System journal, Container archive, App logs and App operations; failed and denied actions recorded with HTTP status and concrete cause; file operations logged; terminal escapes stripped and app log formats parsed. |
+| Storage and updates | 40/95 storage warning thresholds (90 % warning, 95 % critical) with Settings markers, volume warnings, Activity Manager banner and a single critical global toast; free-space checks before installs and updates. Signed A/B system update bundles verified with Ed25519; schema range checks and pre-update database snapshots; automatic fallback and explicit manual rollback; stable/beta channels, sequential update chains, patch/minor/major choice with administrator-only install/rollback, release notes from GitHub releases, explicit restart button and frontend status polling. Complete state backups, restore and automatic backups in Recovery. |
+| Recovery | Live rumahl Recovery Environment available while the OS runs, with its own password, diagnostics, logs, network and storage tools, app start/stop/restart, crash history, complete backups and maintenance actions; the web availability guard takes over port 80/443 and serves Live recovery when nginx or the platform fails, can start the platform service again, protects first-run setup from false fallback and hands renderer failures over after about 20 seconds. Boot rumahl Recovery Environment from the boot menu adds full root access, a root console on tty1 and a web root terminal (xterm). Normal boots never expose root. Safe mode and automatic crash repair are available. |
 
 
 
-## Not verified on hardware
+## Not yet verified on physical hardware
 
 
 
-- Full install and flash on a physical UEFI device.
+- Full first boot and the five-step setup on physical UEFI hardware, including the serial/local console setup screen and self-signed certificate flow.
 
-- A/B update, rollback, power loss and a failed boot.
+- A/B system update, boot confirmation, automatic fallback and manual rollback on a real disk and NIC, including power loss during update or restore.
 
-- Firewall and scoped container egress on a real network.
+- Persistent DHCP identity, static networking, Wi-Fi join/forget and mDNS on real adapters.
 
-- Secure Boot signing and a boot with signature enforcement.
+- Automatic 20 GiB data partition growth on a larger physical disk.
 
-- Backup and restore, including data retention after a reflash.
+- TPM-sealed secret storage on real TPM 2.0 hardware, and booting without a TPM.
 
+- Full hardware acceptance of the desktop, Store, Activity Manager, container runtime, shared services and recovery tools on low-end and mobile clients.
+
+
+The last local validation of the development build covered the Python, setup, platform-web, frontend and Rust checks noted in the repository; it is not a substitute for the hardware checklist.
 
 ## Still missing for a public release
 
@@ -7984,17 +10635,16 @@ The current image reaches the web setup and the shell. This page separates what 
 
 | Priority | Item |
 | --- | --- |
-| P0 | Signed system-update bundle: the release produces an unsigned bundle; a maintainer must sign it offline before publishing. |
-| P0 | Data-disk encryption, or an explicit v1 decision with a documented physical-security requirement. |
-| P0 | Focused security review of the privileged paths (network broker, recovery, lock reauthentication, signing and key rotation). |
-| P0 | Per-app update E2E: signed newer version, store update, rollback on failure. |
-| P0 | Legal and content: Impressum/Datenschutz review, store terms/submission/removal policy, app license and icon attribution, REUSE compliance. |
-| P0 | User and admin guides, release notes, support and security contact. |
-| P1 | Automatic data-partition growth, language and timezone selection. |
-| P1 | Catalog rollback/restore, download and image-pull rate limits, accessibility and low-end hardware pass. |
-| P2 | Independent theme security certification and revocation, store channels, app bundles, publishing CLI, automatic migration between private and shared services. |
-| P2 | Model C verified independent publishers and a publisher registry. |
-| P2 | Multi-architecture images, encrypted disk with TPM unlock, opt-in diagnostics, remote management. |
+| P0 | Installer media and a guided disk installer. The current path is writing the whole UEFI disk image with flash.sh and booting it. |
+| P0 | Full-disk encryption decision or implementation. Personal file content is encrypted at rest, but the data partition itself is not encrypted as a whole; TPM PCR/measured-boot binding is open. |
+| P0 | Secure Boot signing and kernel-signature enforcement; the current image must boot with Secure Boot off. |
+| P0 | Recorded physical hardware acceptance for imaging, updates, rollback, recovery and power loss; no support promise before that evidence exists. |
+| P0 | Focused security review of the privileged paths (host-config broker, recovery broker, web guard, network changes, update signing keys and TPM handling), plus a published release-key rotation plan. |
+| P0 | Legal and content review: Impressum/Datenschutz, store submission and removal policy, licence and icon attribution, REUSE compliance, release notes and support/security contact. |
+| P1 | Broader board and hardware support beyond the x86-64 UEFI target; additional drivers and firmware testing. |
+| P1 | Accessibility and performance pass on low-end hardware and real phones, and a documented backup portability story beyond restoring on the same device/build. |
+| P2 | Independent theme security certification and revocation policy, store channels and bundles, publishing CLI polish, and further shared-service migrations. |
+| P2 | Optional opt-in diagnostics, remote management and multi-architecture images. |
 
 
 
@@ -8004,7 +10654,7 @@ The current image reaches the web setup and the shell. This page separates what 
 
 ## Where the detail lives
 
-The repository keeps the authoritative checklist and the hardware test procedure:
+Use the [rumahl OS guide](/docs/os/) for the user-facing behaviour, [Storage & updates](/docs/storage-updates/) for the A/B and data contract, and the repository checklist for the acceptance procedure:
 
 
 
@@ -8012,11 +10662,13 @@ The repository keeps the authoritative checklist and the hardware test procedure
 
 - [Real-hardware acceptance](https://github.com/rumahl/rumahl/blob/main/docs/architecture/real-hardware-acceptance.md)
 
+- [Storage and update contract](https://github.com/rumahl/rumahl/blob/main/docs/architecture/storage-and-updates.md)
+
 - [Source repository](https://github.com/rumahl/rumahl)
 
 
 > **Status pages age**
-> Treat this page as a snapshot. The release checklist is the source of truth when the two disagree.
+> Treat this page as a snapshot for rumahl OS 1.0.32. The release checklist is the source of truth when the two disagree.
 
 ---
 
@@ -8148,9 +10800,9 @@ Callers do not select a host path. They name a resource and an operation. The re
 
 URL: https://rumahl.dev/docs/device-setup/
 
-Set up a rumahl OS device in the browser: flash or install the image, account, DHCP, static and Wi-Fi networking, session lock, the default firewall, Secure Boot and A/B updates.
+Set up a flashed rumahl OS device: UEFI disk image, first boot, the five-step web setup wizard, Linux console accounts, persistent networking, HTTP/HTTPS and recovery.
 
-A rumahl OS device boots into a browser setup, not a console wizard. This page covers the UEFI image and the installer, the three setup steps, automatic, static and Wi-Fi networking, the default firewall, Secure Boot and A/B system updates.
+A flashed rumahl OS device boots to a console address screen and a browser-based setup, not a text-mode wizard. This page covers the UEFI disk image, first boot, the five-step setup wizard, local Linux accounts, persistent networking, HTTP/HTTPS and updates.
 
 
 
@@ -8159,159 +10811,160 @@ A rumahl OS device boots into a browser setup, not a console wizard. This page c
 
 ## 1. Flash the image
 
-The real-hardware target is an x86-64 UEFI image with a read-only system partition and a persistent data partition. Build it with `rumahl_x86_64_uefi_defconfig`, then write the whole disk image:
+The real-hardware target is an x86-64 UEFI GPT disk image with a boot partition, two read-only system slots (`root_a` and `root_b`) with their own kernels, and a 20 GiB persistent `rumahl-data` partition. Build it with `rumahl_x86_64_uefi_defconfig`, then write the whole disk image:
 
 
 
-**flash the whole device**
+**build and flash the UEFI disk image**
 
 ```
+platform-buildroot/image/build.sh \
+  --defconfig rumahl_x86_64_uefi_defconfig \
+  --output buildroot/uefi-output \
+  --artifacts buildroot/uefi-artifacts \
+  --trust-store platform-buildroot/deployment/package-trust-store.json
+
 sudo platform-buildroot/image/flash.sh \
-  build/uefi-output/images/rumahl-disk.img /dev/sdX --grow
+  buildroot/uefi-output/images/rumahl-disk.img /dev/sdX --grow
 ```
 
 
 
-`--grow` expands the data partition to fill the target. Back up anything on the device first; flashing erases it. Boot the device in UEFI mode. Secure Boot must be disabled for the current image because the boot chain is not signed.
+Flashing erases everything on the target device. Boot the device in UEFI mode with Secure Boot disabled for the current image, because the boot chain is not signed yet. `--grow` expands the data partition immediately; normally it is not required because the OS also grows the last partition and its ext4 filesystem automatically at boot and online when the disk is larger than the image.
 
-The same medium is also the installer. Boot it from USB, open the setup page on the device and choose **Install on this device** in the welcome step. The installer writes a GPT disk with an ESP, two root slots and a fresh data partition, copies the running image into both slots, installs GRUB and reboots into the internal disk. Every file on the selected disk is erased; the installer refuses the disk it is running from and any disk smaller than 8 GiB.
+## 2. First boot and the setup screen
 
-## 2. First boot and the setup URL
+On first boot the bootstrap creates the persistent directories, the device CA and initial TLS certificate, and — when a TPM 2.0 device is present — a sealed secret-store key. There is no console login while the device is unprovisioned: **rumahl-setup-screen** owns `tty1` and the optional serial console and shows the rumahl ASCII logo, every current global IPv4/IPv6 address and the browser instruction. If no address is available yet it waits for DHCP and redraws when a lease appears.
 
-The first-boot unit creates the persistent directories, device CA, TLS certificate and the TPM-sealed secret-store key when a TPM exists. It does not block the console waiting for input. Instead, the console and the login page show the addresses where setup is available:
+Open one of the shown addresses in a browser:
 
 
 
-**console hint**
+**setup URL shown on the console**
 
 ```
 https://<device-ip>/
-https://rumahl.local/   (mDNS, when available)
 ```
 
 
 
-Open the address in a browser. The certificate is device-generated and self-signed; accept it once. The setup page is available only while no account exists.
+The certificate is device-generated and self-signed, so accept it once. A link to download `/device-ca.pem` is offered on the setup page, the completion page and the sign-in page so client devices can trust HTTPS properly. The setup page is available only while no account exists.
 
-## 3. The three setup steps
+> **Setup is not interrupted by recovery**
+> The web availability guard treats any platform gateway response below HTTP 500 as proof that the service is running. A first-run setup is therefore never mistaken for a failed platform and pushed into emergency recovery.
+
+## 3. The five-step setup wizard
+
+Setup runs in a modern rumahl OS window with a short logo splash and a five-step wizard. The wizard has a progress bar, Back/Next navigation and inline validation; without JavaScript the same form still submits as one complete page.
 
  1
 
-### Account
+### Language & region
 
-Create the first administrator. It becomes the device owner. The username must start and end with a letter or digit; the password is at least six characters. Inline errors stay next to the field and entered values are kept.
+Choose German or English as the interface language, then the country, time zone and keyboard layout for the device. Changing the country proposes a matching default time zone, and the selected locale is kept for the completion screen.
 
 
  2
 
-### Network
+### Account & device
 
-The page reports the current DHCP or self-assigned address, gateway and DNS. Choose **Scan for networks** to join a Wi-Fi network: pick an SSID, enter the WPA passphrase and the device connects before setup continues. The same controls are in Settings → System → Network.
-
-
- 3
-
-### Device
-
-Name the device. The name appears on the login screen and in the local network. Leave it empty to keep the first-boot default.
-
-
-
-After **Create device**, the setup signs in automatically and opens the desktop with the first-run welcome. There is no second login. The welcome covers personalization, the Store and system updates; it can be replayed from **Settings → System → About**.
-
-## 4. Network modes
-
-
-
-| Mode | Behaviour |
-| --- | --- |
-| DHCP | Tried first. The device gets its address, gateway and DNS from the network. |
-| Self-assigned | If no DHCP server answers, systemd-networkd assigns a tested 169.254.0.0/16 link-local address so the setup page stays reachable. |
-| Wi-Fi (iwd) | Scan and join from the setup page or Settings. The root broker writes the iwd profile with mode 0600; passphrases are never stored by the platform. Only printable-ASCII SSIDs without =, / or \ are accepted. |
-| Static IPv4 | Set in Settings → System → Network. The platform validates the address, gateway, subnet and DNS and asks the privileged host-config broker to write the systemd-networkd configuration and reconfigure the interface. |
-
-
-
-Static configuration is an administrator action. The platform service never writes network files itself; the root broker owns the interface. A change can briefly drop the connection and is applied immediately.
-
-## 5. Session lock and power
-
-
-
-- **Lock** in the quick settings hides the desktop. Unlocking asks for the account password again; the attempt is audited. The lock survives reloads and new tabs.
-
-- **Restart** and **shut down** require an administrator and a confirmation. They call the recovery host broker.
-
-- **Sign out** ends the session and clears the lock state for the next login.
-
-
-## 6. Updates and recovery
-
-System updates come from `github.com/rumahl/rumahl` with stable and beta channels. Releases publish a signed A/B bundle; the platform downloads it, an administrator confirms, and the root updater writes the inactive slot and its kernel.
-
- 1
-
-### Verify
-
-The bundle manifest carries an Ed25519 signature over the version and both payload digests. Unknown keys, a modified manifest or a digest mismatch are rejected before anything is written.
-
-
- 2
-
-### Write the inactive slot
-
-The running slot is never touched. The update writes the new root filesystem and `bzImage` into the other slot and sets `next_entry` in the GRUB environment block.
+Create the primary administrator account: username, display name and device name. The username becomes the real Linux login name and the device name is used for the hostname and mDNS (` .local`).
 
 
  3
 
-### Boot and confirm
+### Security
 
-GRUB boots the new slot once. `rumahl-boot-ok.service` marks the boot successful after the platform and nginx start. If the new slot does not get that far, the second start switches back to the previous slot automatically.
+Choose the account password and a separate recovery password. Both must contain at least 15 characters and be typed twice. The administrator password unlocks the device and its Linux console; the recovery password is independent of every account and only opens the Recovery Environment.
 
 
+ 4
 
-The release workflow can only build the bundle as `rumahl-update- .tar.zst.unsigned`; the signing key never reaches CI. A maintainer signs it offline with `scripts/sign-system-update.sh` and attaches the signed name. A release without that asset offers no in-place update.
+### Accessibility
 
-> **A/B is implemented, hardware acceptance is pending**
-> The slot switch and rollback logic are in the image and covered by unit tests. Run the A/B items in the real-hardware acceptance checklist before relying on OTA in production.
+Adjust text size and switches for stronger secondary text, a stronger focus outline, underlined links, reduced motion and reduced transparency. The preview updates immediately and these choices are saved with the device preferences.
 
-## 7. Default firewall
 
-The image loads an nftables policy at boot: every new inbound connection is dropped except loopback, established/related traffic, ICMP, DHCP, mDNS, HTTPS (443) and the per-installation app host ports. The privileged broker replaces the `app_ports` set whenever an app route is allocated or released. Container apps publish their declared ports on `127.0.0.1` only; LAN access goes through the authenticated nginx app host.
+ 5
 
-Verify the policy on the device with `nft list ruleset` and a LAN port scan. nginx has an ordering dependency on `nftables.service`, so the HTTPS listener never starts before the policy is loaded.
+### Review
 
-## 8. Secure Boot
-
-Secure Boot signing is opt-in. A build with `RUMAHL_SECURE_BOOT_KEY` and `RUMAHL_SECURE_BOOT_CERT` signs the GRUB EFI binary and both slot kernels with `sbsign` and publishes the certificate on the ESP. Enroll that certificate in the firmware `db` to boot with Secure Boot enabled.
-
-Settings → System → About reports the firmware state and whether the running image is unsigned, signed or enforcing. Without the key pair the image is unsigned and Secure Boot must stay disabled; GRUB does not enforce kernel signatures yet.
-
-## What is still missing
+Check language, region, account, device name and accessibility, then finish setup. The completion page offers **Go to sign in** and a separate **Restart device** button.
 
 
 
-- A supported hardware list and a graphical disk picker beyond the setup page; the installer runs from the flashed medium.
+Setup writes the owner account, the hostname, the Linux login record and `device-preferences.json` on the persistent data volume. It marks the device provisioned and **does not reboot on its own**; the administrator can sign in immediately or trigger the restart from the completion page. The owner account has the Administrator role and cannot be reassigned.
 
-- Secure Boot enforcement of kernel signatures and a TPM PCR policy.
+## 4. Linux accounts and the console
 
-- Encryption of the data partition at rest.
+Every rumahl OS account is also a real Linux account. This is not a separate user database that happens to look similar:
 
-- Hardware acceptance of the installer, A/B rollback and the firewall.
+
+
+- **Home and shell:** each account gets `/user/ ` with the standard folders (Desktop, Documents, Downloads, Music, Pictures, Shared, Templates, Videos) and a Linux shell. The home is owned by the Linux user and carries POSIX ACLs so the browser Files app and console edit the same files without exposing them to other accounts.
+
+- **Same credentials:** account creation, password resets, profile/status changes and deletions in web administration update `/var/lib/rumahl/linux-login.tsv`. At boot the Linux authentication service merges it into persistent passwd/shadow/group copies on the data volume before any login starts; disabled accounts get a locked entry and deleted accounts are removed.
+
+- **tty1 login:** after provisioning, `getty@tty1` (and the optional serial getty) provides a normal Linux login prompt. The login banner shows the device hostname and its current IP addresses, refreshed when DHCP changes the address. Before provisioning this getty stays disabled and the setup screen owns the console.
+
+- **Layout:** `/user/ ` for homes, `/user/shared` for the shared folder, `/apps/ ` for app data and `/system` (with `/system/root`) as the read-only system tree. There is no `apt` or `dpkg`; apps are installed through the Store or `rml install`.
+
+- **Session lock and power:** the lock in quick settings survives reloads and asks for the account password on unlock. Restart and shut down require an administrator and confirmation, stop running apps cleanly first and hand browsers over to the restart/shutdown screen.
+
+
+## 5. Network, web access and persistence
+
+The first boot brings up wired networking through systemd-networkd. DHCP is tried first. The device keeps a persistent identity and network settings on the data volume, so a reboot does not present itself as a new client:
+
+
+
+- **Persistent DHCP identity:** the machine ID and DHCP client identifier/DUID live on the persistent data volume, and the last valid IPv4 address is requested again on the next lease. Changing the device name updates the live kernel hostname, mDNS and the device certificate names without changing the DHCP client identifier.
+
+- **Static IPv4:** in Settings → Network an administrator can switch a wired adapter from automatic DHCP to manual/static and enter address, subnet prefix, gateway and DNS servers. Values are validated inline; applying briefly interrupts the connection and updates the persistent network profile through the privileged host broker.
+
+- **Wi-Fi:** Settings → Network manages wireless networks through iwd. Scan and join WPA2/WPA3 or open networks, add hidden SSIDs, and forget saved networks with confirmation. Profiles are stored with owner-only permissions and passphrases are never kept by the platform service.
+
+- **HTTP and HTTPS in parallel:** rumahl OS listens on port 80 and port 443 at the same time. There is no forced redirect and no HSTS header; app frames, session cookies and app hosts follow the protocol of the request. Settings → Network → Web access offers **Redirect HTTP to HTTPS**, which is off by default and forwards HTTP shell and app addresses when enabled.
+
+- **Service worker:** browsers only register the offline service worker on trusted HTTPS. Trust the device certificate via `/device-ca.pem` on client devices; over HTTP the OS works without a service worker and the boot/recovery screen still functions.
+
+- **Device name:** the chosen name is published over mDNS as ` .local`, and the settings page lists all access addresses for other displays and devices.
+
+
+## 6. Recovery password and Recovery Environment
+
+Setup stores only an Argon2id verifier for the recovery password in the recovery authentication file. It is separate from the account password and is required for both the Live and Boot Recovery Environment. If it was not saved, it can be provisioned again from the host console or an administrative host using the recovery password helper. Recovery access and the difference between the always-available Live environment and the Boot environment with root are described in [Recovery environment](/docs/os-recovery/).
+
+## 7. Boot menu, updates and storage
+
+The GRUB boot menu lists the active slot as **rumahl OS**, the other slot as **rumahl OS (Backup)** and the dedicated **rumahl Recovery Environment** entry. System updates use signed A/B bundles, write only the inactive slot, back up the state databases before a schema migration and automatically fall back after failed boot attempts. Applying an update never reboots the device by itself: the update page shows an explicit restart button and waits for the device to return.
+
+The data partition starts at 20 GiB and grows automatically to fill a larger disk. Storage warnings appear at 90 % and become critical at 95 %, with the global toast reserved for the critical threshold. Details are in [Storage & updates](/docs/storage-updates/).
+
+## What is not part of the image yet
+
+
+
+- There is no graphical installer or installer media; write the disk image to the device and boot it.
+
+- Secure Boot signing and enforcement, TPM PCR/measured-boot binding of the update policy and full-disk encryption are still open. Personal file content is encrypted at rest with a TPM-backed or local key.
+
+- Physical hardware acceptance of installation, A/B rollback and recovery remains pending; there is no support promise.
+
+- A signed release bundle is produced by the build with a maintainer-held key; an image without the update helper reports system updates as unsupported.
 
 
 ## Next
 
 
 
-- [Local setup](/docs/quickstart/) — run the developer server and import your first app.
+- [rumahl OS overview](/docs/os/) — desktop, apps, recovery and settings.
 
-- [Runtime kinds](/docs/runtime-kinds/) — what apps can do on the device.
+- [Storage & updates](/docs/storage-updates/) — data growth, thresholds, signed bundles and rollback.
 
-- [Storage & updates](/docs/storage-updates/) — data and update boundaries.
+- [Recovery environment](/docs/os-recovery/) — Live and Boot recovery tools.
 
-- [Troubleshooting](/docs/troubleshooting/) — setup, network and install failures.
+- [Local setup](/docs/quickstart/) — run the developer server on loopback.
 
 ---
 
@@ -8708,101 +11361,134 @@ The state volume is private to the platform. App data, databases and secrets are
 
 URL: https://rumahl.dev/docs/storage-updates/
 
-Volumes, private state, schema safety and the current boundary around system updates.
+Volumes, the 20 GiB auto-growing data partition, storage budgets and warnings, schema backup, signed A/B system updates, rollback and the boot menu.
 
-The state volume is private platform data. Apps address resources; the platform resolves paths and owns the update boundary.
-
-
-
-## Volumes
+The system lives in two read-only A/B slots; apps, personal files and state live on one persistent data volume. Updates replace the inactive slot without touching the data and back up the state databases before any migration.
 
 
 
-| Area | Purpose |
-| --- | --- |
-| State volume | Platform database, accounts, operations, app settings, secrets and asset roots |
-| App assets | Published immutable web assets under the installation root |
-| App data | Provider-managed storage disclosed through logical resources |
-| Recovery state | Diagnostics, quarantine and recovery settings behind the recovery broker |
+## Volumes and layout
 
 
 
-The state volume is not a public web root. App hosts serve only their own published asset tree; shell APIs never route to arbitrary host paths.
-
-## Schema safety
-
-
-
-- Database representations stay outside domain types.
-
-- Migrations are ordered and validated against the current schema.
-
-- A provider snapshot precedes a schema migration; a failed health check rolls back with the runtime.
-
-- Apps cannot choose a host path, DSN or database engine.
-
-- Uninstall retains data in an inaccessible state until an explicit purge policy exists.
+| Area | Purpose | Lifecycle |
+| --- | --- | --- |
+| System slot A / B | Read-only root filesystem with the OS, rumahl services and per-slot kernel. | Replaced by an A/B update; never written while running. |
+| Persistent data volume | rumahl-data, mounted at /var with /user, /apps and state under /var/lib/rumahl. | Survives updates and both slots; backed up by recovery. |
+| User homes | /user/ with real Linux ownership and POSIX ACLs; /user/shared is shared by every account. | Persistent and included in complete backups. |
+| App data | /apps/ private to each installed app plus provider-managed storage. | Kept across app updates; removable through uninstall or recovery backups. |
+| State and secrets | SQLite account, platform, preference and file databases plus the secret store and recovery state. | Owner-only private state; never mounted into app-visible paths. |
 
 
-> **App updates and OS updates are different programs**
-> App updates use the OS-owned install journal and keep app data. OS updates have a fixed release source but no A/B activation or rollback yet; an image that does not ship the privileged updater reports system updates as unsupported and must be reflashed.
+
+The system disk is read-only at runtime, which is why `/system` (including `/system/root`) cannot change while the OS runs. Personal file content is sealed per row with AES-256-GCM under the OS key provider (TPM-sealed when a usable TPM key is present, otherwise a local owner-only key). App settings and secrets are write-only from the browser and encrypted in storage.
+
+## Data partition growth
+
+The UEFI image ships a 20 GiB `rumahl-data` partition so apps have room out of the box. It is not fixed to that size:
+
+
+
+- At boot, `rumahl-grow-data.service` expands the last partition to the end of a larger disk and grows the ext4 filesystem before `/var` is mounted. Flashing the image onto a 256 GB disk needs no manual partitioning.
+
+- While the system runs, `rumahl-grow-data-online.timer` re-checks the disk in the background (throttled to 30-second real checks and skipped during first-run setup) and grows the last partition and mounted ext4 filesystem live when the disk was enlarged.
+
+- `flash.sh --grow` can also grow the partition immediately after writing the image.
+
+- Free space is measured on the real data volume (`/var`) everywhere in the UI. Before downloading or installing a system update and before installing or updating apps, the OS checks available space, keeps a reserve and rejects the action with a readable `storage-full` error instead of failing mid-write.
+
+
+## Storage budgets, memory and warnings
+
+### Personal files and app data
+
+Personal file size and account storage are unlimited by default and bounded only by free disk space; administrators can set per-account limits in GB or leave them unlimited. App data starts from a 16 GiB baseline budget, but the effective budget grows dynamically with free space so apps with large libraries are possible, including beyond 16 GiB. The storage page shows the effective budget per app and lets administrators set a minimum budget rather than a hard cap that starves apps when disk space is available.
+
+### App memory
+
+Each container app gets an automatic memory budget equal to the device’s RAM minus a reserve for rumahl OS services and page cache (25 % of RAM, clamped between 512 MiB and 2 GiB). There is no 16 GiB cap on large devices. An administrator can set a smaller custom limit; when the app reaches 75 % of that limit, it grows automatically (doubling and adding headroom, capped at the app budget) without restarting the app and without taking the OS reserve. rumahl OS services are protected from app memory pressure by cgroup priority/OOM ordering and are never throttled or OOM-killed by an app limit.
+
+### Warnings
+
+
+
+| Usage | Level | Where it appears |
+| --- | --- | --- |
+| Below 90 % | Normal | No warning. |
+| 90 % and above | Warning | Storage settings show the warning on the system volume and on each affected volume; an exclamation marker appears on Settings → System → Storage and on volumes in Hardware; the Activity Manager overview shows a storage banner with free space and a Manage storage action. |
+| 95 % and above | Critical | All of the above switch to the critical message, and a single global toast warns once with Manage storage and Later. The global toast is reserved for this critical level and does not return for the same condition after dismissal; installations and updates stop on free-space checks. |
+
+
+
+## Schema safety and state snapshots
+
+
+
+- Database representations stay outside domain types. Every state database records its schema version in `PRAGMA user_version`; startup verifies it and refuses to run against a database written by a newer binary.
+
+- A new slot migrates in a transaction. Before an update touches the schema, the updater snapshots the state databases into an owner-only pre-update backup directory.
+
+- Apps cannot choose a host path, DSN or database engine; logical resources are resolved by the platform.
+
+- App installs and updates use a durable operation journal so a crash between providers can be resumed or compensated.
+
 
 ## System updates
 
-The platform checks the fixed repository [github.com/rumahl/rumahl](https://github.com/rumahl/rumahl). Releases are selected by channel: stable releases are not pre-releases; beta includes pre-releases and `-beta`/`-rc` tags. The channel and stable auto-download are device settings.
+System updates come from releases of [github.com/rumahl/rumahl](https://github.com/rumahl/rumahl). Stable and beta channels are device settings; stable releases are downloaded automatically only when that option is on. An unsigned bundle, an unknown key, a modified manifest or a digest mismatch is rejected before any partition is written.
 
 
 
-- The platform fetches the release list, downloads the signed A/B bundle named `rumahl-update- .tar.zst` and verifies its digest. The full disk image is a reflash artifact and is never applied in place.
-
-- A bundle is a zstd-compressed tar with a `manifest.json`, `rootfs.ext4` and `bzImage`. The manifest is signed with Ed25519 over the version and both payload digests.
-
-- Applying requires an administrator. The platform asks the root host-config broker; the privileged updater verifies the signature against `/etc/rumahl/system-update-keys.json`, verifies both digests, writes the inactive slot and its kernel, and arms the GRUB environment block.
-
-- GRUB boots the new slot once. `rumahl-boot-ok.service` marks a successful start; two unsuccessful starts switch back to the previous slot. The running slot is never written.
-
-- An unsigned bundle, an unknown key or a digest mismatch is rejected before any partition is written. CI only builds the bundle as `*.tar.zst.unsigned`; a maintainer signs it offline with `scripts/sign-system-update.sh`.
-
-- An image without A/B slots or the updater reports system updates as **unsupported** and disables install. Debug builds and `RUMAHL_OS_CHANNEL=dev` never contact the release repository.
-
-
-The release workflow builds the UEFI image on a `v*` tag, compresses it to `rumahl-os- .img.zst`, builds the unsigned update bundle, publishes `SHA256SUMS` and creates the GitHub release. The installed version comes from `RUMAHL_OS_VERSION` in the image environment.
-
-> **A/B is implemented, hardware acceptance is pending**
-> The slot switch and rollback are covered by unit tests and the acceptance checklist. Do not promise production OTA until the real-hardware run is recorded.
-
-## App update boundary
-
-An app update needs more than replacing files: provider snapshot, schema migration, health check and rollback must agree. The platform must not advertise a new version before the updated runtime passes its health check.
-
-
-
-**update contract**
+**system update contract**
 
 ```
-stage update
-  → provider snapshot
-  → migrate
-  → start updated runtime
-  → health check
-  → commit or rollback runtime + data together
+release check (stable/beta channel)
+  → signed bundle rumahl-update-<version>.tar.zst
+    contains rumahl-update.json, rumahl-update.sig.json, rootfs.ext4, bzImage
+  → Ed25519 signature + payload sizes + SHA-256 digests verified
+  → compatibility, minimum installed version and schema range checked
+  → free-space check on the data volume
+  → snapshot state databases (pre-update backup)
+  → write inactive root slot + matching kernel
+  → arm GRUB: pending=<inactive>, fallback=<running>, tries=3
+  → explicit Restart rumahl OS (never automatic)
+  → new slot boots, platform starts, slot is confirmed
+  → failure before confirmation: automatic fallback restores previous slot + database backup
 ```
 
 
 
-## Backups and recovery
 
-Recovery has its own Rust-served surface and a separate trust boundary. Host power and maintenance actions require the recovery broker, peer-UID checks and an explicit operator allowlist. A shell session does not grant maintenance rights.
+
+- **Version choice:** the update center offers the newest patch on the current minor line, the newest release on the current major line and the newest overall release (patch, minor or major). A major jump is never merged with current-version patches; the administrator chooses. The recommended default prefers patching the current major line when one is available.
+
+- **Administrator only:** installing a system update and rolling back require an administrator account. Downloading can be prepared beforehand; the downloaded bundle can be deleted again before install, and the disk is checked before download.
+
+- **Release notes:** the update detail shows “What’s new” taken from the GitHub release body (annotated tag message, `RELEASE_NOTES.md` or commit message fallback), not a separately invented description.
+
+- **No automatic reboot:** after the inactive slot is armed the update page shows “Restart required to finish the update” with an explicit **Restart rumahl OS** button. The frontend shows the restart handover, polls until the device is healthy again and returns to the shell. Setup likewise never reboots on its own.
+
+- **Sequential updates:** with *Install updates one after another* enabled, the updater persists the selected target and walks every intermediate release up to it one reboot at a time, passing each schema migration and boot confirmation automatically. Changing channel, disabling the feature, a manual rollback or a failed apply clears the chain.
+
+- **Rollback:** after a successful update, an administrator can explicitly roll back to the previous slot; the pre-update database backup is restored before the previous platform binary opens the databases. Rollback is armed for the next boot and, like an update, waits for an explicit restart.
+
+- **Development builds:** a normal dev/debug build does not contact the release repository and reports system updates as disabled. An image explicitly built with `--update-server http://
+
+:3400` accepts only that baked private origin and still verifies every bundle signature against the baked update trust store. - **Release workflow:** a `v*` tag builds the UEFI image, signed update bundle, `SHA256SUMS` and GitHub Release automatically using the repository signing secret. `build.sh --update-key` produces the same signed bundle locally. > **Hardware acceptance is still pending** > The A/B slot switch, boot counter, automatic fallback, database restore and manual rollback are covered by tests and the release workflow. Physical hardware acceptance and power-loss fault injection should be recorded before relying on OTA in production; Secure Boot enforcement and TPM-bound update policy are separate open work. ## App updates and backups App updates are separate from OS updates. An app update uses the OS-owned install journal, keeps app data, takes provider snapshots where needed, migrates, starts the updated runtime, runs a health check and commits or rolls back runtime and data together. The platform never advertises a new version before the updated runtime passes its health check, and the Store certificate for a source must be trusted before its update can install. Automatic app updates are a setting in Settings → Updates.
+
+Recovery provides complete state backups (accounts, personal files, apps, containers and state), restore with an additional safety backup, and scheduled automatic backups. Restore requires a compatible backup for the same device, configuration and system build, reboots into safe mode and invalidates all login sessions. See [Recovery → backups](/docs/os-recovery/#backups).
 
 ## Next
 
 
 
-- [App lifecycle and data](/docs/app-lifecycle/) — the operation journal.
+- [Recovery environment](/docs/os-recovery/) — backups, repair and safe mode.
 
-- [Secrets and storage](/docs/secrets/) — encryption and delivery.
+- [Device setup](/docs/device-setup/) — flashing, first boot and networking.
 
-- [API reference](/docs/api/) — recovery and filesystem routes.
+- [Settings → Updates](/docs/os-settings/#updates) — the user-facing update centre.
+
+- [App lifecycle and data](/docs/app-lifecycle/) — the app operation journal.
 
 ---
 
@@ -8810,27 +11496,31 @@ Recovery has its own Rust-served surface and a separate trust boundary. Host pow
 
 URL: https://rumahl.dev/docs/shell-ui/
 
-One address, two presentations, route ownership, shell snapshots, preferences and theme contracts.
+One address, three presentations, route ownership, shell snapshots, preferences and theme contracts.
 
-The rumahl OS shell owns OS-level navigation, window behavior and preference state. Apps provide content through explicit contracts; they do not take over the shell.
+The rumahl OS shell owns OS-level navigation, window behavior, notifications, the file picker and preference state. Apps provide content through explicit contracts; they do not take over the shell. For the user-facing guide see [Desktop, launcher and windows](/docs/os-desktop/).
 
 
 
-## One address, two presentations
+## One address, three presentations
 
-The same HTTPS origin serves the authenticated desktop shell and the login/SSR entry. The gateway preserves the exact origin for session and CSRF checks. The shell can render desktop and launcher modes without changing the platform boundary.
+The same origin serves the authenticated shell over HTTP or HTTPS and the login/setup/SSR entry. The gateway preserves the request origin for session, cookie and CSRF checks. Desktop, Launcher and Mobile are presentation modes of the same shell and platform boundary; on phones the Mobile shell is the default and the experimental desktop opens after rotation.
 
 
 
 | Route area | Owner |
 | --- | --- |
 | / | Shell document and client router |
-| /app/:appId/* | Installed app host, resolved by the platform |
-| /settings/* | Shell settings surfaces |
-| /recovery | Separate recovery environment served by Rust |
+| /app/:appId/* | Installed app host or first-party app window resolved by the platform |
+| /settings/* | Shell settings surfaces (account, personalization, apps, updates, OS mode, system, administration) |
+| /activity | Activitys: events, system journal, container archive, app logs and app operations |
+| /recovery | Separate Live/Boot Recovery Environment served independently of the shell bundles |
+| /setup, /login | First-run web setup and sign-in served by the gateway |
 | /api/v1/* | Platform API, never app-rendered |
 
 
+
+First-party apps and installed apps share the same window chrome. First-party apps may declare a `customTopbar` so their search, actions and titles live in the native titlebar while dragging, window controls and fullscreen remain owned by the shell. When fullscreen hides the titlebar, those actions move into the app surface. The shell also intercepts browser file inputs from web and server apps and opens the rumahl OS file picker instead of a native OS dialog.
 
 ## Snapshot contracts
 
@@ -8913,6 +11603,10 @@ Shell changes must be checked in the real shell at desktop and narrow widths, wi
 ## Next
 
 
+
+- [Desktop, launcher and windows](/docs/os-desktop/) — the user-facing shell guide.
+
+- [Settings reference](/docs/os-settings/) — themes, accessibility, OS mode and administration.
 
 - [Hosting and bridge](/docs/app-hosting/) — launch leases and isolation.
 
