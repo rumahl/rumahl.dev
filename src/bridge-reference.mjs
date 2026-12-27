@@ -37,13 +37,13 @@ ${code('ts', `const rumahl = connectRumahlBridge({
   handshakeRetryMs: 600
 });
 
-// The shell must acknowledge the handshake before app identity is known.
+if (!rumahl.available) {
+  // Standalone browser preview: ready() never settles without a parent shell.
+}
+
+// Inside the shell, wait for the handshake before using app identity.
 const welcome = await rumahl.ready();
 // { appId: "com.example.notes", methods: ["os.info", "os.theme.get", ...] }
-
-if (!rumahl.available) {
-  // Standalone browser preview.
-}
 
 rumahl.appId; // string | null
 
@@ -147,6 +147,7 @@ ${code('css', `.panel {
 }`, 'app/theme.css')}
 
 <h2 id="notification">Notifications</h2>
+<p>For a task-oriented walkthrough including manifest changes, buttons and error handling, see the <a href="/docs/notifications/">send notifications guide</a>.</p>
 ${code('ts', `await rumahl.notify({
   title: "Backup complete",
   message: "42 files copied to the NAS.",

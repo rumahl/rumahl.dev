@@ -57,6 +57,8 @@ A separate, model-readable documentation surface. Same source as the human docs,
 
 - If a page labels something as unavailable, repeat that limit in the answer.
 
+- Task guides are at `/docs/guides/` and exact lookup tables are at `/docs/reference/`.
+
 
 ## Current status
 
@@ -70,6 +72,8 @@ rumahl OS is in development; the current development image is 1.0.32. The develo
 | --- | --- |
 | rumahl OS | Setup and networking, desktop, files, editor, terminal, Store and apps, Activity Manager and logs, Settings, recovery, storage and updates |
 | Apps | Build, package, host, connect, APIs and SDKs — the largest developer area |
+| Guides | Task recipes: notifications, settings and secrets, HTTP requests, app-to-app capabilities |
+| Reference | Lookup tables for bridge methods, permissions, manifest fields, routes, limits and errors |
 | Stores | Sources, custom storefronts, publishing and trust |
 | Themes | RUI authoring, tokens, packaging and install |
 | Platform | Architecture, identity, data and shell contracts |
@@ -2388,17 +2392,17 @@ Stores publish the signed packages you build here. The OS Store frontend stays t
 
 ---
 
-## Local setup
+## Quickstart — run the rumahl shell
 
 URL: https://rumahl.dev/docs/quickstart/
 
-Install the rumahl OS developer environment, trust the local certificate and open your first local session.
+Quickstart for rumahl OS: start the developer shell in a few commands, trust the local certificate, sign in and move on to your first app.
 
-Run the rumahl OS developer server on Linux or WSL2. You’ll trust the local HTTPS certificate, open the shell in your browser and create a test account you can use to import your first app.
+Run the rumahl OS developer server on Linux or WSL2 in a few commands. Trust the local HTTPS certificate, open the shell in your browser and sign in with the generated test account. Then continue to your first app.
 
 
 
-Once you can sign in to the local shell, you’re ready to [build and import the Notes app](/docs/build-an-app/).
+Once you can sign in to the local shell, you’re ready to [build and import the Notes app](/docs/build-an-app/). If you only want to click around first, open the [browser demo](https://demo.rumahl.com).
 
 
 
@@ -2575,6 +2579,8 @@ Sign out, sign in again, then restart the server. Local accounts and sessions li
 
 - [Build your first app](/docs/build-an-app/) — package, sign, import and launch your first app.
 
+- [How-to guides](/docs/guides/) — send notifications, save settings, call a service or share data between apps.
+
 - [Apps overview](/docs/apps/) — the full app development path.
 
 - [Troubleshooting](/docs/troubleshooting/) — diagnostics for import, launch, bridge and consent.
@@ -2585,7 +2591,7 @@ Sign out, sign in again, then restart the server. Local accounts and sessions li
 
 URL: https://rumahl.dev/docs/build-an-app/
 
-A complete guide to packaging, signing, importing and launching a web app on rumahl OS.
+A complete, working guide to bundling, signing, importing and launching a web app on rumahl OS.
 
 Build a small Notes app that runs in the rumahl shell. You’ll sign and import a web package, use the bridge to expose search to other apps and check what happens when the user denies access.
 
@@ -2636,17 +2642,22 @@ You do not need to publish this app to a store yet. The goal is to understand th
 
 
 
-- A running developer server, as described in [local setup](/docs/quickstart/).
+- A running developer server, as described in [quickstart](/docs/quickstart/).
 
-- The rumahl source checkout with the package CLI available.
+- The rumahl source checkout for the `rumahl-package` signing CLI.
 
-- A terminal and a browser profile that trusts the development certificate.
+- Node.js 22+ and pnpm for the app project and its bundler.
 
-- No published npm package is required; the CLI runs from the repository.
+- A terminal and a dedicated browser profile that trusts the development certificate.
 
+
+The app project uses the published npm packages for the bridge and contracts, and `esbuild` to produce one local bundle. The signing CLI is still built from the rumahl repository; the guide shows the exact command.
 
 > **First time here?**
-> Complete Local setup first. You need a running developer server and a browser profile that trusts the local certificate before the import steps will work.
+> Complete Quickstart first. You need a running developer server and a browser profile that trusts the local certificate before the import steps will work.
+
+> **Using an existing rumahl OS device?**
+> This tutorial imports a local test package through the developer server. A real device installs signed packages through the Store; use the developer server for building and testing the package before you publish it.
 
 ## Understand the three boundaries
 
@@ -2674,18 +2685,22 @@ The shell asks the platform to launch the app. Rust re-reads the live account, s
 
 
 
-## 1. Create the package
+## 1. Create the app project
 
-Start with a clean directory outside the shell source. The name of the folder is not the app identity; the manifest decides that.
+Start with a clean directory outside the shell source. The folder name is not the app identity; the manifest decides that. Keep source files in `src/` and the signed package in `dist/notes/`.
 
 
 
 **shell**
 
 ```
-mkdir -p notes-app/dist/notes
+mkdir -p notes-app/src notes-app/dist/notes
 cd notes-app
-cat > dist/notes/index.html <<'HTML'
+pnpm init
+pnpm add @rumahl/bridge-client@0.1.0 @rumahl/contracts@0.1.0
+pnpm add -D esbuild
+
+cat > src/index.html <<'HTML'
 <!doctype html>
 <html lang="en">
   <head>
@@ -2704,7 +2719,7 @@ cat > dist/notes/index.html <<'HTML'
 </html>
 HTML
 
-cat > dist/notes/style.css <<'CSS'
+cat > src/style.css <<'CSS'
 body {
   margin: 0;
   font: 16px/1.6 system-ui, sans-serif;
@@ -2718,7 +2733,7 @@ CSS
 
 
 
-Keep every URL relative. The app is served under a lease path, not at the host root, and navigation must not assume a fixed mount point. The tutorial keeps the package at `dist/notes/` so the signing command and the manifest refer to the same root.
+Keep every URL relative. The app is served under a lease path, not at the host root, and navigation must not assume a fixed mount point. The build copies only the public output into `dist/notes/`.
 
 ## 2. Write the manifest
 
@@ -2726,7 +2741,7 @@ The manifest is the contract. It declares the app identity, runtime, entrypoint,
 
 
 
-**dist/notes/package.json**
+**manifest.template.json**
 
 ```
 {
@@ -2761,18 +2776,16 @@ The manifest is the contract. It declares the app identity, runtime, entrypoint,
       }
     ]
   },
-  "files": [
-    { "path": "index.html", "size": 512, "sha256": "<hex digest>" },
-    { "path": "style.css", "size": 420, "sha256": "<hex digest>" },
-    { "path": "main.js", "size": 1300, "sha256": "<hex digest>" }
-  ]
+  "files": []
 }
 ```
 
 
 
-> **The digest values are not placeholders in a real package**
-> The signing and verification CLI computes and checks the exact bytes. Generate the final manifest from your build rather than hand-editing digests.
+Write this as `notes-app/manifest.template.json`, outside the package root. The signing command below reads the template, hashes every payload file in `dist/notes/`, writes the final `dist/notes/package.json` and creates `dist/notes/package.sig.json`.
+
+> **The signer owns the file list**
+> Do not hand-edit digests. rumahl-package sign recomputes every file size and SHA-256 digest and replaces files[] in the signed manifest.
 
 ### What each field means
 
@@ -2790,60 +2803,75 @@ The manifest is the contract. It declares the app identity, runtime, entrypoint,
 
 
 
-## 3. Add the app logic
+## 3. Add the app logic and bundle it
 
-The app must not fetch the shell API with a session cookie it does not have. It talks through the bridge, and the platform decides what the app is allowed to do.
-
-
-
-**dist/notes/main.js**
-
-```
-import { connectRumahlBridge } from "@rumahl/bridge-client";
-
-const rumahl = connectRumahlBridge();
-await rumahl.ready();
-
-const notes = [
-  { id: '1', title: 'Buy oats', body: 'The good ones, not the dust.' },
-  { id: '2', title: 'Water the monstera', body: 'Every second Tuesday.' }
-];
-
-// Publish a capability. The platform decides whether a caller may invoke it.
-rumahl.provide('com.example.notes.search', async (invocation) => {
-  const query = String(invocation.resource?.key ?? '').toLowerCase();
-  return notes
-    .filter((note) => `${note.title} ${note.body}`.toLowerCase().includes(query))
-    .map((note) => ({ id: note.id, title: note.title }));
-});
-```
-
-
-
-The client is framework-agnostic and safe outside rumahl OS: when there is no parent shell, `available` is `false` and calls reject. It performs the `hello`/`welcome` handshake before exposing typed helpers.
-
-Keep the return shape of a capability stable and document it with the app. A caller receives the result through the platform, not through a direct app-to-app channel.
-
-## 4. Sign and verify
-
-Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets.
+The app must not fetch the shell API with a session cookie it does not have. It talks through the bridge, and the platform decides what the app is allowed to do. Because the bridge client is an npm package, bundle it into a local file before signing.
 
 
 
 **shell**
 
 ```
-cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \
+cat > src/main.js <<'JS'
+import { connectRumahlBridge } from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+if (rumahl.available) await rumahl.ready();
+
+const notes = [
+  { id: "1", title: "Buy oats", body: "The good ones, not the dust." },
+  { id: "2", title: "Water the monstera", body: "Every second Tuesday." }
+];
+
+// Publish a capability. The platform decides whether a caller may invoke it.
+rumahl.provide("com.example.notes.search", async (invocation) => {
+  const query = String(invocation.resource?.key ?? "").toLowerCase();
+  return notes
+    .filter((note) => (note.title + " " + note.body).toLowerCase().includes(query))
+    .map((note) => ({ id: note.id, title: note.title }));
+});
+JS
+
+pnpm exec esbuild src/main.js --bundle --format=esm --outfile=dist/notes/main.js
+cp src/index.html src/style.css dist/notes/
+```
+
+
+
+Now `dist/notes/` contains `index.html`, `style.css` and the bundled `main.js`. The import uses relative paths only. If you need to change the UI, edit `src/` and rerun the build and sign steps.
+
+The client is framework-agnostic and safe outside rumahl OS: when there is no parent shell, `available` is `false` and calls reject instead of hanging. It performs the `hello`/`welcome` handshake before exposing typed helpers.
+
+Keep the return shape of a capability stable and document it with the app. A caller receives the result through the platform, not through a direct app-to-app channel.
+
+## 4. Sign and verify
+
+Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets. Build the package CLI once from your rumahl checkout, then use the binary from `notes-app`.
+
+
+
+**shell**
+
+```
+# Run from the rumahl repository checkout.
+cargo build --release -p rumahl-app-packages --bin rumahl-package
+
+# Back in notes-app, point at the built binary.
+export RUMAHL_REPO=/path/to/rumahl
+export RPKG="$RUMAHL_REPO/target/release/rumahl-package"
+
+"$RPKG" keygen \
   --key-id example-1 \
   --publisher com.example \
-  --keystore keys/example.json
+  --keystore keys/example.json \
+  --trust-store trust.json
 
-cargo run -p rumahl-app-packages --bin rumahl-package -- sign \
+"$RPKG" sign \
   --package dist/notes \
-  --manifest dist/notes/package.json \
+  --manifest manifest.template.json \
   --keystore keys/example.json
 
-cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
+"$RPKG" verify \
   --package dist/notes \
   --trust-store trust.json
 ```
@@ -2852,31 +2880,96 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
 
 A successful verify proves the manifest bytes and every listed payload file are intact. It does not prove the app is safe, useful or compatible with the current OS build.
 
+After signing, `dist/notes/` contains `package.json`, `package.sig.json`, `index.html`, `style.css` and `main.js`. Keep `keys/` and `trust.json` outside the package root.
+
 ## 5. Import the package
 
-Use a live shell session and the exact shell origin. The import endpoint is a mutating request and requires the same-origin check.
+Use a live shell session and the exact shell origin. The import endpoint is a mutating request and requires the same-origin check. It accepts a JSON envelope, not a raw archive, and the Rust importer checks the signature and every digest again.
+
+You need two values from your signed-in local browser: the session cookie and the browser profile id. In the browser console on `https://localhost:8443`, print the profile id:
 
 
 
-**POST /api/v1/shell/apps/import**
+**browser console**
+
+```
+localStorage.getItem("rumahl.browser-profile.v1")
+```
+
+
+
+Copy the `__Host-rumahl_session` cookie from the same dedicated browser profile into a local `session.txt` cookie jar. Never commit the cookie or the jar.
+
+
+
+**terminal**
+
+```
+export RUMAHL=https://localhost:8443
+export RUMAHL_DEVICE="<browser-profile-id-from-the-console>"
+```
+
+
+
+Generate a complete envelope from every file in the package root, including `style.css`:
+
+
+
+**shell**
+
+```
+node <<'NODE'
+const fs = require("node:fs");
+const path = require("node:path");
+
+const dir = "dist/notes";
+const files = ["package.json", "package.sig.json", "index.html", "style.css", "main.js"];
+const document = {
+  importVersion: 1,
+  files: files.map((file) => ({
+    path: file,
+    content: fs.readFileSync(path.join(dir, file)).toString("base64")
+  })),
+  device: process.env.RUMAHL_DEVICE,
+  installOrigin: "store"
+};
+fs.writeFileSync("import.json", JSON.stringify(document));
+NODE
+```
+
+
+
+
+
+**shell**
+
+```
+curl --cookie session.txt \
+  -H "Origin: $RUMAHL" \
+  -H "Content-Type: application/json" \
+  --data-binary @import.json \
+  "$RUMAHL/api/v1/shell/apps/import"
+```
+
+
+
+
+
+**import response**
 
 ```
 {
   "importVersion": 1,
-  "files": [
-    { "path": "package.json", "content": "<base64>" },
-    { "path": "package.sig.json", "content": "<base64>" },
-    { "path": "index.html", "content": "<base64>" },
-    { "path": "main.js", "content": "<base64>" }
-  ],
-  "device": "<device-id>",
-  "installOrigin": "store"
+  "id": "com.example.notes",
+  "installationId": "0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f",
+  "title": "Notes",
+  "version": "0.1.0"
 }
 ```
 
 
 
-The import endpoint accepts a JSON envelope, not a raw archive. The shell sends the same verified files it received from a package document; the Rust importer checks the signature and every digest again. The request body is capped at 32 MiB.
+The import endpoint accepts up to 32 MiB. If you add another asset, add it to the `files` array and to the manifest entrypoint tree; an unlisted file inside the package is rejected by verification.
 
 The successful response contains the installation identity. Keep that value: launch, settings and data routes are scoped to the installation, not just the app ID.
 
@@ -2975,7 +3068,7 @@ A capability is an operation, not a permission. First-party and third-party apps
 
 ```
 const rumahl = connectRumahlBridge();
-await rumahl.ready();
+if (rumahl.available) await rumahl.ready();
 
 // Provider: register a handler inside the hosted app.
 rumahl.provide('com.example.notes.search', async (invocation) => {
@@ -3008,7 +3101,7 @@ Test the app in the same order the platform checks it. A successful page load is
 | Wrong or expired lease | Frame rejected; renewal or retry required |
 | Unknown bridge method | Refused, never silently executed |
 | Settings secret read | Never returned as plaintext |
-| Network request without consent | 403 with approval-required |
+| Network request without consent | Consent dialog opens; declining leaves the feature unavailable |
 | Uninstall | Grants and consents are revoked; data follows the retention policy |
 | A second account | Sees only its own catalog, grants and settings |
 
@@ -3046,6 +3139,8 @@ Test the app in the same order the platform checks it. A successful page load is
 ## Where to go next
 
 
+
+- [How-to guides](/docs/guides/) — send notifications, save settings, call a service or share data between apps.
 
 - [App packages and manifest](/docs/app-packages/) — every field, limit and runtime kind.
 
@@ -3700,9 +3795,9 @@ A web or container app may register as an OIDC relying party during installation
 
 URL: https://rumahl.dev/docs/runtime-kinds/
 
-How web, container and native apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing.
+How web, container, native and rumahl Linux Runtime apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing.
 
-All three runtimes ship with an install and launch path. They differ in isolation, launch surface and operational contract. This page states what ships for each runtime, then lists the platform programs that are still missing.
+Web, container and native apps share signed packages and the OS Store, while rumahl Linux Runtime (RLR) is an optional system runtime for classic Linux apps. They differ in isolation, launch surface and operational contract. This page states what ships for each runtime, then lists the platform programs that are still missing.
 
 
 
@@ -3718,6 +3813,7 @@ All three runtimes ship with an install and launch path. They differ in isolatio
 | web | available | Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at store.rumahl.com; the installer runs from the setup page, and a support period is a separate program. |
 | container | available | Signed package with one embedded image or digest-pinned runtime.services, per-app Docker network, HTTP endpoint readiness, app-host launch and shared service providers. A general non-HTTP action bridge is still missing. |
 | native | available | Signed executable, admin opt-in, publisher allowlist, one-time consent, supervisor staging, bubblewrap sandbox and headless start/stop. Brokered capabilities and syscall hardening are still missing. |
+| rumahl Linux Runtime | system runtime | RLR packages ship as a system runtime for classic Linux apps. Store entries can list Linux Runtime apps in the alpha catalog with source, licence, download source and provenance before install is enabled; windows run through the Display Engine. There is no stable third-party RLR SDK yet. |
 | Themes | available | Theme packages install and run locally and are distributed through the same public store as apps. Independent theme certification and support rules are still missing. |
 | Store | available | The public storefront and catalog API live at store.rumahl.com ( /api/catalog ). Package downloads and updates resolve to github.com/rumahl/apps; the store implementation is github.com/rumahl/store.rumahl.com. |
 | Trust | revocation | Signed packages, publisher identity and GitHub developer verification exist. Publisher and signing-key revocation block install, update and launch. There is no independent security certification, review authority or support promise. |
@@ -3955,6 +4051,24 @@ A native app declares exactly one signed `native-artifact`: a package-relative e
 
 Native packages are distributed through the same public store as web, container and theme packages.
 
+## rumahl Linux Runtime — optional system runtime
+
+rumahl Linux Runtime (RLR) runs classic graphical Linux applications and streams their windows through the rumahl Display Engine. It is a system component rather than an app SDK, and it does not use the web bridge, container stack or native bubblewrap runtime.
+
+
+
+- **Discovery:** Store entries can offer Linux Runtime apps and show them in the alpha catalog with source, licence, download source and provenance before installation is enabled.
+
+- **Window hosting:** Streamed apps and RLR apps run their windows through the Display Engine, labelled as such in app details.
+
+- **Not an app tile:** RLR itself is a system runtime; apps appear as their own Store and launcher entries.
+
+- **Current boundary:** third-party authoring, packaging and compatibility promises for RLR are not documented as a stable public contract yet. Build new apps for web, container or native unless you are specifically working on the runtime.
+
+
+> **Do not mix RLR with the web bridge**
+> RLR apps do not receive rumahl.bridge.v1 or the web manifest permission model. If you need notifications, settings, capabilities or brokered HTTP, choose the web runtime.
+
 ## Themes — distributed through the public store
 
 RUI theme packages install and run locally: tokens, modes, parameters, code layers and consent are documented in the theme guides. Distributed themes use the same public marketplace as apps: the catalog and storefront are at `store.rumahl.com`, and downloads and updates resolve to `github.com/rumahl/apps`.
@@ -4013,6 +4127,7 @@ See [Review](/docs/review/), [Certification and trust](/docs/certification/) and
 | An always-on service with or without an HTTP endpoint | Container |
 | A shared PostgreSQL or Valkey provider | Container service package (always-on, no HTTP endpoint) |
 | A headless signed executable under an administrator policy | Native |
+| A classic Linux GUI application in the alpha catalog | rumahl Linux Runtime (system runtime, early) |
 | Direct host integration | Not available through an app; use an isolated platform service by design |
 | A theme for the shell | The public store at store.rumahl.com, or a local package |
 
@@ -4153,6 +4268,1080 @@ rumahl OS is its own standards-compliant OpenID Provider for installed applicati
 - [App packages](/docs/app-packages/) — manifest fields and signing.
 
 - [API reference](/docs/api/) — consent and network routes.
+
+---
+
+# Guides
+
+## How-to guides and examples
+
+URL: https://rumahl.dev/docs/guides/
+
+Task-oriented guides for rumahl OS app development: send notifications, save settings and secrets, call a local service, share data between apps and ship a package.
+
+Short, complete recipes for the things apps actually do: notify the user, remember settings, call a service and talk to another app. Each guide names the manifest change, shows the code and links to the exact reference when you need every field.
+
+
+
+> **Looking for the exact contract instead?**
+> Use the reference hub for bridge methods, permissions, HTTP routes, manifest fields, limits and error codes.
+
+## Choose by task
+
+
+
+| I want to… | Declare in manifest | Call from the app |
+| --- | --- | --- |
+| Send a notification or progress update | com.rumahl.os.notification | rumahl.notify(...) / os.notification |
+| Send an urgent, persistent notification | com.rumahl.os.notification + com.rumahl.os.emergency | rumahl.notify({ emergency: true, … }) |
+| Remember a URL, preference or secret | com.rumahl.os.settings + settings[] | rumahl.settings() / rumahl.setSettings() |
+| Call a local or remote HTTP service | com.rumahl.os.network | rumahl.requestNetwork(...) |
+| Let another app call this app | providedCapabilities[] | rumahl.provide(...) |
+| Call another app from this app | com.rumahl.os.capabilities | rumahl.invokeCapability(...) |
+| Read a theme in the app UI | com.rumahl.os.theme | rumahl.watchTheme(...) |
+
+
+
+## Guides
+
+
+ [5 min · Notifications ### Send notifications Show success, warning, progress and emergency notifications, add action buttons and respond to clicks safely. Read the guide](/docs/notifications/)
+ [5 min · Settings ### Save settings and secrets Declare app settings, persist preferences per installation and keep API tokens write-only. Read the guide](/docs/settings-secrets/)
+ [7 min · Network ### Call a service over HTTP Reach Home Assistant, Nextcloud or another local service through the consented network broker. Read the guide](/docs/network-requests/)
+ [6 min · Capabilities ### Share data between apps Expose a capability, call it through the platform and handle denial or a missing provider. Read the guide](/docs/app-to-app/)
+ [Full guide · Tutorial ### Build your first app Bundle a web app, sign the manifest, import it into a running shell and launch it. Open the tutorial](/docs/build-an-app/)
+ [Guide · Distribution ### Publish an app Prepare the listing, package metadata and submission path for the public store. Open the guide](/docs/publish/)
+
+
+## What the examples look like
+
+Every guide is self-contained and uses the published `@rumahl/bridge-client` package. This is the shape of a notification call; the guide covers the manifest permission, buttons and error handling.
+
+
+
+**notification example**
+
+```
+import { connectRumahlBridge } from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+if (rumahl.available) await rumahl.ready();
+
+await rumahl.notify({
+  title: "Backup complete",
+  message: "42 files copied to the NAS.",
+  variant: "success",
+  duration: 5000
+});
+```
+
+
+
+
+
+ App → bridge → shell Only declared abilities are exposed
+
+
+## When to use a guide or a reference
+
+
+ [Start here ### Run the developer stack Install the tools, trust the local certificate and sign in to the local shell. Open quickstart](/docs/quickstart/)
+ [Choose a runtime ### Web, container, native or RLR? Compare isolation, capabilities and launch behaviour before writing the manifest. Compare runtimes](/docs/runtime-kinds/)
+ [Look it up ### Exact contracts Bridge methods, route prefixes, permissions, limits and error codes in one place. Open reference](/docs/reference/)
+ [Debug ### Something failed? Diagnose import, launch, bridge, consent and store failures. Open troubleshooting](/docs/troubleshooting/)
+
+---
+
+## Send notifications
+
+URL: https://rumahl.dev/docs/notifications/
+
+How to send app notifications in rumahl OS: declare the permission, call rumahl.notify, handle buttons, progress and emergency notifications, and debug failures.
+
+Notifying the user takes three steps: declare the notification capability in the signed manifest, connect to the bridge and call `rumahl.notify()`. The shell renders the notification with the app’s identity.
+
+
+
+> **Quick answer**
+> Add com.rumahl.os.notification with scope user-own to the manifest, then call await rumahl.notify({ message: "Saved", variant: "success" }). Buttons, progress and urgent emergency notifications are optional fields on the same call.
+
+## 1. Declare the permission
+
+Add the notification capability to your manifest template before signing. Installation alone does not grant it; the platform checks the declared capability on every call.
+
+
+
+**package manifest excerpt**
+
+```
+{
+  "app": {
+    "permissions": [
+      {
+        "id": "com.rumahl.os.notification",
+        "scope": "user-own",
+        "required": true,
+        "reason": "Notify when a backup or sync finishes"
+      }
+    ]
+  }
+}
+```
+
+
+
+If the notification is optional for the app, set `required` to `false` and handle a `denied` error gracefully. For urgent alerts, declare the separate `com.rumahl.os.emergency` permission as well; see [Emergency notifications](#emergency).
+
+## 2. Install the bridge client
+
+Web apps talk to the shell through `@rumahl/bridge-client`. The package is published on npm and performs the handshake with the parent shell.
+
+
+
+**terminal**
+
+```
+pnpm add @rumahl/bridge-client@0.1.0 @rumahl/contracts@0.1.0
+```
+
+
+
+Bundle the dependency into your app before signing so the installed package contains no remote script. The [first-app tutorial](/docs/build-an-app/) shows a complete esbuild setup.
+
+## 3. Connect and send
+
+Connect once when the app starts. Check `available` before awaiting the handshake so a plain browser preview does not wait forever for a parent shell.
+
+
+
+**src/main.ts**
+
+```
+import { connectRumahlBridge } from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+
+if (rumahl.available) {
+  await rumahl.ready();
+
+  await rumahl.notify({
+    title: "Backup complete",
+    message: "42 files copied to the NAS.",
+    description: "Last run took 18 seconds.",
+    variant: "success",
+    duration: 5000
+  });
+} else {
+  // Standalone browser preview: render your own inline status.
+  showInlineStatus("Backup complete");
+}
+```
+
+
+
+Outside the shell, `rumahl.available` is `false` and bridge calls reject with `not-embedded`. Use that to keep a standalone preview usable.
+
+## Fields and limits
+
+
+
+| Field | Type | Rule / meaning |
+| --- | --- | --- |
+| message | string | Required. 1–512 characters. |
+| title | string | Optional heading, up to 128 characters. |
+| description | string | Optional secondary line, up to 512 characters. |
+| variant | success \| warning \| info \| error \| loading | Visual tone. Errors and loading notifications stay until dismissed unless duration is set. |
+| duration | number \| null | Milliseconds before auto-dismiss (0–3,600,000) or null to stay open. |
+| progress | number | 0 to 1; renders a progress bar for uploads or background jobs. |
+| image | string | Optional HTTPS or data:image/ URL up to 2048 characters. |
+| meta | string | Optional small label up to 64 characters. Defaults to the app title. |
+| buttons | { id, label }[] | Optional, at most two buttons. IDs must match [A-Za-z0-9._-]{1,64}; labels are up to 64 characters. |
+| emergency | boolean | Persistent, high-contrast alert. Requires com.rumahl.os.emergency. |
+
+
+
+Notifications are rendered by the shell with the app’s icon and title. There is no bridge method to list, update or dismiss an existing notification in v1; each `notify()` call is a new notification (identical consecutive messages may be grouped by the shell).
+
+## Show progress
+
+Use `variant: "loading"` with `progress` and `duration: null` for a long-running job. Send a final success or error notification when the job completes.
+
+
+
+**src/backup.ts**
+
+```
+await rumahl.notify({
+  title: "Uploading backups",
+  message: "3 of 12 files",
+  variant: "loading",
+  progress: 0.25,
+  duration: null
+});
+
+// Later, after the job finishes:
+await rumahl.notify({
+  title: "Backup complete",
+  message: "12 files copied to the NAS.",
+  variant: "success",
+  progress: 1,
+  duration: 5000
+});
+```
+
+
+
+## Action buttons
+
+Add up to two buttons to offer a quick action. The shell sends an `os.notification.action` event to the app that created the notification.
+
+
+
+**src/main.ts**
+
+```
+import type { BridgeNotificationAction } from "@rumahl/contracts/bridge";
+
+const stop = rumahl.on("os.notification.action", (payload) => {
+  const action = payload as BridgeNotificationAction;
+  if (action.actionId === "open") openBackupFolder();
+  if (action.actionId === "dismiss") stop();
+});
+
+await rumahl.notify({
+  title: "Backup complete",
+  message: "42 files copied to the NAS.",
+  variant: "success",
+  buttons: [
+    { id: "open", label: "Open folder" },
+    { id: "dismiss", label: "Dismiss" }
+  ]
+});
+```
+
+
+
+> **Buttons need a live app window**
+> The action event is delivered to the app’s running frame. If the window is already closed, the button has nowhere to deliver the event. Use notifications for lightweight acknowledgements rather than as a background job queue.
+
+## Emergency notifications
+
+An emergency notification is persistent, uses the error treatment and is announced as an alert. It requires the separate `com.rumahl.os.emergency` capability with scope `user-own`:
+
+
+
+**manifest excerpt**
+
+```
+{
+  "permissions": [
+    { "id": "com.rumahl.os.notification", "scope": "user-own", "required": true },
+    { "id": "com.rumahl.os.emergency", "scope": "user-own", "required": true }
+  ]
+}
+```
+
+
+
+
+
+**urgent alert**
+
+```
+await rumahl.notify({
+  title: "Leak detected",
+  message: "Water sensor 2 reports a leak.",
+  description: "Check the laundry room immediately.",
+  variant: "error",
+  emergency: true,
+  duration: null
+});
+```
+
+
+
+> **Request emergency access only when you need it**
+> Without com.rumahl.os.emergency, a call with emergency: true is rejected with denied. Never use emergency alerts for routine errors or marketing.
+
+## Handle errors
+
+
+
+**src/main.ts**
+
+```
+import { RumahlBridgeError } from "@rumahl/bridge-client";
+
+try {
+  await rumahl.notify({ message: "Saved", variant: "success" });
+} catch (error) {
+  if (error instanceof RumahlBridgeError) {
+    if (error.code === "not-embedded") showInlineStatus("Saved");
+    else if (error.code === "denied") showMissingPermissionHelp();
+    else if (error.code === "invalid-params") console.error("Check notification fields", error.message);
+    else if (error.code === "timeout") retryOrReport();
+  }
+}
+```
+
+
+
+
+
+| Error code | Likely cause | What to do |
+| --- | --- | --- |
+| not-embedded | Opened outside the rumahl shell | Use the standalone fallback |
+| denied | Manifest does not declare the capability (or emergency permission is missing) | Add the permission, sign and install the updated package |
+| invalid-params | Missing message or a field outside its limit | Fix the payload |
+| timeout | The shell did not answer in time | Retry or show a connection state |
+| disposed | The bridge was disposed | Create a new bridge after remounting |
+
+
+
+## Troubleshooting checklist
+
+
+
+- **Nothing appears:** verify the signed manifest declares `com.rumahl.os.notification` and the app version was reinstalled after changing the manifest.
+
+- **Buttons do nothing:** check the listener is registered before the click and the app window is still open.
+
+- **Notification disappears too soon:** set `duration: null` or a larger millisecond value.
+
+- **Emergency call returns denied:** declare `com.rumahl.os.emergency` and update the package.
+
+- **Works only in the shell:** that is expected; check `rumahl.available` for standalone previews.
+
+
+## Next
+
+
+
+- [Bridge reference: notifications](/docs/bridge-reference/#notification) — full type and event reference.
+
+- [Save settings and secrets](/docs/settings-secrets/) — remember the user’s notification preferences.
+
+- [Reference hub](/docs/reference/) — permissions, methods and limits.
+
+---
+
+## Save settings and secrets
+
+URL: https://rumahl.dev/docs/settings-secrets/
+
+How to declare app settings, persist values per installation, store write-only API secrets and read them back safely in rumahl OS.
+
+Keep server URLs, preferences and API tokens scoped to one installation. Plain settings are readable; secrets are write-only, sealed by the platform and never returned to the app.
+
+
+
+> **Quick answer**
+> Declare com.rumahl.os.settings with scope app-private and add a settings[] schema to the manifest. Read with rumahl.settings() and write with rumahl.setSettings({ values: { … } }). Secret values are sent in values but only their configured keys are returned.
+
+## 1. Declare the schema
+
+A setting must be declared in the manifest before the app can read or write it. Settings are bound to the installation, so a reinstall starts with defaults and an update keeps them.
+
+
+
+**package manifest excerpt**
+
+```
+{
+  "app": {
+    "permissions": [
+      {
+        "id": "com.rumahl.os.settings",
+        "scope": "app-private",
+        "required": true,
+        "reason": "Remember the connected server and sync interval"
+      }
+    ],
+    "settings": [
+      {
+        "key": "server.url",
+        "title": "Server address",
+        "description": "Example: https://nas.local",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "server.token",
+        "title": "Access token",
+        "description": "Stored encrypted and never shown again",
+        "type": "secret",
+        "required": true
+      },
+      {
+        "key": "sync.interval",
+        "title": "Sync interval in minutes",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "sync.enabled",
+        "title": "Automatic sync",
+        "type": "boolean",
+        "required": false
+      }
+    ]
+  }
+}
+```
+
+
+
+Supported setting types are `text`, `number`, `boolean`, `select` and `secret`. Secret settings are write-only and do not accept `options`.
+
+## 2. Read current values
+
+
+
+**src/settings.ts**
+
+```
+import { connectRumahlBridge } from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+if (rumahl.available) await rumahl.ready();
+
+const current = await rumahl.settings();
+// {
+//   values: { "server.url": "https://nas.local", "sync.enabled": true },
+//   secrets: ["server.token"]
+// }
+
+const needsSetup = !current.values["server.url"] || !current.secrets.includes("server.token");
+```
+
+
+
+`values` contains non-secret values only. `secrets` lists the keys that have a stored value; the plaintext is never returned.
+
+## 3. Write values and secrets
+
+
+
+**src/settings.ts**
+
+```
+await rumahl.setSettings({
+  values: {
+    "server.url": "https://nas.local",
+    "server.token": "new-token-from-the-user",
+    "sync.interval": 15,
+    "sync.enabled": true
+  }
+});
+
+// Clear an optional value with null.
+await rumahl.setSettings({ values: { "sync.interval": null } });
+```
+
+
+
+> **Existing secrets can stay untouched**
+> Only send a secret key when the user entered a new value. Omitting it keeps the stored secret; sending an empty string clears it. A required setting must be present after the write or the platform rejects the request.
+
+## Limits and validation
+
+
+
+| Rule | Value |
+| --- | --- |
+| Declared settings per app | 64 |
+| Plain value size | 64 KiB |
+| Secret value size | 16 KiB |
+| Settings per write | 64 |
+| Setting key format | [a-z0-9._-]{1,64} |
+| Required settings | Must be present after every write |
+| Secret plaintext read-back | Never returned |
+| Uninstall | Removes all values for that installation |
+
+
+
+## 4. Use a secret in a network request
+
+Never read a secret into JavaScript and build an `Authorization` header yourself. Name the secret in a brokered network request; the platform decrypts it server-side and adds the bearer token.
+
+
+
+**manifest excerpt**
+
+```
+"permissions": [
+  { "id": "com.rumahl.os.settings", "scope": "app-private", "required": true },
+  { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true }
+]
+```
+
+
+
+
+
+**src/api.ts**
+
+```
+const response = await rumahl.requestNetwork({
+  url: "https://homeassistant.local:8123/api/states",
+  method: "GET",
+  headers: { Accept: "application/json" },
+  secret: "server.token"
+});
+```
+
+
+
+See [Call a service over HTTP](/docs/network-requests/) for consent, response limits and error handling.
+
+## Errors
+
+
+
+| Error code | Cause | Fix |
+| --- | --- | --- |
+| denied | Missing com.rumahl.os.settings or the settings backend is unavailable | Declare the permission and reinstall the package |
+| invalid-params | Unknown key, wrong value type, too many entries or missing required value | Match the manifest schema and limits |
+| not-embedded | App opened outside the shell | Keep a local preview fallback |
+| failed | Storage or validation failed | Surface the error and let the user retry |
+
+
+
+## Next
+
+
+
+- [Bridge reference: settings](/docs/bridge-reference/#settings) — complete type reference.
+
+- [Call a service over HTTP](/docs/network-requests/) — use stored secrets server-side.
+
+- [Secrets & storage](/docs/secrets/) — platform encryption and delivery model.
+
+---
+
+## Call a service over HTTP
+
+URL: https://rumahl.dev/docs/network-requests/
+
+How to call a local or remote HTTP service from a rumahl OS web app with the brokered network client, consent, stored secrets and safe error handling.
+
+Connect to Home Assistant, Nextcloud or another local service without getting a socket, a cookie jar or the API token. The app asks the platform to perform the request to an origin the user approved.
+
+
+
+> **Quick answer**
+> Declare com.rumahl.os.network ( user-selected ) and the settings you need, then call rumahl.requestNetwork({ url, headers, secret }). On first use the shell shows the exact origin and asks for session or durable consent.
+
+## 1. Declare network and settings
+
+
+
+**package manifest excerpt**
+
+```
+{
+  "app": {
+    "permissions": [
+      { "id": "com.rumahl.os.settings", "scope": "app-private", "required": true },
+      { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true }
+    ],
+    "settings": [
+      { "key": "server.url", "title": "Server address", "type": "text", "required": true },
+      { "key": "server.token", "title": "Access token", "type": "secret", "required": true }
+    ]
+  }
+}
+```
+
+
+
+Keep the base URL in a plain setting and the credential in a `secret` setting. For narrower scopes such as `com.rumahl.os.network.local` or `.internet`, check the [permission catalog](/docs/permissions/).
+
+## 2. Ask and understand consent
+
+The broker consent unit is one origin: `scheme://host[:port]`. A path, query or fragment is not part of the approval. The user can grant a session-only consent or a durable one, and can revoke it later in the app’s settings.
+
+
+
+- Your app calls `requestNetwork` with the target URL.
+
+- If the origin has no consent yet, the shell opens its consent dialog showing the exact origin and app title.
+
+- If the user approves, the request is retried through the platform broker.
+
+- If the user declines, the call fails; offer a short explanation instead of looping.
+
+
+> **Local and private origins are explicit**
+> Private and loopback destinations require the private-network option in the consent dialog. Link-local, unspecified, broadcast and multicast targets are always refused. An administrator can also restrict durable grants to session-only.
+
+## 3. Make the request
+
+
+
+**src/home-assistant.ts**
+
+```
+import {
+  connectRumahlBridge,
+  RumahlBridgeError
+} from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+if (rumahl.available) await rumahl.ready();
+
+const settings = await rumahl.settings();
+const baseUrl = String(settings.values["server.url"] ?? "");
+
+if (!baseUrl || !settings.secrets.includes("server.token")) {
+  showSetupRequired();
+} else {
+  try {
+    const response = await rumahl.requestNetwork({
+      url: new URL("/api/states", baseUrl).toString(),
+      method: "GET",
+      headers: { Accept: "application/json" },
+      secret: "server.token",
+      maxBytes: 512 * 1024
+    });
+
+    if (response.status === 401) {
+      showTokenPrompt();
+    } else if (response.status >= 400) {
+      throw new Error("Service returned HTTP " + response.status);
+    } else {
+      const states = JSON.parse(response.body);
+      renderStates(states);
+    }
+  } catch (error) {
+    if (error instanceof RumahlBridgeError) {
+      if (error.code === "denied") showPermissionHelp();
+      else if (error.code === "failed") showConnectionHelp();
+      else if (error.code === "invalid-params") console.error(error.message);
+      else throw error;
+    } else {
+      showConnectionHelp();
+    }
+  }
+}
+```
+
+
+
+The platform adds `Authorization: Bearer ` after decrypting the named secret setting. The app never sees the token, the cookie jar or a socket.
+
+## Request and transport rules
+
+
+
+| Rule | Value |
+| --- | --- |
+| Schemes | HTTP and HTTPS only; no credentials or fragments in the URL |
+| Methods | GET, POST, PUT, PATCH, DELETE, HEAD |
+| Request body | Up to 256 KiB, only on mutating methods |
+| Response body | Up to 2 MiB, additionally clamped by maxBytes |
+| Timeout | 20 seconds total, 10 seconds connect |
+| Headers | Up to 16 from an allow-list: Accept, Content-Type, Cache-Control, If-None-Match, If-Modified-Since |
+| Forbidden headers | Authorization, Cookie, Host, Origin |
+| Redirects | Not followed; a 3xx response is returned as-is |
+| Cookies | Never sent; Set-Cookie is never exposed |
+| WebSocket / SSE | Not available through the bridge yet; poll instead |
+
+
+
+## Response shape
+
+
+
+**response example**
+
+```
+const response = await rumahl.requestNetwork({ url: "https://service.local/api" });
+// {
+//   status: 200,
+//   headers: { "content-type": "application/json" },
+//   body: "{\"ok\":true}",
+//   truncated: false
+// }
+```
+
+
+
+`status` is the upstream HTTP status. Check it explicitly: the bridge call succeeds even when the service answered 404 or 500. If `truncated` is true, the response exceeded `maxBytes` or the 2 MiB cap; request a smaller range or use pagination.
+
+## Handle errors
+
+
+
+| Error code | Cause | What to do |
+| --- | --- | --- |
+| denied | Network capability not declared or request refused | Declare com.rumahl.os.network; explain consent in the UI |
+| invalid-params | Bad URL, method, header, body or maxBytes | Validate against the rules above |
+| failed | Consent declined, upstream failed, blocked target or transport error | Show the failure and let the user retry; do not loop silently |
+| not-embedded | Opened outside the shell | Use a local demo or fixture in standalone preview |
+| timeout | Shell did not answer in time | Retry once, then show diagnostics |
+
+
+
+> **Do not rely on a particular failure code for consent**
+> The shell can surface a declined consent or a transport problem as failed. Always show a clear retry or settings path rather than assuming the request succeeded.
+
+## Next
+
+
+
+- [Save settings and secrets](/docs/settings-secrets/) — store the base URL and token first.
+
+- [Connect a service](/docs/integrations/) — integration levels, connectors and OIDC.
+
+- [Bridge reference: network](/docs/bridge-reference/#network) — request type and limits.
+
+- [HTTP API guide](/docs/api-guide/#settings) — consent routes and broker internals.
+
+---
+
+## Share data between apps
+
+URL: https://rumahl.dev/docs/app-to-app/
+
+How to provide and invoke a capability between two rumahl OS apps through the platform bridge, with manifest declarations, result handling and denial cases.
+
+Apps never open a direct channel to each other. A provider declares a capability and registers a handler; a caller asks the platform to invoke it. The platform checks the live installation, account and grants on every call.
+
+
+
+> **Quick answer**
+> The provider lists its operation in providedCapabilities and calls rumahl.provide(id, handler). The caller declares com.rumahl.os.capabilities and calls rumahl.invokeCapability(id, resource).
+
+## 1. Provide a capability
+
+Use your publisher namespace for the capability id. Declaration says what the app can serve; it does not grant another app access to it.
+
+
+
+**provider manifest excerpt**
+
+```
+{
+  "app": {
+    "appId": "com.example.notes",
+    "providedCapabilities": ["com.example.notes.search"]
+  }
+}
+```
+
+
+
+
+
+**provider/src/main.ts**
+
+```
+import { connectRumahlBridge } from "@rumahl/bridge-client";
+
+const rumahl = connectRumahlBridge();
+if (rumahl.available) await rumahl.ready();
+
+const unregister = rumahl.provide(
+  "com.example.notes.search",
+  async (invocation) => {
+    const key = String(invocation.resource?.key ?? "").toLowerCase();
+    return notes
+      .filter((note) => note.title.toLowerCase().includes(key))
+      .map((note) => ({ id: note.id, title: note.title }));
+  }
+);
+
+// Call when the app unmounts or the provider stops offering the operation.
+// unregister();
+```
+
+
+
+A provider can return JSON-serializable data or throw an error. Keep the result shape and error behaviour stable so callers can rely on it.
+
+## 2. Call the capability
+
+
+
+**caller manifest excerpt**
+
+```
+{
+  "app": {
+    "permissions": [
+      {
+        "id": "com.rumahl.os.capabilities",
+        "scope": "user-own",
+        "required": true,
+        "reason": "Search notes provided by an installed notes app"
+      }
+    ]
+  }
+}
+```
+
+
+
+
+
+**caller/src/main.ts**
+
+```
+const result = await rumahl.invokeCapability(
+  "com.example.notes.search",
+  { namespace: "com.example.notes", kind: "query", key: "monstera" }
+);
+
+if (result.outcome === "invoked") {
+  console.log(result.result);
+} else {
+  showUnavailable(result.outcome);
+}
+```
+
+
+
+
+
+**BridgeCapabilityResult**
+
+```
+{
+  "capability": "com.example.notes.search",
+  "outcome": "invoked",
+  "result": [{ "id": "2", "title": "Water the monstera" }]
+}
+```
+
+
+
+A resource has the optional fields `namespace`, `kind` and `key`. Use them to describe the query or operation; do not pass host file paths or credentials.
+
+## How delivery works
+
+
+
+- The shell asks the platform for the capability. The platform checks the caller’s installation, account, session and permission.
+
+- For a running web provider, the platform returns a browser delivery instruction. The shell delivers `provider.invoke` to the provider’s frame and returns the result to the caller.
+
+- Always-on container services use the persistent `rumahl.channel.v1` loopback channel instead of an iframe.
+
+- Apps never learn each other’s iframe references, origins or storage.
+
+
+> **The provider must be available**
+> A web capability handler exists only while the provider window is mounted and has completed its bridge handshake. If the provider is closed, the call fails with a missing-provider error; open the provider or offer an inline fallback.
+
+## Errors and denial
+
+
+
+| Symptom | Cause | What to do |
+| --- | --- | --- |
+| denied | Caller did not declare com.rumahl.os.capabilities, or the live check refused the call | Declare the permission and explain the denial to the user |
+| invalid-params | Missing capability id or malformed resource | Send a capability string and valid resource fields |
+| no-provider / no provider handler | Provider is not installed, not running or did not register the handler | Offer a retry or open the provider app |
+| failed | Provider handler threw or the platform operation failed | Show the message and keep the caller usable |
+| timeout | Provider did not answer within the bridge timeout | Retry with a clear pending state |
+
+
+
+A disabled button or hidden menu is not authorization. The platform rechecks every invocation, so a caller that saw a capability in the UI can still be refused.
+
+## Next
+
+
+
+- [Permissions and capabilities](/docs/permissions/) — scopes, grants and consent.
+
+- [Bridge reference: capabilities](/docs/bridge-reference/#capabilities) — full result types.
+
+- [Reference hub](/docs/reference/) — all bridge methods and permissions.
+
+---
+
+# Reference
+
+## Reference hub
+
+URL: https://rumahl.dev/docs/reference/
+
+Look up rumahl OS bridge methods, permissions, HTTP API routes, manifest fields, limits and error codes from one reference page.
+
+The fast lookup for the exact contract: bridge methods, permission ids, HTTP route groups, manifest fields, limits and error codes. Follow a row to the full page when you need examples or every field.
+
+
+
+> **Prefer a task?**
+> If you know what you want to build but not which method to use, open the how-to guides or search with Ctrl+K / ⌘K.
+
+## Find the contract
+
+
+
+| Question | Where to look |
+| --- | --- |
+| Which bridge method or helper do I call? | Bridge methods · Bridge SDK reference |
+| Which permission id and scope does it need? | Permissions · Permissions & capabilities |
+| Which HTTP route or request shape exists? | HTTP API reference · HTTP API guide |
+| What can I put in the manifest? | Manifest fields · App packages |
+| What are the size, time or count limits? | Limits |
+| What does this error code mean? | Bridge errors · Troubleshooting |
+| Which runtime should I choose? | Runtime kinds |
+| Which version am I targeting? | Versions & compatibility |
+
+
+
+## Bridge methods
+
+Web apps reach the shell through `rumahl.bridge.v1` over `window.postMessage`. A method is refused unless the signed manifest declares the capability in the last column.
+
+
+
+| Method | Typed helper | Capability | What it does |
+| --- | --- | --- | --- |
+| os.info | rumahl.info() | com.rumahl.os.info | Bounded app, account and presentation mode |
+| os.theme.get / os.theme.changed | rumahl.theme() / watchTheme() | com.rumahl.os.theme | Read and follow the semantic palette |
+| os.notification | rumahl.notify() | com.rumahl.os.notification | Send a notification; emergency also needs com.rumahl.os.emergency |
+| os.window.close / minimize / focus | rumahl.window.* | com.rumahl.os.window | Control the app’s own window |
+| os.settings.get / set | rumahl.settings() / setSettings() | com.rumahl.os.settings | Read or write the app’s own settings; secrets are write-only |
+| os.net.request | rumahl.requestNetwork() | com.rumahl.os.network | Brokered HTTP(S) request to a consented origin |
+| os.capabilities.invoke | rumahl.invokeCapability() | com.rumahl.os.capabilities | Call another app’s provided capability |
+| provider.invoke (shell → provider) | rumahl.provide() | providedCapabilities[] | Handle a capability invocation inside the provider app |
+| os.files.request / read / write | rumahl.call(...) | rumahl.files.read / write | Consented personal-file access |
+| os.warnings.register / publish / test / clear | rumahl.call(...) | com.rumahl.os.warnings | Register as an OS weather-warning source |
+| pets.state / interact / action.register / action.unregister | rumahl.call(...) | com.rumahl.pets.interact | Optional pet surface interactions |
+
+
+
+> **Bridge is a web-app contract**
+> Container apps are reached over HTTP through the app host and have no general action bridge. Native apps are headless and have no bridge, app database, OIDC client or runtime secret in this release.
+
+## Permissions
+
+
+
+| Permission id | Allowed scope | Allows |
+| --- | --- | --- |
+| com.rumahl.os.network | user-selected | Brokered HTTP(S), public and private origins |
+| com.rumahl.os.network.internet | user-selected | Public origins only |
+| com.rumahl.os.network.local | user-selected | Private/local origins only |
+| com.rumahl.os.settings | app-private | Own settings; secrets stay write-only |
+| com.rumahl.os.notification | user-own | Show notifications |
+| com.rumahl.os.emergency | user-own | Mark a notification as an emergency |
+| com.rumahl.os.warnings | user-own | Register as a weather-warning source and publish warnings |
+| com.rumahl.os.window | user-own | Close, minimize and focus its own window |
+| com.rumahl.os.info | user-own | Read app, account and mode information |
+| com.rumahl.os.theme | user-own | Read active theme values |
+| com.rumahl.os.capabilities | user-own | Invoke another app’s capability |
+| com.rumahl.os.clipboard | user-own | Read and write plain-text clipboard |
+| com.rumahl.os.apps | user-own | List launchable apps |
+| com.rumahl.os.storage | app-private | Read its own data usage and quota |
+| rumahl.files.read | user-selected, explicit | Read selected personal files |
+| rumahl.files.write | user-selected, explicit | Write selected personal files |
+| rumahl.apps.launch | user-own | Launch an app as the signed-in user |
+| com.rumahl.pets.interact | user-own | Read the active pet and interact with it |
+
+
+
+Unknown OS-owned permission ids are rejected. Installation is not a grant; the live account, session, installation and consent are checked on each call. See [Permissions & capabilities](/docs/permissions/) for grants, scopes and denial rules.
+
+## Manifest fields
+
+
+
+| Field | Purpose |
+| --- | --- |
+| formatVersion | Must be 1 |
+| publisherId | Trust-store publisher identity |
+| app.appId / version / displayName | Stable app identity and display metadata |
+| app.runtime.kind | web, container or native |
+| app.runtime.entrypoints[] | web-asset, container-artifact, native-artifact or endpoint |
+| app.runtime.services[] | Container images, secrets, volumes, ports and shared-service metadata |
+| app.service | Standalone shared service provider: kind and isolation |
+| app.lifecycle | on-demand or always-on |
+| app.permissions[] | Permission id, scope, required flag and optional reason |
+| app.settings[] | Manifest-declared settings and write-only secrets |
+| app.providedCapabilities[] | Operations the app serves to other apps |
+| app.connectors[] | External service target plus container entrypoint |
+| app.surfaces[] | Shell widget or companion surfaces |
+| app.databases[] | Logical app database declarations |
+| files[] | Generated by rumahl-package sign: path, size, SHA-256 for every payload file |
+
+
+
+> **Unknown manifest fields are rejected**
+> Use the documented fields only. Do not add custom top-level metadata; put listing disclosures in the store listing and app UI.
+
+## HTTP API quick index
+
+
+
+| Prefix / route | What it covers | Full list |
+| --- | --- | --- |
+| /api/v1/shell/apps | Catalog, launch, settings, runtime, import, uninstall | API: Apps |
+| /api/v1/shell/apps/{id}/grants | Permission grants and consent | API: Consent |
+| /api/v1/shell/apps/{id}/network/request | Brokered HTTP(S) request and network consent | API: Consent |
+| /api/v1/shell/capabilities/invoke | Invoke a declared capability | API: Apps |
+| /api/v1/shell/store/... | Fetch source index, image proxy, trust and update policy | API: Store |
+| /api/v1/shell/apps/install | OS-owned install job preview, start, confirm and poll | API: Store |
+| /api/v1/shell/fs / /api/v1/files | Shell workspace and personal files | API: Files |
+| /api/v1/shell/warnings | Weather warning registration and publishing | API: Warnings |
+| /api/v1/recovery/... | Recovery status, diagnostics, backups and host actions | API: Recovery |
+| /.well-known/openid-configuration | OpenID Provider metadata, authorize, token, JWKS | API: OIDC |
+
+
+
+The browser shell uses a same-origin session cookie; installed apps use the bridge instead. Mutating requests require the exact shell origin. See the [complete API reference](/docs/api/) and [HTTP API guide](/docs/api-guide/) for bodies and response shapes.
+
+## Limits
+
+
+
+| Area | Limit |
+| --- | --- |
+| Manifest | 1 MiB, unknown fields rejected |
+| Package files | 2,048 files; 64 MiB per file; 256 MiB total payload |
+| Import request body | 32 MiB |
+| Launch lease | 90 seconds; renewable while the window stays open |
+| Settings | 64 settings per app; 64 KiB plain; 16 KiB secret; 64 keys per write |
+| Network request | 20 s total / 10 s connect; 256 KiB body; 2 MiB response cap; 16 allowlisted headers; no redirects or cookies |
+| Notification | Message 512, title 128, description 512, image URL 2048, meta 64, 2 buttons, button label 64 |
+| Bridge request timeout | 5 seconds by default (client option timeoutMs ) |
+| Store index fetch | 15 s timeout; 32 MiB document; HTTPS only; no redirects |
+
+
+
+## Bridge errors
+
+
+
+| Code | Meaning |
+| --- | --- |
+| not-embedded | The page is not running inside a rumahl shell frame |
+| denied | Capability missing or policy/consent refusal |
+| invalid-params | The request payload does not match the schema |
+| no-provider | A capability handler was not registered |
+| unknown-method | Method is not part of the v1 bridge surface |
+| timeout | No response within the bridge timeout |
+| failed | The platform or provider operation failed |
+| disposed | The client was disposed before the call completed |
+
+
+
+## Full reference pages
+
+
+ [### HTTP API reference All documented shell, app, store, recovery and OIDC routes. Open](/docs/api/)
+ [### HTTP API guide Sessions, origin checks, examples, limits and status codes. Open](/docs/api-guide/)
+ [### Bridge SDK reference Wire protocol, methods, types, settings, network and capabilities. Open](/docs/bridge-reference/)
+ [### App packages Manifest fields, asset rules, service stacks and signing. Open](/docs/app-packages/)
+ [### Permissions & capabilities Scopes, grants, consent and app-to-app calls. Open](/docs/permissions/)
+ [### SDKs & npm Published packages, workspace packages and package CLI. Open](/docs/sdks/)
+ [### Versions & compatibility Package, bridge, store and API compatibility promises. Open](/docs/versioning/)
+ [### Runtime kinds Web, container, native and Linux Runtime contracts. Open](/docs/runtime-kinds/)
 
 ---
 
@@ -5051,13 +6240,13 @@ const rumahl = connectRumahlBridge({
   handshakeRetryMs: 600
 });
 
-// The shell must acknowledge the handshake before app identity is known.
+if (!rumahl.available) {
+  // Standalone browser preview: ready() never settles without a parent shell.
+}
+
+// Inside the shell, wait for the handshake before using app identity.
 const welcome = await rumahl.ready();
 // { appId: "com.example.notes", methods: ["os.info", "os.theme.get", ...] }
-
-if (!rumahl.available) {
-  // Standalone browser preview.
-}
 
 rumahl.appId; // string | null
 
@@ -5234,6 +6423,8 @@ const stop = rumahl.watchTheme((next) => {
 
 
 ## Notifications
+
+For a task-oriented walkthrough including manifest changes, buttons and error handling, see the [send notifications guide](/docs/notifications/).
 
 
 

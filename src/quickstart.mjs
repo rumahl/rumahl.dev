@@ -1,20 +1,20 @@
 import {callout, code, step, table, pixelScene} from './ui.mjs';
 
 export const quickstart = {
-  title: 'Local setup — rumahl.dev',
-  description: 'Install the rumahl OS developer environment, trust the local certificate and open your first local session.',
+  title: 'Quickstart — run the rumahl shell — rumahl.dev',
+  description: 'Quickstart for rumahl OS: start the developer shell in a few commands, trust the local certificate, sign in and move on to your first app.',
   slug: 'quickstart',
   active: 'quickstart',
   canonical: '/docs/quickstart/',
   bodyClass: 'docs',
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Local setup</span></div>
 <p class="eyebrow">Get started</p>
-<h1>Run rumahl locally.</h1>
-<p class="doc-lead">Run the rumahl OS developer server on Linux or WSL2. You’ll trust the local HTTPS certificate, open the shell in your browser and create a test account you can use to import your first app.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 25 November 2026</span><span>Linux / WSL2</span></div>
+<h1>Quickstart: run the local shell.</h1>
+<p class="doc-lead">Run the rumahl OS developer server on Linux or WSL2 in a few commands. Trust the local HTTPS certificate, open the shell in your browser and sign in with the generated test account. Then continue to your first app.</p>
+<div class="doc-meta"><span>5–10 min</span><span>Updated 27 December 2026</span><span>Linux / WSL2</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
-<p>Once you can sign in to the local shell, you’re ready to <a href="/docs/build-an-app/">build and import the Notes app</a>.</p>
+<p>Once you can sign in to the local shell, you’re ready to <a href="/docs/build-an-app/">build and import the Notes app</a>. If you only want to click around first, open the <a href="https://demo.rumahl.com" target="_blank" rel="noreferrer">browser demo</a>.</p>
 <div class="guide-art">${pixelScene('setup', 576)}</div>
 <h2 id="what-you-get">What you will get</h2>
 <ul>
@@ -92,6 +92,7 @@ ${table(['Symptom', 'What to check'], [
 <h2 id="next">Next</h2>
 <ul>
   <li><a href="/docs/build-an-app/">Build your first app</a> — package, sign, import and launch your first app.</li>
+  <li><a href="/docs/guides/">How-to guides</a> — send notifications, save settings, call a service or share data between apps.</li>
   <li><a href="/docs/apps/">Apps overview</a> — the full app development path.</li>
   <li><a href="/docs/troubleshooting/">Troubleshooting</a> — diagnostics for import, launch, bridge and consent.</li>
 </ul>

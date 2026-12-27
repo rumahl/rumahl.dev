@@ -9,7 +9,7 @@ Full documentation: https://rumahl.dev/llms-full.txt
 
 ## Start here
 
-- [Documentation](https://rumahl.dev/docs/): Documentation for rumahl OS: use the desktop, apps, Store, Activity Manager, Settings and recovery, and build apps, stores and themes on the platform.
+- [Documentation](https://rumahl.dev/docs/): Developer documentation for rumahl OS: quickstart, task guides, reference contracts and the full rumahl OS user guide.
 - [Agent documentation](https://rumahl.dev/docs/agents/): A separate documentation surface for LLMs and AI agents: compact index, full text, grounding rules and current rumahl OS limits.
 - [Changelog](https://rumahl.dev/changelog/): Product, documentation and site changes for rumahl.dev and the rumahl developer platform.
 - [Contributing](https://rumahl.dev/docs/contributing/): How to prepare a focused change, run the checks, sign off commits and review documentation against the implementation.
@@ -29,13 +29,25 @@ Full documentation: https://rumahl.dev/llms-full.txt
 ## Apps
 
 - [Apps](https://rumahl.dev/docs/apps/): Build, package, host and connect apps for rumahl OS: signed web, container and native packages, the bridge, permissions, settings and local services.
-- [Local setup](https://rumahl.dev/docs/quickstart/): Install the rumahl OS developer environment, trust the local certificate and open your first local session.
-- [Build your first app](https://rumahl.dev/docs/build-an-app/): A complete guide to packaging, signing, importing and launching a web app on rumahl OS.
+- [Quickstart — run the rumahl shell](https://rumahl.dev/docs/quickstart/): Quickstart for rumahl OS: start the developer shell in a few commands, trust the local certificate, sign in and move on to your first app.
+- [Build your first app](https://rumahl.dev/docs/build-an-app/): A complete, working guide to bundling, signing, importing and launching a web app on rumahl OS.
 - [App packages and manifest](https://rumahl.dev/docs/app-packages/): The signed app package, manifest fields, runtime kinds, settings, permissions and the signing CLI.
 - [Hosting and bridge](https://rumahl.dev/docs/app-hosting/): Catalog, launch authority, isolated app origins, leases, the rumahl.bridge.v1 protocol and capability channels.
 - [App lifecycle and data](https://rumahl.dev/docs/app-lifecycle/): The durable install and uninstall journal, app databases, secrets, OIDC registration and crash recovery.
-- [Runtime kinds](https://rumahl.dev/docs/runtime-kinds/): How web, container and native apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing.
+- [Runtime kinds](https://rumahl.dev/docs/runtime-kinds/): How web, container, native and rumahl Linux Runtime apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing.
 - [Connect a service](https://rumahl.dev/docs/integrations/): Integration levels, connector bundles, brokered network access and OpenID Connect for local services.
+
+## Guides
+
+- [How-to guides and examples](https://rumahl.dev/docs/guides/): Task-oriented guides for rumahl OS app development: send notifications, save settings and secrets, call a local service, share data between apps and ship a package.
+- [Send notifications](https://rumahl.dev/docs/notifications/): How to send app notifications in rumahl OS: declare the permission, call rumahl.notify, handle buttons, progress and emergency notifications, and debug failures.
+- [Save settings and secrets](https://rumahl.dev/docs/settings-secrets/): How to declare app settings, persist values per installation, store write-only API secrets and read them back safely in rumahl OS.
+- [Call a service over HTTP](https://rumahl.dev/docs/network-requests/): How to call a local or remote HTTP service from a rumahl OS web app with the brokered network client, consent, stored secrets and safe error handling.
+- [Share data between apps](https://rumahl.dev/docs/app-to-app/): How to provide and invoke a capability between two rumahl OS apps through the platform bridge, with manifest declarations, result handling and denial cases.
+
+## Reference
+
+- [Reference hub](https://rumahl.dev/docs/reference/): Look up rumahl OS bridge methods, permissions, HTTP API routes, manifest fields, limits and error codes from one reference page.
 - [Permissions and capabilities](https://rumahl.dev/docs/permissions/): Permission scopes, grants, the OS catalog, bridge capabilities and app-to-app communication through the platform.
 - [API reference](https://rumahl.dev/docs/api/): The current rumahl OS route catalog: shell, apps, files, streams, consent, admin, recovery, OIDC and the bridge.
 - [HTTP API guide](https://rumahl.dev/docs/api-guide/): How to call the rumahl OS HTTP API: sessions, origin checks, request bodies, response shapes, limits, errors and complete examples for apps, settings, capabilities and the store.

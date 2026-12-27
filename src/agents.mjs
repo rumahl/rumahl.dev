@@ -35,6 +35,8 @@ rumahl OS is in development; the current development image is 1.0.32. The develo
 
 - rumahl OS: setup and networking, desktop, files, editor, terminal, Store and apps, Activity Manager and logs, Settings, recovery, storage and updates.
 - Apps: build, package, host, connect, APIs and SDKs.
+- Guides: task-oriented recipes for notifications, settings and secrets, HTTP requests and app-to-app capabilities.
+- Reference: lookup tables for bridge methods, permissions, manifest fields, HTTP routes, limits and errors.
 - Stores: sources, custom storefronts, publishing and trust.
 - Themes: RUI theme authoring, tokens, packaging and install.
 - Platform: architecture, identity, data and shell contracts.
@@ -78,6 +80,7 @@ ${callout('important', 'A separate contract, not a separate product', 'The agent
   <li>The public store is store.rumahl.com; its catalog API is at /api/catalog and is separate from github.com/rumahl/apps, which serves downloads and updates. Themes use the same store.</li>
   <li>rumahl OS is a full browser-based desktop OS over Linux. The user guide for the desktop, built-in apps, Store, Activity Manager, Settings, recovery and updates lives in the rumahl OS area at /docs/os/; developer contracts stay in Apps, Stores, Themes and Platform.</li>
   <li>If a page labels something as unavailable, repeat that limit in the answer.</li>
+  <li>Task guides are at <code>/docs/guides/</code> and exact lookup tables are at <code>/docs/reference/</code>.</li>
 </ul>
 
 <h2 id="status">Current status</h2>
@@ -87,6 +90,8 @@ ${callout('important', 'A separate contract, not a separate product', 'The agent
 ${table(['Area', 'What it covers'], [
   ['<a href="/docs/os/">rumahl OS</a>', 'Setup and networking, desktop, files, editor, terminal, Store and apps, Activity Manager and logs, Settings, recovery, storage and updates'],
   ['<a href="/docs/apps/">Apps</a>', 'Build, package, host, connect, APIs and SDKs — the largest developer area'],
+  ['<a href="/docs/guides/">Guides</a>', 'Task recipes: notifications, settings and secrets, HTTP requests, app-to-app capabilities'],
+  ['<a href="/docs/reference/">Reference</a>', 'Lookup tables for bridge methods, permissions, manifest fields, routes, limits and errors'],
   ['<a href="/docs/stores/">Stores</a>', 'Sources, custom storefronts, publishing and trust'],
   ['<a href="/docs/themes/">Themes</a>', 'RUI authoring, tokens, packaging and install'],
   ['<a href="/docs/platform/">Platform</a>', 'Architecture, identity, data and shell contracts'],

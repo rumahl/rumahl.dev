@@ -4,34 +4,35 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Documentation — rumahl.dev</title>
-  <meta name="description" content="Documentation for rumahl OS: use the desktop, apps, Store, Activity Manager, Settings and recovery, and build apps, stores and themes on the platform." />
+  <meta name="description" content="Developer documentation for rumahl OS: quickstart, task guides, reference contracts and the full rumahl OS user guide." />
   <meta name="theme-color" content="#0b2244" />
   <meta property="og:title" content="Documentation — rumahl.dev" />
-  <meta property="og:description" content="Documentation for rumahl OS: use the desktop, apps, Store, Activity Manager, Settings and recovery, and build apps, stores and themes on the platform." />
+  <meta property="og:description" content="Developer documentation for rumahl OS: quickstart, task guides, reference contracts and the full rumahl OS user guide." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rumahl.dev/docs/" />
   <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://rumahl.dev/docs/" />
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=8f0a2f3264c5" />
-  <link rel="stylesheet" href="/assets/rwds.css?v=8f0a2f3264c5" />
-  <link rel="stylesheet" href="/assets/site.css?v=8f0a2f3264c5" />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=e6138815673f" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=e6138815673f" />
+  <link rel="stylesheet" href="/assets/site.css?v=e6138815673f" />
   <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body class="docs docs-home-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="/docs/" aria-label="rumahl.dev documentation">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
         <span class="brand-name">rumahl<span class="brand-dot">.dev</span></span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/docs/os/">rumahl OS</a><a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a><a href="/docs/os/">rumahl OS</a>
         <a href="/changelog/">Changelog</a>
       </nav>
       <div class="site-actions">
-        <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd>⌘K</kbd></button>
+        <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd data-search-kbd>⌘K</kbd></button>
         <a class="site-icon site-github" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="4" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="4" y="8" width="24" height="12"/><rect x="8" y="20" width="16" height="8"/><rect x="4" y="28" width="4" height="4"/><rect x="24" y="28" width="4" height="4"/><rect x="10" y="12" width="4" height="4" fill="var(--surface)"/><rect x="18" y="12" width="4" height="4" fill="var(--surface)"/><rect x="14" y="20" width="4" height="4" fill="var(--surface)"/></g></svg></a>
         <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="12" width="8" height="8"/><rect x="12" y="2" width="8" height="4"/><rect x="12" y="26" width="8" height="4"/><rect x="2" y="12" width="4" height="8"/><rect x="26" y="12" width="4" height="8"/><rect x="6" y="6" width="4" height="4"/><rect x="22" y="6" width="4" height="4"/><rect x="6" y="22" width="4" height="4"/><rect x="22" y="22" width="4" height="4"/></g></svg><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="20" height="16"/><rect x="8" y="24" width="16" height="4"/><rect x="16" y="8" width="8" height="12" fill="var(--surface)"/></g></svg></button>
       </div>
@@ -46,7 +47,7 @@
       <nav class="docs-nav" aria-label="Documentation sections">
         <div class="nav-group">
           <p class="nav-label">Docs and project</p>
-          <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/os/">rumahl OS</a></li><li><a href="/docs/apps/">Apps</a></li><li><a href="/docs/stores/">Stores</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/platform/">Platform</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="https://store.rumahl.com">Public store</a></li></ul>
+          <ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/guides/">How-to guides</a></li><li><a href="/docs/reference/">Reference</a></li><li><a href="/docs/apps/">Apps</a></li><li><a href="/docs/stores/">Stores</a></li><li><a href="/docs/themes/">Themes</a></li><li><a href="/docs/platform/">Platform</a></li><li><a href="/docs/os/">rumahl OS</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="https://store.rumahl.com">Public store</a></li></ul>
         </div>
       </nav>
       <div class="sidebar-foot">
@@ -54,126 +55,123 @@
         <a href="/docs/status/">Project status <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
       </div>
     </div>
-  </aside><main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections"><a href="/docs/os/">rumahl OS</a><a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a><a href="/changelog/">Changelog</a></nav><section class="page-header docs-page-header">
+  </aside><main id="main" class="docs-home-main"><nav class="docs-mobile-nav" aria-label="Documentation sections"><a href="/docs/" aria-current="page">Docs</a><a href="/docs/apps/">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a><a href="/docs/os/">rumahl OS</a><a href="/changelog/">Changelog</a></nav><section class="page-header docs-page-header">
   <div class="page-header-inner">
     <div class="page-header-copy">
-      <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="4" width="20" height="4"/><rect x="6" y="8" width="4" height="20"/><rect x="22" y="8" width="4" height="20"/><rect x="6" y="26" width="20" height="4"/><rect x="10" y="10" width="10" height="4"/><rect x="10" y="16" width="8" height="4"/><rect x="10" y="22" width="12" height="4"/></g></svg> rumahl OS documentation</span>
-      <h1>rumahl OS <span class="gradient-text">documentation.</span></h1>
-      <p class="lead">Set up a real device, use the desktop and built-in apps, run recovery and updates, or build your first app and publish a signed package. The rumahl OS area covers the operating system from setup to recovery; Apps, Stores, Themes and Platform document the developer contracts.</p>
-      <button class="content-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search guides, APIs and contracts…</span><kbd>⌘K</kbd></button>
+      <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="4" width="20" height="4"/><rect x="6" y="8" width="4" height="20"/><rect x="22" y="8" width="4" height="20"/><rect x="6" y="26" width="20" height="4"/><rect x="10" y="10" width="10" height="4"/><rect x="10" y="16" width="8" height="4"/><rect x="10" y="22" width="12" height="4"/></g></svg> rumahl.dev documentation</span>
+      <h1>Find your way <span class="gradient-text">in one step.</span></h1>
+      <p class="lead">Start with a task, follow a guide or look up an exact contract. The developer docs cover Apps, Stores, Themes and Platform; the rumahl OS area covers installing and using the operating system itself.</p>
+      <button class="content-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search guides, APIs and contracts…</span><kbd data-search-kbd>⌘K</kbd></button>
     </div>
     <div class="entry-art"><svg class="pixel-scene" width="576" height="432" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v2h-46zM3 5h45v1h-45zM51 5h2v1h-2zM3 6h44v1h-44zM52 6h1v1h-1zM3 7h3v4h-3zM44 7h2v19h-2zM46 10h1v16h-1zM52 10h1v8h-1zM3 11h2v1h-2zM29 11h9v5h-9zM47 11h1v15h-1zM51 11h1v24h-1zM3 12h1v24h-1zM5 12h1v19h-1zM48 12h3v14h-3zM4 13h1v23h-1zM29 18h9v5h-9zM52 19h1v17h-1zM29 25h9v5h-9zM50 26h1v5h-1zM5 36h46v2h-46z"/><path class="p-a" d="M48 5h3v2h-3zM47 6h1v2h-1zM51 6h1v5h-1zM46 7h1v3h-1zM48 7h2v1h-2zM52 7h1v3h-1zM48 8h1v1h-1zM50 8h1v4h-1zM47 9h1v2h-1zM49 9h1v3h-1zM20 10h1v6h-1zM48 10h1v2h-1zM10 11h1v5h-1zM17 19h1v4h-1zM27 19h1v4h-1zM13 25h2v5h-2zM23 25h2v5h-2zM40 28h6v1h-6z"/><path class="p-f" d="M6 7h38v3h-38zM6 10h2v2h-2zM42 10h2v17h-2zM7 12h1v22h-1zM6 13h1v21h-1zM8 16h34v1h-34zM8 23h34v1h-34zM38 26h4v1h-4zM44 26h6v1h-6zM38 27h1v7h-1zM49 27h1v7h-1zM8 32h30v2h-30zM39 33h10v1h-10z"/><path class="p-s" d="M50 7h1v1h-1zM47 8h1v1h-1zM49 8h1v1h-1zM48 9h1v1h-1zM19 10h1v6h-1zM9 11h1v5h-1zM12 11h1v5h-1zM22 11h1v5h-1zM16 12h1v4h-1zM26 12h1v4h-1zM19 17h1v6h-1zM9 18h1v5h-1zM12 18h1v5h-1zM22 18h1v5h-1zM16 19h1v4h-1zM26 19h1v4h-1zM19 24h1v6h-1zM9 25h1v5h-1zM12 25h1v5h-1zM22 25h1v5h-1zM16 26h1v4h-1zM26 26h1v4h-1zM39 27h10v1h-10zM39 28h1v5h-1zM46 28h3v2h-3zM40 29h6v1h-6zM48 30h1v3h-1zM40 31h8v2h-8z"/><path class="p-k" d="M8 10h11v1h-11zM21 10h21v1h-21zM8 11h1v5h-1zM11 11h1v5h-1zM15 11h4v1h-4zM21 11h1v5h-1zM25 11h4v1h-4zM38 11h4v5h-4zM15 12h1v4h-1zM18 12h1v4h-1zM25 12h1v4h-1zM28 12h1v4h-1zM8 17h11v1h-11zM21 17h21v1h-21zM8 18h1v5h-1zM11 18h1v5h-1zM15 18h4v1h-4zM21 18h1v5h-1zM25 18h4v1h-4zM38 18h4v5h-4zM15 19h1v4h-1zM18 19h1v4h-1zM25 19h1v4h-1zM28 19h1v4h-1zM8 24h11v1h-11zM21 24h21v1h-21zM8 25h1v7h-1zM11 25h1v7h-1zM15 25h4v1h-4zM21 25h1v7h-1zM25 25h4v1h-4zM38 25h4v1h-4zM15 26h1v6h-1zM18 26h1v6h-1zM25 26h1v6h-1zM28 26h1v6h-1zM9 30h2v2h-2zM12 30h3v2h-3zM16 30h2v2h-2zM19 30h2v2h-2zM22 30h3v2h-3zM26 30h2v2h-2zM29 30h9v2h-9z"/><path class="p-b" d="M5 11h1v1h-1zM13 11h2v5h-2zM23 11h2v5h-2zM4 12h1v1h-1zM6 12h1v1h-1zM20 17h1v6h-1zM10 18h1v5h-1zM52 18h1v1h-1zM53 19h1v1h-1zM17 26h1v4h-1zM27 26h1v4h-1zM5 31h1v1h-1zM50 31h1v1h-1zM51 35h1v1h-1z"/><path class="p-l" d="M17 12h1v4h-1zM27 12h1v4h-1zM13 18h2v5h-2zM23 18h2v5h-2zM20 24h1v6h-1zM10 25h1v5h-1zM5 32h1v4h-1zM50 32h1v4h-1zM6 34h44v2h-44z"/><path class="p-g" d="M40 30h8v1h-8z"/></svg></div>
   </div>
 </section>
 
-<section class="content-section" id="new">
+<section class="content-section" id="start">
   <div class="content-head">
     <div>
-      <span class="content-eyebrow">New to rumahl?</span>
-      <h2>Run, build and connect</h2>
-      <p>Flash a device and follow the <a href="/docs/device-setup/">setup guide</a>, or start the developer server and sign in to the shell. From there, package a Notes app, launch it locally and use the bridge to connect an app feature to the platform.</p>
-      <p>Before a release, check each area’s Dos and don’ts: <a href="/docs/os/#dos-and-donts">rumahl OS</a>, <a href="/docs/apps/#dos-and-donts">Apps</a>, <a href="/docs/themes/#dos-and-donts">Themes</a>, <a href="/docs/stores/#dos-and-donts">Stores</a> and <a href="/docs/platform/#dos-and-donts">Platform</a>.</p>
+      <span class="content-eyebrow">Start here</span>
+      <h2>What do you need right now?</h2>
+      <p>Four entry points for four different jobs. You do not need to read everything before your first package runs.</p>
     </div>
   </div>
   <div class="content-grid docs-onboarding">
     <a class="rwds-card content-card docs-start-card" href="/docs/quickstart/">
-      <div class="onboarding-art"><svg class="pixel-scene" width="288" height="216" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v4h-46zM3 5h2v3h-2zM51 5h2v7h-2zM6 7h45v1h-45zM3 8h1v28h-1zM5 8h1v23h-1zM7 8h44v1h-44zM4 9h1v27h-1zM6 9h1v22h-1zM40 9h11v1h-11zM40 10h2v2h-2zM50 10h1v2h-1zM42 12h8v3h-8zM52 12h1v7h-1zM40 15h1v13h-1zM42 15h4v1h-4zM47 15h3v3h-3zM51 15h1v13h-1zM42 16h1v2h-1zM44 16h1v1h-1zM46 16h1v4h-1zM43 17h1v1h-1zM45 17h1v3h-1zM44 18h1v2h-1zM47 18h1v2h-1zM41 20h2v8h-2zM49 20h2v8h-2zM52 20h1v16h-1zM43 23h2v5h-2zM47 23h2v5h-2zM45 25h2v3h-2zM5 36h35v2h-35zM40 37h11v1h-11z"/><path class="p-b" d="M5 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 10h31v2h-31zM53 18h1v1h-1zM34 19h1v1h-1zM36 19h1v1h-1zM38 19h1v1h-1zM52 19h1v1h-1zM10 25h2v1h-2zM49 30h1v1h-1zM5 31h35v1h-35zM49 32h1v1h-1zM51 34h1v1h-1z"/><path class="p-f" d="M7 9h33v1h-33zM7 10h1v21h-1zM39 10h1v21h-1zM8 12h1v19h-1zM38 12h1v7h-1zM38 20h1v11h-1zM40 28h12v1h-12zM9 29h29v2h-29zM40 29h1v8h-1zM51 29h1v5h-1zM51 35h1v2h-1zM41 36h10v1h-10z"/><path class="p-a" d="M42 10h8v2h-8zM40 12h2v3h-2zM50 12h2v3h-2zM10 14h2v2h-2zM41 15h1v5h-1zM46 15h1v1h-1zM50 15h1v5h-1zM43 16h1v1h-1zM45 16h1v1h-1zM44 17h1v1h-1zM42 18h2v2h-2zM48 18h2v2h-2zM10 19h2v1h-2zM43 20h6v3h-6zM10 22h2v1h-2zM45 23h2v2h-2zM42 30h6v1h-6z"/><path class="p-d" d="M9 12h29v2h-29zM9 14h1v15h-1zM12 14h1v15h-1zM22 14h16v5h-16zM13 15h9v1h-9zM10 16h2v3h-2zM18 16h4v3h-4zM13 17h5v2h-5zM21 19h13v3h-13zM35 19h1v10h-1zM37 19h1v10h-1zM10 20h2v2h-2zM13 20h8v2h-8zM34 20h1v9h-1zM36 20h1v9h-1zM24 22h10v7h-10zM10 23h2v2h-2zM13 23h11v2h-11zM19 25h5v4h-5zM10 26h2v3h-2zM13 26h6v3h-6z"/><path class="p-s" d="M13 14h9v1h-9zM41 29h10v1h-10zM41 30h1v6h-1zM48 30h1v6h-1zM50 30h1v6h-1zM42 31h6v1h-6zM49 31h1v1h-1zM46 32h2v4h-2zM42 33h4v3h-4zM49 33h1v3h-1z"/><path class="p-g" d="M13 16h5v1h-5zM13 19h8v1h-8zM13 22h11v1h-11zM13 25h6v1h-6zM42 32h4v1h-4z"/><path class="p-l" d="M5 32h35v4h-35z"/></svg></div>
-      <span class="content-area-label">Step 1</span>
-      <h3>Run the developer server</h3>
-      <p>Install the development tools, trust the local HTTPS certificate and create an account for testing.</p>
-      <b>Open local setup <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
-    </a>
-    <a class="rwds-card content-card docs-start-card" href="/docs/build-an-app/">
-      <div class="onboarding-art"><svg class="pixel-scene" width="288" height="216" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v5h-46zM3 5h2v11h-2zM51 5h2v5h-2zM5 8h1v7h-1zM37 8h14v4h-14zM51 10h1v21h-1zM52 11h1v25h-1zM37 12h4v2h-4zM44 12h7v14h-7zM9 14h7v2h-7zM37 14h3v2h-3zM42 15h2v11h-2zM3 16h1v20h-1zM5 16h1v15h-1zM9 16h1v15h-1zM15 16h1v15h-1zM37 16h2v1h-2zM41 16h1v10h-1zM4 17h1v19h-1zM10 17h5v2h-5zM37 17h1v1h-1zM40 17h1v9h-1zM39 18h1v8h-1zM14 19h1v3h-1zM38 19h1v12h-1zM10 20h4v2h-4zM37 20h1v11h-1zM10 23h5v2h-5zM13 25h2v3h-2zM10 26h3v2h-3zM50 26h1v5h-1zM14 28h1v3h-1zM10 29h4v2h-4zM51 32h1v4h-1zM5 36h46v2h-46z"/><path class="p-f" d="M6 8h31v2h-31zM6 10h2v6h-2zM35 10h2v9h-2zM18 15h14v2h-14zM7 16h1v19h-1zM6 17h1v18h-1zM35 19h1v1h-1zM36 21h1v14h-1zM33 22h1v1h-1zM35 22h1v13h-1zM32 23h1v1h-1zM39 26h11v1h-11zM39 27h1v7h-1zM49 27h1v7h-1zM8 33h27v2h-27zM40 33h9v1h-9z"/><path class="p-b" d="M53 9h1v1h-1zM52 10h1v1h-1zM5 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM18 30h3v3h-3zM5 31h1v1h-1zM37 31h2v1h-2zM50 31h2v1h-2z"/><path class="p-a" d="M8 10h27v1h-27zM8 11h2v2h-2zM13 11h15v2h-15zM31 11h4v2h-4zM10 12h3v1h-3zM28 12h3v1h-3zM18 25h3v3h-3zM10 28h4v1h-4zM41 28h5v1h-5z"/><path class="p-s" d="M10 11h3v1h-3zM8 13h27v1h-27zM8 14h1v19h-1zM16 14h19v1h-19zM16 15h2v18h-2zM32 15h3v6h-3zM18 17h14v2h-14zM30 19h2v14h-2zM18 20h12v1h-12zM28 21h2v5h-2zM32 21h2v1h-2zM18 22h10v3h-10zM32 22h1v1h-1zM34 22h1v11h-1zM33 23h1v10h-1zM32 24h1v9h-1zM21 25h7v1h-7zM21 26h1v7h-1zM22 27h8v4h-8zM40 27h9v1h-9zM18 28h3v2h-3zM40 28h1v5h-1zM46 28h3v2h-3zM41 29h5v1h-5zM48 30h1v3h-1zM9 31h7v2h-7zM28 31h2v2h-2zM41 31h7v2h-7zM22 32h6v1h-6z"/><path class="p-l" d="M28 11h3v1h-3zM5 32h1v4h-1zM37 32h2v4h-2zM50 32h1v4h-1zM39 34h11v2h-11zM6 35h31v1h-31z"/><path class="p-k" d="M41 12h3v2h-3zM42 14h2v1h-2z"/><path class="p-g" d="M40 14h2v2h-2zM10 16h5v1h-5zM10 19h4v1h-4zM18 19h12v1h-12zM18 21h10v1h-10zM10 22h5v1h-5zM10 25h3v1h-3zM22 26h8v1h-8zM41 30h7v1h-7zM22 31h6v1h-6z"/><path class="p-w" d="M39 16h2v1h-2zM38 17h2v1h-2zM37 18h2v1h-2zM36 19h2v1h-2zM35 20h2v1h-2zM34 21h2v1h-2z"/></svg></div>
-      <span class="content-area-label">Step 2</span>
-      <h3>Build a tiny notes app</h3>
-      <p>Bundle the Notes interface, sign its manifest and launch the package in the shell.</p>
-      <b>Start the tutorial <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
-    </a>
-    <a class="rwds-card content-card docs-start-card" href="/docs/bridge-reference/">
-      <div class="onboarding-art"><svg class="pixel-scene" width="288" height="216" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v3h-46zM3 5h2v3h-2zM51 5h2v2h-2zM5 6h20v1h-20zM28 6h23v1h-23zM6 7h18v1h-18zM29 7h23v4h-23zM3 8h1v6h-1zM5 8h1v6h-1zM7 8h17v3h-17zM52 8h1v25h-1zM4 9h1v5h-1zM6 9h1v5h-1zM24 9h1v2h-1zM28 9h1v2h-1zM7 11h14v3h-14zM32 11h20v3h-20zM16 14h5v4h-5zM32 14h7v4h-7zM51 14h1v22h-1zM16 18h2v2h-2zM20 18h1v2h-1zM32 18h3v2h-3zM37 18h2v2h-2zM41 18h8v2h-8zM16 21h5v1h-5zM32 21h7v1h-7zM16 22h2v9h-2zM20 22h1v9h-1zM32 22h3v9h-3zM37 22h2v9h-2zM41 22h8v2h-8zM18 24h2v7h-2zM35 24h2v7h-2zM41 26h8v1h-8zM3 27h13v4h-13zM21 30h11v1h-11zM39 30h12v1h-12zM3 31h2v5h-2zM52 34h1v2h-1zM5 36h46v2h-46z"/><path class="p-a" d="M25 6h3v2h-3zM24 7h1v2h-1zM28 7h1v2h-1zM25 8h1v3h-1zM27 8h1v3h-1zM26 9h1v2h-1zM24 14h2v1h-2zM39 14h12v3h-12zM5 16h9v2h-9zM24 18h2v1h-2zM24 22h2v1h-2zM24 26h2v1h-2zM39 27h12v3h-12z"/><path class="p-b" d="M5 7h1v1h-1zM52 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM53 8h1v1h-1zM28 15h1v1h-1zM39 17h12v1h-12zM18 18h2v3h-2zM35 18h2v3h-2zM39 18h2v9h-2zM49 18h2v9h-2zM28 19h1v1h-1zM16 20h2v1h-2zM20 20h1v1h-1zM32 20h3v1h-3zM37 20h2v1h-2zM41 20h8v2h-8zM18 22h2v2h-2zM35 22h2v2h-2zM28 23h1v1h-1zM41 24h8v2h-8zM28 27h1v1h-1zM5 31h46v1h-46zM52 33h1v1h-1z"/><path class="p-s" d="M26 8h1v1h-1zM23 13h7v1h-7zM23 14h1v14h-1zM29 14h1v14h-1zM24 16h5v2h-5zM5 18h9v1h-9zM5 19h1v6h-1zM11 19h3v6h-3zM6 20h5v1h-5zM24 20h5v2h-5zM10 21h1v4h-1zM6 22h4v3h-4zM24 24h5v2h-5z"/><path class="p-f" d="M21 11h11v2h-11zM21 13h2v17h-2zM30 13h2v17h-2zM3 14h13v2h-13zM3 16h2v11h-2zM14 16h2v11h-2zM5 25h9v2h-9zM23 28h7v2h-7z"/><path class="p-d" d="M26 14h3v1h-3zM24 15h4v1h-4zM26 18h3v1h-3zM24 19h4v1h-4zM26 22h3v1h-3zM24 23h4v1h-4zM26 26h3v1h-3zM24 27h4v1h-4z"/><path class="p-g" d="M6 19h5v1h-5zM6 21h4v1h-4z"/><path class="p-l" d="M5 32h46v4h-46z"/></svg></div>
-      <span class="content-area-label">Step 3</span>
-      <h3>Connect to the platform</h3>
-      <p>Follow the bridge handshake, call a platform method and handle a denied request in the app.</p>
-      <b>Open the bridge reference</b>
-    </a>
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>
+    <span class="content-area-label">I am new</span>
+    <h3>Run the developer shell</h3>
+    <p>Install the tools, trust the local certificate and sign in to the local rumahl OS shell.</p>
+    <b>Open quickstart <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/guides/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="2" y="5" width="28" height="22"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="5" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="4" y="9" width="24" height="16"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="13" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="9" y="15" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="17" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="13" y="19" width="6" height="2"/></svg></span>
+    <span class="content-area-label">I have a task</span>
+    <h3>Open a how-to guide</h3>
+    <p>Send notifications, save settings, call a service or share data between apps — with copyable code.</p>
+    <b>Browse guides <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/reference/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="4" y="3" width="24" height="26"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="3" width="4" height="26"/><rect class="p-s" fill="var(--surface)" x="8" y="5" width="18" height="22"/><rect class="p-a" fill="var(--accent)" x="11" y="9" width="10" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="13" width="8" height="2"/><rect class="p-a" fill="var(--accent)" x="11" y="17" width="11" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="11" y="21" width="6" height="2"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="23" y="5" width="3" height="22"/></svg></span>
+    <span class="content-area-label">I need a contract</span>
+    <h3>Use the reference</h3>
+    <p>Bridge methods, permission IDs, HTTP route groups, manifest fields, limits and errors in lookup tables.</p>
+    <b>Open reference <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/os/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="4" y="5" width="24" height="22"/><rect class="p-s" fill="var(--surface)" x="6" y="7" width="20" height="18"/><rect class="p-a" fill="var(--accent)" x="6" y="7" width="20" height="4"/><rect class="p-s" fill="var(--surface)" x="8" y="8" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="12" y="8" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="9" y="14" width="14" height="3"/><rect class="p-f" fill="var(--foreground)" x="9" y="19" width="10" height="2"/></svg></span>
+    <span class="content-area-label">I use rumahl OS</span>
+    <h3>Read the OS guide</h3>
+    <p>Device setup, desktop, Files, Editor, Terminal, Store, Activity Manager, Settings and recovery.</p>
+    <b>Open OS guide <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
   </div>
 </section>
 
-<section class="content-section" id="how-to-read">
+<section class="content-section" id="guides">
   <div class="content-head">
     <div>
-      <span class="content-eyebrow">How to read these docs</span>
-      <h2>Four page types.</h2>
-      <p>Every page has a job. Start with a tutorial, use guides for a task and references for exact contracts.</p>
+      <span class="content-eyebrow">How-to guides</span>
+      <h2>Solve a concrete task.</h2>
+      <p>Each guide names the manifest change, shows the bridge call and explains what happens on denial.</p>
     </div>
+    <a class="rwds-link" href="/docs/guides/">All guides <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
   </div>
-  <div class="content-grid docs-legend">
-    <a class="rwds-card content-card" href="/docs/build-an-app/">
-      <span class="content-area-label">Tutorial</span>
-      <h3>Build along</h3>
-      <p>Follow a complete path from an empty folder to a running app.</p>
-      <b>Start the tutorial <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
-    </a>
-    <a class="rwds-card content-card" href="/docs/apps/">
-      <span class="content-area-label">Guide</span>
-      <h3>Understand a task</h3>
-      <p>Learn a boundary, workflow, integration or publishing path.</p>
-      <b>Open a guide <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
-    </a>
-    <a class="rwds-card content-card" href="/docs/api/">
-      <span class="content-area-label">Reference</span>
-      <h3>Look something up</h3>
-      <p>Routes, bridge methods, fields, limits and versions.</p>
-      <b>Open the reference <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
-    </a>
-    <a class="rwds-card content-card" href="/docs/runtime-kinds/">
-      <span class="content-area-label">Status</span>
-      <h3>Check what exists</h3>
-      <p>Available, store-distributed or still missing — stated explicitly.</p>
-      <b>Check runtime status <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
-    </a>
+  <div class="guide-index">
+    <a class="guide-index-row" href="/docs/notifications/">
+    <span class="content-area-label">Notifications</span>
+    <strong>Send notifications and progress updates</strong>
+    <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg>
+  </a>
+    <a class="guide-index-row" href="/docs/settings-secrets/">
+    <span class="content-area-label">Settings</span>
+    <strong>Save preferences and write-only secrets</strong>
+    <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg>
+  </a>
+    <a class="guide-index-row" href="/docs/network-requests/">
+    <span class="content-area-label">Network</span>
+    <strong>Call a local or remote HTTP service</strong>
+    <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg>
+  </a>
+    <a class="guide-index-row" href="/docs/app-to-app/">
+    <span class="content-area-label">Capabilities</span>
+    <strong>Share data between two apps</strong>
+    <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg>
+  </a>
+    <a class="guide-index-row" href="/docs/build-an-app/">
+    <span class="content-area-label">Tutorial</span>
+    <strong>Build, sign, import and launch your first app</strong>
+    <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg>
+  </a>
+    <a class="guide-index-row" href="/docs/publish/">
+    <span class="content-area-label">Distribution</span>
+    <strong>Publish an app to the public store</strong>
+    <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg>
+  </a>
   </div>
 </section>
 
-<section class="content-section" id="paths">
+<section class="content-section" id="areas">
   <div class="content-head">
-    <h2>Explore the five areas</h2>
-    <a class="rwds-link" href="/docs/os/">Open the rumahl OS guide <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+    <div>
+      <span class="content-eyebrow">Documentation areas</span>
+      <h2>Explore the full library.</h2>
+      <p>Every area has its own sidebar, a reference section and a Do / Don’t checklist.</p>
+    </div>
   </div>
   <div class="docs-category-tiles">
-    <article class="docs-category-tile">
-      <div class="docs-tile-scene"><svg class="pixel-scene" width="280" height="210" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v5h-46zM3 5h2v4h-2zM51 5h2v5h-2zM5 8h15v1h-15zM40 8h11v2h-11zM3 9h1v5h-1zM19 9h1v12h-1zM40 10h5v2h-5zM46 10h6v2h-6zM52 11h1v19h-1zM40 12h2v12h-2zM51 12h1v18h-1zM3 15h1v15h-1zM4 21h15v1h-15zM33 21h4v3h-4zM4 22h13v8h-13zM17 24h2v2h-2zM41 24h1v2h-1zM40 25h1v1h-1zM17 26h1v4h-1zM21 27h7v1h-7zM32 27h7v1h-7zM21 28h3v2h-3zM36 28h3v2h-3zM18 29h3v1h-3zM24 29h12v1h-12zM39 29h12v1h-12zM3 32h2v4h-2zM51 32h2v1h-2zM51 33h1v3h-1zM52 34h1v2h-1zM5 36h2v2h-2zM9 36h38v2h-38zM49 36h2v2h-2zM7 37h2v1h-2zM47 37h2v1h-2z"/><path class="p-f" d="M20 8h20v2h-20zM4 9h15v2h-15zM20 10h2v11h-2zM38 10h2v16h-2zM4 11h2v2h-2zM17 11h2v10h-2zM42 12h9v1h-9zM5 13h1v1h-1zM42 13h1v16h-1zM50 13h1v16h-1zM4 14h1v7h-1zM5 15h1v6h-1zM6 19h11v2h-11zM21 21h1v6h-1zM19 23h2v3h-2zM22 24h16v2h-16zM22 26h6v1h-6zM32 26h7v1h-7zM43 28h1v1h-1zM49 28h1v1h-1z"/><path class="p-b" d="M53 9h1v1h-1zM52 10h1v1h-1zM28 12h9v2h-9zM4 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 16h2v1h-2zM33 16h4v4h-4zM48 16h1v1h-1zM48 20h1v1h-1zM17 22h2v2h-2zM48 24h1v1h-1zM48 28h1v1h-1zM3 30h50v1h-50zM52 33h1v1h-1z"/><path class="p-s" d="M22 10h16v1h-16zM22 11h1v13h-1zM27 11h11v1h-11zM27 12h1v12h-1zM37 12h1v12h-1zM10 13h5v1h-5zM43 13h7v2h-7zM28 14h9v2h-9zM43 15h1v13h-1zM49 15h1v13h-1zM32 16h1v8h-1zM44 17h5v2h-5zM28 20h4v1h-4zM33 20h4v1h-4zM44 21h5v2h-5zM23 23h4v1h-4zM44 25h5v2h-5z"/><path class="p-g" d="M45 10h1v2h-1zM10 16h4v1h-4zM40 24h1v1h-1z"/><path class="p-d" d="M6 11h11v2h-11zM6 13h1v6h-1zM9 13h1v6h-1zM15 13h2v6h-2zM7 14h2v2h-2zM10 14h5v2h-5zM46 15h3v1h-3zM14 16h1v3h-1zM44 16h4v1h-4zM7 17h2v2h-2zM10 17h4v2h-4zM46 19h3v1h-3zM44 20h4v1h-4zM46 23h3v1h-3zM44 24h4v1h-4zM28 26h4v3h-4zM46 27h3v1h-3zM24 28h4v1h-4zM32 28h4v1h-4zM44 28h4v1h-4zM3 31h50v1h-50zM7 32h2v5h-2zM47 32h2v5h-2z"/><path class="p-l" d="M23 11h4v12h-4zM28 21h4v3h-4zM5 32h2v4h-2zM9 32h38v4h-38zM49 32h2v4h-2z"/><path class="p-a" d="M7 13h2v1h-2zM44 15h2v1h-2zM28 16h4v4h-4zM44 19h2v1h-2zM19 21h2v2h-2zM44 23h2v1h-2zM44 27h2v1h-2z"/><path class="p-w" d="M18 26h3v3h-3zM39 26h3v3h-3z"/></svg></div>
-      <span class="content-area-label">rumahl OS</span>
-      <h3>Use the operating system</h3>
-      <p>Set up a device, work in the desktop and built-in apps, manage apps and storage, and repair a device with the Recovery Environment.</p>
-      <ul>
-        <li><a href="/docs/os/">rumahl OS overview</a></li>
-        <li><a href="/docs/device-setup/">Device setup &amp; network</a></li>
-        <li><a href="/docs/os-desktop/">Desktop, launcher &amp; windows</a></li>
-        <li><a href="/docs/os-store/">Store &amp; installed apps</a></li>
-        <li><a href="/docs/os-activity/">Activity Manager &amp; Activitys</a></li>
-        <li><a href="/docs/os-settings/">Settings reference</a></li>
-        <li><a href="/docs/os-recovery/">Recovery environment</a></li>
-        <li><a href="/docs/storage-updates/">Storage, updates &amp; boot menu</a></li>
-      </ul>
-      <a class="docs-tile-link" href="/docs/os/">Explore rumahl OS <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
-    </article>
     <article class="docs-category-tile">
       <div class="docs-tile-scene"><svg class="pixel-scene" width="280" height="210" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-b" d="M39 2h1v1h-1zM38 3h1v1h-1zM40 3h1v1h-1zM53 4h1v1h-1zM52 5h1v1h-1zM54 5h1v1h-1zM42 11h3v3h-3zM5 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM16 15h2v1h-2zM16 17h2v1h-2zM29 18h4v3h-4zM16 19h2v1h-2zM16 21h2v1h-2zM4 23h2v2h-2zM6 24h1v1h-1zM8 24h2v2h-2zM5 31h17v1h-17zM27 31h24v1h-24z"/><path class="p-p" d="M5 3h33v3h-33zM39 3h1v28h-1zM41 3h10v3h-10zM38 4h1v27h-1zM40 4h1v2h-1zM3 5h2v10h-2zM51 5h1v2h-1zM5 6h1v8h-1zM13 6h25v4h-25zM52 6h1v30h-1zM37 10h1v21h-1zM6 12h6v3h-6zM20 13h14v1h-14zM20 14h1v1h-1zM26 14h8v1h-8zM3 15h1v21h-1zM5 15h1v8h-1zM7 15h5v6h-5zM4 16h1v7h-1zM6 16h1v5h-1zM40 19h1v12h-1zM41 20h11v3h-11zM9 21h3v3h-3zM41 23h7v1h-7zM49 23h3v5h-3zM7 24h1v3h-1zM10 24h2v7h-2zM29 24h4v2h-4zM41 24h6v1h-6zM48 24h1v3h-1zM4 25h2v2h-2zM41 25h5v2h-5zM47 25h1v2h-1zM8 26h2v1h-2zM29 26h3v1h-3zM46 26h1v1h-1zM4 27h1v9h-1zM9 27h1v4h-1zM41 27h4v4h-4zM50 28h2v3h-2zM12 30h10v1h-10zM27 30h10v1h-10zM49 30h1v1h-1zM51 31h1v5h-1zM5 36h5v2h-5zM12 36h31v2h-31zM45 36h6v2h-6zM10 37h2v1h-2zM43 37h2v1h-2z"/><path class="p-f" d="M6 6h7v1h-7zM40 6h11v1h-11zM6 7h1v5h-1zM12 7h1v23h-1zM40 7h1v12h-1zM50 7h1v12h-1zM13 10h24v2h-24zM7 11h5v1h-5zM46 11h4v1h-4zM13 12h1v18h-1zM35 12h2v18h-2zM21 17h6v1h-6zM28 17h6v1h-6zM21 18h1v4h-1zM26 18h1v4h-1zM28 18h1v4h-1zM33 18h1v4h-1zM41 18h9v1h-9zM22 21h4v1h-4zM29 21h4v1h-4zM21 23h6v1h-6zM28 23h6v1h-6zM21 24h1v6h-1zM26 24h1v6h-1zM28 24h1v6h-1zM33 24h1v6h-1zM6 25h1v2h-1zM32 26h1v4h-1zM22 27h4v3h-4zM29 27h3v3h-3zM34 27h1v3h-1zM14 28h7v2h-7zM27 28h1v2h-1z"/><path class="p-s" d="M7 7h5v1h-5zM7 8h1v3h-1zM11 8h1v3h-1zM41 9h9v2h-9zM8 10h3v1h-3zM41 11h1v7h-1zM45 11h1v5h-1zM14 12h21v1h-21zM46 12h4v1h-4zM14 13h1v15h-1zM19 13h1v15h-1zM34 13h1v14h-1zM49 13h1v5h-1zM42 14h3v2h-3zM46 14h3v2h-3zM20 15h14v2h-14zM20 17h1v11h-1zM27 17h1v11h-1zM42 17h7v1h-7zM21 22h6v1h-6zM28 22h6v1h-6zM15 27h4v1h-4z"/><path class="p-a" d="M41 7h9v2h-9zM8 8h3v2h-3zM22 18h4v3h-4zM6 21h3v3h-3z"/><path class="p-g" d="M51 7h1v13h-1zM46 13h3v1h-3zM21 14h5v1h-5zM42 16h7v1h-7zM41 19h10v1h-10zM48 23h1v1h-1zM47 24h1v1h-1zM46 25h1v1h-1z"/><path class="p-l" d="M15 13h4v2h-4zM15 15h1v12h-1zM18 15h1v12h-1zM16 16h2v1h-2zM16 18h2v1h-2zM16 20h2v1h-2zM16 22h2v5h-2zM22 24h4v3h-4zM5 32h2v4h-2zM49 32h2v4h-2zM7 33h3v3h-3zM12 33h31v3h-31zM45 33h4v3h-4z"/><path class="p-w" d="M5 27h4v4h-4zM45 27h4v4h-4zM49 28h1v2h-1z"/><path class="p-d" d="M22 30h5v3h-5zM7 32h15v1h-15zM27 32h22v1h-22zM10 33h2v4h-2zM43 33h2v4h-2z"/></svg></div>
       <span class="content-area-label">Apps</span>
       <h3>Build, host and connect apps</h3>
-      <p>Build signed web, container or native packages, run them in the shell and connect app features through the bridge.</p>
+      <p>From a first web app to container stacks, bridge contracts, permissions and SDKs.</p>
       <ul>
         <li><a href="/docs/apps/">Apps overview</a></li>
+        <li><a href="/docs/quickstart/">Quickstart</a></li>
         <li><a href="/docs/build-an-app/">Build your first app</a></li>
-        <li><a href="/docs/app-packages/">App packages & manifest</a></li>
-        <li><a href="/docs/app-packages/#services">Container services & sharing</a></li>
-        <li><a href="/docs/app-hosting/">Hosting & bridge</a></li>
-        <li><a href="/docs/permissions/">Permissions & capabilities</a></li>
-        <li><a href="/docs/api/">HTTP API reference</a></li>
-        <li><a href="/docs/bridge-reference/">Bridge SDK</a></li>
-        <li><a href="/docs/sdks/">SDKs & npm</a></li>
+        <li><a href="/docs/guides/">How-to guides</a></li>
+        <li><a href="/docs/app-packages/">Packages &amp; manifest</a></li>
+        <li><a href="/docs/runtime-kinds/">Runtime kinds</a></li>
+        <li><a href="/docs/reference/">Reference hub</a></li>
       </ul>
       <a class="docs-tile-link" href="/docs/apps/">Explore Apps <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
     </article>
@@ -181,27 +179,28 @@
       <div class="docs-tile-scene"><svg class="pixel-scene" width="280" height="210" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h12v1h-12zM18 3h33v1h-33zM5 4h11v3h-11zM17 4h1v6h-1zM19 4h32v1h-32zM3 5h2v3h-2zM16 5h1v5h-1zM18 5h1v5h-1zM33 5h9v5h-9zM6 7h10v3h-10zM3 8h1v1h-1zM5 8h1v15h-1zM4 9h1v16h-1zM3 10h1v15h-1zM6 10h1v13h-1zM41 10h1v1h-1zM40 11h1v18h-1zM7 14h2v9h-2zM11 14h2v1h-2zM15 14h2v1h-2zM19 14h2v1h-2zM23 14h2v1h-2zM27 14h2v1h-2zM31 14h2v1h-2zM35 14h2v1h-2zM39 14h1v15h-1zM41 14h1v15h-1zM42 17h1v12h-1zM43 18h10v2h-10zM43 20h9v1h-9zM43 21h5v1h-5zM50 21h1v1h-1zM52 21h1v3h-1zM43 22h4v2h-4zM48 22h2v2h-2zM51 22h1v2h-1zM8 23h1v3h-1zM43 24h2v5h-2zM6 26h1v3h-1zM3 27h2v2h-2zM7 28h2v1h-2zM3 29h1v7h-1zM8 29h1v2h-1zM44 29h1v2h-1zM4 33h1v3h-1zM5 36h46v2h-46z"/><path class="p-b" d="M17 3h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM5 7h1v1h-1zM4 8h1v1h-1zM3 9h1v1h-1zM44 10h3v3h-3zM52 20h1v1h-1zM51 21h1v1h-1zM53 21h1v1h-1zM3 25h2v2h-2zM5 26h1v1h-1zM7 26h2v2h-2zM8 31h1v1h-1zM44 31h1v1h-1z"/><path class="p-f" d="M19 5h5v1h-5zM27 5h6v1h-6zM42 5h11v1h-11zM19 6h1v5h-1zM32 6h1v5h-1zM42 6h1v11h-1zM52 6h1v11h-1zM7 10h12v1h-12zM20 10h12v1h-12zM33 10h8v1h-8zM48 10h3v1h-3zM7 11h1v3h-1zM41 11h1v3h-1zM9 15h1v19h-1zM38 15h1v16h-1zM43 16h9v1h-9zM11 18h8v1h-8zM30 18h8v1h-8zM11 19h1v7h-1zM14 19h1v7h-1zM18 19h1v7h-1zM30 19h1v7h-1zM33 19h1v7h-1zM37 19h1v7h-1zM12 22h2v1h-2zM15 22h3v1h-3zM31 22h2v1h-2zM34 22h3v1h-3zM21 23h8v1h-8zM21 24h1v10h-1zM28 24h1v10h-1zM45 24h8v1h-8zM12 25h2v1h-2zM15 25h3v1h-3zM31 25h2v1h-2zM34 25h3v1h-3zM45 25h1v10h-1zM52 25h1v10h-1zM5 27h1v2h-1zM39 29h1v1h-1zM41 29h3v1h-3zM43 30h1v1h-1zM22 32h6v2h-6zM38 32h1v3h-1zM43 32h1v3h-1zM10 33h11v1h-11zM29 33h9v1h-9zM39 34h1v1h-1zM41 34h2v1h-2zM46 34h6v1h-6z"/><path class="p-a" d="M24 5h3v1h-3zM24 6h1v4h-1zM26 6h1v4h-1zM43 6h9v2h-9zM23 7h1v3h-1zM25 7h1v1h-1zM27 7h1v3h-1zM25 9h1v1h-1zM8 11h4v3h-4zM16 11h4v3h-4zM24 11h4v3h-4zM32 11h4v3h-4zM9 14h2v1h-2zM17 14h2v1h-2zM25 14h2v1h-2zM33 14h2v1h-2zM5 23h3v3h-3zM22 24h6v1h-6zM22 25h1v7h-1zM27 25h1v3h-1zM23 28h4v4h-4zM47 28h4v1h-4zM47 29h1v3h-1zM50 29h1v3h-1zM27 30h1v2h-1zM48 31h2v1h-2z"/><path class="p-s" d="M20 6h4v1h-4zM25 6h1v1h-1zM27 6h5v1h-5zM20 7h3v3h-3zM28 7h4v3h-4zM25 8h1v1h-1zM43 8h9v2h-9zM43 10h1v6h-1zM47 10h1v5h-1zM51 10h1v6h-1zM12 11h4v3h-4zM20 11h4v3h-4zM28 11h4v3h-4zM36 11h4v3h-4zM48 11h3v1h-3zM50 12h1v3h-1zM44 13h3v2h-3zM48 13h2v2h-2zM13 14h2v4h-2zM21 14h2v9h-2zM29 14h2v4h-2zM37 14h2v1h-2zM10 15h3v3h-3zM15 15h6v3h-6zM23 15h6v8h-6zM31 15h7v3h-7zM10 18h1v15h-1zM19 18h2v15h-2zM29 18h1v15h-1zM12 19h2v3h-2zM31 19h2v3h-2zM12 23h2v1h-2zM31 23h2v1h-2zM11 26h8v7h-8zM30 26h8v7h-8zM46 27h6v1h-6zM46 28h1v6h-1zM51 28h1v6h-1zM40 29h1v6h-1zM48 29h2v2h-2zM38 31h2v1h-2zM41 31h3v1h-3zM47 32h4v2h-4z"/><path class="p-g" d="M53 6h1v12h-1zM48 12h2v1h-2zM44 15h7v1h-7zM43 17h10v1h-10zM8 34h30v1h-30zM45 35h8v1h-8z"/><path class="p-l" d="M15 19h3v3h-3zM34 19h3v3h-3zM15 23h3v2h-3zM34 23h3v2h-3zM12 24h2v1h-2zM31 24h2v1h-2zM23 25h4v3h-4zM8 32h1v2h-1zM44 32h1v4h-1zM5 33h3v3h-3zM8 35h36v1h-36z"/><path class="p-w" d="M48 21h2v1h-2zM47 22h1v2h-1zM50 22h1v2h-1zM46 25h6v2h-6zM27 28h1v2h-1zM4 29h4v4h-4zM39 30h1v1h-1zM41 30h2v1h-2zM39 32h1v2h-1zM41 32h2v2h-2z"/></svg></div>
       <span class="content-area-label">Stores</span>
       <h3>Publish and distribute</h3>
-      <p>Publish through the public store at store.rumahl.com, or build your own signed source, catalog and storefront.</p>
+      <p>The public store at store.rumahl.com, or your own signed catalog and storefront.</p>
       <ul>
         <li><a href="/docs/stores/">Stores overview</a></li>
         <li><a href="/docs/store/">Build a store</a></li>
-        <li><a href="/docs/storefront/">Build a custom storefront</a></li>
-        <li><a href="/docs/store-guidelines/">Store guidelines</a></li>
+        <li><a href="/docs/storefront/">Custom storefront</a></li>
+        <li><a href="/docs/store-example/">Complete store example</a></li>
         <li><a href="/docs/publish/">Publish an app</a></li>
-        <li><a href="/docs/publish/#release-dates">Release dates</a></li>
+        <li><a href="/docs/review/">Review &amp; release</a></li>
+        <li><a href="/docs/certification/">Certification &amp; trust</a></li>
       </ul>
       <a class="docs-tile-link" href="/docs/stores/">Explore Stores <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
     </article>
     <article class="docs-category-tile">
       <div class="docs-tile-scene"><svg class="pixel-scene" width="280" height="210" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v1h-46zM5 4h14v1h-14zM23 4h15v3h-15zM3 5h4v26h-4zM8 5h1v1h-1zM10 5h9v2h-9zM52 5h1v10h-1zM7 6h1v25h-1zM9 6h1v1h-1zM8 7h1v22h-1zM33 7h5v22h-5zM38 14h1v9h-1zM39 15h12v1h-12zM39 16h11v1h-11zM52 16h1v17h-1zM39 17h10v1h-10zM51 17h1v6h-1zM39 18h9v1h-9zM50 18h1v5h-1zM39 19h8v1h-8zM49 19h1v4h-1zM39 20h7v2h-7zM48 20h1v3h-1zM11 22h4v2h-4zM39 22h6v1h-6zM47 22h1v1h-1zM15 23h1v1h-1zM39 24h1v1h-1zM50 24h1v1h-1zM34 29h4v2h-4zM44 29h2v2h-2zM48 29h2v2h-2zM3 31h2v5h-2zM51 33h1v3h-1zM52 34h1v2h-1zM5 36h2v2h-2zM36 36h15v2h-15zM7 37h3v1h-3zM11 37h21v1h-21zM33 37h3v1h-3z"/><path class="p-g" d="M19 4h1v3h-1zM22 4h1v3h-1zM51 5h1v10h-1zM20 6h2v1h-2zM39 14h12v1h-12zM46 20h2v2h-2zM7 36h3v1h-3zM11 36h21v1h-21zM33 36h3v1h-3z"/><path class="p-f" d="M20 4h2v2h-2zM38 4h1v10h-1zM50 4h1v10h-1zM9 7h24v2h-24zM42 7h2v1h-2zM41 8h1v4h-1zM44 8h1v4h-1zM9 9h2v21h-2zM31 9h2v21h-2zM42 9h2v1h-2zM39 13h2v1h-2zM49 13h1v1h-1zM15 19h1v4h-1zM38 23h7v1h-7zM47 23h5v1h-5zM38 24h1v9h-1zM51 24h1v9h-1zM11 27h20v3h-20zM8 29h1v2h-1zM33 29h1v2h-1zM12 31h1v2h-1zM21 31h2v5h-2zM30 31h1v2h-1zM39 32h12v1h-12zM11 33h1v3h-1zM31 33h1v3h-1zM10 36h1v2h-1zM32 36h1v2h-1z"/><path class="p-a" d="M39 4h11v1h-11zM47 8h2v1h-2zM41 13h2v1h-2zM12 16h7v2h-7zM13 18h5v1h-5zM45 22h2v2h-2zM11 24h20v3h-20zM40 25h2v2h-2z"/><path class="p-b" d="M7 5h1v1h-1zM9 5h1v1h-1zM8 6h1v1h-1zM47 10h2v1h-2zM43 13h2v1h-2zM13 15h5v1h-5zM11 18h2v2h-2zM18 18h2v6h-2zM53 18h1v1h-1zM54 19h1v1h-1zM16 20h2v4h-2zM11 21h4v1h-4zM20 21h11v3h-11zM44 25h2v2h-2zM5 31h7v1h-7zM13 31h8v1h-8zM23 31h7v1h-7zM31 31h7v1h-7zM39 31h1v1h-1zM50 31h1v1h-1zM5 32h1v1h-1zM53 32h1v1h-1zM6 33h1v1h-1zM52 33h1v1h-1zM5 34h1v1h-1zM36 34h1v1h-1zM37 35h1v1h-1z"/><path class="p-s" d="M39 5h11v2h-11zM39 7h3v1h-3zM44 7h6v1h-6zM39 8h2v5h-2zM42 8h2v1h-2zM45 8h2v5h-2zM49 8h1v5h-1zM47 9h2v1h-2zM42 10h2v3h-2zM15 11h2v2h-2zM47 11h2v1h-2zM14 12h1v1h-1zM17 12h1v1h-1zM41 12h1v1h-1zM44 12h1v1h-1zM40 24h10v1h-10zM39 25h1v6h-1zM42 25h2v7h-2zM46 25h2v7h-2zM50 25h1v6h-1zM40 27h2v2h-2zM44 27h2v2h-2zM48 27h2v2h-2zM40 31h2v1h-2zM44 31h2v1h-2zM48 31h2v1h-2z"/><path class="p-l" d="M11 9h20v2h-20zM11 11h4v1h-4zM17 11h8v1h-8zM29 11h2v10h-2zM11 12h3v3h-3zM18 12h7v4h-7zM14 13h4v2h-4zM45 13h2v1h-2zM25 14h4v7h-4zM11 15h2v1h-2zM11 16h1v2h-1zM19 16h6v2h-6zM20 18h5v3h-5zM13 19h2v2h-2zM16 19h2v1h-2zM11 20h2v1h-2zM40 29h2v2h-2zM6 32h6v1h-6zM13 32h8v4h-8zM23 32h7v4h-7zM31 32h7v1h-7zM5 33h1v1h-1zM7 33h4v3h-4zM12 33h1v3h-1zM30 33h1v3h-1zM32 33h19v1h-19zM6 34h1v2h-1zM32 34h4v2h-4zM37 34h14v1h-14zM5 35h1v1h-1zM36 35h1v1h-1zM38 35h13v1h-13z"/><path class="p-w" d="M25 11h4v1h-4zM25 12h1v2h-1zM28 12h1v2h-1zM47 12h2v2h-2zM26 13h2v1h-2zM51 15h1v1h-1zM50 16h1v1h-1zM49 17h1v1h-1zM48 18h1v1h-1zM47 19h1v1h-1zM48 25h2v2h-2zM9 30h24v1h-24z"/><path class="p-k" d="M26 12h2v1h-2zM52 15h1v1h-1zM51 16h1v1h-1zM50 17h1v1h-1zM49 18h1v1h-1zM48 19h1v1h-1z"/></svg></div>
       <span class="content-area-label">Themes</span>
-      <h3>Shape the operating system</h3>
-      <p>Author RUI themes, define semantic tokens, add parameters and distribute them through the same store as apps.</p>
+      <h3>Shape the shell</h3>
+      <p>Author RUI themes with semantic tokens, modes and parameters, then package and install them.</p>
       <ul>
         <li><a href="/docs/themes/">Themes overview</a></li>
         <li><a href="/docs/themes/authoring/">Create a theme</a></li>
-        <li><a href="/docs/themes/tokens/">Tokens & parameters</a></li>
-        <li><a href="/docs/themes/packages/">Package & install</a></li>
+        <li><a href="/docs/themes/tokens/">Tokens &amp; parameters</a></li>
+        <li><a href="/docs/themes/packages/">Package &amp; install</a></li>
       </ul>
       <a class="docs-tile-link" href="/docs/themes/">Explore Themes <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
     </article>
@@ -209,214 +208,71 @@
       <div class="docs-tile-scene"><svg class="pixel-scene" width="280" height="210" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-f" d="M2 3h6v1h-6zM2 4h1v4h-1zM7 4h1v31h-1zM3 7h4v1h-4zM8 8h17v2h-17zM8 10h1v26h-1zM23 10h2v17h-2zM23 27h1v9h-1zM24 30h1v5h-1zM9 33h14v2h-14zM9 35h1v1h-1zM22 35h1v1h-1z"/><path class="p-p" d="M8 3h43v2h-43zM8 5h5v3h-5zM14 5h5v3h-5zM20 5h5v3h-5zM26 5h5v13h-5zM32 5h5v2h-5zM38 5h5v2h-5zM44 5h5v2h-5zM50 5h2v1h-2zM13 6h1v2h-1zM19 6h1v2h-1zM25 6h1v3h-1zM31 6h1v3h-1zM37 6h1v1h-1zM43 6h1v1h-1zM49 6h2v3h-2zM52 6h1v30h-1zM32 7h3v2h-3zM47 7h2v2h-2zM51 7h1v29h-1zM3 8h4v4h-4zM32 9h1v9h-1zM37 9h8v6h-8zM50 9h1v22h-1zM25 10h1v3h-1zM31 10h1v3h-1zM49 10h1v3h-1zM35 11h2v7h-2zM45 11h2v3h-2zM3 12h2v1h-2zM6 12h1v1h-1zM3 13h1v23h-1zM5 13h1v18h-1zM4 14h1v22h-1zM6 14h1v17h-1zM25 14h1v1h-1zM31 14h1v3h-1zM49 14h1v3h-1zM37 15h7v1h-7zM46 15h1v3h-1zM39 16h4v1h-4zM45 16h1v2h-1zM37 17h1v6h-1zM40 17h2v1h-2zM44 17h1v6h-1zM25 18h1v3h-1zM27 18h1v3h-1zM29 18h1v13h-1zM31 18h1v3h-1zM38 18h1v5h-1zM43 18h1v5h-1zM49 18h1v3h-1zM28 19h1v12h-1zM30 19h1v12h-1zM32 19h3v12h-3zM39 19h1v7h-1zM42 19h1v7h-1zM47 19h2v12h-2zM40 20h2v6h-2zM26 21h1v10h-1zM25 22h1v3h-1zM27 22h1v9h-1zM31 22h1v3h-1zM49 22h1v3h-1zM35 25h2v6h-2zM45 25h2v6h-2zM25 26h1v4h-1zM31 26h1v5h-1zM49 26h1v5h-1zM37 28h2v3h-2zM43 28h2v3h-2zM5 36h46v2h-46z"/><path class="p-s" d="M3 4h4v1h-4zM3 5h1v2h-1zM6 5h1v2h-1zM4 6h2v1h-2zM9 10h14v1h-14zM9 11h1v22h-1zM22 11h1v22h-1zM10 15h12v2h-12zM10 21h12v2h-12zM10 27h12v2h-12z"/><path class="p-a" d="M4 5h2v1h-2zM35 7h12v2h-12zM33 9h4v2h-4zM45 9h4v2h-4zM33 11h2v8h-2zM47 11h2v8h-2zM19 12h1v1h-1zM45 14h2v1h-2zM44 15h2v1h-2zM37 16h2v1h-2zM43 16h2v1h-2zM38 17h2v1h-2zM42 17h2v1h-2zM19 18h1v1h-1zM35 18h2v7h-2zM39 18h4v1h-4zM45 18h2v7h-2zM40 19h2v1h-2zM37 23h2v5h-2zM43 23h2v5h-2zM19 24h1v1h-1zM39 26h4v5h-4zM24 27h1v3h-1zM19 30h1v1h-1zM25 30h1v3h-1zM26 33h1v1h-1z"/><path class="p-l" d="M13 5h1v1h-1zM19 5h1v1h-1zM25 5h1v1h-1zM31 5h1v1h-1zM37 5h1v1h-1zM43 5h1v1h-1zM49 5h1v1h-1zM25 9h1v1h-1zM31 9h1v1h-1zM49 9h1v1h-1zM25 13h1v1h-1zM31 13h1v1h-1zM49 13h1v1h-1zM31 17h1v1h-1zM49 17h1v1h-1zM25 21h1v1h-1zM31 21h1v1h-1zM49 21h1v1h-1zM25 25h1v1h-1zM31 25h1v1h-1zM49 25h1v1h-1zM5 32h2v3h-2zM26 32h25v1h-25zM25 33h1v2h-1zM27 33h4v1h-4zM32 33h19v2h-19zM26 34h4v1h-4zM31 34h1v1h-1zM5 35h1v1h-1z"/><path class="p-b" d="M52 5h1v1h-1zM51 6h1v1h-1zM53 7h1v1h-1zM5 12h1v1h-1zM21 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM19 13h1v1h-1zM25 15h1v3h-1zM21 18h1v1h-1zM26 18h1v3h-1zM28 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM19 19h1v1h-1zM27 21h1v1h-1zM21 24h1v1h-1zM19 25h1v1h-1zM21 30h1v1h-1zM5 31h2v1h-2zM19 31h1v1h-1zM26 31h25v1h-25zM31 33h1v1h-1zM30 34h1v1h-1z"/><path class="p-d" d="M10 11h12v1h-12zM10 12h1v3h-1zM17 12h2v3h-2zM20 12h1v3h-1zM15 13h2v2h-2zM21 13h1v2h-1zM11 14h4v1h-4zM19 14h1v1h-1zM10 17h12v1h-12zM10 18h1v3h-1zM17 18h2v3h-2zM20 18h1v3h-1zM15 19h2v2h-2zM21 19h1v2h-1zM11 20h4v1h-4zM19 20h1v1h-1zM10 23h12v1h-12zM10 24h1v3h-1zM17 24h2v3h-2zM20 24h1v3h-1zM15 25h2v2h-2zM21 25h1v2h-1zM11 26h4v1h-4zM19 26h1v1h-1zM10 29h12v1h-12zM10 30h1v3h-1zM17 30h2v3h-2zM20 30h1v3h-1zM15 31h2v2h-2zM21 31h1v2h-1zM11 32h4v1h-4zM19 32h1v1h-1z"/><path class="p-g" d="M11 12h6v1h-6zM11 13h4v1h-4zM11 18h6v1h-6zM11 19h4v1h-4zM11 24h6v1h-6zM11 25h4v1h-4zM11 30h6v1h-6zM11 31h4v1h-4zM6 35h2v1h-2zM10 35h12v1h-12zM24 35h27v1h-27z"/></svg></div>
       <span class="content-area-label">Platform</span>
       <h3>Understand the system</h3>
-      <p>Architecture, local identity, secrets, storage and the contracts between shell and platform.</p>
+      <p>Architecture, local identity, secrets, storage, shell contracts, testing and troubleshooting.</p>
       <ul>
         <li><a href="/docs/platform/">Platform overview</a></li>
         <li><a href="/docs/architecture/">Architecture</a></li>
-        <li><a href="/docs/identity/">Identity & OIDC</a></li>
-        <li><a href="/docs/secrets/">Secrets & storage</a></li>
-        <li><a href="/docs/device-setup/">Device setup & network</a></li>
-        <li><a href="/docs/shell-ui/">Shell & UI</a></li>
+        <li><a href="/docs/status/">Project status</a></li>
+        <li><a href="/docs/identity/">Identity &amp; OIDC</a></li>
+        <li><a href="/docs/secrets/">Secrets &amp; storage</a></li>
+        <li><a href="/docs/testing/">Testing &amp; release</a></li>
+        <li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
       </ul>
       <a class="docs-tile-link" href="/docs/platform/">Explore Platform <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+    </article>
+    <article class="docs-category-tile">
+      <div class="docs-tile-scene"><svg class="pixel-scene" width="280" height="210" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v5h-46zM3 5h2v4h-2zM51 5h2v5h-2zM5 8h15v1h-15zM40 8h11v2h-11zM3 9h1v5h-1zM19 9h1v12h-1zM40 10h5v2h-5zM46 10h6v2h-6zM52 11h1v19h-1zM40 12h2v12h-2zM51 12h1v18h-1zM3 15h1v15h-1zM4 21h15v1h-15zM33 21h4v3h-4zM4 22h13v8h-13zM17 24h2v2h-2zM41 24h1v2h-1zM40 25h1v1h-1zM17 26h1v4h-1zM21 27h7v1h-7zM32 27h7v1h-7zM21 28h3v2h-3zM36 28h3v2h-3zM18 29h3v1h-3zM24 29h12v1h-12zM39 29h12v1h-12zM3 32h2v4h-2zM51 32h2v1h-2zM51 33h1v3h-1zM52 34h1v2h-1zM5 36h2v2h-2zM9 36h38v2h-38zM49 36h2v2h-2zM7 37h2v1h-2zM47 37h2v1h-2z"/><path class="p-f" d="M20 8h20v2h-20zM4 9h15v2h-15zM20 10h2v11h-2zM38 10h2v16h-2zM4 11h2v2h-2zM17 11h2v10h-2zM42 12h9v1h-9zM5 13h1v1h-1zM42 13h1v16h-1zM50 13h1v16h-1zM4 14h1v7h-1zM5 15h1v6h-1zM6 19h11v2h-11zM21 21h1v6h-1zM19 23h2v3h-2zM22 24h16v2h-16zM22 26h6v1h-6zM32 26h7v1h-7zM43 28h1v1h-1zM49 28h1v1h-1z"/><path class="p-b" d="M53 9h1v1h-1zM52 10h1v1h-1zM28 12h9v2h-9zM4 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 16h2v1h-2zM33 16h4v4h-4zM48 16h1v1h-1zM48 20h1v1h-1zM17 22h2v2h-2zM48 24h1v1h-1zM48 28h1v1h-1zM3 30h50v1h-50zM52 33h1v1h-1z"/><path class="p-s" d="M22 10h16v1h-16zM22 11h1v13h-1zM27 11h11v1h-11zM27 12h1v12h-1zM37 12h1v12h-1zM10 13h5v1h-5zM43 13h7v2h-7zM28 14h9v2h-9zM43 15h1v13h-1zM49 15h1v13h-1zM32 16h1v8h-1zM44 17h5v2h-5zM28 20h4v1h-4zM33 20h4v1h-4zM44 21h5v2h-5zM23 23h4v1h-4zM44 25h5v2h-5z"/><path class="p-g" d="M45 10h1v2h-1zM10 16h4v1h-4zM40 24h1v1h-1z"/><path class="p-d" d="M6 11h11v2h-11zM6 13h1v6h-1zM9 13h1v6h-1zM15 13h2v6h-2zM7 14h2v2h-2zM10 14h5v2h-5zM46 15h3v1h-3zM14 16h1v3h-1zM44 16h4v1h-4zM7 17h2v2h-2zM10 17h4v2h-4zM46 19h3v1h-3zM44 20h4v1h-4zM46 23h3v1h-3zM44 24h4v1h-4zM28 26h4v3h-4zM46 27h3v1h-3zM24 28h4v1h-4zM32 28h4v1h-4zM44 28h4v1h-4zM3 31h50v1h-50zM7 32h2v5h-2zM47 32h2v5h-2z"/><path class="p-l" d="M23 11h4v12h-4zM28 21h4v3h-4zM5 32h2v4h-2zM9 32h38v4h-38zM49 32h2v4h-2z"/><path class="p-a" d="M7 13h2v1h-2zM44 15h2v1h-2zM28 16h4v4h-4zM44 19h2v1h-2zM19 21h2v2h-2zM44 23h2v1h-2zM44 27h2v1h-2z"/><path class="p-w" d="M18 26h3v3h-3zM39 26h3v3h-3z"/></svg></div>
+      <span class="content-area-label">rumahl OS</span>
+      <h3>Use the operating system</h3>
+      <p>The user guide for setup, the desktop, built-in apps, Store, recovery and updates.</p>
+      <ul>
+        <li><a href="/docs/os/">rumahl OS overview</a></li>
+        <li><a href="/docs/device-setup/">Device setup &amp; network</a></li>
+        <li><a href="/docs/os-desktop/">Desktop, launcher &amp; windows</a></li>
+        <li><a href="/docs/os-store/">Store &amp; installed apps</a></li>
+        <li><a href="/docs/os-settings/">Settings reference</a></li>
+        <li><a href="/docs/os-recovery/">Recovery environment</a></li>
+        <li><a href="/docs/storage-updates/">Storage &amp; updates</a></li>
+      </ul>
+      <a class="docs-tile-link" href="/docs/os/">Explore rumahl OS <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
     </article>
   </div>
 </section>
 
-<section class="content-section" id="featured">
+<section class="content-section" id="reference">
   <div class="content-head">
     <div>
-      <span class="content-eyebrow">Featured</span>
-      <h2>Start with a guide.</h2>
-      <p>The eight pages that answer the most common questions first.</p>
+      <span class="content-eyebrow">Reference</span>
+      <h2>Look it up without reading the manual.</h2>
+      <p>Common exact contracts, one click away. The reference hub has the complete lookup tables.</p>
     </div>
-    <a class="rwds-link" href="/docs/build-an-app/">Start the tutorial <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+    <a class="rwds-link" href="/docs/reference/">Open reference hub <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
   </div>
-  <div class="content-grid docs-start-grid">
-    <a class="rwds-card content-card docs-start-card" href="/docs/build-an-app/">
-      <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>
-      <span class="content-area-label">Apps</span>
-      <h3>Build your first app</h3>
-      <p>From an empty folder to a signed, launchable web app with a bridge connection.</p>
-      <b>Start the tutorial <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  <div class="content-grid docs-legend">
+    <a class="rwds-card content-card" href="/docs/bridge-reference/">
+      <span class="content-area-label">Bridge</span>
+      <h3>Bridge SDK reference</h3>
+      <p>Methods, wire protocol, typed helpers, settings, network, capabilities and errors.</p>
+      <b>Open the bridge reference <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
     </a>
-    <a class="rwds-card content-card docs-start-card" href="/docs/store/">
-      <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="3" y="4" width="26" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="7" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="15" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="4" width="4" height="7"/><rect class="p-f" fill="var(--foreground)" x="5" y="11" width="22" height="17"/><rect class="p-s" fill="var(--surface)" x="7" y="13" width="18" height="13"/><rect class="p-a" fill="var(--accent)" x="8" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="18" width="6" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="19" width="4" height="2"/></svg></span>
-      <span class="content-area-label">Stores</span>
-      <h3>Build a store</h3>
-      <p>The public store, custom sources, the common OS Store frontend and the signed-package path.</p>
-      <b>Open the store guide <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+    <a class="rwds-card content-card" href="/docs/api/">
+      <span class="content-area-label">HTTP</span>
+      <h3>API reference</h3>
+      <p>All 101 documented routes grouped by resource and authorization boundary.</p>
+      <b>Open API reference <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
     </a>
-    <a class="rwds-card content-card docs-start-card" href="/docs/storefront/">
-      <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>
-      <span class="content-area-label">Stores</span>
-      <h3>Custom storefront</h3>
-      <p>Build an external website for discovery without replacing the OS Store.</p>
-      <b>Build a storefront <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+    <a class="rwds-card content-card" href="/docs/app-packages/">
+      <span class="content-area-label">Package</span>
+      <h3>App packages &amp; manifest</h3>
+      <p>Runtime kinds, entrypoints, settings, permissions, limits and signing.</p>
+      <b>Read the package contract <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
     </a>
-    <a class="rwds-card content-card docs-start-card" href="/docs/permissions/">
-      <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="3" y="4" width="26" height="7"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="22" height="3"/><rect class="p-b" fill="var(--accent-secondary)" x="5" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="3" y="13" width="26" height="7"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="5" y="15" width="22" height="3"/><rect class="p-s" fill="var(--surface)" x="23" y="15" width="2" height="2"/><rect class="p-f" fill="var(--foreground)" x="3" y="22" width="26" height="6"/><rect class="p-s" fill="var(--surface)" x="5" y="24" width="22" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="6" width="2" height="2"/></svg></span>
-      <span class="content-area-label">Apps</span>
-      <h3>Permissions & capabilities</h3>
-      <p>Scopes, grants, consent and app-to-app communication through the platform.</p>
-      <b>Read the model <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+    <a class="rwds-card content-card" href="/docs/permissions/">
+      <span class="content-area-label">Security</span>
+      <h3>Permissions &amp; capabilities</h3>
+      <p>Scopes, grants, consent, OS permission catalog and app-to-app calls.</p>
+      <b>Open the permission catalog <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
     </a>
-    <a class="rwds-card content-card docs-start-card" href="/docs/bridge-reference/">
-      <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="2" y="5" width="28" height="22"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="5" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="4" y="9" width="24" height="16"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="13" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="9" y="15" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="17" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="13" y="19" width="6" height="2"/></svg></span>
-      <span class="content-area-label">Apps</span>
-      <h3>Bridge SDK</h3>
-      <p>Handshake, methods, settings, network requests and capability providers.</p>
-      <b>Open the SDK reference <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
-    </a>
-    <a class="rwds-card content-card docs-start-card" href="/docs/runtime-kinds/">
-      <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="3" y="4" width="26" height="7"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="22" height="3"/><rect class="p-b" fill="var(--accent-secondary)" x="5" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="3" y="13" width="26" height="7"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="5" y="15" width="22" height="3"/><rect class="p-s" fill="var(--surface)" x="23" y="15" width="2" height="2"/><rect class="p-f" fill="var(--foreground)" x="3" y="22" width="26" height="6"/><rect class="p-s" fill="var(--surface)" x="5" y="24" width="22" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="6" width="2" height="2"/></svg></span>
-      <span class="content-area-label">Apps</span>
-      <h3>Runtime status</h3>
-      <p>What web, container and native apps can do today — and which programs are still missing.</p>
-      <b>Check the matrix <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
-    </a>
-    <a class="rwds-card content-card docs-start-card" href="/docs/themes/">
-      <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="8" width="22" height="16"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="8" y="5" width="16" height="4"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="9" y="23" width="12" height="4"/><rect class="p-s" fill="var(--surface)" x="14" y="12" width="5" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="10" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="17" y="8" width="4" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="22" y="16" width="4" height="4"/><rect class="p-f" fill="var(--foreground)" x="11" y="18" width="4" height="4"/></svg></span>
-      <span class="content-area-label">Themes</span>
-      <h3>Theme authoring and packaging</h3>
-      <p>Tokens, modes, parameters and portable theme packages for the OS.</p>
-      <b>Create a theme <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
-    </a>
-    <a class="rwds-card content-card docs-start-card" href="/docs/store-example/">
-      <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="10" width="22" height="17"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="5" width="16" height="6"/><rect class="p-f" fill="var(--foreground)" x="8" y="22" width="16" height="3"/><rect class="p-s" fill="var(--surface)" x="14" y="6" width="4" height="5"/><rect class="p-s" fill="var(--surface)" x="14" y="17" width="4" height="5"/><rect class="p-f" fill="var(--foreground)" x="5" y="14" width="22" height="3"/></svg></span>
-      <span class="content-area-label">Stores</span>
-      <h3>Complete store example</h3>
-      <p>Signed packages, a catalogue, a storefront and a deployment workflow.</p>
-      <b>Open the example <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
-    </a>
-  </div>
-</section>
-
-<section class="content-section" id="npm">
-  <div class="asset-feature">
-    <div class="asset-feature-visual">
-      <div class="asset-feature-scene"><svg class="pixel-scene" width="520" height="390" viewBox="0 0 56 42" fill="none" shape-rendering="crispEdges" aria-hidden="true"><path class="p-p" d="M5 3h46v1h-46zM5 4h3v7h-3zM40 4h11v10h-11zM3 5h2v7h-2zM51 5h2v4h-2zM51 9h1v6h-1zM52 10h1v6h-1zM6 11h2v1h-2zM3 12h1v21h-1zM5 12h1v10h-1zM7 12h1v10h-1zM4 13h1v20h-1zM6 13h1v9h-1zM40 14h8v1h-8zM40 15h7v1h-7zM40 16h6v5h-6zM8 17h12v5h-12zM32 17h8v4h-8zM46 19h1v2h-1zM52 19h1v10h-1zM47 20h1v1h-1zM51 20h1v8h-1zM32 21h3v10h-3zM49 21h2v10h-2zM18 22h2v9h-2zM51 29h1v4h-1zM52 30h1v3h-1zM3 35h2v1h-2zM51 35h2v1h-2zM5 36h2v2h-2zM9 36h38v2h-38zM49 36h2v2h-2z"/><path class="p-f" d="M8 4h32v1h-32zM8 5h1v12h-1zM39 5h1v12h-1zM9 7h1v10h-1zM38 7h1v10h-1zM10 15h28v2h-28zM20 17h12v1h-12zM20 18h1v15h-1zM31 18h1v15h-1zM23 20h3v1h-3zM27 20h2v1h-2zM23 21h1v7h-1zM28 21h1v7h-1zM35 21h14v1h-14zM5 22h13v1h-13zM35 22h1v11h-1zM48 22h1v11h-1zM5 23h1v10h-1zM17 23h1v10h-1zM38 24h7v1h-7zM9 25h6v1h-6zM38 25h1v5h-1zM44 25h1v5h-1zM9 26h1v5h-1zM24 27h4v1h-4zM42 29h2v1h-2zM10 30h5v1h-5zM6 32h11v1h-11zM21 32h10v1h-10zM36 32h12v1h-12z"/><path class="p-b" d="M9 5h30v2h-30zM53 8h1v1h-1zM52 9h1v1h-1zM5 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM25 24h2v2h-2zM39 25h4v1h-4zM12 26h1v1h-1zM51 28h1v1h-1zM52 29h1v1h-1zM18 31h2v1h-2zM32 31h3v1h-3zM49 31h2v1h-2zM3 33h50v1h-50z"/><path class="p-d" d="M10 7h28v1h-28zM10 8h1v7h-1zM13 8h1v7h-1zM22 8h16v2h-16zM14 9h8v1h-8zM11 10h2v2h-2zM19 10h2v2h-2zM31 10h7v5h-7zM14 11h5v1h-5zM21 11h10v4h-10zM11 13h2v2h-2zM14 13h7v2h-7zM3 34h50v1h-50zM7 35h2v4h-2zM47 35h2v4h-2z"/><path class="p-a" d="M11 8h2v2h-2zM11 12h2v1h-2zM48 14h3v2h-3zM47 15h1v2h-1zM51 15h1v5h-1zM46 16h1v3h-1zM48 16h2v1h-2zM52 16h1v3h-1zM48 17h1v1h-1zM50 17h1v4h-1zM47 18h1v2h-1zM49 18h1v3h-1zM48 19h1v2h-1zM26 20h1v4h-1zM25 22h1v2h-1zM10 26h1v1h-1z"/><path class="p-s" d="M14 8h8v1h-8zM50 16h1v1h-1zM47 17h1v1h-1zM49 17h1v1h-1zM29 18h1v14h-1zM48 18h1v1h-1zM24 21h2v1h-2zM27 21h1v6h-1zM24 22h1v5h-1zM46 22h1v10h-1zM15 23h1v9h-1zM43 25h1v2h-1zM11 26h1v3h-1zM13 26h1v3h-1zM25 26h2v1h-2zM39 26h4v1h-4zM10 27h1v2h-1zM12 27h1v2h-1zM14 27h1v3h-1zM39 28h5v1h-5z"/><path class="p-g" d="M14 10h5v1h-5zM21 10h10v1h-10zM14 12h7v1h-7zM39 27h5v1h-5zM10 29h4v1h-4zM39 29h3v1h-3z"/><path class="p-k" d="M21 18h8v2h-8zM30 18h1v14h-1zM21 20h2v12h-2zM36 22h10v2h-10zM47 22h1v10h-1zM6 23h9v2h-9zM16 23h1v9h-1zM36 24h2v8h-2zM45 24h1v8h-1zM6 25h3v7h-3zM23 28h6v4h-6zM38 30h7v2h-7zM9 31h6v1h-6z"/><path class="p-w" d="M14 26h1v1h-1z"/><path class="p-l" d="M18 32h2v1h-2zM32 32h3v1h-3zM49 32h2v1h-2zM5 35h2v1h-2zM9 35h38v1h-38zM49 35h2v1h-2z"/></svg></div>
-      <div class="asset-feature-caption"><span>Published on npm</span><span>0.1.0 · latest</span></div>
-    </div>
-    <div class="asset-feature-copy">
-      <span class="content-eyebrow">Install the toolkit</span>
-      <h3>Three packages you can use today.</h3>
-      <p>The component system, bridge client and typed contracts are public npm packages. The shell and the SSR server stay inside the workspace because they are the platform, not an app dependency.</p>
-      <ul class="asset-feature-list">
-        <li><strong>@rumahl/ui</strong> — RUI components, tokens, themes, icons and CSS.</li>
-        <li><strong>@rumahl/bridge-client</strong> — typed app-to-shell bridge for <code>rumahl.bridge.v1</code>.</li>
-        <li><strong>@rumahl/contracts</strong> — bridge, event, widget and snapshot contracts.</li>
-      </ul>
-      <a class="rwds-link" href="/docs/sdks/">Install and version guide <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
-    </div>
-  </div>
-</section>
-
-<section class="content-section" id="contracts">
-  <div class="content-head">
-    <div>
-      <span class="content-eyebrow">Contracts</span>
-      <h2>Look up APIs and formats</h2>
-      <p>Routes, protocol versions, error paths and the policies behind them.</p>
-    </div>
-  </div>
-  <div class="content-grid home-reference-grid">
-    <a class="rwds-card content-card home-reference" href="/docs/api/"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="8" width="4" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="4" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="24" width="4" height="4"/><rect x="16" y="8" width="4" height="4"/><rect x="20" y="12" width="4" height="4"/><rect x="24" y="16" width="4" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="16" y="24" width="4" height="4"/></g></svg><span><strong>HTTP API</strong><small>All 101 routes in the current release</small></span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
-    <a class="rwds-card content-card home-reference" href="/docs/api-guide/"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="6" width="24" height="4"/><rect x="4" y="10" width="4" height="16"/><rect x="24" y="10" width="4" height="16"/><rect x="4" y="24" width="24" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="16" y="20" width="8" height="4"/></g></svg><span><strong>API guide</strong><small>Sessions, limits, examples and status codes</small></span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
-    <a class="rwds-card content-card home-reference" href="/docs/app-packages/"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="24" height="4"/><rect x="6" y="12" width="4" height="16"/><rect x="22" y="12" width="4" height="16"/><rect x="6" y="26" width="20" height="4"/><rect x="14" y="8" width="4" height="22"/></g></svg><span><strong>Package manifest</strong><small>Runtime kinds, settings, permissions and limits</small></span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
-    <a class="rwds-card content-card home-reference" href="/docs/versioning/"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="8" height="4"/><rect x="4" y="8" width="24" height="4"/><rect x="12" y="12" width="8" height="4"/><rect x="4" y="16" width="24" height="4"/><rect x="12" y="20" width="8" height="4"/><rect x="4" y="24" width="24" height="4"/></g></svg><span><strong>Versions</strong><small>Package, store, bridge and API compatibility</small></span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
-    <a class="rwds-card content-card home-reference" href="/docs/store-guidelines/"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="4" width="12" height="4"/><rect x="6" y="8" width="4" height="4"/><rect x="22" y="8" width="4" height="4"/><rect x="6" y="12" width="4" height="8"/><rect x="22" y="12" width="4" height="8"/><rect x="8" y="20" width="4" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="12" y="24" width="8" height="4"/><rect x="14" y="28" width="4" height="4"/><rect x="12" y="12" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/></g></svg><span><strong>Store guidelines</strong><small>Rules for every source and custom storefront</small></span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
-    <a class="rwds-card content-card home-reference" href="/docs/troubleshooting/"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/><rect x="4" y="12" width="4" height="8"/><rect x="24" y="12" width="4" height="8"/><rect x="4" y="20" width="4" height="4"/><rect x="24" y="20" width="4" height="4"/><rect x="8" y="24" width="16" height="4"/><rect x="14" y="10" width="4" height="4"/><rect x="14" y="16" width="4" height="8"/></g></svg><span><strong>Troubleshooting</strong><small>Import, launch, bridge, store and consent failures</small></span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
-  </div>
-</section>
-
-<section class="content-section" id="all">
-  <div class="content-head">
-    <div>
-      <span class="content-eyebrow">All documentation</span>
-      <h2>Documentation by area</h2>
-    </div>
-  </div>
-  <div class="docs-all-grid">
-    <div class="docs-all-group">
-      <h3>Get started</h3>
-      <ul>
-        <li><a href="/docs/">Documentation</a></li>
-        <li><a href="/docs/agents/">Agent documentation</a></li>
-        <li><a href="/changelog/">Changelog</a></li>
-        <li><a href="/docs/contributing/">Contributing</a></li>
-      </ul>
-    </div>
-    <div class="docs-all-group">
-      <h3>rumahl OS</h3>
-      <ul>
-        <li><a href="/docs/os/">rumahl OS overview</a></li>
-        <li><a href="/docs/os-desktop/">Desktop, launcher &amp; windows</a></li>
-        <li><a href="/docs/os-files/">Files &amp; file picker</a></li>
-        <li><a href="/docs/os-editor/">Text Editor</a></li>
-        <li><a href="/docs/os-terminal/">Terminal</a></li>
-        <li><a href="/docs/os-store/">Store &amp; installed apps</a></li>
-        <li><a href="/docs/os-activity/">Activity Manager &amp; Activitys</a></li>
-        <li><a href="/docs/os-settings/">Settings reference</a></li>
-        <li><a href="/docs/os-recovery/">Recovery environment</a></li>
-      </ul>
-    </div>
-    <div class="docs-all-group">
-      <h3>Apps</h3>
-      <ul>
-        <li><a href="/docs/apps/">Apps overview</a></li>
-        <li><a href="/docs/quickstart/">Local setup</a></li>
-        <li><a href="/docs/build-an-app/">Build your first app</a></li>
-        <li><a href="/docs/app-packages/">App packages</a></li>
-        <li><a href="/docs/app-hosting/">Hosting & bridge</a></li>
-        <li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li>
-        <li><a href="/docs/runtime-kinds/">Runtime kinds</a></li>
-        <li><a href="/docs/integrations/">Connect a service</a></li>
-        <li><a href="/docs/permissions/">Permissions & capabilities</a></li>
-        <li><a href="/docs/api/">HTTP API</a></li>
-        <li><a href="/docs/api-guide/">HTTP API guide</a></li>
-        <li><a href="/docs/bridge-reference/">Bridge SDK</a></li>
-        <li><a href="/docs/sdks/">SDKs & npm</a></li>
-        <li><a href="/docs/versioning/">Versions & compatibility</a></li>
-      </ul>
-    </div>
-    <div class="docs-all-group">
-      <h3>Stores</h3>
-      <ul>
-        <li><a href="/docs/stores/">Stores overview</a></li>
-        <li><a href="/docs/store/">Build a store</a></li>
-        <li><a href="/docs/storefront/">Custom storefront</a></li>
-        <li><a href="/docs/store-guidelines/">Store guidelines</a></li>
-        <li><a href="/docs/store-example/">Complete store example</a></li>
-        <li><a href="/docs/publish/">Publish an app</a></li>
-        <li><a href="/docs/publish/#release-dates">Release dates</a></li>
-        <li><a href="/docs/review/">Review & release</a></li>
-        <li><a href="/docs/certification/">Certification & trust</a></li>
-      </ul>
-    </div>
-    <div class="docs-all-group">
-      <h3>Themes</h3>
-      <ul>
-        <li><a href="/docs/themes/">Themes overview</a></li>
-        <li><a href="/docs/themes/authoring/">Create a theme</a></li>
-        <li><a href="/docs/themes/tokens/">Tokens & parameters</a></li>
-        <li><a href="/docs/themes/packages/">Package & install</a></li>
-      </ul>
-    </div>
-    <div class="docs-all-group">
-      <h3>Platform</h3>
-      <ul>
-        <li><a href="/docs/platform/">Platform overview</a></li>
-        <li><a href="/docs/architecture/">Architecture</a></li>
-        <li><a href="/docs/identity/">Identity & OIDC</a></li>
-        <li><a href="/docs/secrets/">Secrets & storage</a></li>
-        <li><a href="/docs/device-setup/">Device setup & network</a></li>
-        <li><a href="/docs/storage-updates/">Storage & updates</a></li>
-        <li><a href="/docs/shell-ui/">Shell & UI</a></li>
-        <li><a href="/docs/testing/">Testing & release</a></li>
-        <li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -442,7 +298,7 @@
       </div>
       <div class="footer-cols">
         <div><p>rumahl OS</p><a href="/docs/os/">OS overview</a><a href="/docs/os-desktop/">Desktop &amp; windows</a><a href="/docs/os-files/">Files</a><a href="/docs/os-store/">Store &amp; apps</a><a href="/docs/os-settings/">Settings</a><a href="/docs/os-recovery/">Recovery</a></div>
-        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/guides/">How-to guides</a><a href="/docs/reference/">Reference</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
@@ -458,6 +314,6 @@
       <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
     </div>
   </div>
-  <script src="/assets/site.js?v=8f0a2f3264c5" defer></script>
+  <script src="/assets/site.js?v=e6138815673f" defer></script>
 </body>
 </html>
