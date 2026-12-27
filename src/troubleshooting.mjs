@@ -11,7 +11,7 @@ export const troubleshooting = {
 <p class="eyebrow">Platform · diagnostics</p>
 <h1>Troubleshooting.</h1>
 <p class="doc-lead">Most failures are one of five boundaries: package verification, launch authorization, asset publishing, the bridge channel or user consent. Find the boundary before changing code.</p>
-<div class="doc-meta"><span>10 min read</span><span>Updated 26 November 2026</span><span>Import · launch · bridge · store</span></div>
+<div class="doc-meta"><span>12 min read</span><span>Updated 27 December 2026</span><span>Import · launch · bridge · files · warnings · streams</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="first">First checks</h2>
@@ -31,11 +31,13 @@ ${table(['Symptom', 'Likely cause', 'Fix'], [
   ['File digest mismatch', 'A payload file changed after the manifest was written', 'Regenerate the manifest and sign again'],
   ['Package too large', 'Over 2,048 files, 64 MiB per file or 256 MiB total', 'Reduce the payload'],
   ['Manifest too large', 'Over 1 MiB', 'Move data out of the manifest'],
-  ['Native package rejected', '<code>NativeTrustDenied</code>, <code>NativePublisherNotAllowed</code> or a foreign ABI', 'Enable native execution, allow the publisher and build the artifact for the host ABI'],
-  ['Native app installs but does not start', 'Executable not staged, bwrap unavailable or the sandbox failed at startup', 'Check the runtime supervisor log, the staged artifact and the host kernel namespace configuration'],
-  ['Native app has no window', 'Native apps are headless by design', 'Open the app management page and use Start/Stop; native apps have no iframe or bridge'],
+  ['Native runtime rejected', 'An ordinary package declares <code>runtime.kind: native</code> without <code>app.system</code>, a <code>com.rumahl</code> publisher or the system trust store', 'Use web or container for third-party apps; only signed rumahl system packages may be native'],
+  ['Native system package rejected', 'Not signed by the system trust store, missing declared <code>system</code> kind, or ABI mismatch', 'Sign with the system trust store, declare <code>app.system</code> and build for the host ABI'],
+  ['System package hidden or not installable', 'Normal store/source or non-administrator session', 'Only the canonical official store system path for an administrator/owner installs system packages'],
   ['Container app is not launchable', 'No declared HTTP endpoint, failed readiness or no app-host proxy', 'Declare the endpoint and health path, then check the runtime supervisor, broker and container state'],
-  ['Publisher update rejected', 'Publisher identity changed', 'Use the same publisher key for an update'],
+  ['Publisher update rejected', 'Publisher identity changed, runtime kind changed, or version is not newer', 'Keep the same publisher and runtime kind and increase the semantic version'],
+  ['Stream package fails install', 'Missing compatible provider of <code>com.rumahl.streaming.v1</code> or invalid <code>streamPresentation</code>', 'Install the Display Engine system service and reference a compatible declared entrypoint'],
+  ['Service provider package parse fails', '<code>app.service</code> or setting <code>env</code>/<code>default</code> disappeared after signing', 'Check the signed <code>package.json</code>; the current CLI signer does not serialize those fields'],
   ['Installed app cannot launch', 'Publisher or signing key was revoked', 'Stop the running process if needed and uninstall; revocation is loaded at startup'],
 ])}
 ${code('bash', `# Verify exactly what the platform will verify.
@@ -107,9 +109,10 @@ Resolves to
 <h2 id="network">Network consent fails</h2>
 ${table(['Response', 'Meaning', 'Fix'], [
   ['<code>403 {"reason":"approval-required"}</code>', 'The exact origin is not approved', 'Show the consent dialog for the origin'],
-  ['<code>403 {"reason":"private-approval-required"}</code>', 'A private or loopback target needs explicit consent', 'Explain the LAN target and request consent'],
-  ['<code>403 {"reason":"blocked-target"}</code>', 'Forbidden destination', 'Do not retry; the platform will keep refusing'],
-  ['<code>403 {"reason":"not-permitted"}</code>', 'The app did not declare network access', 'Declare <code>com.rumahl.os.network</code>'],
+  ['<code>403 {"reason":"private-approval-required"}</code>', 'A private or loopback target needs <code>allowPrivate</code> consent', 'Explain the LAN/internal target and request consent'],
+  ['<code>403 {"reason":"blocked-target"}</code>', 'Forbidden destination (link-local/unspecified/multicast or bad URL)', 'Do not retry; the platform will keep refusing'],
+  ['<code>403 {"reason":"not-permitted"}</code>', 'Missing network class permission/grant or target class disabled', 'Declare/grant <code>com.rumahl.os.network</code>, <code>.private</code> or <code>.internal</code>'],
+  ['<code>403 {"reason":"upstream-unavailable"}</code>', 'The target could not be reached', 'Show a retry/diagnostics path'],
   ['<code>401</code> from the upstream service', 'The service rejected its own auth', 'Check the secret setting and the upstream account'],
   ['3xx from the upstream service', 'Redirects are not followed', 'Call the final URL directly'],
 ])}
@@ -123,6 +126,19 @@ ${table(['Response', 'Meaning', 'Fix'], [
   <li>Settings belong to one installation. A reinstall does not inherit the old installation.</li>
   <li>Limits: 64 settings, 64 KiB per plain value, 16 KiB per secret.</li>
 </ul>
+
+<h2 id="files-warnings">Personal files, warnings and streams fail</h2>
+${table(['Symptom', 'Cause', 'Fix'], [
+  ['Picker returns <code>denied</code>', 'User cancelled or either file permission is missing', 'Declare <code>rumahl.files.read</code>/<code>write</code> and offer a user-triggered picker'],
+  ['Read/write returns <code>failed</code>', 'Grant revoked, wrong picked ID, file missing or quota hit', 'Use the exact ID from the picker and re-pick after revocation'],
+  ['File write <code>invalid-params</code>', 'Malformed base64 or over 12 MiB decoded', 'Encode valid base64 and stay within the bridge cap'],
+  ['Warning publish <code>invalid-params</code>', 'Bad level/ID/expiry or batch > 8', 'Check limits in Weather warnings'],
+  ['Warning HTTP <code>429</code>', '16 warnings per source or 64 active overall reached', 'Update/clear old warnings first'],
+  ['Stream launch <code>503</code>', 'No configured Display Engine provider or engine unavailable', 'Install <code>com.rumahl.streaming</code> and check system status/logs'],
+  ['Stream cookie rejected', 'Grant expired after 60 seconds or wrong path/session', 'Call <code>/streams/{id}/grant</code> again in the same session'],
+  ['Surface frame <code>423</code>', 'Safe mode is active', 'Leave safe mode from recovery'],
+  ['Permission prompt <code>denied</code>', 'Permission not declared, user declined or durable policy disabled', 'Declare in manifest and handle session/policy refusal'],
+])}
 
 <h2 id="artifacts">What to include in a bug report</h2>
 <ul>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shell events — rumahl.dev</title>
+  <meta name="description" content="The rumahl OS shell WebSocket event stream: authentication, event kinds, bounds, reconnect rules and the app-bridge event difference." />
+  <meta name="theme-color" content="#0b2244" />
+  <meta property="og:title" content="Shell events — rumahl.dev" />
+  <meta property="og:description" content="The rumahl OS shell WebSocket event stream: authentication, event kinds, bounds, reconnect rules and the app-bridge event difference." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/docs/shell-events/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/docs/shell-events/" />
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=e6138815673f" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=e6138815673f" />
+  <link rel="stylesheet" href="/assets/site.css?v=e6138815673f" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-name">rumahl<span class="brand-dot">.dev</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/">Docs</a>
+        <a href="/docs/apps/" aria-current="page">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a><a href="/docs/os/">rumahl OS</a>
+        <a href="/changelog/">Changelog</a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd data-search-kbd>⌘K</kbd></button>
+        <a class="site-icon site-github" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="4" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="4" y="8" width="24" height="12"/><rect x="8" y="20" width="16" height="8"/><rect x="4" y="28" width="4" height="4"/><rect x="24" y="28" width="4" height="4"/><rect x="10" y="12" width="4" height="4" fill="var(--surface)"/><rect x="18" y="12" width="4" height="4" fill="var(--surface)"/><rect x="14" y="20" width="4" height="4" fill="var(--surface)"/></g></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="12" width="8" height="8"/><rect x="12" y="2" width="8" height="4"/><rect x="12" y="26" width="8" height="4"/><rect x="2" y="12" width="4" height="8"/><rect x="26" y="12" width="4" height="8"/><rect x="6" y="6" width="4" height="4"/><rect x="22" y="6" width="4" height="4"/><rect x="6" y="22" width="4" height="4"/><rect x="22" y="22" width="4" height="4"/></g></svg><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="20" height="16"/><rect x="8" y="24" width="16" height="4"/><rect x="16" y="8" width="8" height="12" fill="var(--surface)"/></g></svg></button>
+      </div>
+    </div>
+  </header>
+  <button class="site-menu site-menu--dock" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false"><span class="site-menu-open"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="8" width="24" height="4"/><rect x="4" y="14" width="24" height="4"/><rect x="4" y="20" width="24" height="4"/></g></svg><span class="site-menu-label">Menu</span></span><span class="site-menu-close"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="7" y="7" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="19" y="19" width="4" height="4"/><rect x="23" y="23" width="4" height="4"/><rect x="23" y="7" width="4" height="4"/><rect x="19" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="11" y="19" width="4" height="4"/><rect x="7" y="23" width="4" height="4"/></g></svg><span class="site-menu-label">Close</span></span></button>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell">
+          <aside class="sidebar" id="sidebar" data-sheet aria-label="Documentation navigation">
+    <div class="sheet-grab" data-sheet-grab aria-hidden="true"></div>
+    <div class="sidebar-inner">
+      <div class="sidebar-title"><svg class="pixel-icon" width="22" height="22" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg><span>Apps</span></div>
+      <label class="sidebar-filter"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
+      <nav class="sidebar-shortcuts" aria-label="Quick links">
+        <a href="/docs/guides/"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="6" width="24" height="4"/><rect x="4" y="10" width="4" height="16"/><rect x="24" y="10" width="4" height="16"/><rect x="4" y="24" width="24" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="16" y="20" width="8" height="4"/></g></svg> How-to guides</a>
+        <a href="/docs/reference/"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="4" width="20" height="4"/><rect x="6" y="8" width="4" height="20"/><rect x="22" y="8" width="4" height="20"/><rect x="6" y="26" width="20" height="4"/><rect x="10" y="10" width="10" height="4"/><rect x="10" y="16" width="8" height="4"/><rect x="10" y="22" width="12" height="4"/></g></svg> Reference</a>
+      </nav>
+      <nav class="sidebar-areas" aria-label="Documentation areas">
+        <a href="/docs/apps/" aria-current="page">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a><a href="/docs/os/">rumahl OS</a>
+        <a href="/changelog/">Changelog</a>
+      </nav>
+      <nav class="docs-nav" aria-label="Documentation sections">
+      <details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg><span>Get started</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/apps/">Apps overview</a></li><li><a href="/docs/quickstart/">Quickstart</a></li><li><a href="/docs/build-an-app/">Build your first app</a></li></ul>
+          </details><details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="2" y="5" width="28" height="22"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="5" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="4" y="9" width="24" height="16"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="13" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="9" y="15" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="17" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="13" y="19" width="6" height="2"/></svg><span>How-to guides</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/guides/">All guides</a></li><li><a href="/docs/notifications/">Send notifications</a></li><li><a href="/docs/settings-secrets/">Save settings & secrets</a></li><li><a href="/docs/network-requests/">Call a service over HTTP</a></li><li><a href="/docs/app-to-app/">Share data between apps</a></li><li><a href="/docs/personal-files/">Access personal files</a></li><li><a href="/docs/weather-warnings/">Publish weather warnings</a></li><li><a href="/docs/app-diagnostics/">Diagnostics & permission prompts</a></li></ul>
+          </details><details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="10" width="22" height="17"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="5" width="16" height="6"/><rect class="p-f" fill="var(--foreground)" x="8" y="22" width="16" height="3"/><rect class="p-s" fill="var(--surface)" x="14" y="6" width="4" height="5"/><rect class="p-s" fill="var(--surface)" x="14" y="17" width="4" height="5"/><rect class="p-f" fill="var(--foreground)" x="5" y="14" width="22" height="3"/></svg><span>Build & host</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/streams/">Streams & RLR</a></li><li><a href="/docs/shell-surfaces/">Shell surfaces</a></li></ul>
+          </details><details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="8" y="4" width="16" height="4"/><rect class="p-a" fill="var(--accent)" x="5" y="8" width="22" height="7"/><rect class="p-a" fill="var(--accent)" x="6" y="15" width="20" height="6"/><rect class="p-a" fill="var(--accent)" x="9" y="21" width="14" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="25" width="6" height="3"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="9" y="9" width="14" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="13" width="4" height="4"/></svg><span>Connect & secure</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/integrations/">Connect a service</a></li><li><a href="/docs/permissions/">Permissions & capabilities</a></li></ul>
+          </details><details class="nav-group" open>
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="6" y="4" width="20" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="8" width="4" height="20"/><rect class="p-a" fill="var(--accent)" x="22" y="8" width="4" height="20"/><rect class="p-a" fill="var(--accent)" x="6" y="26" width="20" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="10" y="10" width="10" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="10" y="16" width="8" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="10" y="22" width="12" height="4"/></svg><span>Reference</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/reference/">Reference hub</a></li><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge SDK</a></li><li><a href="/docs/shell-events/" class="active" aria-current="page">Shell events</a></li><li><a href="/docs/sdks/">SDKs & npm</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li></ul>
+          </details>
+      </nav>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a>
+      </div>
+    </div>
+  </aside>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Shell events</span></div>
+<p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>Reference · shell events</p>
+<h1>Shell event stream.</h1>
+<p class="doc-lead">The shell keeps its snapshot and app state current from one authenticated WebSocket. Events are small invalidation signals or authoritative operation progress, never full snapshots or private data.</p>
+<div class="doc-meta"><span>7 min read</span><span>Updated 27 December 2026</span><span>eventVersion 1</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<aside class="rwds-callout" data-tone="important"><strong>Shell events are not app bridge events</strong><p>A hosted web app never opens this socket. It receives shell-pushed bridge events such as <code>os.theme.changed</code> and <code>os.notification.action</code> through <code>rumahl.on(topic, listener)</code>. The WebSocket below is for the shell and a trusted same-origin client.</p></aside>
+
+<h2 id="connect">Connect</h2>
+<figure class="code" data-code>
+    <figcaption><span>WebSocket request</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="text">GET /api/v1/shell/events
+Upgrade: websocket
+Cookie: __Host-rumahl_session=…
+Origin: https://&lt;shell-host&gt;</code></pre>
+  </figure>
+<ul>
+  <li>The route requires a live shell session, the exact shell origin and the normal Host check.</li>
+  <li>Only server-pushed text frames are used. The server accepts pings and closes; client application messages are not part of the protocol.</li>
+  <li>Maximum message and frame size is 1024 bytes; every event parser also rejects a frame over 1024 characters.</li>
+  <li>The connection is re-authenticated every 30 seconds and before forwarding an event. A revoked session emits <code>session_revoked</code> and closes.</li>
+  <li>Events targeted at another account are never delivered. OS-wide events such as <code>warnings_changed</code> and <code>system_lifecycle</code> go to every connected client.</li>
+</ul>
+<p>The connection does not replay missed events. On reconnect, reload the snapshot, app catalog/status, active warnings or open operation state from their HTTP APIs, then continue listening.</p>
+
+<h2 id="events">Event shapes</h2>
+<p>Every frame is JSON with <code>eventVersion: 1</code> and a <code>kind</code>. Unknown fields or an unknown version are invalid.</p>
+<figure class="code" data-code>
+    <figcaption><span>event examples</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{ &quot;eventVersion&quot;: 1, &quot;kind&quot;: &quot;snapshot_changed&quot;, &quot;revision&quot;: &quot;1760000000000-3&quot; }
+{ &quot;eventVersion&quot;: 1, &quot;kind&quot;: &quot;session_revoked&quot; }
+{ &quot;eventVersion&quot;: 1, &quot;kind&quot;: &quot;system_lifecycle&quot;, &quot;state&quot;: &quot;restarting&quot; }
+{ &quot;eventVersion&quot;: 1, &quot;kind&quot;: &quot;warnings_changed&quot; }
+{ &quot;eventVersion&quot;: 1, &quot;kind&quot;: &quot;app_status_changed&quot; }
+{ &quot;eventVersion&quot;: 1, &quot;kind&quot;: &quot;app_catalog_changed&quot; }
+{ &quot;eventVersion&quot;: 1, &quot;kind&quot;: &quot;state_changed&quot; }
+{
+  &quot;eventVersion&quot;: 1,
+  &quot;kind&quot;: &quot;app_operation&quot;,
+  &quot;operationId&quot;: &quot;0199…&quot;,
+  &quot;appId&quot;: &quot;com.example.notes&quot;,
+  &quot;action&quot;: &quot;install&quot;,
+  &quot;state&quot;: &quot;running&quot;,
+  &quot;stage&quot;: &quot;verifying&quot;,
+  &quot;progress&quot;: 42,
+  &quot;detail&quot;: &quot;Checking signature&quot;
+}</code></pre>
+  </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Kind</th><th>Fields</th><th>Client response</th></tr></thead><tbody><tr><td><code>snapshot_changed</code></td><td><code>revision</code> matching <code>[A-Za-z0-9._-]{1,128}</code></td><td>Reload <code>/api/v1/shell/snapshot</code> when the revision differs</td></tr><tr><td><code>session_revoked</code></td><td>none</td><td>Stop the socket, clear private in-memory state and require a new login</td></tr><tr><td><code>system_lifecycle</code></td><td><code>state: "restarting" \| "shutting-down"</code></td><td>Show the lifecycle/restart screen; do not guess from timeouts</td></tr><tr><td><code>warnings_changed</code></td><td>none</td><td>Reload <code>GET /api/v1/shell/warnings</code></td></tr><tr><td><code>app_status_changed</code></td><td>none</td><td>Reload <code>GET /api/v1/shell/apps/status</code></td></tr><tr><td><code>app_catalog_changed</code></td><td>none</td><td>Reload <code>GET /api/v1/shell/apps</code>; grants or availability may have changed</td></tr><tr><td><code>state_changed</code></td><td>none</td><td>Reload the snapshot or the affected user-visible platform state</td></tr><tr><td><code>app_operation</code></td><td>See below</td><td>Update the operation row and the open progress view</td></tr></tbody></table></div>
+
+<h2 id="operations">App operation events</h2>
+<p>Install, update, uninstall, start and stop are tracked as durable operations by the platform. Each operation returns an initial snapshot and then publishes stage changes on this stream until a terminal state.</p>
+<figure class="code" data-code>
+    <figcaption><span>app_operation event</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;eventVersion&quot;: 1,
+  &quot;kind&quot;: &quot;app_operation&quot;,
+  &quot;operationId&quot;: &quot;0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f&quot;,
+  &quot;appId&quot;: &quot;com.example.notes&quot;,
+  &quot;action&quot;: &quot;update&quot;,
+  &quot;state&quot;: &quot;running&quot;,
+  &quot;stage&quot;: &quot;activating&quot;,
+  &quot;progress&quot;: 80,
+  &quot;detail&quot;: &quot;Starting runtime&quot;
+}</code></pre>
+  </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Values / bounds</th></tr></thead><tbody><tr><td><code>operationId</code></td><td><code>[A-Za-z0-9._-]{1,64}</code></td></tr><tr><td><code>appId</code></td><td>Optional <code>[A-Za-z0-9._-]{1,255}</code></td></tr><tr><td><code>action</code></td><td><code>install</code>, <code>update</code>, <code>uninstall</code>, <code>start</code>, <code>stop</code></td></tr><tr><td><code>state</code></td><td><code>running</code>, <code>succeeded</code>, <code>failed</code></td></tr><tr><td><code>stage</code></td><td>Token <code>[A-Za-z0-9._-]{1,64}</code></td></tr><tr><td><code>progress</code></td><td>Optional integer 0–100; progress is capped at 99 until a terminal state</td></tr><tr><td><code>detail</code></td><td>Optional plain text, at most 200 bytes, control characters rejected</td></tr><tr><td><code>errorCode</code></td><td>Optional token, at most 64 characters</td></tr><tr><td><code>errorDetail</code></td><td>Optional plain text, at most 300 bytes, control characters rejected</td></tr></tbody></table></div>
+<p>The authoritative operation record is also available from <code>GET /api/v1/shell/apps/operations</code> and <code>GET /api/v1/shell/apps/operations/{id}</code>; it includes the stage log and structured error with <code>code</code>, <code>detail</code> and <code>retryable</code>. A second operation for the same app is refused while one is running for that user.</p>
+
+<h2 id="client">Client handling</h2>
+<figure class="code" data-code>
+    <figcaption><span>shell-events.ts</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">import { parseShellEvent } from &quot;@rumahl/contracts/events&quot;;
+
+function connect(snapshotRevision: string) {
+  let current = snapshotRevision;
+  const protocol = location.protocol === &quot;https:&quot; ? &quot;wss:&quot; : &quot;ws:&quot;;
+  const socket = new WebSocket(`${protocol}//${location.host}/api/v1/shell/events`);
+  socket.onmessage = (event) =&gt; {
+    if (typeof event.data !== &quot;string&quot;) return;
+    const value = parseShellEvent(event.data);
+    if (value.kind === &quot;snapshot_changed&quot;) {
+      if (value.revision !== current) void refreshSnapshot();
+    } else if (value.kind === &quot;session_revoked&quot;) {
+      socket.close();
+      showLogin();
+    } else if (value.kind === &quot;warnings_changed&quot;) {
+      void refreshWarnings();
+    } else if (value.kind === &quot;app_operation&quot;) {
+      updateOperation(value);
+    }
+  };
+  socket.onclose = (event) =&gt; {
+    if (event.code === 4401 || event.code === 4403) showLogin();
+    else scheduleReconnect();
+  };
+  return socket;
+}</code></pre>
+  </figure>
+<aside class="rwds-callout" data-tone="warning"><strong>Treat every event as untrusted input and fail closed</strong><p>Reject an oversized, malformed or unknown-version frame, close the socket and reconnect with a fresh reload. Never treat an event payload as authorization or as a full snapshot.</p></aside>
+<p>Event publication is in-memory and best-effort: a slow subscriber can lag and be disconnected. Use the HTTP APIs as the source of truth after reconnect.</p>
+
+<h2 id="next">Next</h2>
+<ul>
+  <li><a href="/docs/shell-ui/">Shell &amp; UI</a> — routes, snapshot and presentation contracts.</li>
+  <li><a href="/docs/app-diagnostics/">Diagnostics &amp; permissions prompts</a> — app operations and logs.</li>
+  <li><a href="/docs/api/#shell">API reference: shell</a> — every shell route.</li>
+  <li><a href="/docs/bridge-reference/">Bridge SDK reference</a> — app-facing bridge events.</li>
+</ul>
+</div><div class="doc-feedback">
+    <p>Was this page helpful?</p>
+    <div class="doc-feedback-actions">
+      <button type="button" data-feedback="yes" aria-pressed="false">Yes</button>
+      <button type="button" data-feedback="no" aria-pressed="false">No</button>
+    </div>
+    <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
+  </div><nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-page-link previous" href="/docs/bridge-reference/"><span>Previous</span><strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg> Bridge SDK</strong></a><a class="doc-page-link next" href="/docs/sdks/"><span>Next</span><strong>SDKs & npm <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></strong></a></nav></article><aside class="toc" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <nav><a href="#connect" data-toc-link="connect" class="toc-level-2">Connect</a><a href="#events" data-toc-link="events" class="toc-level-2">Event shapes</a><a href="#operations" data-toc-link="operations" class="toc-level-2">App operation events</a><a href="#client" data-toc-link="client" class="toc-level-2">Client handling</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg> Edit this page</a><button type="button" data-copy-link><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="10" width="10" height="4"/><rect x="4" y="14" width="4" height="8"/><rect x="6" y="22" width="10" height="4"/><rect x="16" y="10" width="10" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="16" y="22" width="10" height="4"/><rect x="12" y="14" width="8" height="4"/></g></svg> <span>Copy link</span></button></div>
+  </aside></div></main>
+        </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark" role="img" aria-label="rumahl">rumahl</span>
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>rumahl OS</p><a href="/docs/os/">OS overview</a><a href="/docs/os-desktop/">Desktop &amp; windows</a><a href="/docs/os-files/">Files</a><a href="/docs/os-store/">Store &amp; apps</a><a href="/docs/os-settings/">Settings</a><a href="/docs/os-recovery/">Recovery</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/guides/">How-to guides</a><a href="/docs/reference/">Reference</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=e6138815673f" defer></script>
+</body>
+</html>

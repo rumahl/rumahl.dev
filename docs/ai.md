@@ -14,7 +14,7 @@ This is the documentation surface for LLMs and AI coding assistants. It is gener
 ## Grounding rules
 
 - Describe the current implementation, not an imagined roadmap.
-- Web, container and native apps are available. Container apps launch through an HTTP app-host proxy; native apps run headless in a bubblewrap sandbox under a default-deny policy. Apps and themes are distributed through the public store at store.rumahl.com; package downloads and updates come from github.com/rumahl/apps.
+- Web and container apps are available. Container apps launch through an HTTP app-host proxy and can use shared service providers. Native packages are restricted to signed rumahl system apps/services; ordinary native apps are rejected. Streamed apps and rumahl Linux Runtime (RLR) use the Display Engine and are early/alpha. Apps and themes are distributed through the public store at store.rumahl.com; package downloads and updates come from github.com/rumahl/apps.
 - A signed package and a GitHub-verified developer identity are not an independent security certification, a review or an endorsement.
 - An app talks to the OS through the bridge. Apps do not call each other directly.
 - The operating system uses its own layout (/user, /apps, /system, /system/root), shells rsh/rumahl/rml and rml install; there is no apt or dpkg. Never describe rumahl OS as a Linux distribution with Debian tooling.
@@ -27,13 +27,13 @@ This is the documentation surface for LLMs and AI coding assistants. It is gener
 
 ## Current status
 
-rumahl OS is in development; the current development image is 1.0.32. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container, native and rumahl Linux Runtime (RLR) apps are implemented, including trust revocation. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI disk image can be flashed with flash.sh and boots into a console setup screen and a five-step web setup wizard; there is no production installer media yet. The image has local Linux accounts shared with tty1, Desktop/Launcher/Mobile shell modes, built-in Files, Editor, Terminal, Store, Activity Manager, Activitys and Settings apps, shared service providers (PostgreSQL and Valkey), HTTP/HTTPS on 80 and 443 in parallel, always-available Live Recovery with a web-guard fallback and a Boot Recovery Environment with root console and web root terminal, signed A/B update bundles with schema backup, sequential update chains, explicit restart and rollback, and a 20 GiB data partition that grows automatically. Hardware acceptance, full-disk encryption, Secure Boot enforcement, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity.
+rumahl OS is in development; the current development image is 1.0.32. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and signed system packages are implemented, including trust revocation; streamed apps and rumahl Linux Runtime (RLR) are implemented as early/alpha paths through the Display Engine. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI disk image can be flashed with flash.sh and boots into a console setup screen and a five-step web setup wizard; there is no production installer media yet. The image has local Linux accounts shared with tty1, Desktop/Launcher/Mobile shell modes, built-in Files, Editor, Terminal, Store, Activity Manager, Activitys and Settings apps, shared service providers (PostgreSQL and Valkey), HTTP/HTTPS on 80 and 443 in parallel, always-available Live Recovery with a web-guard fallback and a Boot Recovery Environment with root console and web root terminal, signed A/B update bundles with schema backup, sequential update chains, explicit restart and rollback, and a 20 GiB data partition that grows automatically. Hardware acceptance, full-disk encryption, Secure Boot enforcement, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity.
 
 ## Documentation areas
 
 - rumahl OS: setup and networking, desktop, files, editor, terminal, Store and apps, Activity Manager and logs, Settings, recovery, storage and updates.
 - Apps: build, package, host, connect, APIs and SDKs.
-- Guides: task-oriented recipes for notifications, settings and secrets, HTTP requests and app-to-app capabilities.
+- Guides: task-oriented recipes for notifications, settings and secrets, HTTP requests, personal files, weather warnings, diagnostics/permission prompts, shell surfaces, streaming/RLR and app-to-app capabilities.
 - Reference: lookup tables for bridge methods, permissions, manifest fields, HTTP routes, limits and errors.
 - Stores: sources, custom storefronts, publishing and trust.
 - Themes: RUI theme authoring, tokens, packaging and install.
@@ -71,7 +71,9 @@ https://rumahl.dev/changelog/
 - [App packages and manifest](https://rumahl.dev/docs/app-packages/): The signed app package, manifest fields, runtime kinds, settings, permissions and the signing CLI.
 - [Hosting and bridge](https://rumahl.dev/docs/app-hosting/): Catalog, launch authority, isolated app origins, leases, the rumahl.bridge.v1 protocol and capability channels.
 - [App lifecycle and data](https://rumahl.dev/docs/app-lifecycle/): The durable install and uninstall journal, app databases, secrets, OIDC registration and crash recovery.
-- [Runtime kinds](https://rumahl.dev/docs/runtime-kinds/): How web, container, native and rumahl Linux Runtime apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing.
+- [Runtime kinds](https://rumahl.dev/docs/runtime-kinds/): How web, container, native system and upstream/RLR apps are packaged, installed and launched on rumahl OS, what isolation each runtime gets, and what is still alpha or missing.
+- [Streams, Display Engine and RLR](https://rumahl.dev/docs/streams/): How streamed apps work in rumahl OS: streamPresentation in the signed manifest, Display Engine capability, launch presentation, stream proxy routes, window bridge and rumahl Linux Runtime boundaries.
+- [Shell surfaces](https://rumahl.dev/docs/shell-surfaces/): Declare safe shell surfaces in a signed app package: declarative companion cards or isolated web surface frames on the app origin.
 - [Connect a service](https://rumahl.dev/docs/integrations/): Integration levels, connector bundles, brokered network access and OpenID Connect for local services.
 
 ## Guides
@@ -81,14 +83,18 @@ https://rumahl.dev/changelog/
 - [Save settings and secrets](https://rumahl.dev/docs/settings-secrets/): How to declare app settings, persist values per installation, store write-only API secrets and read them back safely in rumahl OS.
 - [Call a service over HTTP](https://rumahl.dev/docs/network-requests/): How to call a local or remote HTTP service from a rumahl OS web app with the brokered network client, consent, stored secrets and safe error handling.
 - [Share data between apps](https://rumahl.dev/docs/app-to-app/): How to provide and invoke a capability between two rumahl OS apps through the platform bridge, with manifest declarations, result handling and denial cases.
+- [Personal files](https://rumahl.dev/docs/personal-files/): Let a rumahl OS app read or write personal files the user explicitly picks: permissions, grants, bridge methods, base64 limits and container file pickers.
+- [Weather warnings](https://rumahl.dev/docs/weather-warnings/): Register an app as a rumahl OS weather-warning source, publish bounded warnings over the bridge and HTTP API, handle test warnings, expiry and clearing.
+- [Diagnostics, badges and permission prompts](https://rumahl.dev/docs/app-diagnostics/): Use os.diagnostics, os.badge.set and os.permissions.request from a rumahl OS app, and inspect app operations, logs, environment and runtime controls through the platform API.
 
 ## Reference
 
 - [Reference hub](https://rumahl.dev/docs/reference/): Look up rumahl OS bridge methods, permissions, HTTP API routes, manifest fields, limits and error codes from one reference page.
-- [Permissions and capabilities](https://rumahl.dev/docs/permissions/): Permission scopes, grants, the OS catalog, bridge capabilities and app-to-app communication through the platform.
-- [API reference](https://rumahl.dev/docs/api/): The current rumahl OS route catalog: shell, apps, files, streams, consent, admin, recovery, OIDC and the bridge.
+- [Permissions and capabilities](https://rumahl.dev/docs/permissions/): Permission scopes, the OS permission catalog, grants, consent prompts, bridge capabilities and app-to-app communication in rumahl OS.
+- [API reference](https://rumahl.dev/docs/api/): The current rumahl OS HTTP route catalog: shell, system, apps, files, consent, streams, store, warnings, admin, recovery, OIDC and the bridge.
 - [HTTP API guide](https://rumahl.dev/docs/api-guide/): How to call the rumahl OS HTTP API: sessions, origin checks, request bodies, response shapes, limits, errors and complete examples for apps, settings, capabilities and the store.
 - [Bridge SDK reference](https://rumahl.dev/docs/bridge-reference/): The complete rumahl.bridge.v1 app-side contract: handshake, methods, types, settings, network requests, capability providers and error handling.
+- [Shell events](https://rumahl.dev/docs/shell-events/): The rumahl OS shell WebSocket event stream: authentication, event kinds, bounds, reconnect rules and the app-bridge event difference.
 - [SDKs and npm packages](https://rumahl.dev/docs/sdks/): The published npm packages for rumahl OS: @rumahl/ui, @rumahl/bridge-client and @rumahl/contracts, plus the workspace packages and package CLI.
 - [Versions and compatibility](https://rumahl.dev/docs/versioning/): The versioned contracts in rumahl OS: package format, bridge protocol, store index, API response versions, app identity and the current compatibility policy.
 

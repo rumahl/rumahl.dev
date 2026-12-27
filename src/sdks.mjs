@@ -20,7 +20,7 @@ ${callout('important', 'Registry status on 25 November 2026', 'The <code>latest<
 ${table(['Package', 'Latest', 'Use', 'Where'], [
   ['<code>@rumahl/ui</code>', '<code>0.1.0</code>', 'RUI components, tokens, themes, icons and CSS', 'npm'],
   ['<code>@rumahl/bridge-client</code>', '<code>0.1.0</code>', 'Typed client for <code>rumahl.bridge.v1</code>', 'npm'],
-  ['<code>@rumahl/contracts</code>', '<code>0.1.0</code>', 'Bridge, event, widget and snapshot types', 'npm'],
+  ['<code>@rumahl/contracts</code>', '<code>0.1.0</code>', 'Bridge, event, surface and snapshot types', 'npm'],
   ['<code>@rumahl/shell</code>', '—', 'The first-party OS shell React app', 'workspace'],
   ['<code>@rumahl/ssr</code>', '—', 'Server rendering and shell response', 'workspace'],
   ['<code>rumahl-package</code>', '—', 'Keygen, sign and verify packages', 'repo binary'],
@@ -80,18 +80,24 @@ const info = await rumahl.info();
 const theme = await rumahl.theme();
 const settings = await rumahl.settings();
 await rumahl.notify({ message: "Synced", variant: "success" });
+await rumahl.reportActivity("sync-completed");
+await rumahl.setBadge(2);
 
 rumahl.watchTheme((next) => applyTheme(next));
 rumahl.window.minimize();`, 'bridge.ts')}
 ${table(['Helper', 'Purpose'], [
   ['<code>info()</code>', 'Bounded app and account information'],
+  ['<code>reportActivity()</code>', 'Write a named, non-sensitive activity entry through <code>os.diagnostics</code>'],
   ['<code>theme()</code> / <code>watchTheme()</code>', 'Read the semantic palette and follow changes'],
-  ['<code>notify()</code>', 'Send a user notification'],
+  ['<code>notify()</code>', 'Send a user notification (and optional emergency alert)'],
+  ['<code>setBadge()</code> / <code>clearBadge()</code>', 'Set or clear the app icon badge counter'],
   ['<code>settings()</code> / <code>setSettings()</code>', 'Read or write the app’s own settings; secrets are write-only'],
-  ['<code>requestNetwork()</code>', 'Brokered HTTP(S) request to a consented origin'],
+  ['<code>requestNetwork()</code>', 'Brokered HTTP(S) request to a consented origin and address class'],
+  ['<code>requestPermission()</code>', 'Ask the OS consent dialog for a manifest-declared permission'],
   ['<code>provide()</code>', 'Register a provided capability handler'],
   ['<code>invokeCapability()</code>', 'Call another app’s capability through the platform'],
   ['<code>window.*</code>', 'Close, minimize or focus the app window'],
+  ['<code>call()</code>', 'Raw bridge method call for files and warnings today'],
 ])}
 <p>A method is refused unless the signed manifest declares the matching capability. The npm package does not bypass the platform’s consent, lease or origin checks.</p>
 
@@ -111,9 +117,8 @@ BRIDGE_CAPABILITIES.window; // "com.rumahl.os.window"`, 'contracts.ts')}
 ${table(['Entry point', 'What it validates or exposes'], [
   ['<code>@rumahl/contracts</code>', 'Snapshot and contribution types for UI contract v1'],
   ['<code>@rumahl/contracts/parse</code>', 'Bounded shell snapshot parsers'],
-  ['<code>@rumahl/contracts/events</code>', 'Shell event parser'],
-  ['<code>@rumahl/contracts/widget</code>', 'Widget frame descriptor validation'],
-  ['<code>@rumahl/contracts/bridge</code>', 'The <code>rumahl.bridge.v1</code> message contract'],
+  ['<code>@rumahl/contracts/events</code>', 'Shell event parser for all eventVersion 1 kinds'],
+  ['<code>@rumahl/contracts/bridge</code>', 'The <code>rumahl.bridge.v1</code> message contract and method/capability unions'],
 ])}
 <p>The protocol is versioned. New methods are additive; a caller should still check the app’s declared capabilities and handle a refusal.</p>
 

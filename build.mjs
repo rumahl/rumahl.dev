@@ -53,6 +53,12 @@ import {notifications} from './src/notifications.mjs';
 import {settingsSecrets} from './src/settings-secrets.mjs';
 import {networkRequests} from './src/network-requests.mjs';
 import {appToApp} from './src/app-to-app.mjs';
+import {personalFiles} from './src/personal-files.mjs';
+import {weatherWarnings} from './src/weather-warnings.mjs';
+import {shellSurfaces} from './src/shell-surfaces.mjs';
+import {shellEvents} from './src/shell-events.mjs';
+import {streams} from './src/streams.mjs';
+import {appDiagnostics} from './src/app-diagnostics.mjs';
 import {reference} from './src/reference.mjs';
 import {troubleshooting} from './src/troubleshooting.mjs';
 import {versioning} from './src/versioning.mjs';
@@ -73,7 +79,7 @@ if (resolve(out) !== resolve(root)) {
   await cp(join(root, 'assets'), join(out, 'assets'), {recursive: true});
 }
 const written = [];
-const docs = [docsIndex, agents, os, osDesktop, osFiles, osEditor, osTerminal, osStore, osActivity, osSettings, osRecovery, apps, stores, themes, platform, status, deviceSetup, quickstart, architecture, buildApp, guides, notifications, settingsSecrets, networkRequests, appToApp, reference, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
+const docs = [docsIndex, agents, os, osDesktop, osFiles, osEditor, osTerminal, osStore, osActivity, osSettings, osRecovery, apps, stores, themes, platform, status, deviceSetup, quickstart, architecture, buildApp, guides, notifications, settingsSecrets, networkRequests, appToApp, personalFiles, weatherWarnings, shellSurfaces, shellEvents, streams, appDiagnostics, reference, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);
@@ -97,7 +103,7 @@ const search = [
     title: doc.title.replace(' — rumahl.dev', ''),
     description: doc.description,
     href: doc.slug === 'overview' ? '/docs/' : doc.slug === 'changelog' ? '/changelog/' : `/docs/${doc.slug}/`,
-    group: doc.slug === 'overview' ? 'Docs' : doc.slug === 'changelog' ? 'Changelog' : doc.slug?.startsWith('os') ? 'rumahl OS' : ['guides', 'notifications', 'settings-secrets', 'network-requests', 'app-to-app'].includes(doc.slug) ? 'Guides' : ['reference', 'api', 'api-guide', 'bridge-reference', 'sdks', 'permissions', 'app-packages', 'versioning', 'runtime-kinds'].includes(doc.slug) ? 'Reference' : doc.slug === 'build-an-app' ? 'Tutorial' : 'Guide',
+    group: doc.slug === 'overview' ? 'Docs' : doc.slug === 'changelog' ? 'Changelog' : doc.slug?.startsWith('os') ? 'rumahl OS' : ['guides', 'notifications', 'settings-secrets', 'network-requests', 'app-to-app', 'personal-files', 'weather-warnings', 'app-diagnostics'].includes(doc.slug) ? 'Guides' : ['reference', 'api', 'api-guide', 'bridge-reference', 'shell-events', 'sdks', 'permissions', 'app-packages', 'versioning', 'runtime-kinds'].includes(doc.slug) ? 'Reference' : doc.slug === 'build-an-app' ? 'Tutorial' : 'Guide',
     keywords: strip(doc.content).slice(0, 1600),
   })),
 ];

@@ -109,6 +109,11 @@ ${code('json', `{
       "permissions": ["Read personal files", "Show notifications"],
       "runtime": "container",
       "lifecycle": "always-on",
+      "developer": "Example Project",
+      "maintainer": "Example Community",
+      "license": "Apache-2.0",
+      "ai": false,
+      "requires": [{ "appId": "com.rumahl.streaming", "capability": "com.rumahl.streaming.v1", "role": "service", "minVersion": "1.0.0" }],
       "services": [
         {
           "id": "database",
@@ -171,6 +176,11 @@ ${table(['Field', 'Effect'], [
   ['<code>service</code>', 'Provider block for a standalone service app: <code>kind</code> and <code>database</code>/<code>keyspace</code> isolation'],
   ['<code>versionHistory[]</code>', 'Per-release package URL, signature flag and optional <code>publishedAt</code> date'],
   ['<code>fullAccess: true</code>', 'Marks an app as full system access and shows a risk warning before install. Use only when true; it is not a grant'],
+  ['<code>requires[]</code>', 'Store dependencies: <code>appId</code>, reserved <code>capability</code>, <code>role</code> (<code>runtime</code>/<code>service</code>/<code>component</code>) and optional <code>minVersion</code>. Discovery metadata only'],
+  ['<code>distribution</code>', 'Provenance metadata: <code>bundled</code>, <code>upstream</code> or <code>external</code>, <code>redistribution</code>, vendor source/package/terms and key fingerprint'],
+  ['<code>system</code> / <code>alpha</code>', '<code>system</code> marks official system app/service entries (<code>app</code>/<code>service</code>); <code>alpha</code> labels early entries. Only the official store may show system entries'],
+  ['<code>ai: true</code>', 'Declares that code/content were created entirely with AI; shown as a provenance badge, not a quality rating'],
+  ['<code>infoBox</code> / <code>developerInfo</code>', 'Optional developer-authored detail-page callout: title, safe Markdown body and <code>info</code>/<code>warning</code> tone'],
   ['<code>iconUrl</code> / <code>screenshots</code>', 'Same-origin metadata artwork; up to 8 MiB each'],
 ])}
 ${callout('note', 'Optional can be omitted', 'Missing icons and screenshots fall back to generated monogram artwork. A source without <code>editorial</code> gets a derived hero and category collections, and featured flags fall back to the ranked catalogue. The Store does not invent ratings, downloads or a publisher certification. It can show a maintainer-recorded GitHub developer verification separately.')}
@@ -192,6 +202,7 @@ ${table(['Surface', 'Current behaviour'], [
   ['<code>/submit</code>, <code>/report</code>', 'Submission workflow and a report dialog; both link to GitHub or the security contact'],
 ])}
 <p>The primary action is an install handoff to rumahl OS, not an install in the browser. Without a saved device address it asks for the local origin; with one it redirects to <code>/app/store?app=&lt;id&gt;</code> for an app or the theme manager for a theme. The website never verifies, installs or updates a package itself.</p>
+<p><code>developer</code>, <code>maintainer</code>, <code>license</code> and <code>distribution</code> separate the software author, package maintainer, licence and vendor origin. <code>upstream</code> and <code>external</code> index metadata is descriptive; the signed package manifest remains authoritative and the platform applies its vendor-signature policy before installing. <code>system</code> entries are accepted only from the official store and installed through the separate system trust path.</p>
 <p><code>developerVerified</code> adds a GitHub account and optional organization membership annotation to a listing. The storefront shows it as a developer identity badge. It is not a publisher certification or a security review; see <a href="/docs/certification/#developer-verification">developer verification</a>.</p>
 <p>Artwork is served through <code>/media?url=…</code>, restricted to the public package repository and safe image types. The catalog API is <code>/api/catalog</code>; package downloads still resolve to <code>github.com/rumahl/apps</code>. The default raw catalog can lag up to five minutes, or refresh within about one minute when a read-only <code>CATALOG_GITHUB_TOKEN</code> is configured.</p>
 

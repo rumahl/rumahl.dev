@@ -11,11 +11,11 @@ export const bridgeReference = {
 <p class="eyebrow">Reference · bridge v1</p>
 <h1>Bridge SDK reference.</h1>
 <p class="doc-lead">The typed client for an app running inside rumahl OS. It performs the handshake, binds messages to the parent frame and exposes the complete v1 method surface.</p>
-<div class="doc-meta"><span>18 min read</span><span>Updated 24 November 2026</span><span>rumahl.bridge.v1</span></div>
+<div class="doc-meta"><span>20 min read</span><span>Updated 27 December 2026</span><span>rumahl.bridge.v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="install">Import the client</h2>
-<p><code>@rumahl/bridge-client</code> is a workspace package in the rumahl repository. It is not published to npm today. Inside the frontend workspace, import it directly. A standalone app should vendor the client or copy the protocol from <code>@rumahl/contracts/bridge</code>.</p>
+<p><code>@rumahl/bridge-client</code> is published on npm for apps and also lives in the frontend workspace. Inside the frontend workspace, import it directly. Pin the exact version you tested; see <a href="/docs/sdks/">SDKs &amp; npm</a>.</p>
 ${code('ts', `import {
   connectRumahlBridge,
   applyRumahlTheme,
@@ -27,7 +27,9 @@ import type {
   BridgeTheme,
   BridgeSettings,
   BridgeNetworkRequest,
-  BridgeCapabilityResult
+  BridgeCapabilityResult,
+  BridgeBadgeResult,
+  BridgePermissionResult
 } from "@rumahl/bridge-client";`, 'app/bridge.ts')}
 ${callout('note', 'Safe outside the shell', 'When the page is opened in a normal browser, <code>available</code> is <code>false</code> and every call rejects with <code>not-embedded</code>. Use that to provide a standalone preview without branching your whole app.')}
 
@@ -93,17 +95,19 @@ ${code('json', `// app → shell
 <p>A method is refused unless the signed manifest declares the corresponding capability. The welcome message lists the methods the shell will accept for this installation.</p>
 ${table(['Method', 'Capability', 'Purpose'], [
   ['<code>os.info</code>', '<code>com.rumahl.os.info</code>', 'App, account and presentation mode'],
+  ['<code>os.diagnostics</code>', '<code>com.rumahl.os.info</code>', 'Report a non-sensitive activity or background failure'],
   ['<code>os.theme.get</code>', '<code>com.rumahl.os.theme</code>', 'Current semantic palette'],
-  ['<code>os.notification</code>', '<code>com.rumahl.os.notification</code>', 'Show a toast or notification'],
+  ['<code>os.notification</code>', '<code>com.rumahl.os.notification</code>', 'Show a toast or notification; <code>emergency</code> also needs <code>com.rumahl.os.emergency</code>'],
+  ['<code>os.badge.set</code>', '<code>com.rumahl.os.badge</code>', 'Set or clear the app icon badge counter'],
   ['<code>os.window.close</code> / <code>minimize</code> / <code>focus</code>', '<code>com.rumahl.os.window</code>', 'Control the app window'],
   ['<code>os.capabilities.invoke</code>', '<code>com.rumahl.os.capabilities</code>', 'Call another app’s capability'],
   ['<code>os.settings.get</code> / <code>set</code>', '<code>com.rumahl.os.settings</code>', 'Own manifest settings and secrets'],
-  ['<code>os.net.request</code>', '<code>com.rumahl.os.network</code>', 'Brokered HTTP(S) request'],
-  ['<code>os.files.request</code> / <code>read</code> / <code>write</code>', '<code>rumahl.files.read</code> / <code>write</code>', 'User-selected file access'],
+  ['<code>os.net.request</code>', '<code>com.rumahl.os.network</code> / <code>.private</code> / <code>.internal</code>', 'Brokered HTTP(S) request with declared address class'],
+  ['<code>os.files.request</code> / <code>read</code> / <code>write</code>', '<code>rumahl.files.read</code> / <code>write</code>', 'User-selected personal-file access'],
   ['<code>os.warnings.register</code> / <code>publish</code> / <code>test</code> / <code>clear</code>', '<code>com.rumahl.os.warnings</code>', 'OS weather-warning source'],
-  ['<code>pets.state</code> / <code>interact</code> / <code>action.register</code> / <code>action.unregister</code>', '<code>com.rumahl.pets.interact</code>', 'Optional pet surface'],
+  ['<code>os.permissions.request</code>', 'The requested manifest permission itself', 'Ask the OS consent dialog for a declared permission'],
 ])}
-<p>An app can also subscribe to events such as <code>os.theme.changed</code> and <code>os.notification.action</code> through <code>on(topic, listener)</code>.</p>
+<p>An app can also subscribe to events such as <code>os.theme.changed</code> and <code>os.notification.action</code> through <code>on(topic, listener)</code>. Typed helpers exist for <code>reportActivity()</code>, <code>setBadge()</code>/<code>clearBadge()</code> and <code>requestPermission()</code>; files and warnings use <code>call()</code>. See <a href="/docs/personal-files/">Personal files</a>, <a href="/docs/weather-warnings/">Weather warnings</a> and <a href="/docs/app-diagnostics/">Diagnostics &amp; prompts</a>.</p>
 
 <h2 id="info">App and account information</h2>
 ${code('ts', `const info = await rumahl.info();`, 'app/info.ts')}
@@ -113,6 +117,20 @@ ${code('json', `{
   "mode": "desktop"
 }`, 'BridgeAppInfo')}
 <p><code>mode</code> is <code>desktop</code>, <code>launcher</code> or <code>mobile</code>. Do not use it as an authorization signal; it only describes the current presentation.</p>
+<h3 id="diagnostics">Diagnostics</h3>
+<p><code>os.diagnostics</code> accepts <code>{ event: "background-error" | "app-activity", action }</code>; <code>action</code> is a lowercase token matching <code>[a-z][a-z0-9._-]{0,63}</code>. The helper is <code>rumahl.reportActivity(action)</code>. The bridge client also auto-reports uncaught script errors as <code>background-error</code> when the method is offered.</p>
+<h3 id="badge">Badge</h3>
+${code('ts', `await rumahl.setBadge(3); // { count: 3 }
+await rumahl.clearBadge(); // { count: 0 }
+// raw: await rumahl.call("os.badge.set", { count: 3 });`, 'app/badge.ts')}
+<p><code>count</code> is an integer 0–9999; the shell clamps it and persists the explicit badge per account. <code>0</code> clears it.</p>
+<h3 id="permission-request">Permission prompt</h3>
+${code('ts', `const grant = await rumahl.requestPermission(
+  "com.rumahl.os.badge",
+  "Show unread items on the app icon"
+);
+// { permission, granted: true, validity: "session" | "durable" }`, 'app/permission.ts')}
+<p>The permission must already be declared in the signed manifest. If the user declines, the bridge rejects with <code>denied</code>. File permissions use the picker instead. See <a href="/docs/app-diagnostics/#permissions">Diagnostics &amp; permission prompts</a>.</p>
 
 <h2 id="theme">Theme</h2>
 ${code('ts', `const theme = await rumahl.theme();
@@ -179,7 +197,7 @@ ${code('ts', `rumahl.on("os.notification.action", (payload) => {
 ${code('json', `"settings": [
   { "key": "server.url", "title": "Server address", "type": "text", "required": true },
   { "key": "server.token", "title": "Access token", "type": "secret", "required": true },
-  { "key": "sync.interval", "title": "Sync interval", "type": "number" }
+  { "key": "sync.interval", "title": "Sync interval", "type": "number", "env": "SYNC_INTERVAL", "default": 15 }
 ]`, 'manifest excerpt')}
 ${code('ts', `const current = await rumahl.settings();
 // { values: { "server.url": "https://nas.local" }, secrets: ["server.token"] }
@@ -192,13 +210,16 @@ await rumahl.setSettings({
   }
 });
 
-// null clears an optional value.
+// null clears an optional value. For a secret, null clears it (if optional);
+// omitting the key or sending an empty string keeps the existing secret.
 await rumahl.setSettings({values: {"sync.interval": null}});`, 'app/settings.ts')}
+<p><code>env</code> maps a container setting to an environment variable; <code>default</code> is a signed plain default value. Secrets cannot declare a default. In the current <code>rumahl-package sign</code> build, verify that <code>env</code>/<code>default</code> survived signing before publishing.</p>
 ${table(['Limit', 'Value'], [
   ['Settings per manifest', '64'],
   ['Plain value size', '64 KiB'],
   ['Secret value size', '16 KiB'],
   ['Settings per write', '64'],
+  ['Default value', 'Plain only, max 4096 bytes of text'],
   ['Required values', 'Must be present after the write'],
 ])}
 
@@ -228,14 +249,34 @@ ${table(['Rule', 'Value'], [
   ['Methods', '<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>, <code>HEAD</code>'],
   ['Redirects', 'Not followed; a 3xx is returned as-is'],
   ['Request body', '256 KiB maximum'],
-  ['Response body', '2 MiB maximum, clamped by <code>maxBytes</code>'],
+  ['Response body', '1 MiB default; 2 MiB maximum, clamped by <code>maxBytes</code> (min 1024)'],
   ['Timeout', '20 seconds total, 10 seconds connect'],
   ['Headers', '16 maximum; only an allowlist is accepted'],
   ['Forbidden headers', '<code>Authorization</code>, <code>Cookie</code>, <code>Host</code>, <code>Origin</code>'],
   ['Cookies', 'Never sent; <code>Set-Cookie</code> is never exposed'],
   ['WebSocket / SSE', 'Not available through the bridge yet'],
+  ['Address class', '<code>com.rumahl.os.network</code> = public, <code>.private</code> = LAN, <code>.internal</code> = loopback/internal; each must be declared and granted'],
 ])}
-${callout('warning', 'Consent is per origin', 'The dialog shows the exact <code>scheme://host[:port]</code>. A session grant ends with the browser session; a durable grant can expire after at most one year. Revocation applies to the next request.')}
+${callout('warning', 'Consent is per origin and address class', 'The dialog shows the exact <code>scheme://host[:port]</code>. Private/loopback targets need <code>allowPrivate</code> consent in addition to the class permission. A session grant ends with the browser session; a durable grant can expire after at most one year. Revocation applies to the next request. Denial reasons include <code>approval-required</code>, <code>private-approval-required</code>, <code>not-permitted</code>, <code>blocked-target</code> and <code>upstream-unavailable</code>.')}
+
+<h2 id="files">Personal files</h2>
+<p>File access uses <code>rumahl.files.read</code> and/or <code>rumahl.files.write</code> with <code>user-selected</code> (or <code>explicit</code>) scope. The picker is the consent surface; the app only receives the IDs of files the user picked. The bridge helpers are raw <code>call()</code> methods today:</p>
+${table(['Method', 'Params', 'Result'], [
+  ['<code>os.files.request</code>', '<code>{ access: "read" \| "write" }</code>', '<code>{ files: [{ id, name, size }] }</code>'],
+  ['<code>os.files.read</code>', '<code>{ key }</code>', '<code>{ name, size, contentBase64 }</code>'],
+  ['<code>os.files.write</code>', '<code>{ key, contentBase64 }</code>', '<code>{ name, size }</code>'],
+])}
+<p>File IDs are 32 lowercase hex characters. Decoded content is capped at 12 MiB per bridge read/write. A declined picker returns <code>denied</code>. See <a href="/docs/personal-files/">Personal files</a> for grants, limits and container pickers.</p>
+
+<h2 id="warnings">Weather warnings</h2>
+<p>An app with <code>com.rumahl.os.warnings</code> registers as a warning source and publishes bounded batches:</p>
+${table(['Method', 'Params', 'Result'], [
+  ['<code>os.warnings.register</code>', 'none', '<code>{ source: { id, name, registeredAt } }</code>'],
+  ['<code>os.warnings.publish</code>', '<code>{ warnings: [...] }</code>', '<code>{ accepted }</code>'],
+  ['<code>os.warnings.test</code>', '<code>{ warnings: [...] }</code>', '<code>{ accepted }</code> (forces <code>test: true</code>)'],
+  ['<code>os.warnings.clear</code>', 'none or <code>{ ids: [...] }</code>', '<code>{ cleared }</code>'],
+])}
+<p>Warnings are OS-wide, expire automatically, and never use the emergency notification path. See <a href="/docs/weather-warnings/">Weather warnings</a> for the complete schema and limits.</p>
 
 <h2 id="capabilities">Capabilities</h2>
 <h3 id="provider">Provide a capability</h3>
@@ -325,8 +366,10 @@ window.addEventListener("message", (event) => {
 <h2 id="next">Next</h2>
 <ul>
   <li><a href="/docs/permissions/">Permissions and capabilities</a> — grants and app-to-app calls.</li>
+  <li><a href="/docs/personal-files/">Personal files</a> — picker, grants and base64 limits.</li>
+  <li><a href="/docs/weather-warnings/">Weather warnings</a> — warning schema, expiry and clearing.</li>
+  <li><a href="/docs/app-diagnostics/">Diagnostics &amp; prompts</a> — badges, activity reports and permission dialogs.</li>
   <li><a href="/docs/app-hosting/">Hosting and bridge</a> — leases, isolation and delivery.</li>
-  <li><a href="/docs/sdks/">SDKs and npm</a> — packages, contracts and CLI.</li>
   <li><a href="/docs/api/">API reference</a> — the HTTP surface.</li>
 </ul>
 </div>`,

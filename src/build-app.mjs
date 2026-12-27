@@ -248,7 +248,7 @@ ${code('json', `{
   "title": "Notes",
   "version": "0.1.0"
 }`, 'import response')}
-<p>The import endpoint accepts up to 32 MiB. If you add another asset, add it to the <code>files</code> array and to the manifest entrypoint tree; an unlisted file inside the package is rejected by verification.</p>
+<p>The import endpoint accepts up to 64 MiB. If you add another asset, add it to the <code>files</code> array and to the manifest entrypoint tree; an unlisted file inside the package is rejected by verification.</p>
 <p>The successful response contains the installation identity. Keep that value: launch, settings and data routes are scoped to the installation, not just the app ID.</p>
 ${callout('warning', 'Import is not installation consent', 'The importer verifies the package. It does not grant network origins, file access or every capability the app declares. Those are separate consent decisions.')}
 
@@ -260,7 +260,8 @@ POST /api/v1/shell/apps/{id}/launch
 {
   "installationId": "6f18…a2"
 }`, 'HTTP')}
-<p>The response includes a frame URL, a lease and a renewal interval. The lease expires quickly and is renewed while the window remains open. Losing renewal should close the frame and offer Retry, not reuse a stale URL.</p>
+<p>The response includes <code>presentation: "web"</code>, a frame URL, a lease and a renewal interval. The lease expires quickly and is renewed while the window remains open. Losing renewal should close the frame and offer Retry, not reuse a stale URL.</p>
+<p>Because the manifest marks <code>com.rumahl.os.window</code> as <code>required: true</code>, the shell shows a first-launch permission confirmation before opening the frame and records a durable grant. Optional permissions can be requested later with <code>rumahl.requestPermission()</code>.</p>
 ${code('js', `// Inside the hosted app, the bridge is the only route to the shell.
 // Methods are declared and capability-gated.
 rumahl.provide('com.example.notes.search', async (invocation) => {
@@ -333,14 +334,14 @@ ${callout('note', 'Test denial', 'A review that only demonstrates the happy path
   <li>The public store is <code>store.rumahl.com</code>; package downloads and updates resolve to <code>github.com/rumahl/apps</code>.</li>
   <li>An independent security certification program, a support promise and staged rollback policy are not released.</li>
 </ul>
-${callout('warning', 'The store is available; the support program is not', 'Signed packages, the install journal, container launch, native sandboxing, revocation, GitHub developer verification and the public store exist. An independent security certification, a long-term support promise, universal self-service submission and staged rollback policy are not released. Do not promise a support window or an independent certification from this guide.')}
+${callout('warning', 'The store is available; the support program is not', 'Signed packages, the install journal, container launch, signed system packages (native is system-only), revocation, GitHub developer verification and the public store exist. An independent security certification, a long-term support promise, universal self-service submission and staged rollback policy are not released. Do not promise a support window or an independent certification from this guide.')}
 
 <h2 id="next">Where to go next</h2>
 <ul>
-  <li><a href="/docs/guides/">How-to guides</a> — send notifications, save settings, call a service or share data between apps.</li>
+  <li><a href="/docs/guides/">How-to guides</a> — notifications, settings, HTTP, personal files, weather warnings, diagnostics, surfaces, streaming and app-to-app capabilities.</li>
+  <li><a href="/docs/app-diagnostics/">Diagnostics &amp; permission prompts</a> — badges, activity reports and on-demand consent.</li>
   <li><a href="/docs/app-packages/">App packages and manifest</a> — every field, limit and runtime kind.</li>
-  <li><a href="/docs/app-hosting/">Hosting and bridge</a> — leases, isolation and the complete method surface.</li>
-  <li><a href="/docs/integrations/">Connectors and identity</a> — external services and OIDC.</li>
+  <li><a href="/docs/streams/">Streams &amp; Display Engine</a> — streamed apps and RLR.</li>
   <li><a href="/docs/api/">API reference</a> — every documented route and method.</li>
 </ul>
 </div>`,

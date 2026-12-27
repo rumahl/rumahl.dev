@@ -11,7 +11,7 @@ export const appPackages = {
 <p class="eyebrow">Apps · package contract</p>
 <h1>App packages and manifest.</h1>
 <p class="doc-lead">An app is a signed directory package. The manifest is the contract; the signature covers the exact manifest bytes and every payload file is authenticated.</p>
-<div class="doc-meta"><span>18 min read</span><span>Updated 7 December 2026</span><span>Package format v1</span></div>
+<div class="doc-meta"><span>22 min read</span><span>Updated 27 December 2026</span><span>Package format v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="boundary">The package boundary</h2>
@@ -89,11 +89,12 @@ ${callout('warning', 'Use listing text and the app UI, not an unknown manifest f
 
 <h2 id="runtime">Runtime kinds</h2>
 ${table(['Kind', 'Entrypoint', 'Current behaviour'], [
-  ['<code>web</code>', '<code>web-asset</code>', 'Published under the installation asset root and hosted in a sandboxed iframe'],
-  ['<code>container</code>', '<code>container-artifact</code> or <code>runtime.services[]</code>', 'Embedded image or digest-pinned registry service stack, attached to a per-app network and launched through the app-host proxy; lifecycle <code>on-demand</code> or <code>always-on</code>'],
-  ['<code>native</code>', '<code>native-artifact</code>', 'Signed executable staged by the supervisor and run headless in a bubblewrap sandbox under a default-deny publisher policy'],
+  ['<code>web</code>', '<code>web-asset</code>', 'Published under the installation asset root and hosted in a sandboxed iframe with the bridge'],
+  ['<code>container</code>', '<code>container-artifact</code>, <code>endpoint</code> or <code>runtime.services[]</code>', 'Embedded image or digest-pinned registry service stack, per-app network, app-host proxy; lifecycle <code>on-demand</code> or <code>always-on</code>'],
+  ['<code>native</code>', '<code>native-artifact</code> with <code>abi</code>', 'Signed system app/service only (<code>app.system</code>, <code>com.rumahl</code> publisher, system trust store); ordinary apps are rejected'],
+  ['<code>upstream</code>', '<code>runtime.kind: "upstream"</code> plus <code>distribution</code> and optional <code>streamPresentation</code>', 'Signed vendor distribution downloaded and extracted into a per-installation rootfs for RLR/Display Engine; alpha'],
 ])}
-<p>This guide uses the web runtime for the first examples. Container apps can use one embedded image or a registry service stack. Native apps are headless executables under an explicit device policy and have no web bridge, database, OIDC client or channel in this release. App and theme packages are distributed through the public store at <code>store.rumahl.com</code>; independent security certification and support programs are separate.</p>
+<p>This guide uses the web runtime for the first examples. Container apps can use one embedded image or a registry service stack. Native packages are restricted to signed system apps/services; ordinary native apps are not accepted. App and theme packages are distributed through the public store at <code>store.rumahl.com</code>; independent security certification and support programs are separate. See <a href="/docs/runtime-kinds/">Runtime kinds</a> and <a href="/docs/streams/">Streams &amp; RLR</a>.</p>
 
 <h2 id="services">Container service stacks and sharing</h2>
 <p>A container package can declare <code>runtime.services[]</code> instead of one embedded <code>container-artifact</code>. Each service has a stable id, a digest-pinned image and optional environment, volumes, dependencies, ports, capabilities, devices, sysctls, network, user, read-only root filesystem and command. The stack still declares at most one HTTP endpoint, and a service-only package can have none.</p>
@@ -110,7 +111,10 @@ ${table(['Service field', 'Purpose'], [
   ['<code>dependsOn[]</code>', 'Start-order dependencies inside the stack.'],
   ['<code>ports[]</code>', 'Optional loopback-published ports; LAN access goes through the app host.'],
   ['<code>capabilities[]</code>, <code>devices[]</code>, <code>sysctls[]</code>', 'Small allowlisted privileges for a specific service.'],
+  ['<code>ports[]</code>', 'Container port to fixed OS host port mapping (<code>{container, host, protocol?}</code>); host network cannot also publish ports.'],
+  ['<code>user</code>, <code>network</code>, <code>readOnlyRootfs</code>, <code>command[]</code>', 'Per-service runtime identity, network mode, root filesystem and command arguments.'],
 ])}
+<p>An <code>endpoint</code> entrypoint names a <code>service</code> and <code>endpoint</code>, and may add <code>protocol: "http"</code>, <code>port</code>, <code>path</code> and <code>health</code>. A stack may declare at most one HTTP endpoint; a service-only provider has none. Registry services cannot also ship payload files.</p>
 ${code('json', `"runtime": {
   "kind": "container",
   "services": [
@@ -172,20 +176,27 @@ ${callout('important', 'Sharing is a user choice, with an app opt-out', 'An app 
 
 <h2 id="manifest">Manifest fields</h2>
 ${table(['Field', 'Purpose'], [
-  ['<code>formatVersion</code>', 'Package format version.'],
+  ['<code>formatVersion</code>', 'Package format version; must be <code>1</code>.'],
   ['<code>publisherId</code>', 'Publisher identity used by the trust store.'],
   ['<code>app.appId</code>', 'Stable app identity.'],
   ['<code>app.version</code>', 'App version, independent of the package format.'],
-  ['<code>app.runtime</code>', 'Runtime kind and entrypoints.'],
+  ['<code>app.displayName</code>', 'Display title, 1–120 characters after trimming.'],
+  ['<code>app.runtime</code>', 'Runtime kind, entrypoints and optional <code>services[]</code>.'],
+  ['<code>app.runtime.entrypoints[]</code>', '<code>web-asset</code>, <code>container-artifact</code>, <code>endpoint</code> or <code>native-artifact</code> (system packages only).'],
   ['<code>app.runtime.services[]</code>', 'Container service stack; required for registry images and multi-service apps.'],
   ['<code>app.service</code>', 'Standalone shared service provider: kind and <code>database</code>/<code>keyspace</code> isolation.'],
-  ['<code>app.lifecycle</code>', '<code>on-demand</code> or <code>always-on</code> where supported.'],
-  ['<code>app.permissions[]</code>', 'Requested permissions with a scope and required flag.'],
-  ['<code>app.providedCapabilities[]</code>', 'Operations the app can serve through the bridge.'],
-  ['<code>app.settings[]</code>', 'Manifest-declared settings and write-only secrets.'],
+  ['<code>app.system</code>', 'Optional <code>app</code> or <code>service</code>; only <code>com.rumahl</code>/<code>com.rumahl.*</code>; native and reserved system capabilities require it.'],
+  ['<code>app.lifecycle</code>', '<code>on-demand</code> or <code>always-on</code>; always-on requires container or native system runtime.'],
+  ['<code>app.permissions[]</code>', 'Requested permissions with id, allowed scope, <code>required</code> and optional <code>reason</code>.'],
+  ['<code>app.providedCapabilities[]</code>', 'Operations the app can serve through the bridge; reserved system capabilities need system declaration.'],
+  ['<code>app.settings[]</code>', 'Manifest-declared settings: <code>text</code>, <code>number</code>, <code>boolean</code>, <code>select</code>, <code>secret</code>; optional <code>env</code> and plain <code>default</code>.'],
   ['<code>app.connectors[]</code>', 'External service target plus container entrypoint.'],
+  ['<code>app.surfaces[]</code>', 'Up to four shell surfaces (declarative card or isolated web frame). See <a href="/docs/shell-surfaces/">Shell surfaces</a>.'],
+  ['<code>app.streamPresentation</code>', 'Optional streamed presentation: entrypoint, size/fps preferences and minimum engine version. See <a href="/docs/streams/">Streams</a>.'],
+  ['<code>app.distribution</code>', 'Signed provenance for <code>bundled</code>, <code>upstream</code> or <code>external</code> vendor software.'],
   ['<code>files[]</code>', 'Path, size and SHA-256 digest for every payload file.'],
 ])}
+${callout('note', 'Not package-manifest fields', 'Database declarations and OIDC client declarations exist in the core platform for first-party/system resources, but the v1 package manifest parser does not accept <code>databases</code>, <code>oidc</code> or <code>eventSubscriptions</code>. Do not put them in a package template.')}
 
 <h2 id="permissions">Permissions, capabilities and settings</h2>
 <p>A permission request declares what the app needs. The platform decides whether it is granted. A capability is a named operation an app provides to other apps. Requesting a capability is not a grant; providing one is not a contribution.</p>
@@ -198,8 +209,70 @@ ${code('json', `"permissions": [
   { "key": "server.url", "title": "Server address", "type": "text", "required": true },
   { "key": "server.token", "title": "Access token", "type": "secret", "required": true }
 ]`, 'manifest excerpt')}
-<p>A <code>secret</code> is a write-only setting kind. It is encrypted at rest; the read shape reports only that the secret is configured. Plain values are validated against the manifest kind.</p>
+<p>A <code>secret</code> is a write-only setting kind. It is encrypted at rest; the read shape reports only that the secret is configured. Plain values are validated against the manifest kind. An optional <code>env</code> maps a non-secret setting to a container environment variable; optional <code>default</code> is a signed plain default (text up to 4096 bytes, number, boolean or select value). Secrets cannot declare a default or <code>options</code>.</p>
 ${callout('important', 'Installation is not consent', 'Installing an app does not grant network origins or personal file access. The current account and session must approve the exact origin or resource.')}
+
+<h2 id="streams-surfaces">Shell surfaces, streaming and system packages</h2>
+<p>These optional signed blocks extend the same manifest:</p>
+${code('json', `{
+  "appId": "com.example.clock",
+  "surfaces": [
+    {
+      "id": "com.example.clock.desktop",
+      "slot": "both",
+      "kind": "companion",
+      "size": "medium",
+      "placement": "bottom-right",
+      "tone": "accent",
+      "icon": "pulse",
+      "entrypoint": "main"
+    }
+  ]
+}`, 'surface declaration')}
+${code('json', `{
+  "appId": "com.example.streamdemo",
+  "runtime": {
+    "kind": "container",
+    "entrypoints": [
+      { "id": "desktop", "kind": "container-artifact", "path": "runtime/server.oci" }
+    ]
+  },
+  "streamPresentation": {
+    "appEntrypoint": "desktop",
+    "preferredSize": { "width": 1280, "height": 720 },
+    "preferredFrameRate": 30,
+    "minEngineVersion": "1.0.0"
+  }
+}`, 'stream presentation')}
+${code('json', `{
+  "appId": "com.rumahl.streaming",
+  "publisherId": "com.rumahl",
+  "runtime": {
+    "kind": "native",
+    "entrypoints": [
+      { "id": "engine", "kind": "native-artifact", "path": "runtime/engine", "abi": "aarch64-unknown-linux-gnu" }
+    ]
+  },
+  "system": "service",
+  "lifecycle": "always-on",
+  "providedCapabilities": ["com.rumahl.streaming.v1"]
+}`, 'native system service')}
+${code('json', `{
+  "appId": "com.rumahl.chrome",
+  "runtime": { "kind": "upstream", "entrypoints": [] },
+  "streamPresentation": { "appEntrypoint": "main" },
+  "distribution": {
+    "type": "upstream",
+    "redistribution": false,
+    "source": "https://dl.google.com/linux/chrome/deb/",
+    "package": "google-chrome-stable",
+    "terms": "https://www.google.com/chrome/terms/",
+    "key": "https://dl.google.com/linux/linux_signing_key.pub",
+    "keyFingerprint": "…40 hex…",
+    "executable": "opt/google/chrome/google-chrome"
+  }
+}`, 'signed upstream distribution')}
+<p>Surface details and frame rules are in <a href="/docs/shell-surfaces/">Shell surfaces</a>. Streamed presentations and RLR/upstream boundaries are in <a href="/docs/streams/">Streams &amp; RLR</a>; system package trust rules are in <a href="/docs/runtime-kinds/#native">Runtime kinds</a>.</p>
 
 <h2 id="sign">Sign and verify</h2>
 ${code('bash', `cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \\
@@ -216,6 +289,7 @@ cargo run -p rumahl-app-packages --bin rumahl-package -- verify \\
   --package dist/notes \\
   --trust-store trust.json`, 'shell')}
 <p>Keep the private key out of the package and the repository. Verification is a build and import gate; it is not a claim that the app’s behaviour is safe.</p>
+${callout('warning', 'Check the signed manifest after signing', 'In the current <code>rumahl-package sign</code> build, the CLI rebuilds <code>package.json</code> from its parsed template. Fields not serialized by the signer — notably <code>app.service</code>, setting <code>env</code>/<code>default</code> and <code>streamPresentation.minEngineVersion</code> — are dropped from the signed output. Inspect the resulting signed <code>package.json</code> and do not ship a field that disappeared.')}
 
 <h2 id="import">Import and uninstall</h2>
 ${table(['Route', 'Purpose'], [

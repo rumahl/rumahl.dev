@@ -16,9 +16,10 @@ export const docsSections = {
     href: '/docs/apps/',
     slugs: [
       'apps', 'quickstart', 'build-an-app', 'app-packages', 'app-hosting', 'app-lifecycle',
-      'runtime-kinds', 'integrations', 'permissions', 'guides', 'notifications',
-      'settings-secrets', 'network-requests', 'app-to-app', 'reference', 'api', 'api-guide',
-      'bridge-reference', 'sdks', 'versioning',
+      'runtime-kinds', 'streams', 'shell-surfaces', 'shell-events', 'integrations',
+      'permissions', 'guides', 'notifications', 'settings-secrets', 'network-requests',
+      'app-to-app', 'personal-files', 'weather-warnings', 'app-diagnostics', 'reference',
+      'api', 'api-guide', 'bridge-reference', 'sdks', 'versioning',
     ],
   },
   stores: {
@@ -77,6 +78,8 @@ export const navGroups = [
       {href: '/docs/app-hosting/', label: 'Hosting & bridge', slug: 'app-hosting'},
       {href: '/docs/app-lifecycle/', label: 'Lifecycle & data', slug: 'app-lifecycle'},
       {href: '/docs/runtime-kinds/', label: 'Runtime kinds', slug: 'runtime-kinds'},
+      {href: '/docs/streams/', label: 'Streams & RLR', slug: 'streams'},
+      {href: '/docs/shell-surfaces/', label: 'Shell surfaces', slug: 'shell-surfaces'},
       {href: '/docs/integrations/', label: 'Connect a service', slug: 'integrations'},
     ],
   },
@@ -88,6 +91,9 @@ export const navGroups = [
       {href: '/docs/settings-secrets/', label: 'Save settings & secrets', slug: 'settings-secrets'},
       {href: '/docs/network-requests/', label: 'Call a service over HTTP', slug: 'network-requests'},
       {href: '/docs/app-to-app/', label: 'Share data between apps', slug: 'app-to-app'},
+      {href: '/docs/personal-files/', label: 'Access personal files', slug: 'personal-files'},
+      {href: '/docs/weather-warnings/', label: 'Publish weather warnings', slug: 'weather-warnings'},
+      {href: '/docs/app-diagnostics/', label: 'Diagnostics & permission prompts', slug: 'app-diagnostics'},
     ],
   },
   {
@@ -98,6 +104,7 @@ export const navGroups = [
       {href: '/docs/api/', label: 'API reference', slug: 'api'},
       {href: '/docs/api-guide/', label: 'HTTP API guide', slug: 'api-guide'},
       {href: '/docs/bridge-reference/', label: 'Bridge SDK', slug: 'bridge-reference'},
+      {href: '/docs/shell-events/', label: 'Shell events', slug: 'shell-events'},
       {href: '/docs/sdks/', label: 'SDKs & npm', slug: 'sdks'},
       {href: '/docs/versioning/', label: 'Versions & compatibility', slug: 'versioning'},
     ],
@@ -196,6 +203,9 @@ const areaGroups = {
         {href: '/docs/settings-secrets/', label: 'Save settings & secrets', slug: 'settings-secrets'},
         {href: '/docs/network-requests/', label: 'Call a service over HTTP', slug: 'network-requests'},
         {href: '/docs/app-to-app/', label: 'Share data between apps', slug: 'app-to-app'},
+        {href: '/docs/personal-files/', label: 'Access personal files', slug: 'personal-files'},
+        {href: '/docs/weather-warnings/', label: 'Publish weather warnings', slug: 'weather-warnings'},
+        {href: '/docs/app-diagnostics/', label: 'Diagnostics & permission prompts', slug: 'app-diagnostics'},
       ],
     },
     {
@@ -206,6 +216,8 @@ const areaGroups = {
         {href: '/docs/app-hosting/', label: 'Hosting & bridge', slug: 'app-hosting'},
         {href: '/docs/app-lifecycle/', label: 'Lifecycle & data', slug: 'app-lifecycle'},
         {href: '/docs/runtime-kinds/', label: 'Runtime kinds', slug: 'runtime-kinds'},
+        {href: '/docs/streams/', label: 'Streams & RLR', slug: 'streams'},
+        {href: '/docs/shell-surfaces/', label: 'Shell surfaces', slug: 'shell-surfaces'},
       ],
     },
     {
@@ -224,6 +236,7 @@ const areaGroups = {
         {href: '/docs/api/', label: 'API reference', slug: 'api'},
         {href: '/docs/api-guide/', label: 'HTTP API guide', slug: 'api-guide'},
         {href: '/docs/bridge-reference/', label: 'Bridge SDK', slug: 'bridge-reference'},
+        {href: '/docs/shell-events/', label: 'Shell events', slug: 'shell-events'},
         {href: '/docs/sdks/', label: 'SDKs & npm', slug: 'sdks'},
         {href: '/docs/versioning/', label: 'Versions & compatibility', slug: 'versioning'},
       ],
@@ -321,7 +334,7 @@ function sidebar(active) {
       <div class="sidebar-title">${pixelIcon(areaIcon, 22)}<span>${areaLabel}</span></div>
       <label class="sidebar-filter">${icon('search')}<input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
       <nav class="sidebar-shortcuts" aria-label="Quick links">
-        <a href="/docs/guides/"${['guides', 'notifications', 'settings-secrets', 'network-requests', 'app-to-app'].includes(active) ? ' aria-current="page"' : ''}>${icon('terminal')} How-to guides</a>
+        <a href="/docs/guides/"${['guides', 'notifications', 'settings-secrets', 'network-requests', 'app-to-app', 'personal-files', 'weather-warnings', 'app-diagnostics'].includes(active) ? ' aria-current="page"' : ''}>${icon('terminal')} How-to guides</a>
         <a href="/docs/reference/"${active === 'reference' ? ' aria-current="page"' : ''}>${icon('book')} Reference</a>
       </nav>
       <nav class="sidebar-areas" aria-label="Documentation areas">

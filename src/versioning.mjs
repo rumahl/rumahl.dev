@@ -11,7 +11,7 @@ export const versioning = {
 <p class="eyebrow">Reference · compatibility</p>
 <h1>Versions and compatibility.</h1>
 <p class="doc-lead">rumahl versions its contracts independently of the operating system release. A package format, a store index and a bridge protocol are separate promises; do not infer one from another.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 1 December 2026</span><span>Current contract versions</span></div>
+<div class="doc-meta"><span>8 min read</span><span>Updated 27 December 2026</span><span>Current contract versions</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="surfaces">Versioned surfaces</h2>
@@ -20,12 +20,21 @@ ${table(['Contract', 'Current version', 'Where it appears'], [
   ['Package document envelope', '<code>packageVersion: 1</code>', 'Store package URL'],
   ['Store index', '<code>storeVersion: 1</code>', '<code>store.json</code>'],
   ['Bridge protocol', '<code>rumahl.bridge.v1</code>', '<code>hello</code>, <code>welcome</code>, requests and events'],
+  ['Persistent channel', '<code>rumahl.channel.v1</code>', 'Always-on services capability channel'],
+  ['Shell events', '<code>eventVersion: 1</code>', '<code>/api/v1/shell/events</code>, parsed by <code>@rumahl/contracts/events</code>'],
   ['App catalog response', '<code>catalogVersion: 1</code>', '<code>GET /api/v1/shell/apps</code>'],
-  ['Launch response', '<code>launchVersion: 1</code>', '<code>POST /api/v1/shell/apps/{id}/launch</code>'],
+  ['App status response', '<code>statusVersion: 1</code>', '<code>GET /api/v1/shell/apps/status</code>'],
+  ['App operation', '<code>operationVersion: 1</code> / <code>operationListVersion: 1</code>', '<code>/api/v1/shell/apps/operations</code> and operation responses'],
+  ['Launch response', '<code>launchVersion: 1</code>', '<code>POST /api/v1/shell/apps/{id}/launch</code> (web or stream presentation)'],
   ['Import response', '<code>importVersion: 1</code>', '<code>POST /api/v1/shell/apps/import</code>'],
   ['Settings response', '<code>settingsVersion: 1</code>', '<code>/apps/{id}/settings</code>'],
+  ['App logs response', '<code>logsVersion: 1</code>', '<code>/apps/{id}/logs</code>'],
+  ['App environment response', '<code>environmentVersion: 1</code>', '<code>/apps/{id}/environment</code>'],
   ['Network response', '<code>networkVersion: 1</code>', '<code>/apps/{id}/network/request</code>'],
   ['Capability response', '<code>capabilityVersion: 1</code>', '<code>/api/v1/shell/capabilities/invoke</code>'],
+  ['Surface frame response', '<code>frameVersion: 1</code>', '<code>/api/v1/shell/surfaces/{id}/frame</code>'],
+  ['Warnings response/events', '<code>warningsVersion: 1</code> / <code>registrationVersion</code> / <code>publishVersion</code> / <code>clearVersion</code>', '<code>/api/v1/shell/warnings</code> and variants'],
+  ['Runtime notifications', '<code>notifications</code> list', '<code>/api/v1/shell/runtime-notifications</code>'],
   ['Theme package', 'Package-defined', 'ZIP with <code>theme.json</code>'],
   ['Shell preferences', '<code>settingsVersion: 1</code>', '<code>/api/v1/shell/preferences</code>'],
 ])}
@@ -36,7 +45,7 @@ ${table(['Contract', 'Current version', 'Where it appears'], [
 ${table(['Package', 'Latest tag', 'Notes'], [
   ['<code>@rumahl/ui</code>', '<code>0.1.0</code>', '<code>0.1.1</code> exists on the registry but is not tagged <code>latest</code>'],
   ['<code>@rumahl/bridge-client</code>', '<code>0.1.0</code>', 'Depends on <code>@rumahl/contracts@0.1.0</code>'],
-  ['<code>@rumahl/contracts</code>', '<code>0.1.0</code>', 'Types and parsers for the v1 contracts'],
+  ['<code>@rumahl/contracts</code>', '<code>0.1.0</code>', 'Types and parsers for the v1 contracts (bridge, events, parse)'],
   ['<code>@rumahl/shell</code>', 'Not published', 'First-party workspace package'],
   ['<code>@rumahl/ssr</code>', 'Not published', 'First-party workspace package'],
 ])}

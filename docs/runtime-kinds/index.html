@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Runtime kinds — rumahl.dev</title>
-  <meta name="description" content="How web, container, native and rumahl Linux Runtime apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing." />
+  <meta name="description" content="How web, container, native system and upstream/RLR apps are packaged, installed and launched on rumahl OS, what isolation each runtime gets, and what is still alpha or missing." />
   <meta name="theme-color" content="#0b2244" />
   <meta property="og:title" content="Runtime kinds — rumahl.dev" />
-  <meta property="og:description" content="How web, container, native and rumahl Linux Runtime apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing." />
+  <meta property="og:description" content="How web, container, native system and upstream/RLR apps are packaged, installed and launched on rumahl OS, what isolation each runtime gets, and what is still alpha or missing." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rumahl.dev/docs/runtime-kinds/" />
   <meta name="twitter:card" content="summary" />
@@ -60,16 +60,16 @@
             <ul><li><a href="/docs/apps/">Apps overview</a></li><li><a href="/docs/quickstart/">Quickstart</a></li><li><a href="/docs/build-an-app/">Build your first app</a></li></ul>
           </details><details class="nav-group">
             <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="2" y="5" width="28" height="22"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="5" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="4" y="9" width="24" height="16"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="13" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="9" y="15" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="17" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="13" y="19" width="6" height="2"/></svg><span>How-to guides</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
-            <ul><li><a href="/docs/guides/">All guides</a></li><li><a href="/docs/notifications/">Send notifications</a></li><li><a href="/docs/settings-secrets/">Save settings & secrets</a></li><li><a href="/docs/network-requests/">Call a service over HTTP</a></li><li><a href="/docs/app-to-app/">Share data between apps</a></li></ul>
+            <ul><li><a href="/docs/guides/">All guides</a></li><li><a href="/docs/notifications/">Send notifications</a></li><li><a href="/docs/settings-secrets/">Save settings & secrets</a></li><li><a href="/docs/network-requests/">Call a service over HTTP</a></li><li><a href="/docs/app-to-app/">Share data between apps</a></li><li><a href="/docs/personal-files/">Access personal files</a></li><li><a href="/docs/weather-warnings/">Publish weather warnings</a></li><li><a href="/docs/app-diagnostics/">Diagnostics & permission prompts</a></li></ul>
           </details><details class="nav-group" open>
             <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="10" width="22" height="17"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="5" width="16" height="6"/><rect class="p-f" fill="var(--foreground)" x="8" y="22" width="16" height="3"/><rect class="p-s" fill="var(--surface)" x="14" y="6" width="4" height="5"/><rect class="p-s" fill="var(--surface)" x="14" y="17" width="4" height="5"/><rect class="p-f" fill="var(--foreground)" x="5" y="14" width="22" height="3"/></svg><span>Build & host</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
-            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/" class="active" aria-current="page">Runtime kinds</a></li></ul>
+            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/" class="active" aria-current="page">Runtime kinds</a></li><li><a href="/docs/streams/">Streams & RLR</a></li><li><a href="/docs/shell-surfaces/">Shell surfaces</a></li></ul>
           </details><details class="nav-group">
             <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="8" y="4" width="16" height="4"/><rect class="p-a" fill="var(--accent)" x="5" y="8" width="22" height="7"/><rect class="p-a" fill="var(--accent)" x="6" y="15" width="20" height="6"/><rect class="p-a" fill="var(--accent)" x="9" y="21" width="14" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="25" width="6" height="3"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="9" y="9" width="14" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="13" width="4" height="4"/></svg><span>Connect & secure</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
             <ul><li><a href="/docs/integrations/">Connect a service</a></li><li><a href="/docs/permissions/">Permissions & capabilities</a></li></ul>
           </details><details class="nav-group">
             <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="6" y="4" width="20" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="8" width="4" height="20"/><rect class="p-a" fill="var(--accent)" x="22" y="8" width="4" height="20"/><rect class="p-a" fill="var(--accent)" x="6" y="26" width="20" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="10" y="10" width="10" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="10" y="16" width="8" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="10" y="22" width="12" height="4"/></svg><span>Reference</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
-            <ul><li><a href="/docs/reference/">Reference hub</a></li><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge SDK</a></li><li><a href="/docs/sdks/">SDKs & npm</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li></ul>
+            <ul><li><a href="/docs/reference/">Reference hub</a></li><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge SDK</a></li><li><a href="/docs/shell-events/">Shell events</a></li><li><a href="/docs/sdks/">SDKs & npm</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li></ul>
           </details>
       </nav>
       <div class="sidebar-foot">
@@ -80,29 +80,22 @@
   </aside>
           <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Runtime kinds</span></div>
 <p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>Apps · runtimes</p>
-<h1>Web, container, native, RLR — and how each one runs.</h1>
-<p class="doc-lead">Web, container and native apps share signed packages and the OS Store, while rumahl Linux Runtime (RLR) is an optional system runtime for classic Linux apps. They differ in isolation, launch surface and operational contract. This page states what ships for each runtime, then lists the platform programs that are still missing.</p>
-<div class="doc-meta"><span>12 min read</span><span>Updated 7 December 2026</span><span>Current release</span></div>
+<h1>Web, container, upstream/RLR and native system packages.</h1>
+<p class="doc-lead">Web, container and signed system packages share signed packages and the OS Store, while rumahl Linux Runtime (RLR) runs classic Linux apps through signed upstream distributions and the Display Engine. They differ in isolation, launch surface and which capabilities exist. This page states what ships in the 1.0.32 line and what is still missing or alpha.</p>
+<div class="doc-meta"><span>12 min read</span><span>Updated 27 December 2026</span><span>Current release</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
-<aside class="rwds-callout" data-tone="important"><strong>Status labels</strong><p><strong>Web · available</strong> means a signed package, import, a sandboxed frame and the bridge. <strong>Container · available</strong> means a signed package with an embedded image or digest-pinned <code>runtime.services</code>, a per-app network, HTTP endpoint readiness where one is declared, and the app-host proxy. Service-only providers can run without an HTTP endpoint. <strong>Native · available</strong> means a signed executable staged by the supervisor and run in a bubblewrap sandbox under a default-deny policy. <strong>Themes · available</strong> means themes install locally and are distributed through the public store. <strong>Store · available</strong> means the public catalog at <code>store.rumahl.com</code>, with downloads and updates from <code>github.com/rumahl/apps</code>; apps and themes share it. <strong>Trust · revocation</strong> means publisher and key revocation exist and the store can show a GitHub-verified developer identity. It is not an independent security certification.</p></aside>
+<aside class="rwds-callout" data-tone="important"><strong>Status labels</strong><p><strong>Web · available</strong>: signed package, sandboxed frame, launch lease and bridge. <strong>Container · available</strong>: signed package with an embedded image or digest-pinned runtime services, private network, HTTP endpoint readiness, app-host proxy and shared service providers. <strong>Native · system-only</strong>: reserved for signed rumahl system apps/services verified by the separate system trust store; ordinary apps are rejected. <strong>Upstream/RLR · alpha</strong>: signed vendor distribution installed into a per-installation rootfs and streamed through the Display Engine. <strong>Store/Themes/Trust</strong> remain as described below; independent security certification and a support promise do not exist yet.</p></aside>
 
 <h2 id="status">Status at a glance</h2>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Runtime</th><th>Status</th><th>What that means</th></tr></thead><tbody><tr><td><code>web</code></td><td><strong>available</strong></td><td>Signed package, import, launch lease, sandboxed iframe and bridge. The public catalog is at <code>store.rumahl.com</code>; the installer runs from the setup page, and a support period is a separate program.</td></tr><tr><td><code>container</code></td><td><strong>available</strong></td><td>Signed package with one embedded image or digest-pinned <code>runtime.services</code>, per-app Docker network, HTTP endpoint readiness, app-host launch and shared service providers. A general non-HTTP action bridge is still missing.</td></tr><tr><td><code>native</code></td><td><strong>available</strong></td><td>Signed executable, admin opt-in, publisher allowlist, one-time consent, supervisor staging, bubblewrap sandbox and headless start/stop. Brokered capabilities and syscall hardening are still missing.</td></tr><tr><td>rumahl Linux Runtime</td><td><strong>system runtime</strong></td><td>RLR packages ship as a system runtime for classic Linux apps. Store entries can list Linux Runtime apps in the alpha catalog with source, licence, download source and provenance before install is enabled; windows run through the Display Engine. There is no stable third-party RLR SDK yet.</td></tr><tr><td>Themes</td><td><strong>available</strong></td><td>Theme packages install and run locally and are distributed through the same public store as apps. Independent theme certification and support rules are still missing.</td></tr><tr><td>Store</td><td><strong>available</strong></td><td>The public storefront and catalog API live at <code>store.rumahl.com</code> (<code>/api/catalog</code>). Package downloads and updates resolve to <code>github.com/rumahl/apps</code>; the store implementation is <code>github.com/rumahl/store.rumahl.com</code>.</td></tr><tr><td>Trust</td><td><strong>revocation</strong></td><td>Signed packages, publisher identity and GitHub developer verification exist. Publisher and signing-key revocation block install, update and launch. There is no independent security certification, review authority or support promise.</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Runtime</th><th>Status</th><th>What that means</th></tr></thead><tbody><tr><td><code>web</code></td><td><strong>available</strong></td><td>Signed package, import, sandboxed iframe, launch lease and bridge. Published assets are served on the isolated app origin.</td></tr><tr><td><code>container</code></td><td><strong>available</strong></td><td>Signed package with one embedded image or digest-pinned <code>runtime.services[]</code>, per-app Docker network, HTTP endpoint readiness, app-host launch, file-picker injection and shared service providers.</td></tr><tr><td><code>native</code></td><td><strong>system-only</strong></td><td>Only a package declaring <code>app.system</code> and published under <code>com.rumahl</code>, verified by the system trust store and installed through the official Store system path. Not available to ordinary third-party apps.</td></tr><tr><td><code>upstream</code> / RLR</td><td><strong>alpha</strong></td><td>Signed vendor distribution for classic Linux apps; vendor package downloaded and verified through apt into a per-installation rootfs, streamed through the Display Engine.</td></tr><tr><td>Themes</td><td><strong>available</strong></td><td>Theme packages install locally and are distributed through the same public store as apps. Independent theme certification and support rules are missing.</td></tr><tr><td>Store</td><td><strong>available</strong></td><td>Public storefront and catalog API at <code>store.rumahl.com</code> (<code>/api/catalog</code>). Package downloads and updates resolve to <code>github.com/rumahl/apps</code>; store implementation is <code>github.com/rumahl/store.rumahl.com</code>.</td></tr><tr><td>Trust</td><td><strong>revocation</strong></td><td>Signed packages, publisher identity, GitHub developer verification, and publisher/signing-key revocation exist. Revocation blocks install, update, launch and start; stop and uninstall remain available.</td></tr></tbody></table></div>
 
-<h2 id="missing">What is still missing</h2>
-<p>These are the remaining gaps between the runtime contracts and a complete public app platform. Some are implementation work; others are product, policy or process decisions.</p>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Area</th><th>What is missing</th></tr></thead><tbody><tr><td><strong>Web</strong></td><td>A long-term support/compatibility promise; the installer exists, a hardware support list does not</td></tr><tr><td><strong>Container</strong></td><td>General action bridge for non-HTTP container apps; automatic migration between private and shared services</td></tr><tr><td><strong>Native</strong></td><td>Seccomp/resource policy and brokered file, database, OIDC and channel contracts</td></tr><tr><td><strong>Themes</strong></td><td>Independent theme security certification and support rules</td></tr><tr><td><strong>Trust</strong></td><td>Independent security certification program, independent review authority, stable support promise, theme revocation</td></tr><tr><td><strong>System updates</strong></td><td>Signed A/B bundles, per-slot kernels, a GRUB boot counter and automatic rollback are implemented. The bundle must be signed offline; hardware acceptance is pending.</td></tr><tr><td><strong>Installer</strong></td><td>The setup page installs the running image to a disk. Supported hardware list, Secure Boot enforcement and data encryption are still missing.</td></tr></tbody></table></div>
-<aside class="rwds-callout" data-tone="warning"><strong>These are gaps, not roadmap commitments</strong><p>The list describes what does not exist in this release. It is not a promise that every item will ship, or a support window for any runtime.</p></aside>
+<h2 id="missing">What is still missing or alpha</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Area</th><th>Current boundary</th></tr></thead><tbody><tr><td><strong>Web</strong></td><td>Long-term support/compatibility promise and a production installer ecosystem are still open.</td></tr><tr><td><strong>Container</strong></td><td>A general bidirectional action bridge for non-HTTP containers is still missing; automatic migration between private and shared services is not implemented.</td></tr><tr><td><strong>Native / system</strong></td><td>Native packages are restricted to signed rumahl system apps/services. The native process supervisor hardening, native update/rollback and server-side official-index proof remain open work.</td></tr><tr><td><strong>Upstream / RLR</strong></td><td>Alpha catalog and signed upstream flow; third-party RLR authoring, compatibility and support promises are early. Guest chrome, window protocol and stream file/drag bridge are partially implemented.</td></tr><tr><td><strong>Themes</strong></td><td>Independent theme security certification, support rules and full theme revocation are missing.</td></tr><tr><td><strong>Trust</strong></td><td>Independent security certification, review authority and a stable support promise do not exist.</td></tr><tr><td><strong>System updates</strong></td><td>Signed A/B bundles, schema backup, explicit restart and rollback are implemented; hardware acceptance is pending.</td></tr><tr><td><strong>Installer</strong></td><td>Web setup and the flashed UEFI disk image exist; a guided disk installer, supported hardware list, Secure Boot enforcement and full-disk encryption are still missing.</td></tr></tbody></table></div>
+<aside class="rwds-callout" data-tone="warning"><strong>These are gaps, not roadmap commitments</strong><p>The list describes what does not exist or is early in this release. It is not a promise that every item will ship, or a support window for any runtime.</p></aside>
 
 <h2 id="web">Web — available</h2>
-<p>A web app is a signed directory package with a <code>web-asset</code> entrypoint. The shell imports it, publishes the asset tree under the installation root, authorizes a launch lease and hosts the app in a sandboxed iframe without <code>allow-same-origin</code>. Platform features go through <code>rumahl.bridge.v1</code>; the app never receives the shell session.</p>
-<p>The public store at <code>store.rumahl.com</code> provides the catalog and storefront. Package downloads and updates resolve to <code>github.com/rumahl/apps</code>. The same public store lists themes.</p>
-<h3>Still missing</h3>
-<ul>
-  <li>A supported installer for a production OS image.</li>
-  <li>A long-term support period and compatibility promise for the shell and web apps.</li>
-</ul>
+<p>A web app is a signed directory package with a <code>web-asset</code> entrypoint. The shell imports it, publishes the asset tree under the installation root, authorizes a launch lease and hosts the app in a sandboxed iframe without <code>allow-same-origin</code>. Platform features go through <code>rumahl.bridge.v1</code>; the app never receives the shell session token.</p>
 <figure class="code" data-code>
     <figcaption><span>web manifest excerpt</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
     <pre><code data-lang="json">{
@@ -115,18 +108,23 @@
   &quot;lifecycle&quot;: &quot;on-demand&quot;
 }</code></pre>
   </figure>
-<p>Start with <a href="/docs/build-an-app/">Build your first app</a> for the working developer path.</p>
+<p>Web apps can declare <a href="/docs/shell-surfaces/">Shell surfaces</a> for declarative cards or isolated surface frames. Start with <a href="/docs/build-an-app/">Build your first app</a> and the <a href="/docs/guides/">how-to guides</a>.</p>
+<h3>Still missing</h3>
+<ul>
+  <li>A long-term support period and compatibility promise for the web bridge and shell.</li>
+  <li>Universal self-service store submission and independent security certification.</li>
+</ul>
 
 <h2 id="container">Container — available</h2>
 <p>A container app declares either one embedded OCI/Docker image or a stack of digest-pinned registry services. A stack can contain the app plus databases, caches or brokers. A service-only package has no HTTP endpoint when it is a shared provider.</p>
 <p>For a multi-service stack, the signed manifest lists <code>runtime.services[]</code>. The supervisor pulls every image by digest, creates the services on the app's private network, starts them in <code>dependsOn</code> order and waits for the single declared HTTP endpoint. Environment, volumes, ports, capabilities, devices and the user are declared per service. <code>secret</code> environment entries are generated once per installation and shared by services that use the same secret name.</p>
 <h3 id="container-sharing">Shared service providers</h3>
-<p>A service can name a stable <code>serviceKind</code> such as <code>postgresql</code> or <code>valkey</code> and set <code>sharing</code> to <code>optional</code> (default) or <code>unsupported</code>. A standalone service package adds a signed <code>app.service</code> block with the kind and an isolation mode:</p>
+<p>A service can name a stable <code>serviceKind</code> such as <code>postgresql</code>, <code>valkey</code> or <code>mariadb</code> and set <code>sharing</code> to <code>optional</code> (default) or <code>unsupported</code>. A standalone service package adds a signed <code>app.service</code> block with the kind and an isolation mode:</p>
 <ul>
   <li><code>database</code>: the provider creates a separate database and role for each app.</li>
   <li><code>keyspace</code>: the provider gives each app a separate cache keyspace.</li>
 </ul>
-<p>When the user allows shared services, the supervisor finds a compatible provider of the same kind, removes the consumer's private service from its stack, connects the provider to the consumer network under the consumer service id and injects the connection values. PostgreSQL gets a deterministic database, role and password; Valkey gets a deterministic database index. A consumer may require a <code>minVersion</code> or an exact <code>fixedVersion</code>; without one the supervisor prefers the newest running provider, then the newest installed one. Service packages can be installed in several versions side by side, so PostgreSQL 17, 18 and 19 can coexist and a <code>fixedVersion</code> can select one of them. Apps that need a custom image or extension declare <code>unsupported</code> and keep their private service. An existing installation keeps the mode it was installed with, so an update does not silently switch it.</p>
+<p>When the user allows shared services, the supervisor finds a compatible provider of the same kind, binds the consumer service to the provider and injects the connection values. A consumer may require a <code>minVersion</code> or exact <code>fixedVersion</code>; without one the supervisor prefers a running provider, then the newest installed one. Service packages can be installed in several versions side by side. Apps that need a custom image or extension declare <code>sharing: "unsupported"</code> and keep their private service. Existing installations keep the mode they were installed with.</p>
 <p>Service packages are normal signed app packages with <code>lifecycle: always-on</code> and no HTTP entrypoint. They appear in the Store as installable service listings and are not launchable windows.</p>
 <figure class="code" data-code>
     <figcaption><span>service provider manifest excerpt</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
@@ -173,23 +171,28 @@
         },
         &quot;image&quot;: &quot;docker.io/library/postgres@sha256:…&quot;
       },
-      { &quot;id&quot;: &quot;app&quot;, &quot;image&quot;: &quot;ghcr.io/example/app@sha256:…&quot;, &quot;dependsOn&quot;: [&quot;database&quot;] }
+      {
+        &quot;id&quot;: &quot;app&quot;,
+        &quot;image&quot;: &quot;ghcr.io/example/app@sha256:…&quot;,
+        &quot;dependsOn&quot;: [&quot;database&quot;]
+      }
     ],
     &quot;entrypoints&quot;: [
-      { &quot;id&quot;: &quot;main&quot;, &quot;kind&quot;: &quot;endpoint&quot;, &quot;service&quot;: &quot;app&quot;, &quot;endpoint&quot;: &quot;web&quot;, &quot;port&quot;: 8080, &quot;path&quot;: &quot;/&quot; }
+      { &quot;id&quot;: &quot;main&quot;, &quot;kind&quot;: &quot;endpoint&quot;, &quot;service&quot;: &quot;app&quot;, &quot;endpoint&quot;: &quot;web&quot;, &quot;protocol&quot;: &quot;http&quot;, &quot;port&quot;: 8080, &quot;path&quot;: &quot;/&quot;, &quot;health&quot;: &quot;/health&quot; }
     ]
   }
 }</code></pre>
   </figure>
-<p>Existing packages that use a standard upstream image are matched by repository. <code>docker.io/library/postgres</code> maps to <code>postgresql</code>; a fork such as Immich's PostgreSQL image does not, so it stays dedicated to the app that ships it.</p>
+<p>Existing packages that use a standard upstream image are matched by repository or declared <code>serviceKind</code>. A fork with a custom image stays dedicated to the app that ships it unless it has a matching provider.</p>
 <ul>
   <li>Launch is authorized for one live account, installation and lease; the app host sets a <code>__Host-</code> launch cookie and redirects to the declared endpoint.</li>
   <li>Containers are read-only, non-root, capability-free, <code>no-new-privileges</code>, PID- and memory-limited, with a private data mount.</li>
-  <li>Egress is isolated unless the manifest requests <code>com.rumahl.os.network</code>.</li>
+  <li>Egress is isolated unless the manifest requests a network permission class (<code>com.rumahl.os.network</code>, <code>.private</code>, <code>.internal</code>).</li>
   <li>Activation waits for the declared endpoint and optional health path; an unreachable service is stopped instead of being left running behind a broken route.</li>
   <li><code>always-on</code> services restart with <code>unless-stopped</code>; on-demand apps start on launch and stay stopped after a manual Stop.</li>
   <li>WebSocket traffic is proxied through the same authenticated app host.</li>
-  <li>A shared provider cannot be uninstalled while another installation still uses it.</li>
+  <li>Container HTML gets an injected file picker bridge: standard <code>&lt;input type="file"&gt;</code>, <code>showPicker()</code> and <code>showOpenFilePicker()</code> open the rumahl OS chooser and return one-time files.</li>
+  <li>A shared provider cannot be uninstalled while another installation still uses it; there is no general bridge on container origins (host APIs are reached over HTTP).</li>
 </ul>
 <aside class="rwds-callout" data-tone="warning"><strong>Registry images are pinned, not independently signed</strong><p>The package signature covers the manifest and every declared digest. A registry service image is pulled by its immutable <code>sha256</code> digest, but the image itself is not separately signed. The app-host proxy protects browser routing; it does not make every local process on the device unable to reach the container bridge address.</p></aside>
 <h3>Still missing</h3>
@@ -198,51 +201,56 @@
   <li>Automatic migration of an existing installation between private and shared services.</li>
 </ul>
 
-<h2 id="native">Native — available under a default-deny policy</h2>
-<p>A native app declares exactly one signed <code>native-artifact</code>: a package-relative executable and a target ABI. The validator accepts it only when the ABI matches the host, and installation additionally requires the administrator to enable native execution and allow the publisher.</p>
-<ul>
-  <li>Device policies: <code>rumahl.apps.native_enabled</code> defaults to <code>false</code>; <code>rumahl.apps.native_publishers</code> defaults to an empty list.</li>
-  <li>Non-web installs require the one-time consent token bound to the user, session, runtime and manifest digest.</li>
-  <li>The supervisor stages the executable through the authenticated native socket, verifies the SHA-256 and writes a content-addressed file under the supervisor-owned runtime tree. The platform service cannot write that tree directly.</li>
-  <li>The executable runs in an unprivileged bubblewrap sandbox: user, mount, PID, IPC, UTS, cgroup and network namespaces; no capabilities; a cleared environment; a read-only system; a private writable <code>/data</code>; no host home, platform state or Docker socket.</li>
-  <li>Native apps are headless. The launcher opens their management page; Start, Stop and Restart use the normal runtime API. There is no iframe and no <code>rumahl.bridge.v1</code> channel.</li>
-  <li>Native apps have no app database, OIDC client, runtime secret, channel descriptor or brokered network path in this release. Network egress is all-or-nothing through <code>com.rumahl.os.network</code>.</li>
-</ul>
+<h2 id="native">Native — signed system packages only</h2>
+<p>Native is not a general third-party runtime in this release. The manifest validator rejects a <code>native</code> runtime unless the package also declares <code>app.system</code> (<code>"app"</code> or <code>"service"</code>) and is published by <code>com.rumahl</code> / <code>com.rumahl.*</code>. System packages verify against the separate <code>system-trust.json</code>, install once per device through the official Store system path with an administrator/owner, and may use a <code>native-artifact</code> entrypoint with a host-matching ABI.</p>
 <figure class="code" data-code>
-    <figcaption><span>native manifest excerpt</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <figcaption><span>native system service excerpt</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
     <pre><code data-lang="json">{
-  &quot;runtime&quot;: {
-    &quot;kind&quot;: &quot;native&quot;,
-    &quot;entrypoints&quot;: [
-      {
-        &quot;id&quot;: &quot;main&quot;,
-        &quot;kind&quot;: &quot;native-artifact&quot;,
-        &quot;path&quot;: &quot;runtime/helper&quot;,
-        &quot;abi&quot;: &quot;x86_64-unknown-linux-gnu&quot;
-      }
-    ]
-  },
-  &quot;lifecycle&quot;: &quot;on-demand&quot;
+  &quot;publisherId&quot;: &quot;com.rumahl&quot;,
+  &quot;app&quot;: {
+    &quot;appId&quot;: &quot;com.rumahl.streaming&quot;,
+    &quot;version&quot;: &quot;1.0.0&quot;,
+    &quot;displayName&quot;: &quot;rumahl Display Engine&quot;,
+    &quot;runtime&quot;: {
+      &quot;kind&quot;: &quot;native&quot;,
+      &quot;entrypoints&quot;: [
+        { &quot;id&quot;: &quot;engine&quot;, &quot;kind&quot;: &quot;native-artifact&quot;, &quot;path&quot;: &quot;runtime/engine&quot; }
+      ]
+    },
+    &quot;lifecycle&quot;: &quot;always-on&quot;,
+    &quot;system&quot;: &quot;service&quot;,
+    &quot;providedCapabilities&quot;: [&quot;com.rumahl.streaming.v1&quot;]
+  }
 }</code></pre>
   </figure>
-<aside class="rwds-callout" data-tone="warning"><strong>Native is not a permission bypass</strong><p>The sandbox is the boundary. A native app does not inherit host access from the package signature, and enabling native execution does not grant files, databases, OIDC or the bridge. Those contracts do not exist for native apps yet.</p></aside>
+<ul>
+  <li><code>system</code> is <code>"app"</code> or <code>"service"</code>. A system service is background-only, must be <code>always-on</code>, and is hidden from ordinary desktop/launcher grids.</li>
+  <li>A system app/service is recorded once per device. The last provider of a required system capability (for example <code>com.rumahl.streaming.v1</code>) cannot be removed while a dependent remains installed.</li>
+  <li>Reserved system capabilities cannot be provided by an ordinary package.</li>
+  <li>Native packages have no web bridge. Streamed system apps use <code>streamPresentation</code> and the Display Engine instead.</li>
+  <li>Native updates/rollback and the full process-supervisor hardening remain open work; container and web updates follow the normal staged path.</li>
+</ul>
+<aside class="rwds-callout" data-tone="warning"><strong>Native is not a third-party escape hatch</strong><p>Do not plan an ordinary app around the native runtime. The signed system trust chain, <code>com.rumahl</code> publisher restriction and system declaration are hard requirements; a normal app key cannot sign a system package.</p></aside>
 <h3>Still missing</h3>
 <ul>
-  <li>A seccomp or equivalent syscall policy in addition to the namespace and filesystem boundary.</li>
-  <li>Brokered file, database, OIDC and channel contracts for native apps.</li>
-  <li>Resource accounting and automatic handling of already-running apps when a publisher is revoked.</li>
+  <li>A hardened native process supervisor with fixed environment, user, capabilities and restart policy.</li>
+  <li>Native update and rollback under the versioned artifact root.</li>
+  <li>Server-side proof that a system package came from the official system index.</li>
+  <li>Store UI for managing installed system services outside the normal app grid.</li>
 </ul>
-<p>Native packages are distributed through the same public store as web, container and theme packages.</p>
 
-<h2 id="linux-runtime">rumahl Linux Runtime — optional system runtime</h2>
-<p>rumahl Linux Runtime (RLR) runs classic graphical Linux applications and streams their windows through the rumahl Display Engine. It is a system component rather than an app SDK, and it does not use the web bridge, container stack or native bubblewrap runtime.</p>
+<h2 id="linux-runtime">rumahl Linux Runtime (upstream / RLR) — alpha</h2>
+<p>RLR runs classic graphical Linux applications in isolated per-installation sessions and streams their windows through the rumahl Display Engine. It is a system runtime rather than a normal app SDK. A normal user-visible streamed app is a signed package with a <code>streamPresentation</code>; an upstream package also declares a signed <code>distribution</code> whose vendor source, key fingerprint and executable are verified by the platform.</p>
 <ul>
-  <li><strong>Discovery:</strong> Store entries can offer Linux Runtime apps and show them in the alpha catalog with source, licence, download source and provenance before installation is enabled.</li>
-  <li><strong>Window hosting:</strong> Streamed apps and RLR apps run their windows through the Display Engine, labelled as such in app details.</li>
-  <li><strong>Not an app tile:</strong> RLR itself is a system runtime; apps appear as their own Store and launcher entries.</li>
-  <li><strong>Current boundary:</strong> third-party authoring, packaging and compatibility promises for RLR are not documented as a stable public contract yet. Build new apps for web, container or native unless you are specifically working on the runtime.</li>
+  <li><strong>System components:</strong> the Store lists <code>com.rumahl.linux-runtime</code> (system app) and <code>com.rumahl.streaming</code> (system service, capability <code>com.rumahl.streaming.v1</code>). They are installed once for the device; apps depend on them through <code>requires</code> and required system capabilities.</li>
+  <li><strong>Distribution:</strong> <code>distribution.type</code> is <code>bundled</code>, <code>upstream</code> or <code>external</code>. <code>upstream</code> packages name an HTTPS vendor repository, package, key URL, key fingerprint and relative executable; the platform downloads and pins the vendor repo, verifies vendor metadata and extracts the package into a per-installation rootfs.</li>
+  <li><strong>Stream presentation:</strong> <code>streamPresentation.appEntrypoint</code> names the container artifact, native system artifact or the stable <code>main</code> entrypoint for upstream apps. Preferences are bounded, not grants.</li>
+  <li><strong>Window hosting:</strong> streamed apps use the Display Engine window surface; the guest window protocol reports toplevels/gestures and typed host intents. Guest-owned chrome is used for upstream apps.</li>
+  <li><strong>Permissions:</strong> runtime/streamed apps declare <code>com.rumahl.os.background</code> (keep session alive after the last window), network classes, <code>com.rumahl.os.files</code>, <code>com.rumahl.os.clipboard</code> and <code>com.rumahl.os.notification</code> as needed. Clipboard sync is enabled for RLR; file transfers, microphone, camera and printing start disabled.</li>
+  <li><strong>Current boundary:</strong> RLR/upstream is alpha. Do not promise stable third-party RLR compatibility or support; web, container or system packages are the supported routes.</li>
 </ul>
-<aside class="rwds-callout" data-tone="warning"><strong>Do not mix RLR with the web bridge</strong><p>RLR apps do not receive <code>rumahl.bridge.v1</code> or the web manifest permission model. If you need notifications, settings, capabilities or brokered HTTP, choose the web runtime.</p></aside>
+<aside class="rwds-callout" data-tone="warning"><strong>Do not mix RLR with the web bridge</strong><p>RLR and other streamed apps do not receive <code>rumahl.bridge.v1</code>. Their contract is the stream presentation, Display Engine session/window protocol and stream routes. If you need notifications, settings, capabilities or brokered HTTP for a normal app, choose the web runtime.</p></aside>
+<p>See <a href="/docs/streams/">Streams, Display Engine and RLR</a> for the complete developer contract and route list.</p>
 
 <h2 id="themes">Themes — distributed through the public store</h2>
 <p>RUI theme packages install and run locally: tokens, modes, parameters, code layers and consent are documented in the theme guides. Distributed themes use the same public marketplace as apps: the catalog and storefront are at <code>store.rumahl.com</code>, and downloads and updates resolve to <code>github.com/rumahl/apps</code>.</p>
@@ -255,7 +263,7 @@
 <p>See <a href="/docs/themes/">Themes</a> and <a href="/docs/themes/packages/">Theme packages</a> for the package workflow.</p>
 
 <h2 id="trust">Trust — signatures, publisher identity and revocation</h2>
-<p>Packages are verified against the device trust store: Ed25519 over the exact manifest bytes and SHA-256 over every payload file. The trust store can also revoke a publisher or a signing key.</p>
+<p>Packages are verified against the device trust store: Ed25519 over the exact manifest bytes and SHA-256 over every payload file. System packages use a separate system trust store. The trust store can also revoke a publisher or a signing key.</p>
 <ul>
   <li><code>revokedPublishers</code> and <code>revokedKeys</code> are explicit arrays in the trust store. A revoked package cannot be previewed as installable, installed or updated.</li>
   <li>The store can show a GitHub-verified developer identity from <code>developerVerified</code>, including an optional organization membership check. It is an identity annotation, not an independent security certification.</li>
@@ -272,14 +280,14 @@
 <p>See <a href="/docs/review/">Review</a>, <a href="/docs/certification/">Certification and trust</a> and <a href="/docs/store/">Store</a> for the current review and store process.</p>
 
 <h2 id="choose">Choosing a runtime</h2>
-<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>If you need…</th><th>Choose</th></tr></thead><tbody><tr><td>A signed app with a UI and local state</td><td>Web</td></tr><tr><td>A static app that consumes capabilities or broker network access</td><td>Web</td></tr><tr><td>An always-on service with or without an HTTP endpoint</td><td>Container</td></tr><tr><td>A shared PostgreSQL or Valkey provider</td><td>Container service package (always-on, no HTTP endpoint)</td></tr><tr><td>A headless signed executable under an administrator policy</td><td>Native</td></tr><tr><td>A classic Linux GUI application in the alpha catalog</td><td>rumahl Linux Runtime (system runtime, early)</td></tr><tr><td>Direct host integration</td><td>Not available through an app; use an isolated platform service by design</td></tr><tr><td>A theme for the shell</td><td>The public store at store.rumahl.com, or a local package</td></tr></tbody></table></div>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>If you need…</th><th>Choose</th></tr></thead><tbody><tr><td>A signed app with a UI, bridge and local state</td><td>Web</td></tr><tr><td>A static app that consumes capabilities or brokered network access</td><td>Web</td></tr><tr><td>An always-on HTTP service with or without a container stack</td><td>Container</td></tr><tr><td>A shared PostgreSQL, MariaDB or Valkey provider</td><td>Container service package (always-on, no HTTP endpoint)</td></tr><tr><td>A rumahl system app/service with a trusted native artifact</td><td>Native system package (<code>com.rumahl</code> only, separate trust store)</td></tr><tr><td>A classic Linux GUI application in the alpha catalog</td><td>Upstream distribution + RLR/Display Engine (alpha)</td></tr><tr><td>A web app with a desktop companion card or isolated panel</td><td>Web + <code>surfaces[]</code></td></tr><tr><td>A theme for the shell</td><td>The public store at store.rumahl.com, or a local package</td></tr></tbody></table></div>
 
 <h2 id="next">Next</h2>
 <ul>
   <li><a href="/docs/app-packages/">App packages and manifest</a> — every field and limit.</li>
-  <li><a href="/docs/app-hosting/">Hosting and bridge</a> — catalog, leases and the web bridge.</li>
-  <li><a href="/docs/themes/">Themes</a> — the local theme workflow.</li>
-  <li><a href="/docs/api/">API reference</a> — runtime, package and launch routes.</li>
+  <li><a href="/docs/streams/">Streams, Display Engine and RLR</a> — streamed app contract.</li>
+  <li><a href="/docs/shell-surfaces/">Shell surfaces</a> — declarative cards and isolated frames.</li>
+  <li><a href="/docs/api/">API reference</a> — current routes.</li>
 </ul>
 </div><div class="doc-feedback">
     <p>Was this page helpful?</p>
@@ -288,9 +296,9 @@
       <button type="button" data-feedback="no" aria-pressed="false">No</button>
     </div>
     <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
-  </div><nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-page-link previous" href="/docs/app-lifecycle/"><span>Previous</span><strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg> Lifecycle & data</strong></a><a class="doc-page-link next" href="/docs/integrations/"><span>Next</span><strong>Connect a service <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></strong></a></nav></article><aside class="toc" aria-label="On this page">
+  </div><nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-page-link previous" href="/docs/app-lifecycle/"><span>Previous</span><strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg> Lifecycle & data</strong></a><a class="doc-page-link next" href="/docs/streams/"><span>Next</span><strong>Streams & RLR <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></strong></a></nav></article><aside class="toc" aria-label="On this page">
     <p class="toc-label">On this page</p>
-    <nav><a href="#status" data-toc-link="status" class="toc-level-2">Status at a glance</a><a href="#missing" data-toc-link="missing" class="toc-level-2">What is still missing</a><a href="#web" data-toc-link="web" class="toc-level-2">Web — available</a><a href="#container" data-toc-link="container" class="toc-level-2">Container — available</a><a href="#container-sharing" data-toc-link="container-sharing" class="toc-level-3">Shared service providers</a><a href="#native" data-toc-link="native" class="toc-level-2">Native — available under a default-deny policy</a><a href="#linux-runtime" data-toc-link="linux-runtime" class="toc-level-2">rumahl Linux Runtime — optional system runtime</a><a href="#themes" data-toc-link="themes" class="toc-level-2">Themes — distributed through the public store</a><a href="#trust" data-toc-link="trust" class="toc-level-2">Trust — signatures, publisher identity and revocation</a><a href="#choose" data-toc-link="choose" class="toc-level-2">Choosing a runtime</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <nav><a href="#status" data-toc-link="status" class="toc-level-2">Status at a glance</a><a href="#missing" data-toc-link="missing" class="toc-level-2">What is still missing or alpha</a><a href="#web" data-toc-link="web" class="toc-level-2">Web — available</a><a href="#container" data-toc-link="container" class="toc-level-2">Container — available</a><a href="#container-sharing" data-toc-link="container-sharing" class="toc-level-3">Shared service providers</a><a href="#native" data-toc-link="native" class="toc-level-2">Native — signed system packages only</a><a href="#linux-runtime" data-toc-link="linux-runtime" class="toc-level-2">rumahl Linux Runtime (upstream / RLR) — alpha</a><a href="#themes" data-toc-link="themes" class="toc-level-2">Themes — distributed through the public store</a><a href="#trust" data-toc-link="trust" class="toc-level-2">Trust — signatures, publisher identity and revocation</a><a href="#choose" data-toc-link="choose" class="toc-level-2">Choosing a runtime</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
     <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg> Edit this page</a><button type="button" data-copy-link><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="10" width="10" height="4"/><rect x="4" y="14" width="4" height="8"/><rect x="6" y="22" width="10" height="4"/><rect x="16" y="10" width="10" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="16" y="22" width="10" height="4"/><rect x="12" y="14" width="8" height="4"/></g></svg> <span>Copy link</span></button></div>
   </aside></div></main>
         </div>

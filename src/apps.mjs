@@ -20,7 +20,7 @@ const appRules = {
     {icon: 'shield', text: 'Request the smallest permission set; handle denial as a normal state, not an error.'},
     {icon: 'plug', text: 'Use the bridge for platform data, secrets and network access instead of reaching around it.'},
     {icon: 'browser', text: 'Test import, launch, denial, update and uninstall against a clean profile.'},
-    {icon: 'platform', text: 'State the runtime kind honestly: web, container and native apps are available, but they have different launch, isolation and capability contracts.'},
+    {icon: 'platform', text: 'State the runtime kind honestly: web and container apps are available; native is reserved for signed rumahl system packages; upstream/RLR is alpha.'},
     {icon: 'file', text: 'Bundle CSS, JavaScript, fonts, icons, images and default copy; render from relative paths.'},
     {icon: 'account', text: 'Label an external account or service, the feature it powers and what still works without it.'},
     {icon: 'check', text: 'Keep local features usable when an optional service or account is unavailable.'},
@@ -77,7 +77,9 @@ export const apps = {
     ${card('/docs/build-an-app/', 'apps', 'Tutorial', 'Build your first app', 'From an empty folder to a signed, launchable web app.', 'Start the tutorial')}
     ${card('/docs/app-packages/', 'package', 'Contract', 'App packages & manifest', 'Every field, limit, entrypoint, permission and digest.', 'Read the package contract')}
     ${card('/docs/app-hosting/', 'platform', 'Runtime', 'Hosting & bridge', 'Catalog, launch authority, leases, isolation and the bridge.', 'Read the hosting contract')}
-    ${card('/docs/app-lifecycle/', 'terminal', 'Operations', 'Lifecycle & data', 'Install journal, databases, secrets and uninstall order.', 'Read the lifecycle')}
+    ${card('/docs/app-lifecycle/', 'terminal', 'Operations', 'Lifecycle & data', 'Install journal, app operations, logs, environment and uninstall order.', 'Read the lifecycle')}
+    ${card('/docs/streams/', 'desktop', 'Streaming', 'Streams & RLR', 'StreamPresentation, Display Engine, window protocol and upstream packages.', 'Read the stream contract')}
+    ${card('/docs/shell-surfaces/', 'layer', 'Surfaces', 'Shell surfaces', 'Declarative companion cards and isolated surface frames.', 'Read the surface contract')}
     ${card('/docs/app-packages/#services', 'package', 'Container', 'Service stacks & sharing', 'Multi-service stacks, service-only packages and shared providers.', 'Read the service contract')}
   </div>
 </section>
@@ -119,8 +121,9 @@ export const apps = {
   </div>
   <div class="content-grid docs-start-grid">
     ${card('/docs/permissions/', 'reference', 'Platform', 'Permissions & capabilities', 'Scopes, grants, consent and app-to-app calls through the platform.', 'Read the model')}
+    ${card('/docs/app-diagnostics/', 'search', 'Operations', 'Diagnostics &amp; prompts', 'Activity reports, badges, permission prompts, logs and app operations.', 'Read the guide')}
     ${card('/docs/integrations/', 'platform', 'Integration', 'Connect a service', 'Connectors, OIDC, settings and user-approved network origins.', 'Read the integration model')}
-    ${card('/docs/runtime-kinds/', 'package', 'Status', 'Runtime kinds', 'What web, container and native apps can do today.', 'Check runtime support')}
+    ${card('/docs/runtime-kinds/', 'package', 'Status', 'Runtime kinds', 'What web, container, system and upstream/RLR packages can do today.', 'Check runtime support')}
     ${card('/docs/bridge-reference/', 'terminal', 'Reference', 'Bridge SDK', 'Handshake, methods, settings, network and providers.', 'Open the SDK reference')}
   </div>
 </section>
@@ -134,7 +137,7 @@ export const apps = {
     </div>
   </div>
   <div class="content-grid docs-start-grid">
-    ${card('/docs/api/', 'terminal', 'HTTP', 'API reference', 'All 72 routes, grouped by resource and authorization boundary.', 'Open the API reference')}
+    ${card('/docs/api/', 'terminal', 'HTTP', 'API reference', 'Every current route, grouped by resource and authorization boundary.', 'Open the API reference')}
     ${card('/docs/api-guide/', 'reference', 'HTTP', 'HTTP API guide', 'Sessions, limits, request/response examples and status codes.', 'Read the API guide')}
     ${card('/docs/sdks/', 'package', 'Toolkit', 'SDKs & npm', 'Published npm packages, bridge client, contracts and the package CLI.', 'Open the toolkit')}
     ${card('/docs/versioning/', 'reference', 'Compatibility', 'Versions & compatibility', 'Package, store, bridge and API versions in one table.', 'Read versions')}

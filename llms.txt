@@ -34,7 +34,9 @@ Full documentation: https://rumahl.dev/llms-full.txt
 - [App packages and manifest](https://rumahl.dev/docs/app-packages/): The signed app package, manifest fields, runtime kinds, settings, permissions and the signing CLI.
 - [Hosting and bridge](https://rumahl.dev/docs/app-hosting/): Catalog, launch authority, isolated app origins, leases, the rumahl.bridge.v1 protocol and capability channels.
 - [App lifecycle and data](https://rumahl.dev/docs/app-lifecycle/): The durable install and uninstall journal, app databases, secrets, OIDC registration and crash recovery.
-- [Runtime kinds](https://rumahl.dev/docs/runtime-kinds/): How web, container, native and rumahl Linux Runtime apps are installed and launched on rumahl OS, what isolation each runtime gets, and which distribution and trust programs are still missing.
+- [Runtime kinds](https://rumahl.dev/docs/runtime-kinds/): How web, container, native system and upstream/RLR apps are packaged, installed and launched on rumahl OS, what isolation each runtime gets, and what is still alpha or missing.
+- [Streams, Display Engine and RLR](https://rumahl.dev/docs/streams/): How streamed apps work in rumahl OS: streamPresentation in the signed manifest, Display Engine capability, launch presentation, stream proxy routes, window bridge and rumahl Linux Runtime boundaries.
+- [Shell surfaces](https://rumahl.dev/docs/shell-surfaces/): Declare safe shell surfaces in a signed app package: declarative companion cards or isolated web surface frames on the app origin.
 - [Connect a service](https://rumahl.dev/docs/integrations/): Integration levels, connector bundles, brokered network access and OpenID Connect for local services.
 
 ## Guides
@@ -44,14 +46,18 @@ Full documentation: https://rumahl.dev/llms-full.txt
 - [Save settings and secrets](https://rumahl.dev/docs/settings-secrets/): How to declare app settings, persist values per installation, store write-only API secrets and read them back safely in rumahl OS.
 - [Call a service over HTTP](https://rumahl.dev/docs/network-requests/): How to call a local or remote HTTP service from a rumahl OS web app with the brokered network client, consent, stored secrets and safe error handling.
 - [Share data between apps](https://rumahl.dev/docs/app-to-app/): How to provide and invoke a capability between two rumahl OS apps through the platform bridge, with manifest declarations, result handling and denial cases.
+- [Personal files](https://rumahl.dev/docs/personal-files/): Let a rumahl OS app read or write personal files the user explicitly picks: permissions, grants, bridge methods, base64 limits and container file pickers.
+- [Weather warnings](https://rumahl.dev/docs/weather-warnings/): Register an app as a rumahl OS weather-warning source, publish bounded warnings over the bridge and HTTP API, handle test warnings, expiry and clearing.
+- [Diagnostics, badges and permission prompts](https://rumahl.dev/docs/app-diagnostics/): Use os.diagnostics, os.badge.set and os.permissions.request from a rumahl OS app, and inspect app operations, logs, environment and runtime controls through the platform API.
 
 ## Reference
 
 - [Reference hub](https://rumahl.dev/docs/reference/): Look up rumahl OS bridge methods, permissions, HTTP API routes, manifest fields, limits and error codes from one reference page.
-- [Permissions and capabilities](https://rumahl.dev/docs/permissions/): Permission scopes, grants, the OS catalog, bridge capabilities and app-to-app communication through the platform.
-- [API reference](https://rumahl.dev/docs/api/): The current rumahl OS route catalog: shell, apps, files, streams, consent, admin, recovery, OIDC and the bridge.
+- [Permissions and capabilities](https://rumahl.dev/docs/permissions/): Permission scopes, the OS permission catalog, grants, consent prompts, bridge capabilities and app-to-app communication in rumahl OS.
+- [API reference](https://rumahl.dev/docs/api/): The current rumahl OS HTTP route catalog: shell, system, apps, files, consent, streams, store, warnings, admin, recovery, OIDC and the bridge.
 - [HTTP API guide](https://rumahl.dev/docs/api-guide/): How to call the rumahl OS HTTP API: sessions, origin checks, request bodies, response shapes, limits, errors and complete examples for apps, settings, capabilities and the store.
 - [Bridge SDK reference](https://rumahl.dev/docs/bridge-reference/): The complete rumahl.bridge.v1 app-side contract: handshake, methods, types, settings, network requests, capability providers and error handling.
+- [Shell events](https://rumahl.dev/docs/shell-events/): The rumahl OS shell WebSocket event stream: authentication, event kinds, bounds, reconnect rules and the app-bridge event difference.
 - [SDKs and npm packages](https://rumahl.dev/docs/sdks/): The published npm packages for rumahl OS: @rumahl/ui, @rumahl/bridge-client and @rumahl/contracts, plus the workspace packages and package CLI.
 - [Versions and compatibility](https://rumahl.dev/docs/versioning/): The versioned contracts in rumahl OS: package format, bridge protocol, store index, API response versions, app identity and the current compatibility policy.
 
