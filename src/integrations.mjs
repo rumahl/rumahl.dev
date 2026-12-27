@@ -20,7 +20,7 @@ ${table(['Level', 'What rumahl does', 'What stays independent'], [
   ['Enhanced', 'Adds the optional rumahl Connector for deeper capabilities', 'The upstream service remains the system of record'],
   ['Native', 'Installs and manages a supported system', 'The integration still depends on declared capabilities, not installation magic'],
 ])}
-<p>Installation level never grants permissions. A native app and a connected app use the same permission and capability checks.</p>
+<p>Installation level never grants permissions. A signed system package and a connected app use the same permission and capability checks.</p>
 
 <h2 id="connectors">Connectors</h2>
 <p>A connector bundle targets an external service such as Nextcloud, Plex or Home Assistant. The OS installs the bundle, registers the app as an OIDC relying party for that service and exposes the chosen capabilities through the platform.</p>
@@ -32,16 +32,18 @@ ${callout('note', 'No frozen universal connector API yet', 'The broader connecto
 <h2 id="network">Brokered network access</h2>
 <p>An integration app often needs to reach a LAN service, but it must not receive a socket or a cookie jar. The platform performs the HTTP(S) request after the user approves the exact origin for that installation.</p>
 ${code('json', `"permissions": [
-  { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true }
+  { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true },
+  { "id": "com.rumahl.os.network.private", "scope": "user-selected", "required": false },
+  { "id": "com.rumahl.os.network.internal", "scope": "user-selected", "required": false }
 ],
 "settings": [
   { "key": "ha.url", "title": "Home Assistant address", "type": "text", "required": true },
   { "key": "ha.token", "title": "Access token", "type": "secret", "required": true }
 ]`, 'manifest excerpt')}
 ${table(['Contract', 'Boundary'], [
-  ['Consent', 'Per installation, user and exact origin; session-bound or durable with an expiry'],
+  ['Consent', 'Per installation, user, exact origin and private-network flag; session-bound or durable with an expiry'],
   ['Transport', 'HTTP(S) only, no credentials in the URL, no fragments, no redirect following'],
-  ['Targets', 'Link-local, unspecified, broadcast and multicast are refused even after DNS resolution'],
+  ['Targets', 'Public, LAN/private and loopback/internal each require their own permission class and grant; link-local, unspecified, broadcast and multicast are refused even after DNS resolution'],
   ['Secrets', 'Decrypted server-side and attached by the platform; never returned to the app'],
   ['Cookies', 'Never sent; response Set-Cookie is never exposed'],
 ])}

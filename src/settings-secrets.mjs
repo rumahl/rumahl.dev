@@ -47,7 +47,9 @@ ${code('json', `{
         "key": "sync.interval",
         "title": "Sync interval in minutes",
         "type": "number",
-        "required": false
+        "required": false,
+        "env": "SYNC_INTERVAL",
+        "default": 15
       },
       {
         "key": "sync.enabled",
@@ -58,7 +60,7 @@ ${code('json', `{
     ]
   }
 }`, 'package manifest excerpt')}
-<p>Supported setting types are <code>text</code>, <code>number</code>, <code>boolean</code>, <code>select</code> and <code>secret</code>. Secret settings are write-only and do not accept <code>options</code>.</p>
+<p>Supported setting types are <code>text</code>, <code>number</code>, <code>boolean</code>, <code>select</code> and <code>secret</code>. Secret settings are write-only, do not accept <code>options</code> and cannot declare a default. Optional <code>env</code> maps a plain setting to a container environment variable; optional plain <code>default</code> is used until the user stores a value. In the current <code>rumahl-package sign</code> build, verify that <code>env</code>/<code>default</code> survive signing.</p>
 
 <h2 id="read">2. Read current values</h2>
 ${code('ts', `import { connectRumahlBridge } from "@rumahl/bridge-client";
@@ -87,13 +89,14 @@ ${code('ts', `await rumahl.setSettings({
 
 // Clear an optional value with null.
 await rumahl.setSettings({ values: { "sync.interval": null } });`, 'src/settings.ts')}
-${callout('note', 'Existing secrets can stay untouched', 'Only send a secret key when the user entered a new value. Omitting it keeps the stored secret; sending an empty string clears it. A required setting must be present after the write or the platform rejects the request.')}
+${callout('note', 'Existing secrets can stay untouched', 'Only send a secret key when the user entered a new value. Omitting it or sending an empty string keeps the stored secret; sending <code>null</code> clears an optional secret. A required setting must be present after the write or the platform rejects the request.')}
 
 <h2 id="limits">Limits and validation</h2>
 ${table(['Rule', 'Value'], [
   ['Declared settings per app', '64'],
   ['Plain value size', '64 KiB'],
   ['Secret value size', '16 KiB'],
+  ['Plain default', 'Up to 4096 bytes of text; secrets cannot have a default'],
   ['Settings per write', '64'],
   ['Setting key format', '<code>[a-z0-9._-]{1,64}</code>'],
   ['Required settings', 'Must be present after every write'],
@@ -107,6 +110,7 @@ ${code('json', `"permissions": [
   { "id": "com.rumahl.os.settings", "scope": "app-private", "required": true },
   { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true }
 ]`, 'manifest excerpt')}
+<p>Add <code>com.rumahl.os.network.private</code> or <code>.internal</code> if the service is a LAN or loopback address; see <a href="/docs/network-requests/">Call a service over HTTP</a>.</p>
 ${code('ts', `const response = await rumahl.requestNetwork({
   url: "https://homeassistant.local:8123/api/states",
   method: "GET",

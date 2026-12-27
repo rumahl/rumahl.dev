@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shell surfaces — rumahl.dev</title>
+  <meta name="description" content="Declare safe shell surfaces in a signed app package: declarative companion cards or isolated web surface frames on the app origin." />
+  <meta name="theme-color" content="#0b2244" />
+  <meta property="og:title" content="Shell surfaces — rumahl.dev" />
+  <meta property="og:description" content="Declare safe shell surfaces in a signed app package: declarative companion cards or isolated web surface frames on the app origin." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/docs/shell-surfaces/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/docs/shell-surfaces/" />
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=e6138815673f" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=e6138815673f" />
+  <link rel="stylesheet" href="/assets/site.css?v=e6138815673f" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-name">rumahl<span class="brand-dot">.dev</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/">Docs</a>
+        <a href="/docs/apps/" aria-current="page">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a><a href="/docs/os/">rumahl OS</a>
+        <a href="/changelog/">Changelog</a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd data-search-kbd>⌘K</kbd></button>
+        <a class="site-icon site-github" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="4" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="4" y="8" width="24" height="12"/><rect x="8" y="20" width="16" height="8"/><rect x="4" y="28" width="4" height="4"/><rect x="24" y="28" width="4" height="4"/><rect x="10" y="12" width="4" height="4" fill="var(--surface)"/><rect x="18" y="12" width="4" height="4" fill="var(--surface)"/><rect x="14" y="20" width="4" height="4" fill="var(--surface)"/></g></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="12" width="8" height="8"/><rect x="12" y="2" width="8" height="4"/><rect x="12" y="26" width="8" height="4"/><rect x="2" y="12" width="4" height="8"/><rect x="26" y="12" width="4" height="8"/><rect x="6" y="6" width="4" height="4"/><rect x="22" y="6" width="4" height="4"/><rect x="6" y="22" width="4" height="4"/><rect x="22" y="22" width="4" height="4"/></g></svg><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="20" height="16"/><rect x="8" y="24" width="16" height="4"/><rect x="16" y="8" width="8" height="12" fill="var(--surface)"/></g></svg></button>
+      </div>
+    </div>
+  </header>
+  <button class="site-menu site-menu--dock" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false"><span class="site-menu-open"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="8" width="24" height="4"/><rect x="4" y="14" width="24" height="4"/><rect x="4" y="20" width="24" height="4"/></g></svg><span class="site-menu-label">Menu</span></span><span class="site-menu-close"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="7" y="7" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="19" y="19" width="4" height="4"/><rect x="23" y="23" width="4" height="4"/><rect x="23" y="7" width="4" height="4"/><rect x="19" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="11" y="19" width="4" height="4"/><rect x="7" y="23" width="4" height="4"/></g></svg><span class="site-menu-label">Close</span></span></button>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell">
+          <aside class="sidebar" id="sidebar" data-sheet aria-label="Documentation navigation">
+    <div class="sheet-grab" data-sheet-grab aria-hidden="true"></div>
+    <div class="sidebar-inner">
+      <div class="sidebar-title"><svg class="pixel-icon" width="22" height="22" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg><span>Apps</span></div>
+      <label class="sidebar-filter"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
+      <nav class="sidebar-shortcuts" aria-label="Quick links">
+        <a href="/docs/guides/"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="6" width="24" height="4"/><rect x="4" y="10" width="4" height="16"/><rect x="24" y="10" width="4" height="16"/><rect x="4" y="24" width="24" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="16" y="20" width="8" height="4"/></g></svg> How-to guides</a>
+        <a href="/docs/reference/"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="4" width="20" height="4"/><rect x="6" y="8" width="4" height="20"/><rect x="22" y="8" width="4" height="20"/><rect x="6" y="26" width="20" height="4"/><rect x="10" y="10" width="10" height="4"/><rect x="10" y="16" width="8" height="4"/><rect x="10" y="22" width="12" height="4"/></g></svg> Reference</a>
+      </nav>
+      <nav class="sidebar-areas" aria-label="Documentation areas">
+        <a href="/docs/apps/" aria-current="page">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a><a href="/docs/os/">rumahl OS</a>
+        <a href="/changelog/">Changelog</a>
+      </nav>
+      <nav class="docs-nav" aria-label="Documentation sections">
+      <details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg><span>Get started</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/apps/">Apps overview</a></li><li><a href="/docs/quickstart/">Quickstart</a></li><li><a href="/docs/build-an-app/">Build your first app</a></li></ul>
+          </details><details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="2" y="5" width="28" height="22"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="5" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="4" y="9" width="24" height="16"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="13" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="9" y="15" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="17" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="13" y="19" width="6" height="2"/></svg><span>How-to guides</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/guides/">All guides</a></li><li><a href="/docs/notifications/">Send notifications</a></li><li><a href="/docs/settings-secrets/">Save settings & secrets</a></li><li><a href="/docs/network-requests/">Call a service over HTTP</a></li><li><a href="/docs/app-to-app/">Share data between apps</a></li><li><a href="/docs/personal-files/">Access personal files</a></li><li><a href="/docs/weather-warnings/">Publish weather warnings</a></li><li><a href="/docs/app-diagnostics/">Diagnostics & permission prompts</a></li></ul>
+          </details><details class="nav-group" open>
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="10" width="22" height="17"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="5" width="16" height="6"/><rect class="p-f" fill="var(--foreground)" x="8" y="22" width="16" height="3"/><rect class="p-s" fill="var(--surface)" x="14" y="6" width="4" height="5"/><rect class="p-s" fill="var(--surface)" x="14" y="17" width="4" height="5"/><rect class="p-f" fill="var(--foreground)" x="5" y="14" width="22" height="3"/></svg><span>Build & host</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/streams/">Streams & RLR</a></li><li><a href="/docs/shell-surfaces/" class="active" aria-current="page">Shell surfaces</a></li></ul>
+          </details><details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="8" y="4" width="16" height="4"/><rect class="p-a" fill="var(--accent)" x="5" y="8" width="22" height="7"/><rect class="p-a" fill="var(--accent)" x="6" y="15" width="20" height="6"/><rect class="p-a" fill="var(--accent)" x="9" y="21" width="14" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="25" width="6" height="3"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="9" y="9" width="14" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="13" width="4" height="4"/></svg><span>Connect & secure</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/integrations/">Connect a service</a></li><li><a href="/docs/permissions/">Permissions & capabilities</a></li></ul>
+          </details><details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="6" y="4" width="20" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="8" width="4" height="20"/><rect class="p-a" fill="var(--accent)" x="22" y="8" width="4" height="20"/><rect class="p-a" fill="var(--accent)" x="6" y="26" width="20" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="10" y="10" width="10" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="10" y="16" width="8" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="10" y="22" width="12" height="4"/></svg><span>Reference</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/reference/">Reference hub</a></li><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge SDK</a></li><li><a href="/docs/shell-events/">Shell events</a></li><li><a href="/docs/sdks/">SDKs & npm</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li></ul>
+          </details>
+      </nav>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a>
+      </div>
+    </div>
+  </aside>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/guides/">Guides</a><span>/</span><span>Shell surfaces</span></div>
+<p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>Apps · guide · shell surfaces</p>
+<h1>Add a surface to the shell.</h1>
+<p class="doc-lead">A surface is a small layer the shell renders outside a normal app window: a desktop companion, badge or panel. Installed apps declare one in their signed manifest. The shell owns placement, chrome, z-order and lifecycle; the app never injects code into the shell realm.</p>
+<div class="doc-meta"><span>7 min read</span><span>Updated 27 December 2026</span><span>Package format v1</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<aside class="rwds-callout" data-tone="important"><strong>Two tiers</strong><p><strong>Tier A</strong> is declarative: the manifest names enums only and the shell renders the card with its own components (<code>slot</code>, <code>kind</code>, <code>size</code>, <code>placement</code>, <code>tone</code>, <code>icon</code>). <strong>Tier B</strong> adds <code>entrypoint</code> and draws the surface in an isolated, script-only frame on the app origin with a per-surface lease.</p></aside>
+
+<h2 id="manifest">Manifest declaration</h2>
+<p><code>app.surfaces[]</code> accepts at most four declarations. Each <code>id</code> is a contribution ID and must be unique within the app. Native packages cannot declare surfaces.</p>
+<figure class="code" data-code>
+    <figcaption><span>Tier A declarative surface</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;app&quot;: {
+    &quot;surfaces&quot;: [
+      {
+        &quot;id&quot;: &quot;com.example.clock.desktop&quot;,
+        &quot;slot&quot;: &quot;both&quot;,
+        &quot;kind&quot;: &quot;companion&quot;,
+        &quot;size&quot;: &quot;medium&quot;,
+        &quot;placement&quot;: &quot;bottom-right&quot;,
+        &quot;tone&quot;: &quot;accent&quot;,
+        &quot;icon&quot;: &quot;pulse&quot;
+      }
+    ]
+  }
+}</code></pre>
+  </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Values</th><th>Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>Contribution ID, e.g. <code>com.example.clock.desktop</code></td><td>Stable surface identity</td></tr><tr><td><code>slot</code></td><td><code>desktop</code>, <code>launcher</code>, <code>both</code></td><td>Where the shell shows it</td></tr><tr><td><code>kind</code></td><td><code>companion</code>, <code>badge</code>, <code>panel</code></td><td>Shell-rendered card style</td></tr><tr><td><code>size</code></td><td><code>small</code>, <code>medium</code>, <code>large</code></td><td>Relative card size</td></tr><tr><td><code>placement</code></td><td><code>top-left</code>, <code>top-right</code>, <code>bottom-left</code>, <code>bottom-right</code></td><td>Corner group in the surface layer</td></tr><tr><td><code>tone</code></td><td><code>accent</code>, <code>neutral</code>, <code>warm</code>, <code>cool</code>, <code>rose</code>, <code>mint</code></td><td>Allowlisted tone token</td></tr><tr><td><code>icon</code></td><td><code>dot</code>, <code>star</code>, <code>bolt</code>, <code>leaf</code>, <code>moon</code>, <code>heart</code>, <code>orbit</code>, <code>pulse</code></td><td>Allowlisted shell glyph</td></tr><tr><td><code>entrypoint</code></td><td>Optional declared <code>web-asset</code> entrypoint ID</td><td>Tier B: app-authored surface frame</td></tr></tbody></table></div>
+<p>For Tier A, clicking the surface opens the app's normal isolated window. The app title comes from the installed catalog; the manifest does not carry arbitrary text, markup or styles.</p>
+
+<h2 id="frame">Tier B: isolated surface frame</h2>
+<p>Add an <code>entrypoint</code> that names a declared <code>web-asset</code> entrypoint of the same package. The shell renders it in an iframe with <code>sandbox="allow-scripts"</code> (no <code>allow-same-origin</code>), resolves a short-lived lease on the app's isolated origin and falls back to the Tier A card if the frame cannot be resolved.</p>
+<figure class="code" data-code>
+    <figcaption><span>Tier B surface with entrypoint</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;app&quot;: {
+    &quot;runtime&quot;: {
+      &quot;kind&quot;: &quot;web&quot;,
+      &quot;entrypoints&quot;: [
+        { &quot;id&quot;: &quot;main&quot;, &quot;kind&quot;: &quot;web-asset&quot;, &quot;path&quot;: &quot;index.html&quot; },
+        { &quot;id&quot;: &quot;overlay&quot;, &quot;kind&quot;: &quot;web-asset&quot;, &quot;path&quot;: &quot;overlay.html&quot; }
+      ]
+    },
+    &quot;surfaces&quot;: [
+      {
+        &quot;id&quot;: &quot;com.example.weather.overlay&quot;,
+        &quot;slot&quot;: &quot;desktop&quot;,
+        &quot;kind&quot;: &quot;panel&quot;,
+        &quot;size&quot;: &quot;medium&quot;,
+        &quot;placement&quot;: &quot;top-right&quot;,
+        &quot;tone&quot;: &quot;cool&quot;,
+        &quot;icon&quot;: &quot;pulse&quot;,
+        &quot;entrypoint&quot;: &quot;overlay&quot;
+      }
+    ]
+  }
+}</code></pre>
+  </figure>
+<p>Frame URLs must use HTTPS on an isolated app host and must not carry credentials, query or fragment. The frame has no shell cookies, no shell API access and no <code>rumahl.bridge.v1</code> by default. If a surface needs capabilities, that requires a separate consented contract; installation alone is not a grant.</p>
+
+<h2 id="route">Frame route</h2>
+<figure class="code" data-code>
+    <figcaption><span>request a surface frame</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="http">POST /api/v1/shell/surfaces/{id}/frame HTTP/1.1
+Host: localhost:8443
+Origin: https://localhost:8443
+Cookie: __Host-rumahl_session=…
+Content-Type: application/json
+
+{
+  &quot;installationId&quot;: &quot;0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f&quot;
+}</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>frame response</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;frameVersion&quot;: 1,
+  &quot;surfaceId&quot;: &quot;com.example.weather.overlay&quot;,
+  &quot;appId&quot;: &quot;com.example.weather&quot;,
+  &quot;installationId&quot;: &quot;0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f&quot;,
+  &quot;lease&quot;: &quot;…64 hex…&quot;,
+  &quot;frameUrl&quot;: &quot;https://0199….apps.localhost/launch/…/overlay.html&quot;,
+  &quot;renewAfterSeconds&quot;: 30
+}</code></pre>
+  </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>installationId</code></td><td>Required installation ID; must belong to the live account</td></tr><tr><td><code>lease</code></td><td>Optional 64-hex lease from the previous response to renew</td></tr><tr><td><code>frameUrl</code></td><td>Same-origin lease URL on the app host</td></tr><tr><td><code>renewAfterSeconds</code></td><td>Renew before the lease expires; an unrenewed frame is removed</td></tr><tr><td><code>423</code></td><td>Safe mode; response carries <code>{"surfaceError":"safe-mode"}</code></td></tr></tbody></table></div>
+<p>Mutations require the exact shell origin and JSON content type. The body accepts only <code>installationId</code> and optional <code>lease</code>; any other key is rejected with <code>400</code>.</p>
+
+<h2 id="lifecycle">Lifecycle and restrictions</h2>
+<ul>
+  <li>Surfaces appear in the shell snapshot as contributions and disappear when the app is disabled, uninstalled, hidden in safe mode or unavailable in login/recovery.</li>
+  <li>The shell owns placement, z-order and lifecycle; a surface cannot move or cover normal app windows.</li>
+  <li>Surface declarations are signed package data. They cannot carry HTML, CSS, SVG, JavaScript URLs or shell code.</li>
+  <li>Tier B frames use the app's published web assets only, with relative asset URLs and the same lease isolation as app windows.</li>
+  <li>First-party trusted React surfaces are a build-time shell registry, not an installed-app API. Third-party apps use the signed manifest declaration.</li>
+</ul>
+
+<h2 id="next">Next</h2>
+<ul>
+  <li><a href="/docs/app-packages/">App packages and manifest</a> — complete manifest schema and signing.</li>
+  <li><a href="/docs/app-hosting/">Hosting and bridge</a> — leases, isolation and hosted apps.</li>
+  <li><a href="/docs/api/#apps">API reference: Apps</a> — surface frame and related routes.</li>
+  <li><a href="/docs/shell-ui/">Shell &amp; UI</a> — shell routes, snapshots and presentation.</li>
+</ul>
+</div><div class="doc-feedback">
+    <p>Was this page helpful?</p>
+    <div class="doc-feedback-actions">
+      <button type="button" data-feedback="yes" aria-pressed="false">Yes</button>
+      <button type="button" data-feedback="no" aria-pressed="false">No</button>
+    </div>
+    <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
+  </div><nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-page-link previous" href="/docs/streams/"><span>Previous</span><strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg> Streams & RLR</strong></a><a class="doc-page-link next" href="/docs/integrations/"><span>Next</span><strong>Connect a service <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></strong></a></nav></article><aside class="toc" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <nav><a href="#manifest" data-toc-link="manifest" class="toc-level-2">Manifest declaration</a><a href="#frame" data-toc-link="frame" class="toc-level-2">Tier B: isolated surface frame</a><a href="#route" data-toc-link="route" class="toc-level-2">Frame route</a><a href="#lifecycle" data-toc-link="lifecycle" class="toc-level-2">Lifecycle and restrictions</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg> Edit this page</a><button type="button" data-copy-link><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="10" width="10" height="4"/><rect x="4" y="14" width="4" height="8"/><rect x="6" y="22" width="10" height="4"/><rect x="16" y="10" width="10" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="16" y="22" width="10" height="4"/><rect x="12" y="14" width="8" height="4"/></g></svg> <span>Copy link</span></button></div>
+  </aside></div></main>
+        </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark" role="img" aria-label="rumahl">rumahl</span>
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>rumahl OS</p><a href="/docs/os/">OS overview</a><a href="/docs/os-desktop/">Desktop &amp; windows</a><a href="/docs/os-files/">Files</a><a href="/docs/os-store/">Store &amp; apps</a><a href="/docs/os-settings/">Settings</a><a href="/docs/os-recovery/">Recovery</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/guides/">How-to guides</a><a href="/docs/reference/">Reference</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=e6138815673f" defer></script>
+</body>
+</html>

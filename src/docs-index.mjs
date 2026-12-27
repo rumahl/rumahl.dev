@@ -67,6 +67,11 @@ export const docsIndex = {
     ${guideLink('/docs/settings-secrets/', 'Settings', 'Save preferences and write-only secrets')}
     ${guideLink('/docs/network-requests/', 'Network', 'Call a local or remote HTTP service')}
     ${guideLink('/docs/app-to-app/', 'Capabilities', 'Share data between two apps')}
+    ${guideLink('/docs/personal-files/', 'Files', 'Read or write personal files the user picks')}
+    ${guideLink('/docs/weather-warnings/', 'Warnings', 'Publish OS-owned weather warnings')}
+    ${guideLink('/docs/app-diagnostics/', 'Diagnostics', 'Badges, activity reports and permission prompts')}
+    ${guideLink('/docs/shell-surfaces/', 'Surfaces', 'Add a companion card or isolated shell panel')}
+    ${guideLink('/docs/streams/', 'Streaming', 'Stream container, system and RLR apps')}
     ${guideLink('/docs/build-an-app/', 'Tutorial', 'Build, sign, import and launch your first app')}
     ${guideLink('/docs/publish/', 'Distribution', 'Publish an app to the public store')}
   </div>
@@ -180,7 +185,7 @@ export const docsIndex = {
     <a class="rwds-card content-card" href="/docs/api/">
       <span class="content-area-label">HTTP</span>
       <h3>API reference</h3>
-      <p>All 101 documented routes grouped by resource and authorization boundary.</p>
+      <p>Every current route grouped by resource and authorization boundary.</p>
       <b>Open API reference ${icon('arrow-right')}</b>
     </a>
     <a class="rwds-card content-card" href="/docs/app-packages/">
@@ -194,6 +199,12 @@ export const docsIndex = {
       <h3>Permissions &amp; capabilities</h3>
       <p>Scopes, grants, consent, OS permission catalog and app-to-app calls.</p>
       <b>Open the permission catalog ${icon('arrow-right')}</b>
+    </a>
+    <a class="rwds-card content-card" href="/docs/shell-events/">
+      <span class="content-area-label">Events</span>
+      <h3>Shell events</h3>
+      <p>WebSocket event shapes, app operation progress and reconnect rules.</p>
+      <b>Open shell events ${icon('arrow-right')}</b>
     </a>
   </div>
 </section>

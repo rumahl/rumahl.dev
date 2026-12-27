@@ -17,7 +17,7 @@ export const apiExamples = {
 <p class="eyebrow">Reference · HTTP</p>
 <h1>HTTP API guide.</h1>
 <p class="doc-lead">The conventions behind every route: how a request is authenticated, which checks run before the handler, the limits on each body and the shapes returned by the app, settings, capability and store endpoints.</p>
-<div class="doc-meta"><span>16 min read</span><span>Updated 1 December 2026</span><span>101 routes · 5 detailed examples</span></div>
+<div class="doc-meta"><span>16 min read</span><span>Updated 27 December 2026</span><span>HTTP API · examples and limits</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="base">Base URL and versions</h2>
@@ -27,7 +27,7 @@ export RUMAHL=https://localhost:8443
 
 # inspect the current shell session
 curl --cookie session.txt "$RUMAHL/api/v1/shell/snapshot"`, 'shell')}
-<p>Response documents carry a version field where the shape is public: <code>catalogVersion</code>, <code>launchVersion</code>, <code>importVersion</code>, <code>settingsVersion</code>, <code>networkVersion</code> and <code>capabilityVersion</code>. Treat an unknown version as unsupported.</p>
+<p>Response documents carry a version field where the shape is public: <code>catalogVersion</code>, <code>launchVersion</code>, <code>importVersion</code>, <code>settingsVersion</code>, <code>networkVersion</code>, <code>capabilityVersion</code>, <code>operationVersion</code>, <code>operationListVersion</code>, <code>statusVersion</code>, <code>frameVersion</code>, <code>logsVersion</code>, <code>environmentVersion</code> and <code>warningsVersion</code>. Treat an unknown version as unsupported.</p>
 
 <h2 id="session">Session and origin checks</h2>
 ${table(['Check', 'Rule'], [
@@ -68,19 +68,21 @@ ${code('json', `{
       "title": "Notes",
       "version": "1.4.0",
       "launchable": true,
-      "revoked": false,
+      "background": false,
       "capabilities": [
         "com.rumahl.os.info",
         "com.rumahl.os.theme",
         "com.rumahl.os.settings"
       ],
+      "systemCapabilities": [],
       "runtime": "web",
       "lifecycle": "on-demand",
-      "connectors": []
+      "connectors": [],
+      "system": null
     }
   ]
 }`, 'catalog response')}
-<p>The catalog is filtered by the live account. Installation alone does not mean launchable: <code>launchable</code> also depends on published assets and the runtime. A <code>revoked</code> app stays visible but cannot launch or start. Native apps are headless, so their catalog entry is not launched through the frame route; use the runtime route to start and stop the sandbox.</p>
+<p>The catalog is filtered by the live account. Installation alone does not mean launchable: <code>launchable</code> also depends on published assets or a stream/HTTP endpoint and the runtime. A revoked publisher/key blocks launch and start while stop/uninstall stay available. Native/system and streamed apps launch through the same route and return the matching presentation; system services are not launchable windows.</p>
 
 <h2 id="launch">Example: launch an app</h2>
 ${code('bash', `curl --cookie session.txt \\
@@ -90,18 +92,20 @@ ${code('bash', `curl --cookie session.txt \\
   "$RUMAHL/api/v1/shell/apps/com.example.notes/launch"`, 'shell')}
 ${code('json', `{
   "launchVersion": 1,
+  "presentation": "web",
   "id": "com.example.notes",
   "installationId": "0199a0d2-7e1c-7c2a-9b6e-6f6a1c2d3e4f",
   "lease": "6f6a1c2d3e4f…",
   "frameUrl": "https://0199….apps.localhost/launch/…/index.html",
   "renewAfterSeconds": 30
-}`, 'launch response')}
+}`, 'launch response (web)')}
 ${table(['Field', 'Meaning'], [
   ['<code>lease</code>', 'A narrow bearer capability bound to one session and installation'],
   ['<code>frameUrl</code>', 'The sandboxed app URL; assets are served only under the lease'],
   ['<code>renewAfterSeconds</code>', 'Renew before 90 seconds elapse or the frame is removed'],
 ])}
-<p>Renew by sending the same body with the existing <code>lease</code>. A missing or unauthorized app returns <code>404</code>; unavailable storage or configuration returns <code>503</code>. In safe mode the route returns <code>423</code> with <code>{"launchError":"safe-mode"}</code>.</p>
+<p>Renew by sending the same body with the existing <code>lease</code> (or <code>sessionId</code> for a stream, as the shell does). A missing or unauthorized app returns <code>404</code>; unavailable storage, runtime or a missing required system component returns <code>503</code>. In safe mode the route returns <code>423</code> with <code>{"launchError":"safe-mode"}</code>.</p>
+<p>A streamed app returns <code>presentation: "stream"</code> with <code>sessionId</code>, <code>title</code>, <code>guestChrome</code>, <code>windowBridge</code> and <code>subappStarted</code> instead of <code>lease</code>/<code>frameUrl</code>. See <a href="/docs/streams/">Streams &amp; Display Engine</a>.</p>
 ${callout('warning', 'The lease is not a platform token', 'It authorizes one app’s assets for one session. It cannot call shell APIs, read arbitrary files or be reused by another installation.')}
 
 <h2 id="import">Example: import a signed package</h2>
@@ -122,7 +126,7 @@ ${code('json', `{
   "title": "Notes",
   "version": "1.4.0"
 }`, 'import response')}
-<p>The importer verifies the detached Ed25519 signature and every SHA-256 digest before publishing assets. A package that fails verification is rejected; a policy denial returns <code>403 {"error":"denied"}</code>. The request body is capped at 32 MiB.</p>
+<p>The importer verifies the detached Ed25519 signature and every SHA-256 digest before publishing assets. A package that fails verification is rejected; a policy denial returns <code>403 {"error":"denied"}</code>. The request body is capped at 64 MiB; each package may contain up to 2,048 files, 64 MiB per file and 256 MiB total payload. <code>installOrigin</code> is optional; <code>"store"</code> identifies a Store install and lets guided mode install a verified package. Signed system packages use the separate <code>system-store</code> origin and system trust store.</p>
 
 <h2 id="settings">Example: read and write app settings</h2>
 ${code('bash', `curl --cookie session.txt \\
@@ -143,7 +147,9 @@ ${code('json', `{
       "description": null,
       "type": "text",
       "required": true,
-      "options": []
+      "options": [],
+      "environment": null,
+      "default": null
     },
     {
       "key": "server.token",
@@ -151,14 +157,16 @@ ${code('json', `{
       "description": null,
       "type": "secret",
       "required": true,
-      "options": []
+      "options": [],
+      "environment": null,
+      "default": null
     }
   ],
   "values": { "server.url": "https://nas.local" },
   "secrets": ["server.token"],
   "extended": null
 }`, 'settings response')}
-<p>Secret plaintext is never returned. A write is validated against the manifest kind, a secret is sealed with the platform field cipher and a required value must be present after the write.</p>
+<p>Secret plaintext is never returned. A write is validated against the manifest kind, a secret is sealed with the platform field cipher and a required value must be present after the write. For a secret, <code>null</code> clears it (unless required), while an omitted key or an empty string keeps the existing secret. A non-secret setting mapped with <code>env</code> is injected into the container environment; the signed <code>default</code> is used until a stored value exists.</p>
 
 <h2 id="capability">Example: invoke a capability</h2>
 ${code('bash', `curl --cookie session.txt -X POST \\
@@ -218,64 +226,97 @@ ${callout('note', 'Private responses are not cached', 'Do not store shell or app
 <h2 id="limits">Request limits</h2>
 ${table(['Route', 'Body limit'], [
   ['<code>POST /api/v1/shell/apps/{id}/launch</code>', '1 KiB'],
+  ['<code>POST /api/v1/shell/apps/{id}/runtime</code>', '1 KiB'],
   ['<code>POST /api/v1/shell/capabilities/invoke</code>', '4 KiB'],
   ['<code>POST /api/v1/shell/report</code>', '4 KiB'],
   ['<code>DELETE /api/v1/shell/apps/{id}</code>', '2 KiB'],
   ['<code>GET/PUT /api/v1/shell/apps/{id}/settings</code>', '256 KiB'],
-  ['<code>POST /api/v1/shell/apps/preview</code>', '32 MiB'],
-  ['<code>POST /api/v1/shell/apps/install</code>', '32 MiB'],
-  ['<code>POST /api/v1/shell/apps/import</code>', '32 MiB'],
-  ['<code>POST /api/v1/shell/reauthenticate</code>', '2 KiB'],
-  ['<code>PUT /api/v1/shell/network</code>', '4 KiB'],
-  ['<code>PUT /api/v1/shell/store/sources</code>', '32 KiB'],
-  ['<code>PUT /api/v1/shell/store/updates</code>', '64 KiB'],
-  ['<code>PUT /api/v1/shell/system-updates</code>', '4 KiB'],
+  ['<code>GET/PUT /api/v1/shell/apps/{id}/environment</code>', '64 KiB'],
+  ['<code>GET/PUT /api/v1/shell/apps/{id}/memory</code>', '4 KiB'],
+  ['<code>GET/PUT /api/v1/shell/apps/{id}/lifecycle</code>', '4 KiB'],
+  ['<code>GET/PUT /api/v1/shell/apps/{id}/ports</code>', '16 KiB'],
+  ['<code>POST /api/v1/shell/apps/import</code>', '64 MiB'],
+  ['<code>POST /api/v1/shell/surfaces/{id}/frame</code>', '2 KiB'],
+  ['<code>PUT /api/v1/files/content</code> / <code>PUT /api/v1/shell/apps/{id}/files/content</code>', '16 MiB'],
+  ['<code>PUT /api/v1/shell/fs/content</code>', '16 MiB'],
+  ['<code>GET/PUT /api/v1/shell/apps/{id}/grants</code>', '16 KiB'],
+  ['<code>GET/PUT/DELETE /api/v1/shell/apps/{id}/network/consent</code>', '4 KiB'],
+  ['<code>POST /api/v1/shell/apps/{id}/network/request</code>', '512 KiB'],
+  ['<code>GET/PUT /api/v1/shell/store/updates</code>', '64 KiB'],
+  ['<code>GET/PUT /api/v1/shell/system-updates</code>', '4 KiB'],
   ['<code>POST /api/v1/shell/system-updates/*</code>', '2 KiB'],
+  ['<code>POST /api/v1/shell/warnings/*</code>', '64 KiB'],
+  ['<code>POST /api/v1/shell/streams/{id}/file-picker</code>', '4 KiB'],
+  ['<code>POST /api/v1/shell/streams/{id}/window-action</code>', '2 KiB'],
+  ['<code>POST /api/v1/shell/processes/action</code>', '4 KiB'],
 ])}
 
 <h2 id="routes">Route catalog</h2>
-${group('Apps', 'The catalog is session-filtered. Launch and renewal re-authorize the live account, installation and grants.', [
+<p>The complete grouped route list lives in the <a href="/docs/api/">API reference</a>. These are the groups a developer uses most often:</p>
+${group('Apps', 'The catalog is session-filtered. Launch, operations and diagnostics authorize the live account, installation and policy again.', [
   ['GET', '/api/v1/shell/apps', 'Bounded, session-filtered app catalog'],
-  ['POST', '/api/v1/shell/apps/{id}/launch', 'Authorize launch and return a frame URL plus lease'],
+  ['GET', '/api/v1/shell/apps/status', 'Runtime states and optional usage'],
+  ['GET', '/api/v1/shell/apps/operations', 'Recent app operations'],
+  ['GET', '/api/v1/shell/apps/operations/{id}', 'Operation progress and result'],
+  ['POST', '/api/v1/shell/apps/{id}/launch', 'Authorize launch (web lease or stream session)'],
   ['GET/PUT', '/api/v1/shell/apps/{id}/settings', 'Read or write manifest settings'],
-  ['GET', '/api/v1/shell/apps/{id}/data', 'Scoped app data'],
-  ['GET/POST', '/api/v1/shell/apps/{id}/runtime', 'Read runtime state or send an action'],
+  ['GET', '/api/v1/shell/apps/{id}/runtime', 'Runtime status'],
+  ['POST', '/api/v1/shell/apps/{id}/runtime', 'Start or stop a runtime'],
+  ['GET', '/api/v1/shell/apps/{id}/logs', 'Bounded container logs'],
+  ['GET/POST', '/api/v1/shell/apps/{id}/memory', 'Read or set an app memory limit'],
+  ['GET/PUT', '/api/v1/shell/apps/{id}/environment', 'Read or set custom environment entries'],
   ['POST', '/api/v1/shell/apps/import', 'Import a verified package'],
   ['DELETE', '/api/v1/shell/apps/{id}', 'Uninstall an app'],
   ['POST', '/api/v1/shell/capabilities/invoke', 'Invoke a declared capability'],
 ])}
-${group('Consent and network', 'Installation grants nothing. Each request is checked against the live installation, account, session and explicit consent.', [
+${group('Consent, network and files', 'Installation grants nothing. Each request is checked against the live installation, account, session and explicit consent.', [
   ['GET/PUT', '/api/v1/shell/apps/{id}/grants', 'Read or issue explicit consent'],
   ['DELETE', '/api/v1/shell/apps/{id}/grants/{grant}', 'Revoke one grant'],
   ['GET/PUT', '/api/v1/shell/apps/{id}/files/content', 'Read or write consented app files'],
   ['GET/PUT/DELETE', '/api/v1/shell/apps/{id}/network/consent', 'List, approve or revoke an origin'],
   ['POST', '/api/v1/shell/apps/{id}/network/request', 'Brokered HTTP(S) request'],
+  ['GET/POST/PUT/DELETE', '/api/v1/files', 'Personal file list/create/move/remove'],
+  ['GET/PUT', '/api/v1/files/content', 'Personal file download or write'],
+  ['GET/POST/PUT/DELETE', '/api/v1/shell/fs', 'Shell workspace browse/write'],
+  ['PUT', '/api/v1/shell/fs/move', 'Move shell workspace entry'],
+  ['GET', '/api/v1/shell/fs/resolve', 'Resolve shell path'],
 ])}
-${group('Store', 'Sources are untrusted catalogue providers. The shell fetches through the authenticated bridge and verifies packages on import.', [
+${group('Store and streams', 'Sources are untrusted catalogue providers. Streams are gated by a 60-second ticket cookie and server-side engine credentials.', [
   ['GET', '/api/v1/shell/store/fetch', 'Fetch a store index or package document'],
   ['GET', '/api/v1/shell/store/image', 'Proxy and validate source artwork'],
-  ['POST', '/api/v1/shell/store/trust', 'Write the source certificate trust file'],
-  ['GET/PUT', '/api/v1/shell/store/sources', 'Read or save the OS-owned source list'],
-  ['GET/PUT', '/api/v1/shell/store/updates', 'Read or save the app auto-update policy'],
-  ['GET', '/api/v1/shell/store/updates/state', 'Last check and pending app updates'],
-  ['POST', '/api/v1/shell/store/updates/check', 'Run an app update check'],
+  ['POST', '/api/v1/shell/store/trust', 'Pin a source certificate'],
+  ['GET/PUT', '/api/v1/shell/store/updates', 'Read or save app auto-update policy'],
+  ['GET', '/api/v1/shell/streams', 'List live stream sessions'],
+  ['POST', '/api/v1/shell/streams/{id}/grant', 'Issue stream ticket and frame URL'],
+  ['GET', '/api/v1/shell/streams/{id}/', 'Stream document proxy'],
+  ['GET', '/api/v1/shell/streams/{id}/{tail}', 'Stream asset proxy'],
+  ['GET', '/api/v1/shell/streams/{id}/api/websockets', 'WebSocket transport proxy'],
+  ['GET', '/api/v1/shell/streams/{id}/api/webrtc/signaling', 'WebRTC signaling proxy'],
+  ['GET/POST', '/api/v1/shell/streams/{id}/file-picker', 'Stream file-picker request/reply'],
+  ['GET/POST', '/api/v1/shell/streams/{id}/subapps', 'Stream sub-app list/launch'],
+  ['GET', '/api/v1/shell/streams/{id}/windows', 'Guest window inventory'],
+  ['POST', '/api/v1/shell/streams/{id}/window-action', 'Guest window action'],
 ])}
-${group('Install jobs', 'Install and preview jobs run in the platform. The shell starts a job, polls it and confirms once consent is known; a reload reconnects through <code>/installs</code>.', [
-  ['POST', '/api/v1/shell/apps/preview', 'Validate a package without installing it'],
-  ['POST', '/api/v1/shell/apps/install', 'Start an OS-owned install or update'],
-  ['GET', '/api/v1/shell/apps/installs', 'List active jobs'],
-  ['GET', '/api/v1/shell/apps/install/{job}', 'Job progress and consent preview'],
-  ['POST', '/api/v1/shell/apps/install/{job}/confirm', 'Confirm a parked install'],
-  ['POST', '/api/v1/shell/apps/install/{job}/cancel', 'Cancel a queued or parked job'],
-])}
-${group('System updates', 'Fixed release repository, stable/beta channels and optional stable auto-download. Applying requires an administrator and the privileged updater.', [
-  ['GET/PUT', '/api/v1/shell/system-updates', 'State, channel and auto-download policy'],
+${group('System and updates', 'System information, network settings, web settings and signed A/B update controls.', [
+  ['GET', '/api/v1/shell/system', 'System information'],
+  ['GET', '/api/v1/shell/system/storage', 'Storage overview'],
+  ['GET', '/api/v1/shell/system/network-settings', 'Observed network configuration'],
+  ['GET/POST', '/api/v1/shell/system/web-settings', 'Read or apply HTTP/HTTPS web settings'],
+  ['POST', '/api/v1/shell/system/network/wired', 'Apply wired network settings'],
+  ['POST', '/api/v1/shell/system/network/wifi', 'Wi-Fi scan/join'],
+  ['GET/PUT', '/api/v1/shell/system-updates', 'Update state or policy'],
   ['POST', '/api/v1/shell/system-updates/check', 'Check releases now'],
-  ['POST', '/api/v1/shell/system-updates/download', 'Download the selected release'],
-  ['POST', '/api/v1/shell/system-updates/install', 'Apply a downloaded release'],
+  ['POST', '/api/v1/shell/system-updates/download', 'Download selected release'],
+  ['POST', '/api/v1/shell/system-updates/install', 'Apply downloaded release'],
+  ['POST', '/api/v1/shell/system-updates/rollback', 'Roll back to previous slot'],
 ])}
-${group('Network', 'The platform validates static IPv4, gateway and DNS and asks the root host-config broker to apply them.', [
-  ['GET/PUT', '/api/v1/shell/network', 'Observed network or a new static configuration'],
+${group('Shell events and surfaces', 'Authenticated shell state and signed surface frames.', [
+  ['GET', '/api/v1/shell/events', 'WebSocket shell event stream'],
+  ['POST', '/api/v1/shell/surfaces/{id}/frame', 'Resolve a shell surface frame and lease'],
+  ['GET', '/api/v1/shell/warnings', 'Active weather warnings'],
+  ['POST', '/api/v1/shell/warnings/register', 'Register warning source'],
+  ['POST', '/api/v1/shell/warnings/publish', 'Publish warning batch'],
+  ['POST', '/api/v1/shell/warnings/clear', 'Clear warnings'],
 ])}
 
 <h2 id="next">Next</h2>

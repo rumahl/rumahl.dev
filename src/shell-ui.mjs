@@ -11,7 +11,7 @@ export const shellUi = {
 <p class="eyebrow">Platform · frontend</p>
 <h1>One shell. Three presentations.</h1>
 <p class="doc-lead">The rumahl OS shell owns OS-level navigation, window behavior, notifications, the file picker and preference state. Apps provide content through explicit contracts; they do not take over the shell. For the user-facing guide see <a href="/docs/os-desktop/">Desktop, launcher and windows</a>.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 26 December 2026</span><span>Shell contracts</span></div>
+<div class="doc-meta"><span>9 min read</span><span>Updated 27 December 2026</span><span>Shell contracts</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="address">One address, three presentations</h2>
@@ -19,13 +19,14 @@ export const shellUi = {
 ${table(['Route area', 'Owner'], [
   ['<code>/</code>', 'Shell document and client router'],
   ['<code>/app/:appId/*</code>', 'Installed app host or first-party app window resolved by the platform'],
+  ['<code>/streams/:sessionId</code>', 'Display Engine stream window for a streamed app session'],
   ['<code>/settings/*</code>', 'Shell settings surfaces (account, personalization, apps, updates, OS mode, system, administration)'],
   ['<code>/activity</code>', 'Activitys: events, system journal, container archive, app logs and app operations'],
   ['<code>/recovery</code>', 'Separate Live/Boot Recovery Environment served independently of the shell bundles'],
   ['<code>/setup</code>, <code>/login</code>', 'First-run web setup and sign-in served by the gateway'],
   ['<code>/api/v1/*</code>', 'Platform API, never app-rendered'],
 ])}
-<p>First-party apps and installed apps share the same window chrome. First-party apps may declare a <code>customTopbar</code> so their search, actions and titles live in the native titlebar while dragging, window controls and fullscreen remain owned by the shell. When fullscreen hides the titlebar, those actions move into the app surface. The shell also intercepts browser file inputs from web and server apps and opens the rumahl OS file picker instead of a native OS dialog.</p>
+<p>First-party apps and installed apps share the same window chrome. First-party apps may declare a <code>customTopbar</code> so their search, actions and titles live in the native titlebar while dragging, window controls and fullscreen remain owned by the shell. When fullscreen hides the titlebar, those actions move into the app surface. The shell also intercepts browser file inputs from web and server/container apps and opens the rumahl OS file picker instead of a native OS dialog. The platform injects a small file-picker script into proxied container HTML to do this without exposing a general bridge.</p>
 
 <h2 id="snapshot">Snapshot contracts</h2>
 <p>Rust is authoritative for the shell snapshot and authorization. The frontend consumes a bounded snapshot; it does not derive permission from a visible control or a local preference.</p>
@@ -33,7 +34,7 @@ ${table(['Route area', 'Owner'], [
   <li>Account and session state are explicit.</li>
   <li>App catalog entries are session-filtered and bounded.</li>
   <li>Preferences are versioned and persisted by the platform.</li>
-  <li>Live events update the snapshot; a reconnect must re-establish authorization.</li>
+  <li>Live events (<code>snapshot_changed</code>, <code>state_changed</code>, <code>app_catalog_changed</code>, <code>app_status_changed</code>, <code>app_operation</code>, <code>warnings_changed</code>, <code>system_lifecycle</code>, <code>session_revoked</code>) update the shell; a reconnect must re-establish authorization and reload authoritative HTTP state. See <a href="/docs/shell-events/">Shell events</a>.</li>
 </ul>
 
 <h2 id="front-page">Custom front page in the browser</h2>
@@ -46,8 +47,9 @@ ${table(['Route area', 'Owner'], [
 </ul>
 ${callout('note', 'Storefront front page is metadata-driven', 'A store source controls featured apps, categories, ratings, downloads, icons and screenshots. It cannot inject JavaScript, CSS or a custom layout into the Store.')}
 
-<h2 id="bridge">App surfaces</h2>
-<p>An installed app runs in an isolated iframe. The shell owns the frame host, the launch lease and the bridge channel. The app owns only its own document and uses declared bridge methods for information, theme, settings, notifications, windows and capabilities.</p>
+<h2 id="bridge">Installed app hosting and surfaces</h2>
+<p>A web app runs in an isolated iframe. The shell owns the frame host, the launch lease and the bridge channel. The app owns only its own document and uses declared bridge methods for information, diagnostics, theme, settings, notifications, badges, windows, network, files, warnings, permissions and capabilities. Container, streamed and system apps use their own presentation contracts.</p>
+<p>Installed apps can also declare signed <code>app.surfaces[]</code>: a declarative shell card (Tier A) or an isolated web surface frame (Tier B) rendered on the app origin with a per-surface lease. See <a href="/docs/shell-surfaces/">Shell surfaces</a>.</p>
 ${code('text', `shell frame host
    │  postMessage · rumahl.bridge.v1
    ▼

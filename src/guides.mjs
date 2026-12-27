@@ -20,7 +20,7 @@ export const guides = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>How-to guides</span></div>
 <p class="eyebrow">Apps · how-to guides</p>
 <h1>Start with a task.</h1>
-<p class="doc-lead">Short, complete recipes for the things apps actually do: notify the user, remember settings, call a service and talk to another app. Each guide names the manifest change, shows the code and links to the exact reference when you need every field.</p>
+<p class="doc-lead">Short, complete recipes for the things apps actually do: notify the user, remember settings, call a service, read picked files, publish weather warnings, ask for permissions, stream a desktop app and talk to another app. Each guide names the manifest change, shows the code and links to the exact reference when you need every field.</p>
 <div class="doc-meta"><span>Task-oriented guides</span><span>Updated 27 December 2026</span><span>Web apps · Bridge v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
@@ -31,10 +31,15 @@ ${table(['I want to…', 'Declare in manifest', 'Call from the app'], [
   ['Send a notification or progress update', '<code>com.rumahl.os.notification</code>', '<code>rumahl.notify(...)</code> / <code>os.notification</code>'],
   ['Send an urgent, persistent notification', '<code>com.rumahl.os.notification</code> + <code>com.rumahl.os.emergency</code>', '<code>rumahl.notify({ emergency: true, … })</code>'],
   ['Remember a URL, preference or secret', '<code>com.rumahl.os.settings</code> + <code>settings[]</code>', '<code>rumahl.settings()</code> / <code>rumahl.setSettings()</code>'],
-  ['Call a local or remote HTTP service', '<code>com.rumahl.os.network</code>', '<code>rumahl.requestNetwork(...)</code>'],
+  ['Call a local or remote HTTP service', '<code>com.rumahl.os.network</code> (+ <code>.private</code> / <code>.internal</code> for those address classes)', '<code>rumahl.requestNetwork(...)</code>'],
   ['Let another app call this app', '<code>providedCapabilities[]</code>', '<code>rumahl.provide(...)</code>'],
   ['Call another app from this app', '<code>com.rumahl.os.capabilities</code>', '<code>rumahl.invokeCapability(...)</code>'],
   ['Read a theme in the app UI', '<code>com.rumahl.os.theme</code>', '<code>rumahl.watchTheme(...)</code>'],
+  ['Read or write a personal file the user picks', '<code>rumahl.files.read</code> / <code>write</code>', '<code>rumahl.call("os.files.request")</code> then <code>os.files.read/write</code>'],
+  ['Publish weather warnings', '<code>com.rumahl.os.warnings</code>', '<code>os.warnings.register/publish/clear</code>'],
+  ['Show a badge, report activity or ask for a permission', '<code>com.rumahl.os.badge</code> / <code>info</code> / declared permission', '<code>rumahl.setBadge()</code>, <code>reportActivity()</code>, <code>requestPermission()</code>'],
+  ['Add a desktop companion card or panel', '<code>app.surfaces[]</code>', 'Declarative manifest; optional isolated web frame'],
+  ['Stream a container or RLR app window', '<code>app.streamPresentation</code>', 'Display Engine launch and stream routes'],
 ])}
 
 <h2 id="guides">Guides</h2>
@@ -43,6 +48,11 @@ ${table(['I want to…', 'Declare in manifest', 'Call from the app'], [
   ${guideCard('/docs/settings-secrets/', 'key', '5 min · Settings', 'Save settings and secrets', 'Declare app settings, persist preferences per installation and keep API tokens write-only.', 'Read the guide')}
   ${guideCard('/docs/network-requests/', 'link', '7 min · Network', 'Call a service over HTTP', 'Reach Home Assistant, Nextcloud or another local service through the consented network broker.', 'Read the guide')}
   ${guideCard('/docs/app-to-app/', 'plug', '6 min · Capabilities', 'Share data between apps', 'Expose a capability, call it through the platform and handle denial or a missing provider.', 'Read the guide')}
+  ${guideCard('/docs/personal-files/', 'file', '8 min · Files', 'Access personal files', 'Open the OS picker, keep the picked file IDs and read or write file content safely.', 'Read the guide')}
+  ${guideCard('/docs/weather-warnings/', 'info', '9 min · Warnings', 'Publish weather warnings', 'Register as a warning source, publish bounded updates, test warnings and clear them.', 'Read the guide')}
+  ${guideCard('/docs/app-diagnostics/', 'search', '10 min · Diagnostics', 'Diagnostics, badges & prompts', 'Report activity, set an app badge and ask for a declared permission at the right moment.', 'Read the guide')}
+  ${guideCard('/docs/shell-surfaces/', 'layer', '7 min · Surfaces', 'Add a shell surface', 'Declare a safe companion card or an isolated surface frame in the signed package.', 'Read the guide')}
+  ${guideCard('/docs/streams/', 'desktop', '12 min · Streaming', 'Stream a desktop app', 'Use streamPresentation, the Display Engine and the RLR/upstream distribution contract.', 'Read the guide')}
   ${guideCard('/docs/build-an-app/', 'apps', 'Full guide · Tutorial', 'Build your first app', 'Bundle a web app, sign the manifest, import it into a running shell and launch it.', 'Open the tutorial')}
   ${guideCard('/docs/publish/', 'package', 'Guide · Distribution', 'Publish an app', 'Prepare the listing, package metadata and submission path for the public store.', 'Open the guide')}
 </div>

@@ -11,7 +11,7 @@ export const testing = {
 <p class="eyebrow">Platform · release</p>
 <h1>Test the boundary, not only the screen.</h1>
 <p class="doc-lead">A green unit test does not prove that an image boots or that a permission is enforced. Check the smallest boundary you changed, then the integration path that actually ships.</p>
-<div class="doc-meta"><span>7 min read</span><span>Updated 26 November 2026</span><span>Check matrix</span></div>
+<div class="doc-meta"><span>8 min read</span><span>Updated 27 December 2026</span><span>Check matrix</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="frontend">Frontend checks</h2>
@@ -50,8 +50,14 @@ ${callout('warning', 'Separate development from release', 'The developer server 
   <li>Unknown bridge methods and malformed manifests are refused.</li>
   <li>A secret is never returned as plaintext.</li>
   <li>Network consent revocation applies on the next request.</li>
-  <li>A container without <code>com.rumahl.os.network</code> cannot reach the LAN or internet.</li>
-  <li>A native app cannot read the host home, platform state, Docker socket or another app’s data.</li>
+  <li>A container without the matching network permission class cannot reach that address class.</li>
+  <li>An ordinary package declaring native runtime is rejected; only signed system packages can use native artifacts.</li>
+  <li>A file picker grants only the picked IDs; read does not unlock write; durable write requires re-authentication.</li>
+  <li>A warning publish is bounded, expires automatically and never raises an emergency toast.</li>
+  <li>A stream grant ticket is bound to the session/path and expires after 60 seconds; the engine token never reaches the browser.</li>
+  <li>A surface frame has no shell cookies, same-origin access or bridge; safe mode hides surfaces.</li>
+  <li>Required non-file permissions show first-run confirmation; optional grants can be requested later.</li>
+  <li>An app operation publishes progress events and rejects a second concurrent operation for the same app/user.</li>
   <li>A revoked publisher blocks launch and start, while stop and uninstall remain available.</li>
   <li>Uninstall revokes grants and consents and does not expose retained data.</li>
   <li>A second account sees only its own catalog, grants and settings.</li>

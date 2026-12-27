@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather warnings — rumahl.dev</title>
+  <meta name="description" content="Register an app as a rumahl OS weather-warning source, publish bounded warnings over the bridge and HTTP API, handle test warnings, expiry and clearing." />
+  <meta name="theme-color" content="#0b2244" />
+  <meta property="og:title" content="Weather warnings — rumahl.dev" />
+  <meta property="og:description" content="Register an app as a rumahl OS weather-warning source, publish bounded warnings over the bridge and HTTP API, handle test warnings, expiry and clearing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rumahl.dev/docs/weather-warnings/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://rumahl.dev/docs/weather-warnings/" />
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/rwds-tokens.css?v=e6138815673f" />
+  <link rel="stylesheet" href="/assets/rwds.css?v=e6138815673f" />
+  <link rel="stylesheet" href="/assets/site.css?v=e6138815673f" />
+  <script>try{const t=localStorage.getItem('rumahl-dev-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="rumahl.dev home">
+        <span class="brand-name">rumahl<span class="brand-dot">.dev</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/docs/">Docs</a>
+        <a href="/docs/apps/" aria-current="page">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a><a href="/docs/os/">rumahl OS</a>
+        <a href="/changelog/">Changelog</a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-search" type="button" data-search-open><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><span>Search docs</span><kbd data-search-kbd>⌘K</kbd></button>
+        <a class="site-icon site-github" href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="4" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="4" y="8" width="24" height="12"/><rect x="8" y="20" width="16" height="8"/><rect x="4" y="28" width="4" height="4"/><rect x="24" y="28" width="4" height="4"/><rect x="10" y="12" width="4" height="4" fill="var(--surface)"/><rect x="18" y="12" width="4" height="4" fill="var(--surface)"/><rect x="14" y="20" width="4" height="4" fill="var(--surface)"/></g></svg></a>
+        <button class="site-icon" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="12" width="8" height="8"/><rect x="12" y="2" width="8" height="4"/><rect x="12" y="26" width="8" height="4"/><rect x="2" y="12" width="4" height="8"/><rect x="26" y="12" width="4" height="8"/><rect x="6" y="6" width="4" height="4"/><rect x="22" y="6" width="4" height="4"/><rect x="6" y="22" width="4" height="4"/><rect x="22" y="22" width="4" height="4"/></g></svg><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="20" height="16"/><rect x="8" y="24" width="16" height="4"/><rect x="16" y="8" width="8" height="12" fill="var(--surface)"/></g></svg></button>
+      </div>
+    </div>
+  </header>
+  <button class="site-menu site-menu--dock" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false"><span class="site-menu-open"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="8" width="24" height="4"/><rect x="4" y="14" width="24" height="4"/><rect x="4" y="20" width="24" height="4"/></g></svg><span class="site-menu-label">Menu</span></span><span class="site-menu-close"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="7" y="7" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="19" y="19" width="4" height="4"/><rect x="23" y="23" width="4" height="4"/><rect x="23" y="7" width="4" height="4"/><rect x="19" y="11" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/><rect x="11" y="19" width="4" height="4"/><rect x="7" y="23" width="4" height="4"/></g></svg><span class="site-menu-label">Close</span></span></button>
+  <div class="mobile-scrim" data-menu-close></div>
+  <div class="docs-shell">
+          <aside class="sidebar" id="sidebar" data-sheet aria-label="Documentation navigation">
+    <div class="sheet-grab" data-sheet-grab aria-hidden="true"></div>
+    <div class="sidebar-inner">
+      <div class="sidebar-title"><svg class="pixel-icon" width="22" height="22" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg><span>Apps</span></div>
+      <label class="sidebar-filter"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><input type="search" data-nav-filter placeholder="Filter docs" aria-label="Filter documentation" autocomplete="off" /></label>
+      <nav class="sidebar-shortcuts" aria-label="Quick links">
+        <a href="/docs/guides/" aria-current="page"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="6" width="24" height="4"/><rect x="4" y="10" width="4" height="16"/><rect x="24" y="10" width="4" height="16"/><rect x="4" y="24" width="24" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="16" y="20" width="8" height="4"/></g></svg> How-to guides</a>
+        <a href="/docs/reference/"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="4" width="20" height="4"/><rect x="6" y="8" width="4" height="20"/><rect x="22" y="8" width="4" height="20"/><rect x="6" y="26" width="20" height="4"/><rect x="10" y="10" width="10" height="4"/><rect x="10" y="16" width="8" height="4"/><rect x="10" y="22" width="12" height="4"/></g></svg> Reference</a>
+      </nav>
+      <nav class="sidebar-areas" aria-label="Documentation areas">
+        <a href="/docs/apps/" aria-current="page">Apps</a><a href="/docs/stores/">Stores</a><a href="/docs/themes/">Themes</a><a href="/docs/platform/">Platform</a><a href="/docs/os/">rumahl OS</a>
+        <a href="/changelog/">Changelog</a>
+      </nav>
+      <nav class="docs-nav" aria-label="Documentation sections">
+      <details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg><span>Get started</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/apps/">Apps overview</a></li><li><a href="/docs/quickstart/">Quickstart</a></li><li><a href="/docs/build-an-app/">Build your first app</a></li></ul>
+          </details><details class="nav-group" open>
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-f" fill="var(--foreground)" x="2" y="5" width="28" height="22"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="5" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="4" y="9" width="24" height="16"/><rect class="p-s" fill="var(--surface)" x="5" y="6" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="6" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="13" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="9" y="15" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="17" width="2" height="2"/><rect class="p-b" fill="var(--accent-secondary)" x="13" y="19" width="6" height="2"/></svg><span>How-to guides</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/guides/">All guides</a></li><li><a href="/docs/notifications/">Send notifications</a></li><li><a href="/docs/settings-secrets/">Save settings & secrets</a></li><li><a href="/docs/network-requests/">Call a service over HTTP</a></li><li><a href="/docs/app-to-app/">Share data between apps</a></li><li><a href="/docs/personal-files/">Access personal files</a></li><li><a href="/docs/weather-warnings/" class="active" aria-current="page">Publish weather warnings</a></li><li><a href="/docs/app-diagnostics/">Diagnostics & permission prompts</a></li></ul>
+          </details><details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="10" width="22" height="17"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="5" width="16" height="6"/><rect class="p-f" fill="var(--foreground)" x="8" y="22" width="16" height="3"/><rect class="p-s" fill="var(--surface)" x="14" y="6" width="4" height="5"/><rect class="p-s" fill="var(--surface)" x="14" y="17" width="4" height="5"/><rect class="p-f" fill="var(--foreground)" x="5" y="14" width="22" height="3"/></svg><span>Build & host</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/app-packages/">App packages</a></li><li><a href="/docs/app-hosting/">Hosting & bridge</a></li><li><a href="/docs/app-lifecycle/">Lifecycle & data</a></li><li><a href="/docs/runtime-kinds/">Runtime kinds</a></li><li><a href="/docs/streams/">Streams & RLR</a></li><li><a href="/docs/shell-surfaces/">Shell surfaces</a></li></ul>
+          </details><details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="8" y="4" width="16" height="4"/><rect class="p-a" fill="var(--accent)" x="5" y="8" width="22" height="7"/><rect class="p-a" fill="var(--accent)" x="6" y="15" width="20" height="6"/><rect class="p-a" fill="var(--accent)" x="9" y="21" width="14" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="25" width="6" height="3"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="9" y="9" width="14" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="13" width="4" height="4"/></svg><span>Connect & secure</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/integrations/">Connect a service</a></li><li><a href="/docs/permissions/">Permissions & capabilities</a></li></ul>
+          </details><details class="nav-group">
+            <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="6" y="4" width="20" height="4"/><rect class="p-a" fill="var(--accent)" x="6" y="8" width="4" height="20"/><rect class="p-a" fill="var(--accent)" x="22" y="8" width="4" height="20"/><rect class="p-a" fill="var(--accent)" x="6" y="26" width="20" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="10" y="10" width="10" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="10" y="16" width="8" height="4"/><rect class="p-b" fill="var(--accent-secondary)" x="10" y="22" width="12" height="4"/></svg><span>Reference</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
+            <ul><li><a href="/docs/reference/">Reference hub</a></li><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api-guide/">HTTP API guide</a></li><li><a href="/docs/bridge-reference/">Bridge SDK</a></li><li><a href="/docs/shell-events/">Shell events</a></li><li><a href="/docs/sdks/">SDKs & npm</a></li><li><a href="/docs/versioning/">Versions & compatibility</a></li></ul>
+          </details>
+      </nav>
+      <div class="sidebar-foot">
+        <p>rumahl OS is in development.</p>
+        <a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a>
+      </div>
+    </div>
+  </aside>
+          <main id="main" class="docs-main"><div class="docs-grid"><article class="doc"><div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><a href="/docs/guides/">Guides</a><span>/</span><span>Weather warnings</span></div>
+<p class="eyebrow"><span class="eyebrow-pixel"><svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>Apps · guide · OS warnings</p>
+<h1>Publish OS-owned weather warnings.</h1>
+<p class="doc-lead">A weather app is a warning source, not a banner. It registers with rumahl OS and publishes bounded warning records; the OS owns validation, expiry, storage, the top-bar warning UI, fullscreen takeover and the warning log.</p>
+<div class="doc-meta"><span>9 min read</span><span>Updated 27 December 2026</span><span>Web apps · Bridge v1</span></div>
+<hr class="doc-divider" />
+<div class="doc-body">
+<aside class="rwds-callout" data-tone="important"><strong>Quick answer</strong><p>Declare <code>com.rumahl.os.warnings</code> with scope <code>user-own</code>. Call <code>rumahl.call("os.warnings.register")</code> once, then <code>os.warnings.publish</code> with <code>{ warnings: [...] }</code> (1–8 warnings, future expiry), <code>os.warnings.test</code> for test-marked warnings and <code>os.warnings.clear</code> with <code>{ ids }</code> or no params to clear all your own warnings.</p></aside>
+<aside class="rwds-callout" data-tone="warning"><strong>A warning is not an app notification</strong><p>The warning level <code>emergency</code> is warning data only. It does not use <code>com.rumahl.os.emergency</code> and never creates an emergency toast. Do not publish warnings through <code>os.notification</code>.</p></aside>
+
+<h2 id="manifest">1. Declare the warning source</h2>
+<figure class="code" data-code>
+    <figcaption><span>package manifest excerpt</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;app&quot;: {
+    &quot;permissions&quot;: [
+      {
+        &quot;id&quot;: &quot;com.rumahl.os.warnings&quot;,
+        &quot;scope&quot;: &quot;user-own&quot;,
+        &quot;required&quot;: false,
+        &quot;reason&quot;: &quot;Publish official weather warnings for this region&quot;
+      }
+    ]
+  }
+}</code></pre>
+  </figure>
+<p>The capability is checked twice: the shell bridge checks the declared capability for the method, and the platform route authorizes the caller against the current installation and manifest again. An app can only register, publish or clear warnings for its own source ID, which is derived from its catalog app ID.</p>
+
+<h2 id="register">2. Register (optional)</h2>
+<p>Registration is idempotent and publishing also refreshes it, so an app does not have to re-register after every restart.</p>
+<figure class="code" data-code>
+    <figcaption><span>src/warnings.ts</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">import { connectRumahlBridge } from &quot;@rumahl/bridge-client&quot;;
+
+const rumahl = connectRumahlBridge();
+if (rumahl.available) await rumahl.ready();
+
+const registration = await rumahl.call&lt;{
+  source: { id: string; name: string; registeredAt: number };
+}&gt;(&quot;os.warnings.register&quot;);</code></pre>
+  </figure>
+<p>The source name is the installed app title from the catalog. Uninstalling the app clears its active warnings and removes the source registration.</p>
+
+<h2 id="publish">3. Publish and update warnings</h2>
+<p>Use a stable <code>id</code> per warning. Publishing the same ID again updates the warning instead of creating a duplicate.</p>
+<figure class="code" data-code>
+    <figcaption><span>src/publish-warning.ts</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">await rumahl.call(&quot;os.warnings.publish&quot;, {
+  warnings: [
+    {
+      id: &quot;dwd-storm-2026-11&quot;,
+      level: &quot;warning&quot;,
+      headline: &quot;Severe storm&quot;,
+      description: &quot;Gusts up to 120 km/h.\nAvoid open areas.&quot;,
+      region: &quot;Berlin&quot;,
+      event: &quot;STORM&quot;,
+      severity: &quot;Severe&quot;,
+      sender: &quot;DWD&quot;,
+      instruction: &quot;Secure loose objects.&quot;,
+      area: &quot;Berlin&quot;,
+      effective: Date.now(),
+      expires: Date.now() + 6 * 60 * 60 * 1000
+    }
+  ]
+});</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>publish result</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;accepted&quot;: 1
+}</code></pre>
+  </figure>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rule</th></tr></thead><tbody><tr><td><code>id</code></td><td>string</td><td>Yes</td><td>1–64 characters from <code>A–Z a–z 0–9 . _ : -</code>; unique in the batch</td></tr><tr><td><code>level</code></td><td>string</td><td>Yes</td><td><code>info</code>, <code>warning</code>, <code>critical</code> or <code>emergency</code></td></tr><tr><td><code>headline</code></td><td>string</td><td>Yes</td><td>1–160 characters after trimming</td></tr><tr><td><code>expires</code></td><td>number</td><td>Yes</td><td>Epoch ms in the future; at most 7 days away (1 hour for tests)</td></tr><tr><td><code>description</code></td><td>string</td><td>No</td><td>Up to 2048 characters; newlines and tabs are preserved</td></tr><tr><td><code>region</code></td><td>string</td><td>No</td><td>Up to 120 characters</td></tr><tr><td><code>event</code></td><td>string</td><td>No</td><td>Up to 120 characters, e.g. <code>STORM</code> or <code>TORNADO</code></td></tr><tr><td><code>severity</code></td><td>string</td><td>No</td><td>Up to 64 characters, e.g. <code>Severe</code> or <code>Extreme</code></td></tr><tr><td><code>sender</code></td><td>string</td><td>No</td><td>Up to 120 characters</td></tr><tr><td><code>instruction</code></td><td>string</td><td>No</td><td>Up to 1024 characters; newlines and tabs allowed</td></tr><tr><td><code>area</code></td><td>string</td><td>No</td><td>Up to 512 characters</td></tr><tr><td><code>effective</code></td><td>number</td><td>No</td><td>Epoch ms; defaults to publish time, must be ≥ 0 and ≤ <code>expires</code></td></tr><tr><td><code>test</code></td><td>boolean</td><td>No</td><td>Marks a test warning; forced to <code>true</code> by <code>os.warnings.test</code></td></tr></tbody></table></div>
+<p>Limits: 1–8 warnings per publish call, at most 16 active warnings per source and 64 active warnings overall. Several fields reject control characters. Oversized or invalid batches return <code>invalid-params</code> from the bridge; the platform responds <code>400</code> for invalid data and <code>429</code> when the active-warning limit is reached.</p>
+
+<h2 id="test">4. Test warnings</h2>
+<p><code>os.warnings.test</code> accepts the same batch schema and forces every warning to <code>test: true</code>. Test warnings are clearly marked in the shell and still require <code>com.rumahl.os.warnings</code>.</p>
+<figure class="code" data-code>
+    <figcaption><span>src/test-warning.ts</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">await rumahl.call(&quot;os.warnings.test&quot;, {
+  warnings: [{
+    id: &quot;connectivity-test&quot;,
+    level: &quot;critical&quot;,
+    headline: &quot;Test warning&quot;,
+    expires: Date.now() + 60_000
+  }]
+});</code></pre>
+  </figure>
+<aside class="rwds-callout"><strong>Two different test paths</strong><p>The bridge method <code>os.warnings.test</code> publishes a test-marked warning under your app source. The HTTP route <code>POST /api/v1/shell/warnings/test?device=…</code> publishes the built-in OS source warning, is a developer diagnostic and requires Developer OS mode.</p></aside>
+
+<h2 id="clear">5. Clear warnings</h2>
+<p>Clear one or more of your warnings by ID, or omit <code>ids</code> to clear every active warning owned by your app. Clearing another source is impossible.</p>
+<figure class="code" data-code>
+    <figcaption><span>src/clear-warning.ts</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="ts">await rumahl.call(&quot;os.warnings.clear&quot;, { ids: [&quot;dwd-storm-2026-11&quot;] });
+await rumahl.call(&quot;os.warnings.clear&quot;);</code></pre>
+  </figure>
+<figure class="code" data-code>
+    <figcaption><span>clear result</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;cleared&quot;: 1
+}</code></pre>
+  </figure>
+<p>Up to 32 IDs can be cleared in one call. Expired warnings are filtered on read and purged on the next mutation; you do not need to clear them yourself.</p>
+
+<h2 id="events">6. Live updates and display</h2>
+<p>Warnings are OS-wide, so every publish, clear and test publishes a <code>warnings_changed</code> shell event to connected clients. The shell reloads the warning API immediately; a 60-second poll and focus refresh cover reconnects. Consumers read the active set from <code>GET /api/v1/shell/warnings</code>.</p>
+<figure class="code" data-code>
+    <figcaption><span>active warnings response</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
+    <pre><code data-lang="json">{
+  &quot;warningsVersion&quot;: 1,
+  &quot;revision&quot;: &quot;…sha256…&quot;,
+  &quot;observedAt&quot;: 1760000000000,
+  &quot;warnings&quot;: [
+    {
+      &quot;id&quot;: &quot;dwd-storm-2026-11&quot;,
+      &quot;source&quot;: { &quot;id&quot;: &quot;com.example.weather&quot;, &quot;name&quot;: &quot;Weather&quot;, &quot;registeredAt&quot;: 1760000000000 },
+      &quot;level&quot;: &quot;warning&quot;,
+      &quot;headline&quot;: &quot;Severe storm&quot;,
+      &quot;description&quot;: &quot;Gusts up to 120 km/h.&quot;,
+      &quot;region&quot;: &quot;Berlin&quot;,
+      &quot;event&quot;: &quot;STORM&quot;,
+      &quot;severity&quot;: &quot;Severe&quot;,
+      &quot;sender&quot;: &quot;DWD&quot;,
+      &quot;instruction&quot;: &quot;Secure loose objects.&quot;,
+      &quot;area&quot;: &quot;Berlin&quot;,
+      &quot;effective&quot;: 1760000000000,
+      &quot;expires&quot;: 1760021600000,
+      &quot;test&quot;: false,
+      &quot;publishedAt&quot;: 1760000000000,
+      &quot;updatedAt&quot;: 1760000000000
+    }
+  ]
+}</code></pre>
+  </figure>
+<ul>
+  <li>The OS owns every pixel of presentation: the top-bar warning island, details dropdown, fullscreen view and animation.</li>
+  <li>Automatic fullscreen is reserved for genuinely extreme non-test warnings: <code>emergency</code> level, provider severity <code>Extreme</code>/<code>Extraordinary</code>, or critical life-threatening events such as a tornado or tsunami, and only after 45 seconds without interaction.</li>
+  <li>Updates replace the warning in place; a cleared or expired warning disappears from the UI.</li>
+  <li>Warnings are persisted in <code>platform.sqlite</code> with an append-only active-period log, so expiry, updates and clearing remain auditable.</li>
+</ul>
+
+<h2 id="bridge">Bridge and HTTP reference</h2>
+<div class="rwds-table-wrap"><table class="rwds-table"><thead><tr><th>Method / route</th><th>Params / body</th><th>Result</th></tr></thead><tbody><tr><td><code>os.warnings.register</code></td><td>none</td><td><code>{ source }</code></td></tr><tr><td><code>os.warnings.publish</code></td><td><code>{ warnings: [...] }</code></td><td><code>{ accepted }</code></td></tr><tr><td><code>os.warnings.test</code></td><td><code>{ warnings: [...] }</code></td><td><code>{ accepted }</code></td></tr><tr><td><code>os.warnings.clear</code></td><td>none or <code>{ ids: [...] }</code></td><td><code>{ cleared }</code></td></tr><tr><td><code>POST /api/v1/shell/warnings/register</code></td><td><code>{ appId }</code></td><td><code>{ registrationVersion: 1, source }</code></td></tr><tr><td><code>POST /api/v1/shell/warnings/publish</code></td><td><code>{ appId, warnings }</code></td><td><code>{ publishVersion: 1, accepted, warnings }</code></td></tr><tr><td><code>POST /api/v1/shell/warnings/clear</code></td><td><code>{ appId, ids? }</code></td><td><code>{ clearVersion: 1, cleared }</code></td></tr><tr><td><code>POST /api/v1/shell/warnings/test?device=…</code></td><td><code>{ level?, headline?, description?, extreme? }</code></td><td><code>{ publishVersion: 1, accepted: 1, warnings }</code></td></tr><tr><td><code>GET /api/v1/shell/warnings</code></td><td>none</td><td>Active set, revision and observed time</td></tr></tbody></table></div>
+<p>All mutating routes require the shell session, exact shell origin, <code>Content-Type: application/json</code> and the app capability. Responses are private and not cached. See <a href="/docs/api/#warnings">API reference: warnings</a> and <a href="/docs/shell-events/">Shell events</a>.</p>
+
+<h2 id="next">Next</h2>
+<ul>
+  <li><a href="/docs/notifications/">Send notifications</a> — ordinary app notifications and emergency toasts.</li>
+  <li><a href="/docs/shell-events/">Shell events</a> — <code>warnings_changed</code> and other live events.</li>
+  <li><a href="/docs/permissions/">Permissions &amp; capabilities</a> — manifest scopes and consent.</li>
+</ul>
+</div><div class="doc-feedback">
+    <p>Was this page helpful?</p>
+    <div class="doc-feedback-actions">
+      <button type="button" data-feedback="yes" aria-pressed="false">Yes</button>
+      <button type="button" data-feedback="no" aria-pressed="false">No</button>
+    </div>
+    <span class="doc-feedback-note" data-feedback-note hidden>Thanks for the feedback.</span>
+  </div><nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-page-link previous" href="/docs/personal-files/"><span>Previous</span><strong><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg> Access personal files</strong></a><a class="doc-page-link next" href="/docs/app-diagnostics/"><span>Next</span><strong>Diagnostics & permission prompts <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></strong></a></nav></article><aside class="toc" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <nav><a href="#manifest" data-toc-link="manifest" class="toc-level-2">1. Declare the warning source</a><a href="#register" data-toc-link="register" class="toc-level-2">2. Register (optional)</a><a href="#publish" data-toc-link="publish" class="toc-level-2">3. Publish and update warnings</a><a href="#test" data-toc-link="test" class="toc-level-2">4. Test warnings</a><a href="#clear" data-toc-link="clear" class="toc-level-2">5. Clear warnings</a><a href="#events" data-toc-link="events" class="toc-level-2">6. Live updates and display</a><a href="#bridge" data-toc-link="bridge" class="toc-level-2">Bridge and HTTP reference</a><a href="#next" data-toc-link="next" class="toc-level-2">Next</a></nav>
+    <div class="toc-foot"><a href="https://github.com/rumahl/rumahl" target="_blank" rel="noreferrer"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="24" width="4" height="4"/><rect x="8" y="20" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="20" y="4" width="8" height="4"/><rect x="4" y="20" width="4" height="8"/></g></svg> Edit this page</a><button type="button" data-copy-link><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="6" y="10" width="10" height="4"/><rect x="4" y="14" width="4" height="8"/><rect x="6" y="22" width="10" height="4"/><rect x="16" y="10" width="10" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="16" y="22" width="10" height="4"/><rect x="12" y="14" width="8" height="4"/></g></svg> <span>Copy link</span></button></div>
+  </aside></div></main>
+        </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark" role="img" aria-label="rumahl">rumahl</span>
+        <p>An independent open-source platform for local apps and home services. Built in public.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p>rumahl OS</p><a href="/docs/os/">OS overview</a><a href="/docs/os-desktop/">Desktop &amp; windows</a><a href="/docs/os-files/">Files</a><a href="/docs/os-store/">Store &amp; apps</a><a href="/docs/os-settings/">Settings</a><a href="/docs/os-recovery/">Recovery</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/guides/">How-to guides</a><a href="/docs/reference/">Reference</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 rumahl</span><span>rumahl.dev</span></div>
+  </footer>
+  <div class="search-overlay" data-search-overlay hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-head"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="12" height="4"/><rect x="4" y="8" width="4" height="12"/><rect x="20" y="8" width="4" height="12"/><rect x="8" y="20" width="12" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="24" y="24" width="6" height="6"/></g></svg><input type="search" data-search-input placeholder="Search guides, APIs and contracts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="search-results" data-search-results><p class="search-hint">Start typing to search the documentation.</p></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span>rumahl.dev docs</span></div>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=e6138815673f" defer></script>
+</body>
+</html>

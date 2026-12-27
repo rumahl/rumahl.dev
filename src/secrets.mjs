@@ -41,7 +41,7 @@ ${code('json', `"settings": [
   { "key": "ha.url", "title": "Home Assistant address", "type": "text" },
   { "key": "ha.token", "title": "Access token", "type": "secret", "required": true }
 ]`, 'manifest excerpt')}
-<p>A secret must not declare <code>options</code>. An empty secret clears the stored value. A required value must be present after a write, otherwise the request is denied.</p>
+<p>A secret must not declare <code>options</code> or a default. Writing <code>null</code> clears an optional secret; an omitted key or an empty string keeps the existing secret. A required value must be present after a write, otherwise the request is denied.</p>
 ${table(['Limit', 'Value'], [
   ['Settings per manifest', '64'],
   ['Plain value size', '64 KiB'],
@@ -76,7 +76,7 @@ ${callout('important', 'Write-only means write-only', 'Do not design an app scre
 <h2 id="rotation">Rotation and removal</h2>
 <ul>
   <li>Replace a secret by writing a new value; the old ciphertext is overwritten.</li>
-  <li>Clear an optional secret by writing an empty value; a required secret cannot be cleared without replacing it.</li>
+  <li>Clear an optional secret by writing <code>null</code>; a required secret cannot be cleared without replacing it. An empty string keeps the current secret.</li>
   <li>Uninstall removes every setting value for that installation.</li>
   <li>An update keeps settings because the installation identity is stable.</li>
   <li>A reinstall is a new installation and does not inherit the old secrets.</li>

@@ -71,7 +71,7 @@ export const home = {
     <a class="rwds-link" href="/docs/">Documentation overview ${icon('arrow-right')}</a>
   </div>
   <div class="content-grid home-path-grid">
-    ${pathCard('/docs/apps/', 'apps', 'Apps', 'Build experiences for every shell', 'Web, container and native apps run under the same signed package model, permissions and consent. Start with a web app in minutes.', 'Explore Apps')}
+    ${pathCard('/docs/apps/', 'apps', 'Apps', 'Build experiences for every shell', 'Web, container, streamed and signed system packages share one signed package model, permissions and consent. Start with a web app in minutes.', 'Explore Apps')}
     ${pathCard('/docs/stores/', 'stores', 'Stores', 'Create your own distribution source', 'Publish to the public store or host a signed catalog of your own. The OS Store stays the frontend.', 'Explore Stores')}
     ${pathCard('/docs/themes/', 'themes', 'Themes', 'Give rumahl OS a different personality', 'Author RUI themes with semantic tokens, light and dark modes and safe parameters. Distribute through the same store.', 'Explore Themes')}
     ${pathCard('/docs/integrations/', 'platform', 'Integrations', 'Connect services without replacing them', 'Integrate Home Assistant, Nextcloud or a local service over consented HTTP, OAuth/OIDC and provider capabilities.', 'Explore Integrations')}
@@ -123,10 +123,10 @@ pnpm --dir frontend dev
     <a class="rwds-link" href="/docs/runtime-kinds/">Compare runtimes ${icon('arrow-right')}</a>
   </div>
   <div class="runtime-grid">
-    ${runtimeCard('browser', 'Web apps', 'Available · Bridge v1', 'HTML, CSS, JavaScript, React or Vue in an isolated iframe. Use the bridge for notifications, settings, network and capabilities.', '/docs/runtime-kinds/#web', 'Web runtime')}
-    ${runtimeCard('server', 'Container apps', 'Available · Service stacks', 'HTTP services with digest-pinned images, private data and optional shared PostgreSQL or Valkey providers.', '/docs/runtime-kinds/#container', 'Container runtime')}
-    ${runtimeCard('terminal', 'Native apps', 'Available · Sandboxed', 'Headless signed executables in a bubblewrap sandbox under an explicit administrator policy. No web bridge yet.', '/docs/runtime-kinds/#native', 'Native runtime')}
-    ${runtimeCard('desktop', 'rumahl Linux Runtime', 'System runtime · Alpha', 'Classic Linux apps streamed through the Display Engine. RLR is a system component, not an app SDK.', '/docs/runtime-kinds/#linux-runtime', 'Linux Runtime')}
+    ${runtimeCard('browser', 'Web apps', 'Available · Bridge v1', 'HTML, CSS, JavaScript, React or Vue in an isolated iframe. Use the bridge for notifications, files, settings, network, badges, warnings and capabilities.', '/docs/runtime-kinds/#web', 'Web runtime')}
+    ${runtimeCard('server', 'Container apps', 'Available · Service stacks', 'HTTP services with digest-pinned images, private data, optional shared PostgreSQL/MariaDB/Valkey providers and an injected file picker.', '/docs/runtime-kinds/#container', 'Container runtime')}
+    ${runtimeCard('terminal', 'Native system packages', 'Signed system only · com.rumahl', 'Native artifacts are reserved for signed rumahl system apps and services verified by the separate system trust store.', '/docs/runtime-kinds/#native', 'System packages')}
+    ${runtimeCard('desktop', 'Streamed apps & RLR', 'Display Engine · Alpha', 'Container, native system and upstream Linux apps streamed through the Display Engine. RLR is a system runtime, not a normal app SDK.', '/docs/streams/', 'Streams & RLR')}
   </div>
 </section>
 
@@ -144,6 +144,10 @@ pnpm --dir frontend dev
     ${guideCard('/docs/settings-secrets/', 'key', 'Settings & secrets', 'Remember settings safely', 'Store URLs and preferences per installation and keep API tokens write-only.')}
     ${guideCard('/docs/network-requests/', 'link', 'Network', 'Call a local service', 'Use the brokered HTTP client with explicit origin consent and server-side secrets.')}
     ${guideCard('/docs/app-to-app/', 'plug', 'Capabilities', 'Share data between apps', 'Provide a capability in one app and invoke it from another through the platform.')}
+    ${guideCard('/docs/personal-files/', 'file', 'Files', 'Access personal files', 'Open the OS file picker and read or write only the files the user selected.')}
+    ${guideCard('/docs/weather-warnings/', 'info', 'Warnings', 'Publish weather warnings', 'Register as a weather-warning source and publish bounded OS-owned alerts.')}
+    ${guideCard('/docs/shell-surfaces/', 'layer', 'Surfaces', 'Add a shell surface', 'Declare a companion card or isolated panel in the signed manifest.')}
+    ${guideCard('/docs/streams/', 'desktop', 'Streaming', 'Stream a desktop app', 'Use streamPresentation, the Display Engine and the RLR/upstream contract.')}
   </div>
 </section>
 
@@ -179,9 +183,10 @@ pnpm --dir frontend dev
   <div class="content-grid home-reference-grid">
     <a class="rwds-card content-card home-reference" href="/docs/reference/">${icon('book')}<span><strong>Reference hub</strong><small>All lookup tables in one place</small></span>${icon('arrow-right')}</a>
     <a class="rwds-card content-card home-reference" href="/docs/bridge-reference/">${icon('plug')}<span><strong>Bridge SDK</strong><small>Methods, events, types and errors</small></span>${icon('arrow-right')}</a>
-    <a class="rwds-card content-card home-reference" href="/docs/api/">${icon('terminal')}<span><strong>HTTP API</strong><small>101 routes across shell, apps, store, recovery</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/api/">${icon('terminal')}<span><strong>HTTP API</strong><small>Current routes across shell, apps, streams, recovery</small></span>${icon('arrow-right')}</a>
     <a class="rwds-card content-card home-reference" href="/docs/app-packages/">${icon('package')}<span><strong>Package manifest</strong><small>Runtime, permissions, settings and limits</small></span>${icon('arrow-right')}</a>
     <a class="rwds-card content-card home-reference" href="/docs/permissions/">${icon('shield')}<span><strong>Permissions</strong><small>Scopes, grants, consent and capabilities</small></span>${icon('arrow-right')}</a>
+    <a class="rwds-card content-card home-reference" href="/docs/shell-events/">${icon('terminal')}<span><strong>Shell events</strong><small>WebSocket events and operation progress</small></span>${icon('arrow-right')}</a>
     <a class="rwds-card content-card home-reference" href="/docs/versioning/">${icon('layer')}<span><strong>Versions</strong><small>Package, bridge, store and API compatibility</small></span>${icon('arrow-right')}</a>
   </div>
 </section>

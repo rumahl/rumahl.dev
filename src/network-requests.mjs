@@ -14,14 +14,16 @@ export const networkRequests = {
 <div class="doc-meta"><span>7 min read</span><span>Updated 27 December 2026</span><span>Web apps · Bridge v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
-${callout('important', 'Quick answer', 'Declare <code>com.rumahl.os.network</code> (<code>user-selected</code>) and the settings you need, then call <code>rumahl.requestNetwork({ url, headers, secret })</code>. On first use the shell shows the exact origin and asks for session or durable consent.')}
+${callout('important', 'Quick answer', 'Declare <code>com.rumahl.os.network</code> for public destinations, plus <code>com.rumahl.os.network.private</code> for LAN/private addresses or <code>com.rumahl.os.network.internal</code> for loopback/internal services (each <code>user-selected</code>). Call <code>rumahl.requestNetwork({ url, headers, secret })</code>; the shell asks for origin consent and records it.')}
 
 <h2 id="manifest">1. Declare network and settings</h2>
 ${code('json', `{
   "app": {
     "permissions": [
       { "id": "com.rumahl.os.settings", "scope": "app-private", "required": true },
-      { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true }
+      { "id": "com.rumahl.os.network", "scope": "user-selected", "required": true },
+      { "id": "com.rumahl.os.network.private", "scope": "user-selected", "required": false },
+      { "id": "com.rumahl.os.network.internal", "scope": "user-selected", "required": false }
     ],
     "settings": [
       { "key": "server.url", "title": "Server address", "type": "text", "required": true },
@@ -29,17 +31,17 @@ ${code('json', `{
     ]
   }
 }`, 'package manifest excerpt')}
-<p>Keep the base URL in a plain setting and the credential in a <code>secret</code> setting. For narrower scopes such as <code>com.rumahl.os.network.local</code> or <code>.internet</code>, check the <a href="/docs/permissions/">permission catalog</a>.</p>
+<p>Keep the base URL in a plain setting and the credential in a <code>secret</code> setting. A <code>http://homeassistant.local:8123</code> LAN address needs <code>.private</code>; <code>http://127.0.0.1:8080</code> needs <code>.internal</code>; public internet hosts need <code>com.rumahl.os.network</code>. Each class must be both declared and granted.</p>
 
 <h2 id="consent">2. Ask and understand consent</h2>
-<p>The broker consent unit is one origin: <code>scheme://host[:port]</code>. A path, query or fragment is not part of the approval. The user can grant a session-only consent or a durable one, and can revoke it later in the app’s settings.</p>
+<p>The broker consent unit is one origin <code>scheme://host[:port]</code> plus its private-network scope. A path, query or fragment is not part of the approval. The user can grant a session-only consent or a durable one, and can revoke it later in the app’s settings.</p>
 <ol>
   <li>Your app calls <code>requestNetwork</code> with the target URL.</li>
   <li>If the origin has no consent yet, the shell opens its consent dialog showing the exact origin and app title.</li>
   <li>If the user approves, the request is retried through the platform broker.</li>
   <li>If the user declines, the call fails; offer a short explanation instead of looping.</li>
 </ol>
-${callout('warning', 'Local and private origins are explicit', 'Private and loopback destinations require the private-network option in the consent dialog. Link-local, unspecified, broadcast and multicast targets are always refused. An administrator can also restrict durable grants to session-only.')}
+${callout('warning', 'Local and private origins are explicit', 'Private and loopback destinations require the <code>allowPrivate</code> option in the consent dialog and the matching network class permission/grant. Link-local, unspecified, broadcast and multicast targets are always refused, even if DNS resolves to them. An administrator can also restrict durable grants to session-only.')}
 
 <h2 id="request">3. Make the request</h2>
 ${code('ts', `import {
@@ -91,13 +93,14 @@ ${table(['Rule', 'Value'], [
   ['Schemes', 'HTTP and HTTPS only; no credentials or fragments in the URL'],
   ['Methods', '<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>, <code>HEAD</code>'],
   ['Request body', 'Up to 256 KiB, only on mutating methods'],
-  ['Response body', 'Up to 2 MiB, additionally clamped by <code>maxBytes</code>'],
+  ['Response body', '1 MiB default; up to 2 MiB, additionally clamped by <code>maxBytes</code> (min 1024)'],
   ['Timeout', '20 seconds total, 10 seconds connect'],
   ['Headers', 'Up to 16 from an allow-list: <code>Accept</code>, <code>Content-Type</code>, <code>Cache-Control</code>, <code>If-None-Match</code>, <code>If-Modified-Since</code>'],
   ['Forbidden headers', '<code>Authorization</code>, <code>Cookie</code>, <code>Host</code>, <code>Origin</code>'],
   ['Redirects', 'Not followed; a 3xx response is returned as-is'],
   ['Cookies', 'Never sent; <code>Set-Cookie</code> is never exposed'],
   ['WebSocket / SSE', 'Not available through the bridge yet; poll instead'],
+  ['Address classes', '<code>public</code> = <code>com.rumahl.os.network</code>; <code>LAN</code> = <code>.private</code>; <code>loopback/internal</code> = <code>.internal</code>'],
 ])}
 
 <h2 id="response">Response shape</h2>
@@ -109,10 +112,11 @@ ${code('ts', `const response = await rumahl.requestNetwork({ url: "https://servi
 //   truncated: false
 // }`, 'response example')}
 <p><code>status</code> is the upstream HTTP status. Check it explicitly: the bridge call succeeds even when the service answered 404 or 500. If <code>truncated</code> is true, the response exceeded <code>maxBytes</code> or the 2 MiB cap; request a smaller range or use pagination.</p>
+<p>The HTTP route returns <code>{"outcome":"denied","reason":"…"}</code> with <code>403</code> for <code>approval-required</code>, <code>private-approval-required</code>, <code>not-permitted</code>, <code>blocked-target</code> or <code>upstream-unavailable</code>. The shell maps consent prompts and failures back to the bridge call.</p>
 
 <h2 id="errors">Handle errors</h2>
 ${table(['Error code', 'Cause', 'What to do'], [
-  ['<code>denied</code>', 'Network capability not declared or request refused', 'Declare <code>com.rumahl.os.network</code>; explain consent in the UI'],
+  ['<code>denied</code>', 'Network capability/class not declared or grant missing', 'Declare the matching <code>com.rumahl.os.network</code> class and explain consent'],
   ['<code>invalid-params</code>', 'Bad URL, method, header, body or maxBytes', 'Validate against the rules above'],
   ['<code>failed</code>', 'Consent declined, upstream failed, blocked target or transport error', 'Show the failure and let the user retry; do not loop silently'],
   ['<code>not-embedded</code>', 'Opened outside the shell', 'Use a local demo or fixture in standalone preview'],
