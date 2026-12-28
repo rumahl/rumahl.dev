@@ -92,14 +92,14 @@
 <figure class="code" data-code>
     <figcaption><span>download and verify</span><button type="button" data-copy><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="12" y="4" width="12" height="4"/><rect x="20" y="8" width="4" height="8"/><rect x="8" y="12" width="16" height="4"/><rect x="8" y="16" width="4" height="12"/><rect x="20" y="16" width="4" height="12"/><rect x="8" y="24" width="16" height="4"/></g></svg><span>Copy</span></button></figcaption>
     <pre><code data-lang="bash"># Linux x86_64 — use rumahl-package-linux-aarch64 on ARM64
-curl --fail --location --output rumahl-package \
+curl --fail --location --output rumahl-package-linux-x86_64 \
   https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
 curl --fail --location --output SHA256SUMS \
   https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
 sha256sum --check SHA256SUMS --ignore-missing
-chmod +x rumahl-package
+chmod +x rumahl-package-linux-x86_64
 mkdir -p ~/.local/bin
-mv rumahl-package ~/.local/bin/
+mv rumahl-package-linux-x86_64 ~/.local/bin/rumahl-package
 
 rumahl-package --version</code></pre>
   </figure>

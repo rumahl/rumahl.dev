@@ -132,12 +132,13 @@ pnpm --dir frontend install --frozen-lockfile`, 'workspace')}
 <h2 id="cli">Package CLI</h2>
 <p><code>rumahl-package</code> is a standalone Linux binary for x86_64 and aarch64, published with checksums on the <a href="https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0"><code>rumahl-package-v0.1.0</code> release</a>. It needs no Rust toolchain, npm install or shell session. Contributors can also build it from a checkout with <code>cargo build --release -p rumahl-app-packages --bin rumahl-package</code>.</p>
 ${code('bash', `# Linux x86_64; use rumahl-package-linux-aarch64 on ARM64
-curl --fail --location --output rumahl-package \\
+curl --fail --location --output rumahl-package-linux-x86_64 \\
   https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
 curl --fail --location --output SHA256SUMS \\
   https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
 sha256sum --check SHA256SUMS --ignore-missing
-chmod +x rumahl-package
+chmod +x rumahl-package-linux-x86_64
+mv rumahl-package-linux-x86_64 rumahl-package
 
 ./rumahl-package keygen \\
   --key-id com.example-2026-1 --publisher com.example --keystore keys/example.json
