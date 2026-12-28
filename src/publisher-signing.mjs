@@ -19,14 +19,14 @@ ${callout('important', 'Two publisher paths', '<strong>Curated:</strong> submit 
 <h2 id="download">1. Download the standalone CLI</h2>
 <p><code>rumahl-package</code> is a single Linux binary per architecture. It needs no Rust toolchain, Node.js or source checkout. Download it from the <a href="https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0"><code>rumahl-package-v0.1.0</code> release</a>, verify the checksum, and put it on your <code>PATH</code>:</p>
 ${code('bash', `# Linux x86_64 — use rumahl-package-linux-aarch64 on ARM64
-curl --fail --location --output rumahl-package \\
+curl --fail --location --output rumahl-package-linux-x86_64 \\
   https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
 curl --fail --location --output SHA256SUMS \\
   https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
 sha256sum --check SHA256SUMS --ignore-missing
-chmod +x rumahl-package
+chmod +x rumahl-package-linux-x86_64
 mkdir -p ~/.local/bin
-mv rumahl-package ~/.local/bin/
+mv rumahl-package-linux-x86_64 ~/.local/bin/rumahl-package
 
 rumahl-package --version`, 'download and verify')}
 ${table(['Asset', 'Platform'], [
