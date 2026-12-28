@@ -134,6 +134,9 @@ pnpm --dir frontend install --frozen-lockfile`, 'workspace')}
 ${code('bash', `# Linux x86_64; use rumahl-package-linux-aarch64 on ARM64
 curl --fail --location --output rumahl-package \\
   https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+curl --fail --location --output SHA256SUMS \\
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+sha256sum --check SHA256SUMS --ignore-missing
 chmod +x rumahl-package
 
 ./rumahl-package keygen \\
