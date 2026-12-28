@@ -37,7 +37,7 @@ ${table(['Symptom', 'Likely cause', 'Fix'], [
   ['Container app is not launchable', 'No declared HTTP endpoint, failed readiness or no app-host proxy', 'Declare the endpoint and health path, then check the runtime supervisor, broker and container state'],
   ['Publisher update rejected', 'Publisher identity changed, runtime kind changed, or version is not newer', 'Keep the same publisher and runtime kind and increase the semantic version'],
   ['Stream package fails install', 'Missing compatible provider of <code>com.rumahl.streaming.v1</code> or invalid <code>streamPresentation</code>', 'Install the Display Engine system service and reference a compatible declared entrypoint'],
-  ['Service provider package parse fails', '<code>app.service</code> or setting <code>env</code>/<code>default</code> disappeared after signing', 'Check the signed <code>package.json</code>; the current CLI signer does not serialize those fields'],
+  ['Service provider package parse fails', '<code>app.service</code> or setting <code>env</code>/<code>default</code> missing', 'Sign with the current rumahl-package binary and verify the signed package.json'],
   ['Installed app cannot launch', 'Publisher or signing key was revoked', 'Stop the running process if needed and uninstall; revocation is loaded at startup'],
 ])}
 ${code('bash', `# Verify exactly what the platform will verify.

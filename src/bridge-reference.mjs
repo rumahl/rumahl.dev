@@ -213,7 +213,7 @@ await rumahl.setSettings({
 // null clears an optional value. For a secret, null clears it (if optional);
 // omitting the key or sending an empty string keeps the existing secret.
 await rumahl.setSettings({values: {"sync.interval": null}});`, 'app/settings.ts')}
-<p><code>env</code> maps a container setting to an environment variable; <code>default</code> is a signed plain default value. Secrets cannot declare a default. In the current <code>rumahl-package sign</code> build, verify that <code>env</code>/<code>default</code> survived signing before publishing.</p>
+<p><code>env</code> maps a container setting to an environment variable; <code>default</code> is a signed plain default value. Secrets cannot declare a default. <code>rumahl-package sign</code> preserves these fields in the signed manifest.</p>
 ${table(['Limit', 'Value'], [
   ['Settings per manifest', '64'],
   ['Plain value size', '64 KiB'],

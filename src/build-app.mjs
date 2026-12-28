@@ -41,11 +41,11 @@ ${callout('important', 'A working app is more than a page', 'The platform does n
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
   <li>A running developer server, as described in <a href="/docs/quickstart/">quickstart</a>.</li>
-  <li>The rumahl source checkout for the <code>rumahl-package</code> signing CLI.</li>
+  <li>The standalone <code>rumahl-package</code> binary (download link below), or a rumahl source checkout to build it.</li>
   <li>Node.js 22+ and pnpm for the app project and its bundler.</li>
   <li>A terminal and a dedicated browser profile that trusts the development certificate.</li>
 </ul>
-<p>The app project uses the published npm packages for the bridge and contracts, and <code>esbuild</code> to produce one local bundle. The signing CLI is still built from the rumahl repository; the guide shows the exact command.</p>
+<p>The app project uses the published npm packages for the bridge and contracts, and <code>esbuild</code> to produce one local bundle. The signing CLI is a standalone binary from the <code>rumahl-package-v0.1.0</code> release; you can also build it from the rumahl repository.</p>
 
 ${callout('note', 'First time here?', 'Complete <a href="/docs/quickstart/">Quickstart</a> first. You need a running developer server and a browser profile that trusts the local certificate before the import steps will work.')}
 ${callout('note', 'Using an existing rumahl OS device?', 'This tutorial imports a local test package through the developer server. A real device installs signed packages through the Store; use the developer server for building and testing the package before you publish it.')}
@@ -186,28 +186,32 @@ cp src/index.html src/style.css dist/notes/`, 'shell')}
 <p>Keep the return shape of a capability stable and document it with the app. A caller receives the result through the platform, not through a direct app-to-app channel.</p>
 
 <h2 id="sign">4. Sign and verify</h2>
-<p>Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets. Build the package CLI once from your rumahl checkout, then use the binary from <code>notes-app</code>.</p>
-${code('bash', `# Run from the rumahl repository checkout.
-cargo build --release -p rumahl-app-packages --bin rumahl-package
+<p>Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets. Download the standalone binary from the release (or build it from a rumahl checkout), verify its checksum, and run it from <code>notes-app</code>.</p>
+${code('bash', `# Download the standalone CLI (Linux x86_64; use -linux-aarch64 on ARM64)
+curl --fail --location --output rumahl-package \\
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+curl --fail --location --output SHA256SUMS \\
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+sha256sum --check SHA256SUMS --ignore-missing
+chmod +x rumahl-package
 
-# Back in notes-app, point at the built binary.
-export RUMAHL_REPO=/path/to/rumahl
-export RPKG="$RUMAHL_REPO/target/release/rumahl-package"
+./rumahl-package --version
 
-"$RPKG" keygen \\
-  --key-id example-1 \\
+./rumahl-package keygen \\
+  --key-id com.example-2026-1 \\
   --publisher com.example \\
   --keystore keys/example.json \\
   --trust-store trust.json
 
-"$RPKG" sign \\
+./rumahl-package sign \\
   --package dist/notes \\
   --manifest manifest.template.json \\
   --keystore keys/example.json
 
-"$RPKG" verify \\
+./rumahl-package verify \\
   --package dist/notes \\
   --trust-store trust.json`, 'shell')}
+<p>To publish under your own publisher identity instead of the curated <code>com.rumahl</code> path, register the public key with <a href="/docs/publisher-signing/">Publisher signing</a>.</p>
 <p>A successful verify proves the manifest bytes and every listed payload file are intact. It does not prove the app is safe, useful or compatible with the current OS build.</p>
 <p>After signing, <code>dist/notes/</code> contains <code>package.json</code>, <code>package.sig.json</code>, <code>index.html</code>, <code>style.css</code> and <code>main.js</code>. Keep <code>keys/</code> and <code>trust.json</code> outside the package root.</p>
 

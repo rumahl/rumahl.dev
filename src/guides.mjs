@@ -35,6 +35,7 @@ ${table(['I want to…', 'Declare in manifest', 'Call from the app'], [
   ['Let another app call this app', '<code>providedCapabilities[]</code>', '<code>rumahl.provide(...)</code>'],
   ['Call another app from this app', '<code>com.rumahl.os.capabilities</code>', '<code>rumahl.invokeCapability(...)</code>'],
   ['Read a theme in the app UI', '<code>com.rumahl.os.theme</code>', '<code>rumahl.watchTheme(...)</code>'],
+  ['Use my own publisher key and signature', '<code>publisherId</code> + registered key', '<code>rumahl-package keygen/register/sign</code>'],
   ['Read or write a personal file the user picks', '<code>rumahl.files.read</code> / <code>write</code>', '<code>rumahl.call("os.files.request")</code> then <code>os.files.read/write</code>'],
   ['Publish weather warnings', '<code>com.rumahl.os.warnings</code>', '<code>os.warnings.register/publish/clear</code>'],
   ['Show a badge, report activity or ask for a permission', '<code>com.rumahl.os.badge</code> / <code>info</code> / declared permission', '<code>rumahl.setBadge()</code>, <code>reportActivity()</code>, <code>requestPermission()</code>'],
@@ -53,6 +54,7 @@ ${table(['I want to…', 'Declare in manifest', 'Call from the app'], [
   ${guideCard('/docs/app-diagnostics/', 'search', '10 min · Diagnostics', 'Diagnostics, badges & prompts', 'Report activity, set an app badge and ask for a declared permission at the right moment.', 'Read the guide')}
   ${guideCard('/docs/shell-surfaces/', 'layer', '7 min · Surfaces', 'Add a shell surface', 'Declare a safe companion card or an isolated surface frame in the signed package.', 'Read the guide')}
   ${guideCard('/docs/streams/', 'desktop', '12 min · Streaming', 'Stream a desktop app', 'Use streamPresentation, the Display Engine and the RLR/upstream distribution contract.', 'Read the guide')}
+  ${guideCard('/docs/publisher-signing/', 'key', '12 min · Publishing', 'Sign with your own key', 'Download rumahl-package, register a publisher key securely and sign releases yourself.', 'Read the guide')}
   ${guideCard('/docs/build-an-app/', 'apps', 'Full guide · Tutorial', 'Build your first app', 'Bundle a web app, sign the manifest, import it into a running shell and launch it.', 'Open the tutorial')}
   ${guideCard('/docs/publish/', 'package', 'Guide · Distribution', 'Publish an app', 'Prepare the listing, package metadata and submission path for the public store.', 'Open the guide')}
 </div>

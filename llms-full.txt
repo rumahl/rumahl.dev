@@ -2647,14 +2647,14 @@ You do not need to publish this app to a store yet. The goal is to understand th
 
 - A running developer server, as described in [quickstart](/docs/quickstart/).
 
-- The rumahl source checkout for the `rumahl-package` signing CLI.
+- The standalone `rumahl-package` binary (download link below), or a rumahl source checkout to build it.
 
 - Node.js 22+ and pnpm for the app project and its bundler.
 
 - A terminal and a dedicated browser profile that trusts the development certificate.
 
 
-The app project uses the published npm packages for the bridge and contracts, and `esbuild` to produce one local bundle. The signing CLI is still built from the rumahl repository; the guide shows the exact command.
+The app project uses the published npm packages for the bridge and contracts, and `esbuild` to produce one local bundle. The signing CLI is a standalone binary from the `rumahl-package-v0.1.0` release; you can also build it from the rumahl repository.
 
 > **First time here?**
 > Complete Quickstart first. You need a running developer server and a browser profile that trusts the local certificate before the import steps will work.
@@ -2849,37 +2849,42 @@ Keep the return shape of a capability stable and document it with the app. A cal
 
 ## 4. Sign and verify
 
-Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets. Build the package CLI once from your rumahl checkout, then use the binary from `notes-app`.
+Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets. Download the standalone binary from the release (or build it from a rumahl checkout), verify its checksum, and run it from `notes-app`.
 
 
 
 **shell**
 
 ```
-# Run from the rumahl repository checkout.
-cargo build --release -p rumahl-app-packages --bin rumahl-package
+# Download the standalone CLI (Linux x86_64; use -linux-aarch64 on ARM64)
+curl --fail --location --output rumahl-package \
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+curl --fail --location --output SHA256SUMS \
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+sha256sum --check SHA256SUMS --ignore-missing
+chmod +x rumahl-package
 
-# Back in notes-app, point at the built binary.
-export RUMAHL_REPO=/path/to/rumahl
-export RPKG="$RUMAHL_REPO/target/release/rumahl-package"
+./rumahl-package --version
 
-"$RPKG" keygen \
-  --key-id example-1 \
+./rumahl-package keygen \
+  --key-id com.example-2026-1 \
   --publisher com.example \
   --keystore keys/example.json \
   --trust-store trust.json
 
-"$RPKG" sign \
+./rumahl-package sign \
   --package dist/notes \
   --manifest manifest.template.json \
   --keystore keys/example.json
 
-"$RPKG" verify \
+./rumahl-package verify \
   --package dist/notes \
   --trust-store trust.json
 ```
 
 
+
+To publish under your own publisher identity instead of the curated `com.rumahl` path, register the public key with [Publisher signing](/docs/publisher-signing/).
 
 A successful verify proves the manifest bytes and every listed payload file are intact. It does not prove the app is safe, useful or compatible with the current OS build.
 
@@ -3584,32 +3589,39 @@ Surface details and frame rules are in [Shell surfaces](/docs/shell-surfaces/). 
 
 ## Sign and verify
 
+Download the standalone [rumahl-package](https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0) binary and verify its checksum (x86_64 and aarch64 Linux; no Rust toolchain needed), or build it from a checkout. The tool preserves the complete supported manifest when it signs.
+
 
 
 **shell**
 
 ```
-cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \
-  --key-id example-1 \
+# Linux x86_64; use rumahl-package-linux-aarch64 on ARM64
+curl --fail --location --output rumahl-package \
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+curl --fail --location --output SHA256SUMS \
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+sha256sum --check SHA256SUMS --ignore-missing
+chmod +x rumahl-package
+
+./rumahl-package keygen \
+  --key-id com.example-2026-1 \
   --publisher com.example \
   --keystore keys/example.json
 
-cargo run -p rumahl-app-packages --bin rumahl-package -- sign \
+./rumahl-package sign \
   --package dist/notes \
-  --manifest dist/notes/package.json \
+  --manifest manifest.template.json \
   --keystore keys/example.json
 
-cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
+./rumahl-package verify \
   --package dist/notes \
   --trust-store trust.json
 ```
 
 
 
-Keep the private key out of the package and the repository. Verification is a build and import gate; it is not a claim that the app’s behaviour is safe.
-
-> **Check the signed manifest after signing**
-> In the current rumahl-package sign build, the CLI rebuilds package.json from its parsed template. Fields not serialized by the signer — notably app.service, setting env / default and streamPresentation.minEngineVersion — are dropped from the signed output. Inspect the resulting signed package.json and do not ship a field that disappeared.
+Keep the private key out of the package and the repository. Verification is a build and import gate; it is not a claim that the app’s behaviour is safe. To publish under your own publisher identity, follow [Publisher signing](/docs/publisher-signing/) to create and register the public key.
 
 ## Import and uninstall
 
@@ -4360,8 +4372,7 @@ Add `streamPresentation` inside the signed `app` object. The entrypoint must alr
 
 A package with streamPresentation requires the reserved system capability `com.rumahl.streaming.v1`. Installation or update fails while no installed package provides it, and the last provider cannot be uninstalled while a dependent remains installed. A normal app cannot provide that reserved capability.
 
-> **The signer may not copy every field yet**
-> In the current rumahl-package sign build, check the signed package.json after signing: streamPresentation.minEngineVersion is not copied by the signer even though the parser accepts it. Verify the exact signed manifest you ship.
+`rumahl-package sign` preserves `streamPresentation`, including `minEngineVersion`, in the signed manifest.
 
 ## Launch result and sessions
 
@@ -4695,6 +4706,276 @@ Mutations require the exact shell origin and JSON content type. The body accepts
 
 ---
 
+## Publisher signing
+
+URL: https://rumahl.dev/docs/publisher-signing/
+
+How independent publishers create their own Ed25519 signing key, register it securely with a signed request, sign releases with rumahl-package and handle rotation and revocation.
+
+In the curated official store rumahl signs reviewed packages as `com.rumahl`. Independent publishers can instead keep their own Ed25519 key, prove possession with a signed registration request, and sign releases themselves. The private key never leaves the publisher.
+
+
+
+> **Two publisher paths**
+> Curated: submit the app; rumahl signs the reviewed package under publisherId: com.rumahl and you need no key. Verified publisher: generate your own Ed25519 key, register the public key with a signed request, and sign releases with your key under your own publisher ID.
+
+## 1. Download the standalone CLI
+
+`rumahl-package` is a single Linux binary per architecture. It needs no Rust toolchain, Node.js or source checkout. Download it from the [rumahl-package-v0.1.0 release](https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0), verify the checksum, and put it on your `PATH`:
+
+
+
+**download and verify**
+
+```
+# Linux x86_64 — use rumahl-package-linux-aarch64 on ARM64
+curl --fail --location --output rumahl-package \
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+curl --fail --location --output SHA256SUMS \
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+sha256sum --check SHA256SUMS --ignore-missing
+chmod +x rumahl-package
+mkdir -p ~/.local/bin
+mv rumahl-package ~/.local/bin/
+
+rumahl-package --version
+```
+
+
+
+
+
+| Asset | Platform |
+| --- | --- |
+| rumahl-package-linux-x86_64 | Linux x86_64 |
+| rumahl-package-linux-aarch64 | Linux ARM64 |
+| SHA256SUMS | Checksums for both binaries |
+
+
+
+Verify the checksum before running the binary. Contributors can build the same tool from a checkout with `cargo build --release -p rumahl-app-packages --bin rumahl-package`; the release binary is built from the same crate in CI.
+
+## 2. Generate your key
+
+A key ID is a short, stable label for one Ed25519 key pair, for example `com.example-2026-1`. It is not derived from the key. Never reuse a key ID for another key.
+
+
+
+**create key**
+
+```
+rumahl-package keygen \
+  --key-id com.example-2026-1 \
+  --publisher com.example \
+  --keystore ~/keys/com.example-2026-1.json
+```
+
+
+
+The tool refuses to overwrite an existing file and writes the keystore with owner-only permissions (`0600`). The JSON keystore contains the 32-byte private seed; anyone with it can sign packages as your publisher identity.
+
+> **Keep the private key private**
+> Never commit the keystore, paste it into an issue or PR, or send it to the Store. The Store only ever receives a signed public registration request and signed package manifests. Back up the keystore securely; there is no key-recovery service.
+
+## 3. Create a signed publisher registration
+
+The registration request proves you control the private key and binds the public key to your GitHub account and optional organization.
+
+
+
+**registration request**
+
+```
+rumahl-package register \
+  --keystore ~/keys/com.example-2026-1.json \
+  --publisher com.example \
+  --github alice \
+  --github-org example-org \
+  --out ~/keys/publisher-registration.json
+
+rumahl-package verify-registration \
+  --file ~/keys/publisher-registration.json
+```
+
+
+
+Omit `--github-org` for a personal publisher. The output is public data, safe to share:
+
+
+
+**publisher-registration.json**
+
+```
+{
+  "formatVersion": 1,
+  "kind": "rumahl.publisher-registration.v1",
+  "publisherId": "com.example",
+  "keyId": "com.example-2026-1",
+  "publicKey": "…base64url 32-byte Ed25519 public key…",
+  "githubAccount": "alice",
+  "githubOrg": "example-org",
+  "createdAt": 1798496353,
+  "proof": "…base64url Ed25519 signature…"
+}
+```
+
+
+
+The proof signs these exact UTF-8 lines with your publisher key, including the trailing newline:
+
+
+
+**canonical proof input**
+
+```
+rumahl.publisher-registration.v1
+publisherId=com.example
+keyId=com.example-2026-1
+publicKey=<base64url public key>
+githubAccount=alice
+githubOrg=example-org
+createdAt=1798496353
+```
+
+
+
+> **Proof of possession, not a grant**
+> A valid proof shows that you control the private key. It does not make the key trusted yet. Trust is only established when the maintainer adds the public key to the root-signed store trust document.
+
+## 4. Submit the registration
+
+Open a pull request to [rumahl/apps](https://github.com/rumahl/apps) adding the request as:
+
+
+
+**registration path**
+
+```
+publishers/com.example/com.example-2026-1.json
+```
+
+
+
+The PR must come from the GitHub account named in `githubAccount`, or a maintainer must confirm the organization membership. The automated validation checks:
+
+
+
+- the versioned schema, field limits and 8 KiB size cap,
+
+- that path, `publisherId` and `keyId` agree,
+
+- the Ed25519 proof against the public key,
+
+- that the key ID is not duplicated or conflicting in `trust/trust-store.json`.
+
+
+The private keystore is never part of the PR. The repository validator rejects private key files anywhere in the tree.
+
+## 5. Maintainer approval and root signing
+
+Automation verifies the proof; a maintainer still checks identity and reviews the trust change. The maintainer runs:
+
+
+
+**maintainer flow**
+
+```
+# Dry run: verify proof, path and print the public key entry
+node scripts/verify-publisher-registration.mjs \
+  --file publishers/com.example/com.example-2026-1.json
+
+# Add the public key to trust/trust-store.json and trust/store-trust.json
+node scripts/approve-publisher.mjs \
+  --request publishers/com.example/com.example-2026-1.json --apply
+
+# Sign the trust document offline with the root key, then verify
+node scripts/sign-store-trust.mjs \
+  --key /run/secrets/rumahl-store-root-2026-1.pem \
+  --key-id rumahl-store-root-2026-1
+node scripts/verify-store-trust.mjs
+node scripts/validate.mjs
+```
+
+
+
+The root-signed `trust/store-trust.json` is served byte-for-byte at `https://store.rumahl.com/api/trust` with its signature at `/api/trust-signature`. Devices verify the root signature, reject rollbacks and expired documents, and merge the publisher keys into their runtime trust store. New publisher keys reach devices without an OS update, typically within about six hours.
+
+> **The storefront cannot add keys**
+> A compromised storefront cannot forge the root signature. Only the offline root key authorizes a publisher key, key revocation or catalog key change.
+
+## 6. Sign a release
+
+Use the same key ID and publisher ID in the manifest and the keystore. The manifest `publisherId` must match the registered publisher; the signature envelope records the key ID.
+
+
+
+**sign and verify**
+
+```
+rumahl-package sign \
+  --package dist/notes \
+  --manifest manifest.template.json \
+  --keystore ~/keys/com.example-2026-1.json
+
+rumahl-package verify \
+  --package dist/notes \
+  --trust-store trust.json
+```
+
+
+
+The signer hashes every payload file in the package and writes the signed `package.json` and `package.sig.json`. It preserves the complete supported manifest, including container `runtime.services[]`, `app.service`, settings `env`/`default`, shell `surfaces[]`, `streamPresentation` and `distribution` metadata.
+
+
+
+**local trust.json for offline verify**
+
+```
+{
+  "formatVersion": 1,
+  "keys": [
+    {
+      "keyId": "com.example-2026-1",
+      "publisherId": "com.example",
+      "publicKey": "…"
+    }
+  ]
+}
+```
+
+
+
+For a release in the public store, the catalog index must point at the signed package document and use the same app ID, version and publisher. The package signature and every payload digest are verified again before installation.
+
+## 7. Rotation and revocation
+
+
+
+| Action | Procedure |
+| --- | --- |
+| Rotate a key | Create a new key with a new key ID, register it through the same signed-request flow, switch releases to the new key ID, then remove the old key once no installable release depends on it. |
+| Revoke a key | Add the key ID to revokedKeys in both trust files. Bump version, sign store-trust.json offline and run verify-store-trust.mjs. |
+| Revoke a publisher | Add the publisher ID to revokedPublishers in both trust files and re-sign the trust document. |
+| Lost key | There is no recovery. Register a new key before revoking the old one; keep the old key trusted only as long as needed for existing releases. |
+
+
+
+Revocation blocks install, update, launch and start. An already-running process can still be stopped and the app uninstalled. Key custody is your responsibility: keep the private keystore offline or owner-only, and never reuse a key ID for a different key.
+
+## Next
+
+
+
+- [App packages and manifest](/docs/app-packages/) — package fields, limits and signing.
+
+- [Publish an app](/docs/publish/) — store listing, package document and release automation.
+
+- [Certification and trust](/docs/certification/) — what signatures prove and what they do not.
+
+- [Signing keys in rumahl/apps](https://github.com/rumahl/apps/blob/main/docs/signing-keys.md) — maintainer approval and device trust details.
+
+---
+
 ## Connect a service
 
 URL: https://rumahl.dev/docs/integrations/
@@ -4849,6 +5130,7 @@ Short, complete recipes for the things apps actually do: notify the user, rememb
 | Let another app call this app | providedCapabilities[] | rumahl.provide(...) |
 | Call another app from this app | com.rumahl.os.capabilities | rumahl.invokeCapability(...) |
 | Read a theme in the app UI | com.rumahl.os.theme | rumahl.watchTheme(...) |
+| Use my own publisher key and signature | publisherId + registered key | rumahl-package keygen/register/sign |
 | Read or write a personal file the user picks | rumahl.files.read / write | rumahl.call("os.files.request") then os.files.read/write |
 | Publish weather warnings | com.rumahl.os.warnings | os.warnings.register/publish/clear |
 | Show a badge, report activity or ask for a permission | com.rumahl.os.badge / info / declared permission | rumahl.setBadge(), reportActivity(), requestPermission() |
@@ -4869,6 +5151,7 @@ Short, complete recipes for the things apps actually do: notify the user, rememb
  [10 min · Diagnostics ### Diagnostics, badges & prompts Report activity, set an app badge and ask for a declared permission at the right moment. Read the guide](/docs/app-diagnostics/)
  [7 min · Surfaces ### Add a shell surface Declare a safe companion card or an isolated surface frame in the signed package. Read the guide](/docs/shell-surfaces/)
  [12 min · Streaming ### Stream a desktop app Use streamPresentation, the Display Engine and the RLR/upstream distribution contract. Read the guide](/docs/streams/)
+ [12 min · Publishing ### Sign with your own key Download rumahl-package, register a publisher key securely and sign releases yourself. Read the guide](/docs/publisher-signing/)
  [Full guide · Tutorial ### Build your first app Bundle a web app, sign the manifest, import it into a running shell and launch it. Open the tutorial](/docs/build-an-app/)
  [Guide · Distribution ### Publish an app Prepare the listing, package metadata and submission path for the public store. Open the guide](/docs/publish/)
 
@@ -5253,7 +5536,7 @@ A setting must be declared in the manifest before the app can read or write it. 
 
 
 
-Supported setting types are `text`, `number`, `boolean`, `select` and `secret`. Secret settings are write-only, do not accept `options` and cannot declare a default. Optional `env` maps a plain setting to a container environment variable; optional plain `default` is used until the user stores a value. In the current `rumahl-package sign` build, verify that `env`/`default` survive signing.
+Supported setting types are `text`, `number`, `boolean`, `select` and `secret`. Secret settings are write-only, do not accept `options` and cannot declare a default. Optional `env` maps a plain setting to a container environment variable; optional plain `default` is used until the user stores a value. `rumahl-package sign` preserves `env` and `default` in the signed manifest.
 
 ## 2. Read current values
 
@@ -6451,6 +6734,7 @@ The fast lookup for the exact contract: bridge methods, permission ids, HTTP rou
 | What does this error code mean? | Bridge errors · Troubleshooting |
 | Which runtime should I choose? | Runtime kinds · Streams & RLR |
 | Which version am I targeting? | Versions & compatibility |
+| How do I register my own publisher key? | Publisher signing |
 
 
 
@@ -6611,6 +6895,7 @@ The browser shell uses a same-origin session cookie; installed apps use the brid
  [### Bridge SDK reference Wire protocol, methods, types, settings, network, files, warnings and capabilities. Open](/docs/bridge-reference/)
  [### Shell events WebSocket event stream, operation events, reconnect rules and bounds. Open](/docs/shell-events/)
  [### App packages Manifest fields, services, surfaces, streamPresentation, assets and signing. Open](/docs/app-packages/)
+ [### Publisher signing Download rumahl-package, register a publisher key with proof of possession, sign releases and rotate or revoke keys. Open](/docs/publisher-signing/)
  [### Permissions & capabilities Scopes, catalog, grants, consent prompts and app-to-app calls. Open](/docs/permissions/)
  [### Runtime kinds Web, container, native/system, upstream/RLR contracts. Open](/docs/runtime-kinds/)
  [### Streams & RLR Display Engine, streamPresentation, window protocol and RLR alpha boundaries. Open](/docs/streams/)
@@ -7890,7 +8175,7 @@ await rumahl.setSettings({values: {"sync.interval": null}});
 
 
 
-`env` maps a container setting to an environment variable; `default` is a signed plain default value. Secrets cannot declare a default. In the current `rumahl-package sign` build, verify that `env`/`default` survived signing before publishing.
+`env` maps a container setting to an environment variable; `default` is a signed plain default value. Secrets cannot declare a default. `rumahl-package sign` preserves these fields in the signed manifest.
 
 
 
@@ -8371,7 +8656,7 @@ Three packages are published on npm for building apps and themes against rumahl 
 | @rumahl/contracts | 0.1.0 | Bridge, event, surface and snapshot types | npm |
 | @rumahl/shell | — | The first-party OS shell React app | workspace |
 | @rumahl/ssr | — | Server rendering and shell response | workspace |
-| rumahl-package | — | Keygen, sign and verify packages | repo binary |
+| rumahl-package | 0.1.0 | Keygen, register, sign and verify packages | GitHub Release binary |
 
 
 
@@ -8556,25 +8841,33 @@ The workspace package manifests keep `private: true`. The public tarballs are bu
 
 ## Package CLI
 
+`rumahl-package` is a standalone Linux binary for x86_64 and aarch64, published with checksums on the [rumahl-package-v0.1.0 release](https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0). It needs no Rust toolchain, npm install or shell session. Contributors can also build it from a checkout with `cargo build --release -p rumahl-app-packages --bin rumahl-package`.
+
 
 
 **shell**
 
 ```
-cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \
-  --key-id example-1 --publisher com.example --keystore keys/example.json
+# Linux x86_64; use rumahl-package-linux-aarch64 on ARM64
+curl --fail --location --output rumahl-package \
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+chmod +x rumahl-package
 
-cargo run -p rumahl-app-packages --bin rumahl-package -- sign \
-  --package dist/notes --manifest dist/notes/package.json \
+./rumahl-package keygen \
+  --key-id com.example-2026-1 --publisher com.example --keystore keys/example.json
+./rumahl-package register \
+  --keystore keys/example.json --publisher com.example --github alice \
+  --out publisher-registration.json
+./rumahl-package sign \
+  --package dist/notes --manifest manifest.template.json \
   --keystore keys/example.json
-
-cargo run -p rumahl-app-packages --bin rumahl-package -- verify \
+./rumahl-package verify \
   --package dist/notes --trust-store trust.json
 ```
 
 
 
-The CLI is a Rust binary in the repository. It is not part of the npm packages and does not read a shell session.
+See [Publisher signing](/docs/publisher-signing/) for the complete download/checksum, registration, approval, rotation and revocation flow.
 
 ## Versions and compatibility
 
@@ -10469,7 +10762,9 @@ Start with the package source (manifest template, Compose files and payload) and
 > **Two repositories, two jobs**
 > The public storefront and catalog API live at store.rumahl.com. The app and theme packages live at github.com/rumahl/apps. The store implementation is a separate repository at github.com/rumahl/store.rumahl.com. Do not mirror package bytes into the storefront repository.
 
-Container service stacks and shared providers are signed like any other package. A provider sets `app.service` and `runtime.services`, has no HTTP endpoint and uses `always-on`. A consumer leaves `sharing` at `optional` and maps its connection variables in `sharingEnv`; an app that needs a custom image sets `sharing: "unsupported"`. The catalog exposes both, but the OS install flow makes the user-facing choice. Check the signed `package.json` after signing: the current `rumahl-package sign` build does not copy `app.service`, setting `env`/`default` or `streamPresentation.minEngineVersion` into the generated manifest.
+Container service stacks and shared providers are signed like any other package. A provider sets `app.service` and `runtime.services`, has no HTTP endpoint and uses `always-on`. A consumer leaves `sharing` at `optional` and maps its connection variables in `sharingEnv`; an app that needs a custom image sets `sharing: "unsupported"`. The catalog exposes both, but the OS install flow makes the user-facing choice.
+
+Curated apps are signed by rumahl after review. To keep your own publisher key and sign releases yourself, use [Publisher signing](/docs/publisher-signing/) and the downloadable `rumahl-package` binary.
 
 ## 2. Build the store package document
 
@@ -11113,7 +11408,9 @@ This is an identity signal. It is not a code review, a security audit or a suppo
 
 ## Trust store and source trust
 
-Package signatures are checked against the device’s configured trust store. A development image may use a development trust store; that is not a release certification. A store source is a separate trust decision: the source certificate is pinned per OS account and host, and a changed certificate asks again. The public store at `store.rumahl.com` is the official distribution surface, but its listing is still metadata; the signed package remains the trust anchor.
+Package signatures are checked against the device’s configured trust store. The store ships a built-in fallback trust store and refreshes a root-signed trust document from `store.rumahl.com/api/trust`; devices reject expired, rolled-back or wrongly signed documents. A new publisher key can therefore be added without an OS update, while a root key change needs an image update. A development image may use a development trust store; that is not a release certification.
+
+Curated apps are signed as `com.rumahl` after review. Independent publishers use [their own Ed25519 key](/docs/publisher-signing/): the public key is registered with a signed proof-of-possession request, verified by a maintainer and authorized by the offline root key. The private key is never sent to the Store. A store source is a separate trust decision: the source certificate is pinned per OS account and host, and a changed certificate asks again. The public store at `store.rumahl.com` is the official distribution surface, but its listing is still metadata; the signed package remains the trust anchor.
 
 
 
@@ -13438,7 +13735,7 @@ Most failures are one of five boundaries: package verification, launch authoriza
 | Container app is not launchable | No declared HTTP endpoint, failed readiness or no app-host proxy | Declare the endpoint and health path, then check the runtime supervisor, broker and container state |
 | Publisher update rejected | Publisher identity changed, runtime kind changed, or version is not newer | Keep the same publisher and runtime kind and increase the semantic version |
 | Stream package fails install | Missing compatible provider of com.rumahl.streaming.v1 or invalid streamPresentation | Install the Display Engine system service and reference a compatible declared entrypoint |
-| Service provider package parse fails | app.service or setting env / default disappeared after signing | Check the signed package.json; the current CLI signer does not serialize those fields |
+| Service provider package parse fails | app.service or setting env / default missing | Sign with the current rumahl-package binary and verify the signed package.json |
 | Installed app cannot launch | Publisher or signing key was revoked | Stop the running process if needed and uninstall; revocation is loaded at startup |
 
 

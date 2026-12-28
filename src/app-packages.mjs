@@ -275,21 +275,29 @@ ${code('json', `{
 <p>Surface details and frame rules are in <a href="/docs/shell-surfaces/">Shell surfaces</a>. Streamed presentations and RLR/upstream boundaries are in <a href="/docs/streams/">Streams &amp; RLR</a>; system package trust rules are in <a href="/docs/runtime-kinds/#native">Runtime kinds</a>.</p>
 
 <h2 id="sign">Sign and verify</h2>
-${code('bash', `cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \\
-  --key-id example-1 \\
+<p>Download the standalone <a href="https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0"><code>rumahl-package</code></a> binary and verify its checksum (x86_64 and aarch64 Linux; no Rust toolchain needed), or build it from a checkout. The tool preserves the complete supported manifest when it signs.</p>
+${code('bash', `# Linux x86_64; use rumahl-package-linux-aarch64 on ARM64
+curl --fail --location --output rumahl-package \\
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+curl --fail --location --output SHA256SUMS \\
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+sha256sum --check SHA256SUMS --ignore-missing
+chmod +x rumahl-package
+
+./rumahl-package keygen \\
+  --key-id com.example-2026-1 \\
   --publisher com.example \\
   --keystore keys/example.json
 
-cargo run -p rumahl-app-packages --bin rumahl-package -- sign \\
+./rumahl-package sign \\
   --package dist/notes \\
-  --manifest dist/notes/package.json \\
+  --manifest manifest.template.json \\
   --keystore keys/example.json
 
-cargo run -p rumahl-app-packages --bin rumahl-package -- verify \\
+./rumahl-package verify \\
   --package dist/notes \\
   --trust-store trust.json`, 'shell')}
-<p>Keep the private key out of the package and the repository. Verification is a build and import gate; it is not a claim that the app’s behaviour is safe.</p>
-${callout('warning', 'Check the signed manifest after signing', 'In the current <code>rumahl-package sign</code> build, the CLI rebuilds <code>package.json</code> from its parsed template. Fields not serialized by the signer — notably <code>app.service</code>, setting <code>env</code>/<code>default</code> and <code>streamPresentation.minEngineVersion</code> — are dropped from the signed output. Inspect the resulting signed <code>package.json</code> and do not ship a field that disappeared.')}
+<p>Keep the private key out of the package and the repository. Verification is a build and import gate; it is not a claim that the app’s behaviour is safe. To publish under your own publisher identity, follow <a href="/docs/publisher-signing/">Publisher signing</a> to create and register the public key.</p>
 
 <h2 id="import">Import and uninstall</h2>
 ${table(['Route', 'Purpose'], [

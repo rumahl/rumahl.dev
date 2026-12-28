@@ -34,6 +34,7 @@ ${table(['Question', 'Where to look'], [
   ['What does this error code mean?', '<a href="#errors">Bridge errors</a> · <a href="/docs/troubleshooting/">Troubleshooting</a>'],
   ['Which runtime should I choose?', '<a href="/docs/runtime-kinds/">Runtime kinds</a> · <a href="/docs/streams/">Streams &amp; RLR</a>'],
   ['Which version am I targeting?', '<a href="/docs/versioning/">Versions &amp; compatibility</a>'],
+  ['How do I register my own publisher key?', '<a href="/docs/publisher-signing/">Publisher signing</a>'],
 ])}
 
 <h2 id="bridge">Bridge methods</h2>
@@ -155,6 +156,7 @@ ${table(['Code', 'Meaning'], [
   ${refLink('/docs/bridge-reference/', 'Bridge SDK reference', 'Wire protocol, methods, types, settings, network, files, warnings and capabilities.')}
   ${refLink('/docs/shell-events/', 'Shell events', 'WebSocket event stream, operation events, reconnect rules and bounds.')}
   ${refLink('/docs/app-packages/', 'App packages', 'Manifest fields, services, surfaces, streamPresentation, assets and signing.')}
+  ${refLink('/docs/publisher-signing/', 'Publisher signing', 'Download rumahl-package, register a publisher key with proof of possession, sign releases and rotate or revoke keys.')}
   ${refLink('/docs/permissions/', 'Permissions & capabilities', 'Scopes, catalog, grants, consent prompts and app-to-app calls.')}
   ${refLink('/docs/runtime-kinds/', 'Runtime kinds', 'Web, container, native/system, upstream/RLR contracts.')}
   ${refLink('/docs/streams/', 'Streams & RLR', 'Display Engine, streamPresentation, window protocol and RLR alpha boundaries.')}

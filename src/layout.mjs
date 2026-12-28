@@ -16,10 +16,11 @@ export const docsSections = {
     href: '/docs/apps/',
     slugs: [
       'apps', 'quickstart', 'build-an-app', 'app-packages', 'app-hosting', 'app-lifecycle',
-      'runtime-kinds', 'streams', 'shell-surfaces', 'shell-events', 'integrations',
-      'permissions', 'guides', 'notifications', 'settings-secrets', 'network-requests',
-      'app-to-app', 'personal-files', 'weather-warnings', 'app-diagnostics', 'reference',
-      'api', 'api-guide', 'bridge-reference', 'sdks', 'versioning',
+      'runtime-kinds', 'streams', 'shell-surfaces', 'shell-events', 'publisher-signing',
+      'integrations', 'permissions', 'guides', 'notifications', 'settings-secrets',
+      'network-requests', 'app-to-app', 'personal-files', 'weather-warnings',
+      'app-diagnostics', 'reference', 'api', 'api-guide', 'bridge-reference', 'sdks',
+      'versioning',
     ],
   },
   stores: {
@@ -80,6 +81,7 @@ export const navGroups = [
       {href: '/docs/runtime-kinds/', label: 'Runtime kinds', slug: 'runtime-kinds'},
       {href: '/docs/streams/', label: 'Streams & RLR', slug: 'streams'},
       {href: '/docs/shell-surfaces/', label: 'Shell surfaces', slug: 'shell-surfaces'},
+      {href: '/docs/publisher-signing/', label: 'Publisher signing', slug: 'publisher-signing'},
       {href: '/docs/integrations/', label: 'Connect a service', slug: 'integrations'},
     ],
   },
@@ -218,6 +220,7 @@ const areaGroups = {
         {href: '/docs/runtime-kinds/', label: 'Runtime kinds', slug: 'runtime-kinds'},
         {href: '/docs/streams/', label: 'Streams & RLR', slug: 'streams'},
         {href: '/docs/shell-surfaces/', label: 'Shell surfaces', slug: 'shell-surfaces'},
+        {href: '/docs/publisher-signing/', label: 'Publisher signing', slug: 'publisher-signing'},
       ],
     },
     {
