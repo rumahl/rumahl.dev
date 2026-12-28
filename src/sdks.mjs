@@ -23,7 +23,7 @@ ${table(['Package', 'Latest', 'Use', 'Where'], [
   ['<code>@rumahl/contracts</code>', '<code>0.1.0</code>', 'Bridge, event, surface and snapshot types', 'npm'],
   ['<code>@rumahl/shell</code>', '—', 'The first-party OS shell React app', 'workspace'],
   ['<code>@rumahl/ssr</code>', '—', 'Server rendering and shell response', 'workspace'],
-  ['<code>rumahl-package</code>', '—', 'Keygen, sign and verify packages', 'repo binary'],
+  ['<code>rumahl-package</code>', '<code>0.1.0</code>', 'Keygen, register, sign and verify packages', 'GitHub Release binary'],
 ])}
 <figure class="doc-illustration">
   ${pixelScene('packages', 420)}
@@ -130,16 +130,26 @@ pnpm --dir frontend install --frozen-lockfile`, 'workspace')}
 <p>The workspace package manifests keep <code>private: true</code>. The public tarballs are built artifacts; do not infer that the source tree and the registry metadata are byte-identical.</p>
 
 <h2 id="cli">Package CLI</h2>
-${code('bash', `cargo run -p rumahl-app-packages --bin rumahl-package -- keygen \\
-  --key-id example-1 --publisher com.example --keystore keys/example.json
+<p><code>rumahl-package</code> is a standalone Linux binary for x86_64 and aarch64, published with checksums on the <a href="https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0"><code>rumahl-package-v0.1.0</code> release</a>. It needs no Rust toolchain, npm install or shell session. Contributors can also build it from a checkout with <code>cargo build --release -p rumahl-app-packages --bin rumahl-package</code>.</p>
+${code('bash', `# Linux x86_64; use rumahl-package-linux-aarch64 on ARM64
+curl --fail --location --output rumahl-package \\
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+curl --fail --location --output SHA256SUMS \\
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+sha256sum --check SHA256SUMS --ignore-missing
+chmod +x rumahl-package
 
-cargo run -p rumahl-app-packages --bin rumahl-package -- sign \\
-  --package dist/notes --manifest dist/notes/package.json \\
+./rumahl-package keygen \\
+  --key-id com.example-2026-1 --publisher com.example --keystore keys/example.json
+./rumahl-package register \\
+  --keystore keys/example.json --publisher com.example --github alice \\
+  --out publisher-registration.json
+./rumahl-package sign \\
+  --package dist/notes --manifest manifest.template.json \\
   --keystore keys/example.json
-
-cargo run -p rumahl-app-packages --bin rumahl-package -- verify \\
+./rumahl-package verify \\
   --package dist/notes --trust-store trust.json`, 'shell')}
-<p>The CLI is a Rust binary in the repository. It is not part of the npm packages and does not read a shell session.</p>
+<p>See <a href="/docs/publisher-signing/">Publisher signing</a> for the complete download/checksum, registration, approval, rotation and revocation flow.</p>
 
 <h2 id="versions">Versions and compatibility</h2>
 <p>Package versions, contract versions and the OS release are separate promises. A new SDK patch does not silently change <code>formatVersion</code> or <code>rumahl.bridge.v1</code>.</p>

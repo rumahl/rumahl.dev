@@ -72,6 +72,7 @@ export const docsIndex = {
     ${guideLink('/docs/app-diagnostics/', 'Diagnostics', 'Badges, activity reports and permission prompts')}
     ${guideLink('/docs/shell-surfaces/', 'Surfaces', 'Add a companion card or isolated shell panel')}
     ${guideLink('/docs/streams/', 'Streaming', 'Stream container, system and RLR apps')}
+    ${guideLink('/docs/publisher-signing/', 'Publishing', 'Download rumahl-package and register your own signing key')}
     ${guideLink('/docs/build-an-app/', 'Tutorial', 'Build, sign, import and launch your first app')}
     ${guideLink('/docs/publish/', 'Distribution', 'Publish an app to the public store')}
   </div>

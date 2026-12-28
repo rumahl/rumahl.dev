@@ -53,7 +53,7 @@ ${table(['Field', 'Rule'], [
   ['<code>minEngineVersion</code>', 'Optional semantic version; install/update requires a compatible installed provider.'],
 ])}
 <p>A package with streamPresentation requires the reserved system capability <code>com.rumahl.streaming.v1</code>. Installation or update fails while no installed package provides it, and the last provider cannot be uninstalled while a dependent remains installed. A normal app cannot provide that reserved capability.</p>
-${callout('warning', 'The signer may not copy every field yet', 'In the current <code>rumahl-package sign</code> build, check the signed <code>package.json</code> after signing: <code>streamPresentation.minEngineVersion</code> is not copied by the signer even though the parser accepts it. Verify the exact signed manifest you ship.')}
+<p><code>rumahl-package sign</code> preserves <code>streamPresentation</code>, including <code>minEngineVersion</code>, in the signed manifest.</p>
 
 <h2 id="launch">Launch result and sessions</h2>
 <p>The existing launch route stays authoritative. It now returns a tagged presentation:</p>

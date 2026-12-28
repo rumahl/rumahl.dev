@@ -148,6 +148,7 @@ pnpm --dir frontend dev
     ${guideCard('/docs/weather-warnings/', 'info', 'Warnings', 'Publish weather warnings', 'Register as a weather-warning source and publish bounded OS-owned alerts.')}
     ${guideCard('/docs/shell-surfaces/', 'layer', 'Surfaces', 'Add a shell surface', 'Declare a companion card or isolated panel in the signed manifest.')}
     ${guideCard('/docs/streams/', 'desktop', 'Streaming', 'Stream a desktop app', 'Use streamPresentation, the Display Engine and the RLR/upstream contract.')}
+    ${guideCard('/docs/publisher-signing/', 'key', 'Publishing', 'Sign with your own key', 'Download rumahl-package, register your publisher key and sign releases.')}
   </div>
 </section>
 

@@ -37,6 +37,7 @@ Full documentation: https://rumahl.dev/llms-full.txt
 - [Runtime kinds](https://rumahl.dev/docs/runtime-kinds/): How web, container, native system and upstream/RLR apps are packaged, installed and launched on rumahl OS, what isolation each runtime gets, and what is still alpha or missing.
 - [Streams, Display Engine and RLR](https://rumahl.dev/docs/streams/): How streamed apps work in rumahl OS: streamPresentation in the signed manifest, Display Engine capability, launch presentation, stream proxy routes, window bridge and rumahl Linux Runtime boundaries.
 - [Shell surfaces](https://rumahl.dev/docs/shell-surfaces/): Declare safe shell surfaces in a signed app package: declarative companion cards or isolated web surface frames on the app origin.
+- [Publisher signing](https://rumahl.dev/docs/publisher-signing/): How independent publishers create their own Ed25519 signing key, register it securely with a signed request, sign releases with rumahl-package and handle rotation and revocation.
 - [Connect a service](https://rumahl.dev/docs/integrations/): Integration levels, connector bundles, brokered network access and OpenID Connect for local services.
 
 ## Guides

@@ -60,7 +60,7 @@ ${code('json', `{
     ]
   }
 }`, 'package manifest excerpt')}
-<p>Supported setting types are <code>text</code>, <code>number</code>, <code>boolean</code>, <code>select</code> and <code>secret</code>. Secret settings are write-only, do not accept <code>options</code> and cannot declare a default. Optional <code>env</code> maps a plain setting to a container environment variable; optional plain <code>default</code> is used until the user stores a value. In the current <code>rumahl-package sign</code> build, verify that <code>env</code>/<code>default</code> survive signing.</p>
+<p>Supported setting types are <code>text</code>, <code>number</code>, <code>boolean</code>, <code>select</code> and <code>secret</code>. Secret settings are write-only, do not accept <code>options</code> and cannot declare a default. Optional <code>env</code> maps a plain setting to a container environment variable; optional plain <code>default</code> is used until the user stores a value. <code>rumahl-package sign</code> preserves <code>env</code> and <code>default</code> in the signed manifest.</p>
 
 <h2 id="read">2. Read current values</h2>
 ${code('ts', `import { connectRumahlBridge } from "@rumahl/bridge-client";
