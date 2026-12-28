@@ -2858,9 +2858,9 @@ Signing is a build step, not a runtime step. The private key belongs in a keysto
 ```
 # Download the standalone CLI (Linux x86_64; use -linux-aarch64 on ARM64)
 curl --fail --location --output rumahl-package-linux-x86_64 \
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
 curl --fail --location --output SHA256SUMS \
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/SHA256SUMS
 sha256sum --check SHA256SUMS --ignore-missing
 chmod +x rumahl-package-linux-x86_64
 mv rumahl-package-linux-x86_64 rumahl-package
@@ -3590,7 +3590,7 @@ Surface details and frame rules are in [Shell surfaces](/docs/shell-surfaces/). 
 
 ## Sign and verify
 
-Download the standalone [rumahl-package](https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0) binary and verify its checksum (x86_64 and aarch64 Linux; no Rust toolchain needed), or build it from a checkout. The tool preserves the complete supported manifest when it signs.
+Download the standalone [rumahl-package](https://github.com/rumahl/rumahl-package/releases/tag/rumahl-package-v0.1.0) binary and verify its checksum (x86_64 and aarch64 Linux; no Rust toolchain needed), or build it from a checkout. The tool preserves the complete supported manifest when it signs.
 
 
 
@@ -3599,9 +3599,9 @@ Download the standalone [rumahl-package](https://github.com/rumahl/rumahl/releas
 ```
 # Linux x86_64; use rumahl-package-linux-aarch64 on ARM64
 curl --fail --location --output rumahl-package-linux-x86_64 \
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
 curl --fail --location --output SHA256SUMS \
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/SHA256SUMS
 sha256sum --check SHA256SUMS --ignore-missing
 chmod +x rumahl-package-linux-x86_64
 mv rumahl-package-linux-x86_64 rumahl-package
@@ -4723,7 +4723,7 @@ In the curated official store rumahl signs reviewed packages as `com.rumahl`. In
 
 ## 1. Download the standalone CLI
 
-`rumahl-package` is a single Linux binary per architecture. It needs no Rust toolchain, Node.js or source checkout. Download it from the [rumahl-package-v0.1.0 release](https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0), verify the checksum, and put it on your `PATH`:
+`rumahl-package` is a single Linux binary per architecture. It needs no Rust toolchain, Node.js or source checkout. Download it from the [rumahl-package-v0.1.0 release](https://github.com/rumahl/rumahl-package/releases/tag/rumahl-package-v0.1.0), verify the checksum, and put it on your `PATH`:
 
 
 
@@ -4732,9 +4732,9 @@ In the curated official store rumahl signs reviewed packages as `com.rumahl`. In
 ```
 # Linux x86_64 — use rumahl-package-linux-aarch64 on ARM64
 curl --fail --location --output rumahl-package-linux-x86_64 \
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
 curl --fail --location --output SHA256SUMS \
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/SHA256SUMS
 sha256sum --check SHA256SUMS --ignore-missing
 chmod +x rumahl-package-linux-x86_64
 mkdir -p ~/.local/bin
@@ -8843,7 +8843,7 @@ The workspace package manifests keep `private: true`. The public tarballs are bu
 
 ## Package CLI
 
-`rumahl-package` is a standalone Linux binary for x86_64 and aarch64, published with checksums on the [rumahl-package-v0.1.0 release](https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0). It needs no Rust toolchain, npm install or shell session. Contributors can also build it from a checkout with `cargo build --release -p rumahl-app-packages --bin rumahl-package`.
+`rumahl-package` is a standalone Linux binary for x86_64 and aarch64, published with checksums on the [rumahl-package-v0.1.0 release](https://github.com/rumahl/rumahl-package/releases/tag/rumahl-package-v0.1.0). It needs no Rust toolchain, npm install or shell session. Contributors can also build it from a checkout with `cargo build --release -p rumahl-app-packages --bin rumahl-package`.
 
 
 
@@ -8852,9 +8852,9 @@ The workspace package manifests keep `private: true`. The public tarballs are bu
 ```
 # Linux x86_64; use rumahl-package-linux-aarch64 on ARM64
 curl --fail --location --output rumahl-package-linux-x86_64 \
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
 curl --fail --location --output SHA256SUMS \
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/SHA256SUMS
 sha256sum --check SHA256SUMS --ignore-missing
 chmod +x rumahl-package-linux-x86_64
 mv rumahl-package-linux-x86_64 rumahl-package

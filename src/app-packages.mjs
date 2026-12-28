@@ -275,12 +275,12 @@ ${code('json', `{
 <p>Surface details and frame rules are in <a href="/docs/shell-surfaces/">Shell surfaces</a>. Streamed presentations and RLR/upstream boundaries are in <a href="/docs/streams/">Streams &amp; RLR</a>; system package trust rules are in <a href="/docs/runtime-kinds/#native">Runtime kinds</a>.</p>
 
 <h2 id="sign">Sign and verify</h2>
-<p>Download the standalone <a href="https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0"><code>rumahl-package</code></a> binary and verify its checksum (x86_64 and aarch64 Linux; no Rust toolchain needed), or build it from a checkout. The tool preserves the complete supported manifest when it signs.</p>
+<p>Download the standalone <a href="https://github.com/rumahl/rumahl-package/releases/tag/rumahl-package-v0.1.0"><code>rumahl-package</code></a> binary and verify its checksum (x86_64 and aarch64 Linux; no Rust toolchain needed), or build it from a checkout. The tool preserves the complete supported manifest when it signs.</p>
 ${code('bash', `# Linux x86_64; use rumahl-package-linux-aarch64 on ARM64
 curl --fail --location --output rumahl-package-linux-x86_64 \\
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
 curl --fail --location --output SHA256SUMS \\
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/SHA256SUMS
 sha256sum --check SHA256SUMS --ignore-missing
 chmod +x rumahl-package-linux-x86_64
 mv rumahl-package-linux-x86_64 rumahl-package

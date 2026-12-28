@@ -189,9 +189,9 @@ cp src/index.html src/style.css dist/notes/`, 'shell')}
 <p>Signing is a build step, not a runtime step. The private key belongs in a keystore that is never published inside the app assets. Download the standalone binary from the release (or build it from a rumahl checkout), verify its checksum, and run it from <code>notes-app</code>.</p>
 ${code('bash', `# Download the standalone CLI (Linux x86_64; use -linux-aarch64 on ARM64)
 curl --fail --location --output rumahl-package-linux-x86_64 \\
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
 curl --fail --location --output SHA256SUMS \\
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/SHA256SUMS
 sha256sum --check SHA256SUMS --ignore-missing
 chmod +x rumahl-package-linux-x86_64
 mv rumahl-package-linux-x86_64 rumahl-package
