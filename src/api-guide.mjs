@@ -17,7 +17,7 @@ export const apiExamples = {
 <p class="eyebrow">Reference · HTTP</p>
 <h1>HTTP API guide.</h1>
 <p class="doc-lead">The conventions behind every route: how a request is authenticated, which checks run before the handler, the limits on each body and the shapes returned by the app, settings, capability and store endpoints.</p>
-<div class="doc-meta"><span>16 min read</span><span>Updated 27 December 2026</span><span>HTTP API · examples and limits</span></div>
+<div class="doc-meta"><span>17 min read</span><span>Updated 31 December 2026</span><span>HTTP API · examples and limits</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="base">Base URL and versions</h2>
@@ -27,7 +27,7 @@ export RUMAHL=https://localhost:8443
 
 # inspect the current shell session
 curl --cookie session.txt "$RUMAHL/api/v1/shell/snapshot"`, 'shell')}
-<p>Response documents carry a version field where the shape is public: <code>catalogVersion</code>, <code>launchVersion</code>, <code>importVersion</code>, <code>settingsVersion</code>, <code>networkVersion</code>, <code>capabilityVersion</code>, <code>operationVersion</code>, <code>operationListVersion</code>, <code>statusVersion</code>, <code>frameVersion</code>, <code>logsVersion</code>, <code>environmentVersion</code> and <code>warningsVersion</code>. Treat an unknown version as unsupported.</p>
+<p>Response documents carry a version field where the shape is public: <code>catalogVersion</code>, <code>launchVersion</code>, <code>importVersion</code>, <code>settingsVersion</code>, <code>networkVersion</code>, <code>capabilityVersion</code>, <code>operationVersion</code>, <code>operationListVersion</code>, <code>statusVersion</code>, <code>frameVersion</code>, <code>logsVersion</code>, <code>environmentVersion</code>, <code>portsVersion</code> and <code>warningsVersion</code>. Treat an unknown version as unsupported.</p>
 
 <h2 id="session">Session and origin checks</h2>
 ${table(['Check', 'Rule'], [
@@ -126,7 +126,7 @@ ${code('json', `{
   "title": "Notes",
   "version": "1.4.0"
 }`, 'import response')}
-<p>The importer verifies the detached Ed25519 signature and every SHA-256 digest before publishing assets. A package that fails verification is rejected; a policy denial returns <code>403 {"error":"denied"}</code>. The request body is capped at 64 MiB; each package may contain up to 2,048 files, 64 MiB per file and 256 MiB total payload. <code>installOrigin</code> is optional; <code>"store"</code> identifies a Store install and lets guided mode install a verified package. Signed system packages use the separate <code>system-store</code> origin and system trust store.</p>
+<p>The importer verifies the detached Ed25519 signature and every SHA-256 digest before publishing assets. A package that fails verification is rejected; a policy denial returns <code>403 {"error":"denied"}</code>. The request body is capped at 64 MiB; each package may contain up to 2,048 files, 64 MiB per file and 256 MiB total payload. <code>installOrigin</code> is optional; <code>"store"</code> identifies a Store install and lets guided mode install a verified package. <code>"custom"</code> identifies a ZIP from <strong>Store → Installed Apps → Install ZIP</strong> and must be paired with <code>"allowUnsigned": true</code>; it is accepted only with explicit custom-app consent and cannot declare a privileged system package. Signed system packages use the separate <code>system-store</code> origin and system trust store.</p>
 
 <h2 id="settings">Example: read and write app settings</h2>
 ${code('bash', `curl --cookie session.txt \\
@@ -208,6 +208,44 @@ ${table(['Condition', 'Result'], [
   ['Successful fetch', 'The source JSON, proxied through the authenticated bridge'],
 ])}
 
+<h2 id="ports">Example: network ports</h2>
+<p>Port settings are per installation. Every known internal container port — manifest-declared, derived from the declared HTTP endpoint, or custom — has a dynamic OS host port in <code>20000–29999</code>. <code>port</code> in a change is the optional static host port (<code>null</code> removes it); dynamic and static ports are forwarded together. Ports <code>80</code> and <code>443</code> are reserved and rejected. Unauthenticated access is off by default; an empty interface list means all interfaces, otherwise the list selects the exact interfaces.</p>
+${code('bash', `curl --cookie session.txt \
+  "$RUMAHL/api/v1/shell/apps/io.home-assistant.app/ports?installationId=0199…"
+
+curl --cookie session.txt -X PUT \
+  -H "Origin: $RUMAHL" -H "Content-Type: application/json" \
+  -d '{"ports":[
+    {"key":"main:8123","port":8123,"unauthenticated":true,"interfaces":["eth0"]},
+    {"key":"main:9000","port":9000,"unauthenticated":false,"interfaces":[],"custom":{"service":"main","containerPort":9000,"protocols":["tcp","udp"]}}
+  ]}' \
+  "$RUMAHL/api/v1/shell/apps/io.home-assistant.app/ports?installationId=0199…"`, 'shell')}
+${code('json', `{
+  "portsVersion": 1,
+  "id": "io.home-assistant.app",
+  "installationId": "0199…",
+  "services": ["main"],
+  "interfaces": [{"name": "eth0", "addresses": ["192.168.1.20"]}],
+  "ports": [{
+    "key": "main:8123",
+    "service": "main",
+    "containerPort": 8123,
+    "protocols": ["tcp"],
+    "requestedPort": 8123,
+    "automaticPort": 20000,
+    "staticPort": 8123,
+    "hostPort": 8123,
+    "origin": "endpoint",
+    "manual": true,
+    "unauthenticatedRequested": false,
+    "unauthenticatedAllowed": true,
+    "unauthenticatedAsked": false,
+    "unauthenticatedInterfaces": ["eth0"]
+  }],
+  "restarted": true
+}`, 'ports response (shape)')}
+<p>Use <code>remove: true</code> with a custom port key to delete a user-added internal port. Saving restarts a running app so the runtime host mappings update immediately. The app host still requires a valid OS session or lease unless <code>unauthenticatedAllowed</code> is true for the selected interfaces. See <a href="/docs/os-store/#ports">Store → network ports</a>.</p>
+
 <h2 id="errors">Status codes and error handling</h2>
 ${table(['Status', 'Meaning', 'Action'], [
   ['<code>400</code>', 'Malformed body, query or content type', 'Fix the request; do not retry unchanged'],
@@ -237,8 +275,8 @@ ${table(['Route', 'Body limit'], [
   ['<code>GET/PUT /api/v1/shell/apps/{id}/ports</code>', '16 KiB'],
   ['<code>POST /api/v1/shell/apps/import</code>', '64 MiB'],
   ['<code>POST /api/v1/shell/surfaces/{id}/frame</code>', '2 KiB'],
-  ['<code>PUT /api/v1/files/content</code> / <code>PUT /api/v1/shell/apps/{id}/files/content</code>', '16 MiB'],
-  ['<code>PUT /api/v1/shell/fs/content</code>', '16 MiB'],
+  ['<code>PUT /api/v1/shell/apps/{id}/files/content</code>', '16 MiB'],
+  ['<code>PUT /api/v1/files/content</code> / <code>PUT /api/v1/shell/fs/content</code>', 'Streamed to disk; no fixed transport body limit (per-file policy, account quota and free space apply)'],
   ['<code>GET/PUT /api/v1/shell/apps/{id}/grants</code>', '16 KiB'],
   ['<code>GET/PUT/DELETE /api/v1/shell/apps/{id}/network/consent</code>', '4 KiB'],
   ['<code>POST /api/v1/shell/apps/{id}/network/request</code>', '512 KiB'],
@@ -265,6 +303,7 @@ ${group('Apps', 'The catalog is session-filtered. Launch, operations and diagnos
   ['GET', '/api/v1/shell/apps/{id}/logs', 'Bounded container logs'],
   ['GET/POST', '/api/v1/shell/apps/{id}/memory', 'Read or set an app memory limit'],
   ['GET/PUT', '/api/v1/shell/apps/{id}/environment', 'Read or set custom environment entries'],
+  ['GET/PUT', '/api/v1/shell/apps/{id}/ports', 'Read or update dynamic/static host ports, custom internal ports and unauthenticated access'],
   ['POST', '/api/v1/shell/apps/import', 'Import a verified package'],
   ['DELETE', '/api/v1/shell/apps/{id}', 'Uninstall an app'],
   ['POST', '/api/v1/shell/capabilities/invoke', 'Invoke a declared capability'],

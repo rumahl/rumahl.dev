@@ -65,6 +65,7 @@
       <div class="page-tags">
         <span class="rwds-tag" data-tone="accent">Developer platform</span>
         <span class="rwds-tag">Newest first</span>
+        <span class="rwds-tag">rumahl OS 1.0.65</span>
         <span class="rwds-tag">npm · 0.1.0</span>
       </div>
     </div>
@@ -74,13 +75,33 @@
 
 <section class="changelog-body">
   <div class="changelog-summary">
-    <span class="changelog-count" data-changelog-count>16 entries</span>
+    <span class="changelog-count" data-changelog-count>17 entries</span>
     <span class="changelog-summary-note">Filter in the sidebar</span>
   </div>
 
   <div class="changelog-list">
+    <article class="changelog-item" id="2026-12-31-community-store" data-categories="site docs apps stores platform">
+      <div class="changelog-meta"><time datetime="2026-12-31">31 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Site</span><span>Docs</span><span>Apps</span><span>Stores</span><span>Platform</span></div>
+        <h2>rumahl OS 1.0.65 docs, Build your own store, custom apps and two security pipelines</h2>
+        <p>The documentation now follows the 1.0.65 development image and opens software distribution to the community: a GitHub repository is enough to run a Community Store or a private homelab store with your own apps, themes and packages, with an optional own storefront later.</p>
+        <ul>
+          <li>New guide <a href="/docs/community-store/">Build your own store</a>: create a working store from one GitHub repository, publish <code>store.json</code>, package documents, apps and themes, run it privately for a homelab or publicly with community curation, and add a static or self-hosted storefront when wanted.</li>
+          <li>New guide <a href="/docs/custom-apps/">Custom apps and local ZIP installs</a>: explicit unsigned consent, 64 MiB ZIP/limit details, icon extraction, clean install without a marketplace and why custom apps stay outside store review but inside runtime permissions.</li>
+          <li>Security checks are now documented as two separate pipelines: automated read-only integrity validation for every submission, and a separate privileged Security &amp; trust review for publisher keys, admissions, tooling and advisories. The split is explained for the public store and for your own repository.</li>
+          <li>Updated the OS guide for the 1.0.65 features: Liquid Glass and Old Glass with Old Glass Color, configurable glass widgets, titlebar recovery on refresh or monitor change, natural mobile touch, and the new app port model.</li>
+          <li>App port documentation now covers internal container ports, dynamic OS ports plus optional static host ports at the same time, custom internal ports, protected app-host access and opt-in unauthenticated access with interface selection; ports 80/443 are reserved.</li>
+          <li>Update and PWA docs now state that the web shell never updates separately — it ships inside the OS slot — and explain the one-time legacy service-worker recovery on upgrades.</li>
+          <li>File docs now reflect streamed uploads/downloads without a fixed transport body cap (bounded by admin policy, account quota and free space), while the app bridge keeps its own content cap.</li>
+          <li>Updated project status, runtime kinds, API reference, API guide, versioning, store contract, storefront, review, certification, agent docs and <code>llms.txt</code> to the 1.0.65 implementation and the private/community store model.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/community-store/">Build your own store <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/custom-apps/">Custom apps <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/review/#pipelines">Two security pipelines <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a><a href="/docs/status/">Project status <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a></div>
+      </div>
+    </article>
+
     <article class="changelog-item" id="2026-12-26-os-guide" data-categories="site docs os platform">
-      <div class="changelog-meta"><time datetime="2026-12-26">26 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-meta"><time datetime="2026-12-26">26 Dec 2026</time></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Site</span><span>Docs</span><span>rumahl OS</span><span>Platform</span></div>
         <h2>The rumahl OS guide, current setup, storage and recovery</h2>
@@ -97,7 +118,7 @@
     </article>
 
     <article class="changelog-item" id="2026-12-11-search-tags" data-categories="apps stores docs">
-      <div class="changelog-meta"><time datetime="2026-12-11">11 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-meta"><time datetime="2026-12-11">11 Dec 2026</time></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Apps</span><span>Stores</span><span>Docs</span></div>
         <h2>Search tags, fuzzy search and version filters</h2>
@@ -350,8 +371,8 @@
       </div>
       <div class="footer-cols">
         <div><p>rumahl OS</p><a href="/docs/os/">OS overview</a><a href="/docs/os-desktop/">Desktop &amp; windows</a><a href="/docs/os-files/">Files</a><a href="/docs/os-store/">Store &amp; apps</a><a href="/docs/os-settings/">Settings</a><a href="/docs/os-recovery/">Recovery</a></div>
-        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/guides/">How-to guides</a><a href="/docs/reference/">Reference</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
-        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/guides/">How-to guides</a><a href="/docs/reference/">Reference</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/custom-apps/">Custom apps</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Store contract</a><a href="/docs/community-store/">Build your own store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>

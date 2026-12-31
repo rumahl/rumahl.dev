@@ -11,7 +11,7 @@ export const storeGuidelines = {
 <p class="eyebrow">Stores · policy</p>
 <h1>Store guidelines.</h1>
 <p class="doc-lead">A store is a source of signed packages and descriptive metadata. These rules apply to every source and to every custom storefront that presents it. They exist so a store can be independent without becoming a second platform.</p>
-<div class="doc-meta"><span>9 min read</span><span>Updated 26 November 2026</span><span>All store types</span></div>
+<div class="doc-meta"><span>10 min read</span><span>Updated 31 December 2026</span><span>All store types</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="scope">What these guidelines cover</h2>
@@ -42,7 +42,10 @@ ${table(['Type', 'What you publish', 'What users see in rumahl OS'], [
   ['API-only', 'An HTTPS index and signed package URLs. No website of your own.', 'Your catalogue inside the common Store frontend.'],
   ['API + custom storefront', 'The same index and packages, plus an external discovery website.', 'The same common Store frontend. The external website is separate.'],
   ['Git repository', 'A GitHub repository containing <code>store.json</code> and package documents.', 'The same common Store frontend, resolved from the raw GitHub URL.'],
+  ['Private homelab store', 'A repository or LAN HTTPS index kept for a household; own apps, themes and packages.', 'The same common Store frontend after the user adds the source.'],
+  ['Community store', 'A GitHub repository with community submissions, curation and automated validation.', 'The same common Store frontend; the community decides its catalogue.'],
 ])}
+<p>Local custom ZIP apps are not a store type and never pass through store review; they are installed only with explicit local consent and are covered by <a href="/docs/custom-apps/">Custom apps</a>. A storefront for a private or community store follows the same guidelines as any other source.</p>
 <p>A custom storefront does not change the install path. It is an additional presentation layer for a source that already follows the index contract. The public store’s downloads and updates come from <code>github.com/rumahl/apps</code>; its storefront/API implementation is a separate repository.</p>
 
 <h2 id="source-requirements">Requirements for every source</h2>

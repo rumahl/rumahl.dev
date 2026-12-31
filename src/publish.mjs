@@ -11,7 +11,7 @@ export const publish = {
 <p class="eyebrow">Stores · publishing</p>
 <h1>Publish an app.</h1>
 <p class="doc-lead">A store publishes two things: a signed package document and a catalogue entry. The package carries the trust; the index carries the discovery and front-page metadata. The public rumahl store is <code>store.rumahl.com</code>; package downloads and updates resolve to <code>github.com/rumahl/apps</code>. Apps and themes share the same store.</p>
-<div class="doc-meta"><span>15 min read</span><span>Updated 7 December 2026</span><span>Store package · submission · updates</span></div>
+<div class="doc-meta"><span>15 min read</span><span>Updated 31 December 2026</span><span>Store package · submission · updates</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="prepare">1. Prepare the signed package</h2>
@@ -143,7 +143,7 @@ ${callout('note', 'No arbitrary storefront code', 'A source cannot inject JavaSc
   <li>The catalog workflow regenerates <code>store.json</code> and the package documents. The Vercel storefront reads the catalog at runtime; it is not rebuilt.</li>
 </ol>
 <p>The updater cannot sign and never accepts a caller-supplied URL. A failed signature or a malformed archive leaves the repository unchanged. See <a href="https://github.com/rumahl/apps/blob/main/docs/release-automation.md">release automation</a> and the <a href="https://github.com/rumahl/apps/blob/main/docs/app-release-workflow.yml">app release workflow template</a>.</p>
-<p>For the official store, a maintainer merges the submission after validation. New publisher keys and validator/workflow changes require a separate <code>security-approved</code> review.</p>
+<p>For the official store, a maintainer merges the submission after validation. New publisher keys and validator/workflow changes require a separate <code>security-approved</code> review. Validation (integrity) and security/trust decisions are two separate pipelines; see <a href="/docs/review/#pipelines">Review &amp; release</a>. The same split is documented for your own repository in <a href="/docs/community-store/#pipelines">Build your own store</a>.</p>
 
 <h2 id="submission">7. Submit to the public store</h2>
 <p>The public catalog lives in <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a>; there is no separate submission repository. The store's <a href="https://store.rumahl.com/submit/">submit page</a> opens an App submission issue.</p>
@@ -171,7 +171,9 @@ ${callout('note', 'Automation verifies bytes, not behaviour', 'The submission bo
 
 <h2 id="next">Next</h2>
 <ul>
-  <li><a href="/docs/store/">Build a store source</a> — index, front page and trust.</li>
+  <li><a href="/docs/community-store/">Build your own store</a> — community or private homelab store without the public catalogue.</li>
+  <li><a href="/docs/custom-apps/">Custom apps</a> — local ZIP installs with explicit consent.</li>
+  <li><a href="/docs/store/">Store contract</a> — index, front page and trust.</li>
   <li><a href="/docs/review/">Review and release</a> — a repeatable publisher preflight.</li>
   <li><a href="/docs/certification/">Certification and trust</a> — what is actually verified.</li>
   <li><a href="/docs/permissions/">Permissions and capabilities</a> — consent and inter-app calls.</li>

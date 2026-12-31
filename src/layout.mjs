@@ -15,7 +15,7 @@ export const docsSections = {
     label: 'Apps',
     href: '/docs/apps/',
     slugs: [
-      'apps', 'quickstart', 'build-an-app', 'app-packages', 'app-hosting', 'app-lifecycle',
+      'apps', 'quickstart', 'build-an-app', 'custom-apps', 'app-packages', 'app-hosting', 'app-lifecycle',
       'runtime-kinds', 'streams', 'shell-surfaces', 'shell-events', 'publisher-signing',
       'integrations', 'permissions', 'guides', 'notifications', 'settings-secrets',
       'network-requests', 'app-to-app', 'personal-files', 'weather-warnings',
@@ -26,7 +26,7 @@ export const docsSections = {
   stores: {
     label: 'Stores',
     href: '/docs/stores/',
-    slugs: ['stores', 'store', 'storefront', 'store-guidelines', 'store-example', 'publish', 'review', 'certification'],
+    slugs: ['stores', 'store', 'community-store', 'storefront', 'store-guidelines', 'store-example', 'publish', 'review', 'certification'],
   },
   themes: {
     label: 'Themes',
@@ -75,6 +75,7 @@ export const navGroups = [
       {href: '/docs/apps/', label: 'Apps overview', slug: 'apps'},
       {href: '/docs/quickstart/', label: 'Quickstart', slug: 'quickstart'},
       {href: '/docs/build-an-app/', label: 'Build your first app', slug: 'build-an-app'},
+      {href: '/docs/custom-apps/', label: 'Custom apps & local ZIPs', slug: 'custom-apps'},
       {href: '/docs/app-packages/', label: 'App packages', slug: 'app-packages'},
       {href: '/docs/app-hosting/', label: 'Hosting & bridge', slug: 'app-hosting'},
       {href: '/docs/app-lifecycle/', label: 'Lifecycle & data', slug: 'app-lifecycle'},
@@ -115,7 +116,8 @@ export const navGroups = [
     label: 'Stores',
     links: [
       {href: '/docs/stores/', label: 'Stores overview', slug: 'stores'},
-      {href: '/docs/store/', label: 'Build a store', slug: 'store'},
+      {href: '/docs/store/', label: 'Store contract', slug: 'store'},
+      {href: '/docs/community-store/', label: 'Build your own store', slug: 'community-store'},
       {href: '/docs/storefront/', label: 'Custom storefront', slug: 'storefront'},
       {href: '/docs/store-guidelines/', label: 'Store guidelines', slug: 'store-guidelines'},
       {href: '/docs/store-example/', label: 'Complete store example', slug: 'store-example'},
@@ -194,6 +196,7 @@ const areaGroups = {
         {href: '/docs/apps/', label: 'Apps overview', slug: 'apps'},
         {href: '/docs/quickstart/', label: 'Quickstart', slug: 'quickstart'},
         {href: '/docs/build-an-app/', label: 'Build your first app', slug: 'build-an-app'},
+        {href: '/docs/custom-apps/', label: 'Custom apps & local ZIPs', slug: 'custom-apps'},
       ],
     },
     {
@@ -251,7 +254,8 @@ const areaGroups = {
       icon: 'store',
       links: [
         {href: '/docs/stores/', label: 'Stores overview', slug: 'stores'},
-        {href: '/docs/store/', label: 'Build a store', slug: 'store'},
+        {href: '/docs/store/', label: 'Store contract', slug: 'store'},
+        {href: '/docs/community-store/', label: 'Build your own store', slug: 'community-store'},
         {href: '/docs/storefront/', label: 'Custom storefront', slug: 'storefront'},
         {href: '/docs/store-example/', label: 'Complete store example', slug: 'store-example'},
       ],
@@ -470,8 +474,8 @@ function footer() {
       </div>
       <div class="footer-cols">
         <div><p>rumahl OS</p><a href="/docs/os/">OS overview</a><a href="/docs/os-desktop/">Desktop &amp; windows</a><a href="/docs/os-files/">Files</a><a href="/docs/os-store/">Store &amp; apps</a><a href="/docs/os-settings/">Settings</a><a href="/docs/os-recovery/">Recovery</a></div>
-        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/guides/">How-to guides</a><a href="/docs/reference/">Reference</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
-        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/guides/">How-to guides</a><a href="/docs/reference/">Reference</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/custom-apps/">Custom apps</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Store contract</a><a href="/docs/community-store/">Build your own store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community ${icon('external')}</a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>

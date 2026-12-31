@@ -11,7 +11,7 @@ export const osDesktop = {
 <p class="eyebrow">rumahl OS · desktop</p>
 <h1>The desktop, windows and launcher.</h1>
 <p class="doc-lead">The rumahl OS shell owns the desktop, app windows, dock, launcher, notifications, lock screen and presentation modes. Apps open inside that shell instead of replacing it.</p>
-<div class="doc-meta"><span>9 min read</span><span>Updated 26 December 2026</span><span>Shell · workspace</span></div>
+<div class="doc-meta"><span>10 min read</span><span>Updated 31 December 2026</span><span>Shell · workspace</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="modes">Desktop, launcher and mobile</h2>
@@ -19,15 +19,16 @@ export const osDesktop = {
 ${table(['Mode', 'What it shows'], [
   ['<strong>Desktop</strong>', 'A wallpaper with desktop icons, optional widgets, a top bar and a dock or taskbar. Windows float, snap or maximize inside the workspace.'],
   ['<strong>Launcher</strong>', 'A phone/tablet-style home surface with pages, folders, an app drawer and card view. Apps still run in the same window layer.'],
-  ['<strong>Mobile</strong>', 'A compact layout with touch-sized controls and a bottom navigation island. It adapts the same apps and settings pages to small screens.'],
+  ['<strong>Mobile</strong>', 'A compact layout with natural touch gestures, touch-sized controls and a bottom navigation island. It adapts the same apps and settings pages to small screens.'],
 ])}
-<p>Change the mode in <strong>Settings → Display</strong>. Widgets, folders, pinned items and window placement are saved as workspace preferences on the device or account.</p>
+<p>Change the mode in <strong>Settings → Display</strong>. Widgets, folders, pinned items and free grid cells for desktop/launcher icons are saved in the account workspace and follow the account to other devices; open windows and their positions stay device-specific.</p>
 
 <h2 id="windows">Windows and multitasking</h2>
 <ul>
   <li><strong>Move and resize:</strong> drag a window by its titlebar; resize from the rounded corner grips. Double-click the titlebar to maximize or restore.</li>
   <li><strong>Window controls:</strong> minimize, maximize/restore and close. The always-on window menu offers close, resize, snap and management actions without hiding the titlebar.</li>
   <li><strong>Snapping and placement:</strong> snap windows left or right, keep a floating size or maximize to the workspace. Available space respects widgets and the dock clearance setting.</li>
+  <li><strong>Titlebar recovery:</strong> floating windows may be moved freely, including partially off-screen, but if the titlebar leaves the visible desktop (for example after a shell refresh, an accidental drag, a rotation or opening a window last used on a larger monitor) rumahl OS automatically centers it in the visible work area. Opening a window from a large desktop on a phone or narrow screen fits and centers it instead of leaving the titlebar unreachable.</li>
   <li><strong>Task switching:</strong> use the dock or taskbar and its window previews to focus open windows; minimizing hides a window without stopping the app.</li>
   <li><strong>Custom titlebars:</strong> first-party apps such as Files, Editor, Terminal, Store and Activity Manager render their quick actions into the shell titlebar. When fullscreen hides the bar, those actions move into the app surface.</li>
   <li><strong>System apps and services:</strong> system components without a window (background apps and shared services) stay visible in Settings → Apps and Activity Manager instead of appearing as dead app tiles.</li>
@@ -37,7 +38,7 @@ ${callout('note', 'Agents and dialogs', 'Dialogs stay above the window that open
 <h2 id="desktop">Desktop, dock and launcher</h2>
 <ul>
   <li><strong>Desktop shortcuts:</strong> open an app, open a folder or create app folders. Show or hide shortcuts from the desktop menu and reset the arrangement if needed.</li>
-  <li><strong>Widgets:</strong> desktop widgets include the clock and extension widgets. Free-placement grids let widgets and shortcuts share the widget area; widgets can be resized and hidden.</li>
+  <li><strong>Widgets and workspace layout:</strong> desktop widgets include the clock (Glass digits, contour/analog and more), calendar, weather, system resources, notes and extension widgets. Free-placement grids let widgets and shortcuts share the widget area; widgets can be resized, configured and hidden, and their grid cells sync with the account workspace. Glass widgets work in both Liquid Glass and Old Glass, including the old glass colour.</li>
   <li><strong>Dock:</strong> pinned and running apps, window groups with hover previews, notification badges and status indicators. Pinned apps, open-app grouping and the dock layout are configured in Settings → Personalization → Dock and Start Menu.</li>
   <li><strong>Launcher:</strong> folders, pages, app search, recently used apps, app drawer and cards views. App icons consistently use the app’s real artwork.</li>
   <li><strong>App icons:</strong> first-party apps use their bundled icon everywhere (launcher, dock, activity manager, files, settings and window switcher); installed apps reuse the cached Store artwork.</li>
@@ -83,8 +84,9 @@ ${table(['Action', 'Where to find it'], [
 </ul>
 
 <h2 id="pwa">PWA, offline kit and updates</h2>
-<p>rumahl OS can be installed as a Progressive Web App with its own window, dock icon, shortcuts and badge counters. The service worker caches only the public offline kit and splash screen; private files, sessions and app content are never cached offline. HTTP connections do not register a service worker, so the offline kit needs a trusted HTTPS certificate.</p>
-<p>Settings → System → This device shows browser, display mode, standalone state, offline kit version, cached resources, registration status and app installation state. It also offers app installation and update checks. Failed registration is retryable, and new worker versions activate immediately to avoid a stuck old offline worker.</p>
+<p>rumahl OS can be installed as a Progressive Web App with its own window, dock icon, shortcuts and badge counters. The service worker caches only the public offline kit and splash screen; private files, sessions and app content are never cached offline. HTTP connections do not register a service worker, so the offline kit needs a trusted HTTPS certificate. The shell itself still boots over plain HTTP: UUIDs and SHA-256 use portable fallbacks when <code>crypto.randomUUID</code> or <code>crypto.subtle</code> are unavailable outside a secure context.</p>
+<p>There is no separate frontend update: the shell and offline service worker are part of the OS image and change with a system update. Opening the shell or a deep link without a session returns the sign-in page directly with HTTP 200; without the <code>rumahl_bootstrap=2</code> cookie the first load sends one-time <code>Clear-Site-Data: &quot;storage&quot;</code> and calls <code>registration.update()</code>, so a legacy cached worker from before an upgrade is replaced instead of keeping a dead shell on screen. New workers activate immediately.</p>
+<p>Settings → System → This device shows browser, display mode, standalone state, offline kit version, cached resources, registration status and app installation state. It also offers app installation and the offline worker registration/update check. Failed registration is retryable.</p>
 ${callout('warning', 'Offline is a recovery page, not an offline desktop', 'When the network drops, the OS shows the offline/recovery handover page and reconnects when the device returns. Sign-in, private files and apps still require the device.')}
 
 <h2 id="boot">Boot screen and handover</h2>

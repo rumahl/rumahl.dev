@@ -2,7 +2,7 @@ import {callout, table} from './ui.mjs';
 
 export const osStore = {
   title: 'Store and installed apps — rumahl.dev',
-  description: 'Use the rumahl OS Store and app management: discover, install, update and remove apps; app details, variables, environment, ports, shared services, resources and logs.',
+  description: 'Use the rumahl OS Store and app management: discover, install, update and remove apps, install custom ZIP apps, and configure app variables, network ports, security and shared services.',
   slug: 'os-store',
   active: 'os-store',
   canonical: '/docs/os-store/',
@@ -11,7 +11,7 @@ export const osStore = {
 <p class="eyebrow">rumahl OS · Store</p>
 <h1>Discover, install and manage apps.</h1>
 <p class="doc-lead">The Store is a native rumahl OS app, and installed apps are managed under Settings → Apps. Together they cover installing signed packages, updating them, configuring app variables and ports and understanding what an app stores and runs.</p>
-<div class="doc-meta"><span>14 min read</span><span>Updated 26 December 2026</span><span>Store · Settings → Apps · shared services</span></div>
+<div class="doc-meta"><span>15 min read</span><span>Updated 31 December 2026</span><span>Store · Settings → Apps · shared services</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="store">Inside the Store</h2>
@@ -34,7 +34,7 @@ ${callout('note', 'Install progress lives under Installed Apps', 'App details do
   <li><strong>Update:</strong> an installed app with a newer version shows Update. Updates keep app data and use the same operation journal and progress view.</li>
   <li><strong>Open / Manage:</strong> installed apps show Open when they have a window; background and server apps open their management page in Settings → Apps instead of a dead tile.</li>
   <li><strong>Uninstall:</strong> removes the app, its runtime and its private data. If other apps depend on a shared service provider, the confirmation lists them first; a provider in use cannot be removed underneath its consumers.</li>
-  <li><strong>Install ZIP:</strong> install a local package from Installed Apps. The Store warns that custom apps are not checked by a marketplace, asks you to confirm, and rejects invalid, too-large or unsigned packages with a clear reason.</li>
+  <li><strong>Install ZIP:</strong> install a local custom app from Installed Apps. The Store shows its title, version, app ID, file count and extracted icon, warns that custom apps are not checked by a marketplace, and requires an explicit confirmation. Invalid, too-large or malformed ZIPs are rejected with a clear reason; an unsigned package is allowed only with that explicit consent, while a present signature is still verified. Custom apps cannot declare privileged system packages and keep the normal sandbox, permissions and consent prompts. See <a href="/docs/custom-apps/">Custom apps and local ZIP installs</a>.</li>
   <li><strong>Disabled or unavailable:</strong> OS policies can disable app installs; a mode or missing source shows a clear explanation instead of a silent failure.</li>
 </ul>
 <p>App updates and OS updates are separate. Automatic app updates are configured in Settings → Updates, and a catalog/store certificate must be trusted before an update from that source can be installed.</p>
@@ -65,13 +65,22 @@ ${table(['Control', 'Use'], [
 ${callout('warning', 'Secrets are write-only', 'A configured secret is shown only as masked dots. rumahl OS encrypts stored secrets and never sends the clear value back to the browser; the container receives it through its environment at start.')}
 
 <h2 id="ports">Network ports</h2>
-<p>When a container app declares service ports, rumahl OS assigns a fixed host port on this device for each declared port and protocol. The app’s requested port is only a hint shown in the app settings; it is not bound automatically.</p>
+<p>Network ports are configured for container apps under <strong>Settings → Apps → &lt;app&gt; → Network ports</strong>. Each known internal container port is shown with its mapping: the port the app listens on inside its container, the dynamic host port assigned by rumahl OS, an optional static host port, and whether the port may be reached without sign-in.</p>
+${table(['Port', 'Meaning'], [
+  ['<strong>Container port</strong>', 'The internal port the app listens on inside its container — for example <code>8123</code> for Home Assistant. It can come from the signed manifest, the app’s declared HTTP endpoint, or a custom entry you add yourself.'],
+  ['<strong>Dynamic host port</strong>', 'The OS-assigned port in <code>20000–29999</code> on this device. Every known container port gets one automatically; it avoids other apps’ ports, the OS ports and app proxy ports.'],
+  ['<strong>Static host port</strong>', 'Optional additional host port between 1 and 65535. The dynamic and static ports are forwarded at the same time. Leave it empty to use only the dynamic port.'],
+  ['<strong>Without sign-in</strong>', 'Off by default: the app host requires a valid rumahl OS session or launch lease. When enabled, the port is reachable from the network without signing in to rumahl OS.'],
+])}
 <ul>
-  <li><strong>Automatic ports:</strong> OS-assigned ports stay in the unprivileged range <code>20000–29999</code> and avoid every other app’s ports, the OS shell ports and app proxy ports. Each port supports TCP and UDP as declared, and an app can declare several ports.</li>
-  <li><strong>Manual ports:</strong> in the app’s <strong>Settings → Network ports</strong> you can replace an automatic assignment with a manual port between 1 and 65535, including ports below 1024 when the OS permits it. Ports 80 and 443 are reserved for the OS and rejected. A manual choice is stored per installation; <strong>Use automatic</strong> returns to the OS-assigned port.</li>
-  <li><strong>Apply immediately:</strong> saving ports restarts a running app so the forwarding changes at once. Invalid input is rejected before saving.</li>
-  <li><strong>No declared ports:</strong> the section explains that the app declares none rather than showing an empty form.</li>
+  <li><strong>Reserved OS ports:</strong> <code>80</code> and <code>443</code> are reserved for rumahl OS and are rejected as static host ports.</li>
+  <li><strong>Dynamic + static together:</strong> each internal container port always has its dynamic host port and may additionally have one static host port. Both mappings are active at the same time; a requested host port from the manifest is only a hint/placeholder and is not bound automatically.</li>
+  <li><strong>Custom internal ports:</strong> an app does not need to declare a port in its manifest. Add a container port with its service, internal port and TCP/UDP protocols; remove it again later. Custom entries are stored per installation.</li>
+  <li><strong>Protected by default:</strong> installed apps and their published ports are behind the authenticated app host. An app may request unauthenticated access for a port, but it is only granted with your approval. You can also enable or disable <strong>Without sign-in</strong> manually for any port and choose <strong>All interfaces</strong> or a specific multi-select of network interfaces. Changes are saved per installation.</li>
+  <li><strong>Apply immediately:</strong> saving ports restarts a running app so the runtime mapping updates at once. Invalid input, duplicate host ports, reserved ports <code>80</code>/<code>443</code> and incomplete interface selections are rejected before saving.</li>
+  <li><strong>No declared ports:</strong> the section still lets you add a custom internal container port; it does not rely on the manifest having declared one.</li>
 </ul>
+${callout('note', 'What “reachable without sign-in” means', 'Without the switch, requests through an app port need a signed-in rumahl OS session, even when the port is open on the network. With the switch, the selected host ports bypass the sign-in gate on the chosen interfaces while it stays enabled. The app itself remains sandboxed and keeps its permissions.')}
 
 <h2 id="shared">Shared services</h2>
 <p>Some server apps need a database or cache. Instead of forcing every app to carry its own copy, rumahl OS supports <strong>shared service providers</strong> — signed standalone apps such as <code>service.postgresql</code> and <code>service.valkey</code>. A provider is an always-on app with no window, managed under Settings → Apps and Activity Manager like any other service.</p>

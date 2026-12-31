@@ -11,12 +11,13 @@ export const osRecovery = {
 <p class="eyebrow">rumahl OS · Recovery</p>
 <h1>The rumahl Recovery Environment.</h1>
 <p class="doc-lead">The Recovery Environment (RRE) is a separate, independent surface for diagnosing and repairing the device when rumahl OS or an app is not working. It exists in two deliberately different forms: Live recovery while rumahl OS is running, and Boot recovery with full root access from the boot menu.</p>
-<div class="doc-meta"><span>12 min read</span><span>Updated 26 December 2026</span><span>Live RRE · Boot RRE · backups · repair</span></div>
+<div class="doc-meta"><span>12 min read</span><span>Updated 31 December 2026</span><span>Live RRE · Boot RRE · backups · repair</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="access">Opening recovery</h2>
 <p>Open the Recovery Environment from the command palette with <strong>RRE · rumahl Recovery Environment</strong>, from the <code>Ctrl+Alt+E</code> shortcut, or directly at <code>/recovery</code>. When rumahl OS fails during start, shutdown or a platform outage, the browser is sent there automatically.</p>
 <p>Recovery has its own password, chosen during device setup and independent of every rumahl OS account. Keep it somewhere offline: the recovery password is the only key to the Recovery Environment, and it is not the same as your administrator password. Recovery sessions are separate cookies with a lockout after too many wrong attempts, and <strong>Lock recovery session</strong> ends the current session.</p>
+<p>Live recovery can also be reached from outside the local network through a forwarded public host while the normal shell keeps rejecting that host. Opened from the shell, the recovery exit dialog asks whether to leave recovery only or sign out of rumahl OS and exit.</p>
 
 <h2 id="live-boot">Live and Boot recovery</h2>
 ${table(['Area', 'Live rumahl Recovery Environment', 'Boot rumahl Recovery Environment'], [

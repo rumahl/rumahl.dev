@@ -36,7 +36,7 @@ function guideCard(href, iconName, label, title, body) {
 
 export const home = {
   title: 'rumahl.dev — build apps, stores and integrations for rumahl OS',
-  description: 'The developer platform for rumahl OS. Start a local shell, build a first app, send notifications, connect services and look up the exact bridge, manifest and API contracts.',
+  description: 'The developer platform for rumahl OS. Start a local shell, build apps, themes and your own community or private store, and look up the exact bridge, manifest and API contracts.',
   slug: 'home',
   bodyClass: 'home',
   canonical: '/',
@@ -53,7 +53,7 @@ export const home = {
       </div>
       <div class="page-tags">
         <span class="rwds-tag">Open source · Apache-2.0</span>
-        <span class="rwds-tag">rumahl OS 1.0.32 · in active development</span>
+        <span class="rwds-tag">rumahl OS 1.0.65 · in active development</span>
         <span class="rwds-tag">npm 0.1.0</span>
       </div>
     </div>
@@ -72,7 +72,7 @@ export const home = {
   </div>
   <div class="content-grid home-path-grid">
     ${pathCard('/docs/apps/', 'apps', 'Apps', 'Build experiences for every shell', 'Web, container, streamed and signed system packages share one signed package model, permissions and consent. Start with a web app in minutes.', 'Explore Apps')}
-    ${pathCard('/docs/stores/', 'stores', 'Stores', 'Create your own distribution source', 'Publish to the public store or host a signed catalog of your own. The OS Store stays the frontend.', 'Explore Stores')}
+    ${pathCard('/docs/stores/', 'stores', 'Stores', 'Create your own distribution source', 'Publish to the public store or turn a GitHub repository into your own community or private homelab store. The OS Store stays the frontend.', 'Explore Stores')}
     ${pathCard('/docs/themes/', 'themes', 'Themes', 'Give rumahl OS a different personality', 'Author RUI themes with semantic tokens, light and dark modes and safe parameters. Distribute through the same store.', 'Explore Themes')}
     ${pathCard('/docs/integrations/', 'platform', 'Integrations', 'Connect services without replacing them', 'Integrate Home Assistant, Nextcloud or a local service over consented HTTP, OAuth/OIDC and provider capabilities.', 'Explore Integrations')}
   </div>
@@ -148,6 +148,8 @@ pnpm --dir frontend dev
     ${guideCard('/docs/weather-warnings/', 'info', 'Warnings', 'Publish weather warnings', 'Register as a weather-warning source and publish bounded OS-owned alerts.')}
     ${guideCard('/docs/shell-surfaces/', 'layer', 'Surfaces', 'Add a shell surface', 'Declare a companion card or isolated panel in the signed manifest.')}
     ${guideCard('/docs/streams/', 'desktop', 'Streaming', 'Stream a desktop app', 'Use streamPresentation, the Display Engine and the RLR/upstream contract.')}
+    ${guideCard('/docs/community-store/', 'store', 'Build your own store', 'Run a community or homelab store from GitHub', 'Store index, packages and themes in one repository, with optional storefront and two separate security pipelines.')}
+    ${guideCard('/docs/custom-apps/', 'package', 'Custom apps', 'Install a local app ZIP', 'Package, icon and consent rules for custom apps outside a marketplace.')}
     ${guideCard('/docs/publisher-signing/', 'key', 'Publishing', 'Sign with your own key', 'Download rumahl-package, register your publisher key and sign releases.')}
   </div>
 </section>

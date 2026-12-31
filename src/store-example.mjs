@@ -11,7 +11,7 @@ export const storeExample = {
 <p class="eyebrow">Stores · tutorial</p>
 <h1>A complete store source.</h1>
 <p class="doc-lead">One repository that produces signed packages, a valid <code>store.json</code>, a custom storefront and a GitHub source. This is the smallest end-to-end shape that works in rumahl OS.</p>
-<div class="doc-meta"><span>12 min read</span><span>Updated 26 November 2026</span><span>Static hosting · GitHub</span></div>
+<div class="doc-meta"><span>12 min read</span><span>Updated 31 December 2026</span><span>Static hosting · GitHub</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="target">What you will build</h2>
@@ -216,6 +216,7 @@ ${code('bash', `scripts/dev-example-store.sh
 <h2 id="next">Next</h2>
 <ul>
   <li><a href="/docs/publish/">Publish an app</a> — the package document in detail.</li>
+  <li><a href="/docs/community-store/">Build your own store</a> — community/private store workflow, curation and security pipelines.</li>
   <li><a href="/docs/storefront/">Build a custom storefront</a> — the external website contract.</li>
   <li><a href="/docs/store-guidelines/">Store guidelines</a> — the rules for every source.</li>
   <li><a href="/docs/review/">Review & release</a> — preflight and rollback.</li>

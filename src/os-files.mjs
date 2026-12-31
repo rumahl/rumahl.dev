@@ -11,7 +11,7 @@ export const osFiles = {
 <p class="eyebrow">rumahl OS · Files</p>
 <h1>Your files, in real home folders.</h1>
 <p class="doc-lead">Files is the file browser for the account’s Linux home and, in advanced mode, the protected system and app data areas. It is also the file picker used by the OS and installed apps.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 26 December 2026</span><span>Personal files · file picker</span></div>
+<div class="doc-meta"><span>8 min read</span><span>Updated 31 December 2026</span><span>Personal files · file picker</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="locations">Locations</h2>
@@ -36,7 +36,7 @@ ${table(['Location', 'What it contains'], [
 
 <h2 id="actions">Create, edit and manage</h2>
 ${table(['Action', 'Details'], [
-  ['Upload', 'Use the upload button, drag files from the desktop or use the topbar action. Progress is shown for each upload; files must match the active selection filter when one is used.'],
+  ['Upload', 'Use the upload button, drag files from the desktop or use the topbar action. Uploads stream to disk without a fixed transport body limit and show progress; the default per-file and account limits are unlimited and bounded by free space, unless an administrator sets a file cap or quota. Files must match the active selection filter when one is used.'],
   ['New folder / new file', 'Create directly in the current writable folder. Inline rename keeps the extension selected when appropriate.'],
   ['Rename, move, delete', 'Context menu, desktop drag or keyboard shortcuts. Deletes ask for confirmation; non-empty folders are not removed silently.'],
   ['Download', 'Download a file from personal storage to the browser.'],

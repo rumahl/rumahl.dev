@@ -11,7 +11,7 @@ export const personalFiles = {
 <p class="eyebrow">Apps · guide · files</p>
 <h1>Access personal files the user chooses.</h1>
 <p class="doc-lead">An app never browses a folder or learns a host path. It asks the shell to open the OS file picker, receives IDs for the exact files the user selected, then reads or writes only those files through the platform.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 27 December 2026</span><span>Web apps · Bridge v1</span></div>
+<div class="doc-meta"><span>8 min read</span><span>Updated 31 December 2026</span><span>Web apps · Bridge v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 ${callout('important', 'Quick answer', 'Declare <code>rumahl.files.read</code> and/or <code>rumahl.files.write</code> with scope <code>user-selected</code>. Call <code>rumahl.call("os.files.request", { access: "read" })</code>, keep the returned file IDs, then call <code>os.files.read</code> with <code>{ key }</code> or <code>os.files.write</code> with <code>{ key, contentBase64 }</code>.')}
@@ -88,7 +88,7 @@ ${table(['Rule', 'Value'], [
   ['Write params', '<code>{ key, contentBase64 }</code>'],
   ['Write result', '<code>{ name, size }</code>'],
   ['Bridge content cap', '12 MiB decoded bytes per read or write (base64 expands by about one third)'],
-  ['Platform route cap', '16 MiB per raw HTTP file write'],
+  ['Platform file routes', 'Personal and shell-workspace file routes stream to disk without a fixed transport body cap; the default file/account limits are unlimited and bounded by free space, unless an administrator sets a per-file cap or quota'],
   ['Grant resources', 'Up to 64 file IDs in one grant issue (the picker creates one grant for the selected set)'],
   ['Wrong or malformed params', '<code>invalid-params</code> before the shell handles the request'],
 ])}
@@ -120,11 +120,11 @@ ${table(['Layer', 'Failure', 'Meaning'], [
 <p>Installed app iframes must use the bridge. The shell and a trusted same-origin client can inspect the same resources through the session-authenticated API:</p>
 ${table(['Route', 'Purpose'], [
   ['<code>GET/POST/PUT/DELETE /api/v1/files</code>', 'List, create, move/rename or remove personal files; uses file IDs and <code>parent=root</code>'],
-  ['<code>GET/PUT /api/v1/files/content</code>', 'Download or replace personal file bytes (16 MiB body limit)'],
+  ['<code>GET/PUT /api/v1/files/content</code>', 'Download or replace personal file bytes (streamed; bounded by per-file policy, account quota and free space)'],
   ['<code>PUT /api/v1/files/permissions</code>', 'Change personal-file permissions'],
   ['<code>GET/PUT /api/v1/shell/apps/{id}/grants</code>', 'Read requests/grants or issue an explicit file grant'],
   ['<code>DELETE /api/v1/shell/apps/{id}/grants/{grant}</code>', 'Revoke one grant'],
-  ['<code>GET/PUT /api/v1/shell/apps/{id}/files/content</code>', 'Read or write a granted file for an installation'],
+  ['<code>GET/PUT /api/v1/shell/apps/{id}/files/content</code>', 'Read or write a granted file for an installation (16 MiB write body limit)'],
 ])}
 <p>Every app/file route requires the live session cookie, exact origin on mutation, and the <code>installationId</code> query parameter where applicable. Uninstall revokes grants and consents; app updates keep them. See the <a href="/docs/api/#files">API reference</a> for all routes.</p>
 

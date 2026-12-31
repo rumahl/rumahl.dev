@@ -11,7 +11,7 @@ export const certification = {
 <p class="eyebrow">Stores · trust</p>
 <h1>Certification and trust.</h1>
 <p class="doc-lead">The store verifies package signatures, GitHub developer identity and source trust. That verified identity plus the signed package is the certification surface today. It is not an independent security audit of the app's behaviour.</p>
-<div class="doc-meta"><span>7 min read</span><span>Updated 7 December 2026</span><span>Developer verification · signed packages</span></div>
+<div class="doc-meta"><span>8 min read</span><span>Updated 31 December 2026</span><span>Developer verification · signed packages</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="answers">Short answers</h2>
@@ -23,6 +23,7 @@ ${table(['Question', 'Current answer'], [
   ['Is there an independent security certification?', '<strong>No.</strong> There is no independent authority, audit evidence or security certification schema today.'],
   ['Can a publisher or key be revoked?', '<strong>Yes.</strong> The trust store blocks install, update and launch; revoked apps can still be stopped and uninstalled.'],
   ['Can a store grant permissions?', '<strong>No.</strong> Only the platform and the user consent path can.'],
+  ['Is a local custom ZIP app reviewed?', '<strong>No.</strong> It is installed only with explicit custom-app consent, may be unsigned, and never gets a store trust badge. Runtime isolation and permissions still apply.'],
 ])}
 ${callout('warning', '“Verified developer” is not “certified app”', 'A GitHub-verified developer shows that a maintainer checked the account and organization at a point in time. A signed package shows the signer and integrity. Neither is a security review. Do not present either as a certified app.')}
 

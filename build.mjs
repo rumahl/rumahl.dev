@@ -14,7 +14,9 @@ import {osActivity} from './src/os-activity.mjs';
 import {osSettings} from './src/os-settings.mjs';
 import {osRecovery} from './src/os-recovery.mjs';
 import {apps} from './src/apps.mjs';
+import {customApps} from './src/custom-apps.mjs';
 import {stores} from './src/stores.mjs';
+import {communityStore} from './src/community-store.mjs';
 import {platform} from './src/platform.mjs';
 import {deviceSetup} from './src/device-setup.mjs';
 import {quickstart} from './src/quickstart.mjs';
@@ -80,7 +82,7 @@ if (resolve(out) !== resolve(root)) {
   await cp(join(root, 'assets'), join(out, 'assets'), {recursive: true});
 }
 const written = [];
-const docs = [docsIndex, agents, os, osDesktop, osFiles, osEditor, osTerminal, osStore, osActivity, osSettings, osRecovery, apps, stores, themes, platform, status, deviceSetup, quickstart, architecture, buildApp, guides, notifications, settingsSecrets, networkRequests, appToApp, personalFiles, weatherWarnings, shellSurfaces, shellEvents, streams, appDiagnostics, publisherSigning, reference, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
+const docs = [docsIndex, agents, os, osDesktop, osFiles, osEditor, osTerminal, osStore, osActivity, osSettings, osRecovery, apps, customApps, stores, communityStore, themes, platform, status, deviceSetup, quickstart, architecture, buildApp, guides, notifications, settingsSecrets, networkRequests, appToApp, personalFiles, weatherWarnings, shellSurfaces, shellEvents, streams, appDiagnostics, publisherSigning, reference, appPackages, appHosting, appLifecycle, integrations, permissions, identity, themeAuthoring, themeTokens, themePackages, secrets, storageUpdates, runtimeKinds, shellUi, testing, store, storefront, storeGuidelines, storeExample, publish, review, certification, api, apiExamples, bridgeReference, sdks, troubleshooting, versioning, changelog, contributing];
 
 async function write(relative, body) {
   const file = join(out, relative);
@@ -205,7 +207,7 @@ ${groupedPages.filter((group) => group.docs.length).map((group) => `## ${group.l
 - [Full documentation](https://rumahl.dev/llms-full.txt): Every page in one text file.
 - [Sitemap](https://rumahl.dev/sitemap.xml): Canonical URLs.
 
-The project is in active development. The public app catalog and storefront are live. A UEFI disk image can be flashed; rumahl OS 1.0.32 includes the five-step web setup, local Linux accounts, the Store and Activity Manager, Live and Boot recovery environments, and signed A/B system updates with schema backup and rollback. Hardware acceptance, a production installer, full-disk encryption, Secure Boot enforcement and a support promise are still pending.
+The project is in active development. The public app catalog and storefront are live. A UEFI disk image can be flashed; rumahl OS 1.0.65 includes the five-step web setup, local Linux accounts, the Liquid Glass and Old Glass shell, the Store and Activity Manager, custom ZIP apps, Live and Boot recovery environments, and signed A/B system updates with schema backup and rollback. Hardware acceptance, a production installer, full-disk encryption, Secure Boot enforcement and a support promise are still pending.
 `;
 await write('llms.txt', compactIndex);
 

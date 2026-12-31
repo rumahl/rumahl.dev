@@ -16,8 +16,8 @@ export const api = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>API reference</span></div>
 <p class="eyebrow">Reference · HTTP</p>
 <h1>API reference.</h1>
-<p class="doc-lead">Every documented rumahl OS HTTP route in one place: setup and shell state, system controls, apps and logs, files, consent, streams, store sources, weather warnings, admin, recovery and OIDC. The 1.0.32 source tree is the source of truth.</p>
-<div class="doc-meta"><span>Current release</span><span>Updated 27 December 2026</span><span>HTTP API · Bridge v1</span></div>
+<p class="doc-lead">Every documented rumahl OS HTTP route in one place: setup and shell state, system controls, apps and logs, files, consent, streams, store sources, weather warnings, admin, recovery and OIDC. The 1.0.65 source tree is the source of truth.</p>
+<div class="doc-meta"><span>Current release</span><span>Updated 31 December 2026</span><span>HTTP API · Bridge v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="authorization">One authorization boundary</h2>
@@ -124,7 +124,7 @@ ${group('System and updates', 'System information, storage, power, network confi
 <h2 id="files">Files and workspace</h2>
 ${group('Files', 'Personal files are addressed by opaque IDs; shell workspace files use named areas. Both stay behind the session, origin, quota and per-file policy checks.', [
   ['GET/POST/PUT/DELETE', '/api/v1/files', 'List, create, move/rename or remove personal files'],
-  ['GET/PUT', '/api/v1/files/content', 'Download or replace personal file content (16 MiB)'],
+  ['GET/PUT', '/api/v1/files/content', 'Download or replace personal file content (streamed; policy/quota-bound)'],
   ['PUT', '/api/v1/files/permissions', 'Change personal-file permissions'],
   ['GET/POST/PUT/DELETE', '/api/v1/shell/fs', 'List, create, rename or remove shell-visible entries'],
   ['GET/PUT', '/api/v1/shell/fs/content', 'Read or write shell-visible file content'],
@@ -139,7 +139,7 @@ ${group('Apps', 'The catalog is session-filtered. Launch, settings, diagnostics,
   ['GET', '/api/v1/shell/apps/status', 'Runtime state for catalog apps; optional <code>?usage=true</code>'],
   ['GET', '/api/v1/shell/apps/operations', 'Recent app operations for the caller'],
   ['GET', '/api/v1/shell/apps/operations/{id}', 'Operation progress, stage log, result and error'],
-  ['POST', '/api/v1/shell/apps/import', 'Import a verified signed package (64 MiB body)'],
+  ['POST', '/api/v1/shell/apps/import', 'Import a verified signed package or a consented custom ZIP via installOrigin=“custom” + allowUnsigned (64 MiB body)'],
   ['POST', '/api/v1/shell/apps/{id}/launch', 'Authorize launch; returns web lease or stream session'],
   ['DELETE', '/api/v1/shell/apps/{id}', 'Uninstall an app (optional <code>cascade</code>)'],
   ['GET', '/api/v1/shell/apps/{id}/dependents', 'Apps depending on this installation/capability'],
@@ -152,7 +152,7 @@ ${group('Apps', 'The catalog is session-filtered. Launch, settings, diagnostics,
   ['GET', '/api/v1/shell/apps/{id}/image', 'Recorded image environment diagnostics'],
   ['GET/PUT', '/api/v1/shell/apps/{id}/environment', 'Read or replace custom environment variables'],
   ['GET/PUT', '/api/v1/shell/apps/{id}/lifecycle', 'Read or override on-demand/always-on lifecycle'],
-  ['GET/PUT', '/api/v1/shell/apps/{id}/ports', 'Read or override fixed OS ports'],
+  ['GET/PUT', '/api/v1/shell/apps/{id}/ports', 'Read or update dynamic/static host mappings, custom internal ports and unauthenticated interface access (portsVersion 1)'],
   ['GET/PUT', '/api/v1/shell/apps/{id}/memory', 'Read or set the per-app memory limit'],
   ['GET', '/api/v1/shell/apps/{id}/subapps', 'Installed sub-apps for a streamed parent app'],
   ['POST', '/api/v1/shell/capabilities/invoke', 'Invoke a declared capability through the platform'],
@@ -219,7 +219,7 @@ ${group('Admin', 'Requires an administrator actor. Local users, sessions, groups
 ])}
 
 <h2 id="recovery">Recovery API</h2>
-<p>The recovery environment is served directly by Rust and does not need the React desktop or SSR renderer. Host power and maintenance actions require the recovery password, separate recovery broker, peer-UID checks and operator allowlist.</p>
+<p>The recovery environment is served directly by Rust and does not need the React desktop or SSR renderer. Live recovery is also reachable on a forwarded public host; the shell keeps rejecting that host. Host power and maintenance actions require the recovery password, separate recovery broker, peer-UID checks and operator allowlist.</p>
 ${group('Recovery', '', [
   ['GET', '/recovery', 'Recovery page'],
   ['GET', '/recovery.js', 'Recovery client'],
@@ -285,6 +285,6 @@ ${table(['Method', 'Purpose'], [
   <li>Do not retry a denied mutation with a different origin or a cached private response.</li>
   <li>App operation failures carry a structured <code>error.code</code>, <code>error.detail</code> and <code>error.retryable</code>.</li>
 </ul>
-${callout('important', 'The source checkout wins', 'This page tracks the 1.0.32 development source. When a route changes, update the API reference together with the platform code and tests.')}
+${callout('important', 'The source checkout wins', 'This page tracks the 1.0.65 development source. When a route changes, update the API reference together with the platform code and tests.')}
 </div>`,
 };

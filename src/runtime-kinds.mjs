@@ -10,8 +10,8 @@ export const runtimeKinds = {
   content: `<div class="breadcrumb"><a href="/">rumahl.dev</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Runtime kinds</span></div>
 <p class="eyebrow">Apps · runtimes</p>
 <h1>Web, container, upstream/RLR and native system packages.</h1>
-<p class="doc-lead">Web, container and signed system packages share signed packages and the OS Store, while rumahl Linux Runtime (RLR) runs classic Linux apps through signed upstream distributions and the Display Engine. They differ in isolation, launch surface and which capabilities exist. This page states what ships in the 1.0.32 line and what is still missing or alpha.</p>
-<div class="doc-meta"><span>12 min read</span><span>Updated 27 December 2026</span><span>Current release</span></div>
+<p class="doc-lead">Web, container and signed system packages share signed packages and the OS Store, while rumahl Linux Runtime (RLR) runs classic Linux apps through signed upstream distributions and the Display Engine. They differ in isolation, launch surface and which capabilities exist. This page states what ships in the 1.0.65 line and what is still missing or alpha.</p>
+<div class="doc-meta"><span>12 min read</span><span>Updated 31 December 2026</span><span>Current release</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 ${callout('important', 'Status labels', '<strong>Web · available</strong>: signed package, sandboxed frame, launch lease and bridge. <strong>Container · available</strong>: signed package with an embedded image or digest-pinned runtime services, private network, HTTP endpoint readiness, app-host proxy and shared service providers. <strong>Native · system-only</strong>: reserved for signed rumahl system apps/services verified by the separate system trust store; ordinary apps are rejected. <strong>Upstream/RLR · alpha</strong>: signed vendor distribution installed into a per-installation rootfs and streamed through the Display Engine. <strong>Store/Themes/Trust</strong> remain as described below; independent security certification and a support promise do not exist yet.')}
@@ -122,7 +122,9 @@ ${code('json', `{
 }`, 'consumer service stack manifest excerpt')}
 <p>Existing packages that use a standard upstream image are matched by repository or declared <code>serviceKind</code>. A fork with a custom image stays dedicated to the app that ships it unless it has a matching provider.</p>
 <ul>
-  <li>Launch is authorized for one live account, installation and lease; the app host sets a <code>__Host-</code> launch cookie and redirects to the declared endpoint.</li>
+  <li>Launch is authorized for one live account, installation and lease; the app host sets a <code>__Host-</code> launch cookie and redirects to the declared endpoint. Every subsequent app-host request still requires a valid rumahl OS session or a session-bound launch lease, so apps and their ports are not directly reachable without sign-in.</li>
+  <li><strong>Container ports:</strong> every known internal container port — manifest <code>ports[]</code>, the declared HTTP endpoint (for example Home Assistant <code>8123</code>) or a user-added custom internal port — gets a dynamic OS host port in <code>20000–29999</code>. A user can optionally add a static host port; dynamic and static mappings are active together. Ports <code>80</code> and <code>443</code> are reserved for rumahl OS. Custom internal ports can be added or removed in the app settings without a manifest change.</li>
+  <li><strong>Public unauthenticated access is opt-in:</strong> an app may request it for any port, but the user must approve it; the user can also turn it on or off manually for any port. When enabled, the user chooses all host interfaces or a specific multi-select list. Denied, malformed or missing interface choices fail closed.</li>
   <li>Containers are read-only, non-root, capability-free, <code>no-new-privileges</code>, PID- and memory-limited, with a private data mount.</li>
   <li>Egress is isolated unless the manifest requests a network permission class (<code>com.rumahl.os.network</code>, <code>.private</code>, <code>.internal</code>).</li>
   <li>Activation waits for the declared endpoint and optional health path; an unreachable service is stopped instead of being left running behind a broken route.</li>

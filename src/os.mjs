@@ -51,7 +51,7 @@ export const os = {
       <a class="rwds-button" data-variant="secondary" href="/docs/os-desktop/">Explore the desktop</a>
     </div>
     <div class="page-tags">
-      <span class="rwds-tag" data-tone="accent">rumahl OS 1.0.32 · in development</span>
+      <span class="rwds-tag" data-tone="accent">rumahl OS 1.0.65 · in development</span>
       <span class="rwds-tag">Local accounts</span>
       <span class="rwds-tag">A/B updates</span>
       <span class="rwds-tag">Live &amp; boot recovery</span>
