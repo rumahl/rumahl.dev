@@ -51,7 +51,7 @@ A separate, model-readable documentation surface. Same source as the human docs,
 
 - Never claim an independent security certification, a support promise or a general self-service submission flow exists. GitHub developer verification exists in the store.
 
-- The public store is store.rumahl.com; its catalog API is at /api/catalog and is separate from github.com/rumahl/apps, which serves downloads and updates. Themes use the same store.
+- The public store is store.rumahl.com; its catalog API is at /api/catalog and is separate from github.com/rumahl/apps, which serves downloads and updates. Themes use the same store. A community or private homelab store can be a GitHub repository with store.json; custom ZIP apps are local and require explicit consent.
 
 - rumahl OS is a full browser-based desktop OS over Linux. The user guide for the desktop, built-in apps, Store, Activity Manager, Settings, recovery and updates lives in the rumahl OS area at /docs/os/; developer contracts stay in Apps, Stores, Themes and Platform.
 
@@ -62,7 +62,7 @@ A separate, model-readable documentation surface. Same source as the human docs,
 
 ## Current status
 
-rumahl OS is in development; the current development image is 1.0.32. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and signed system packages are implemented, including trust revocation; streamed apps and rumahl Linux Runtime (RLR) are implemented as early/alpha paths through the Display Engine. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI disk image can be flashed with `flash.sh` and boots into a console setup screen and a five-step web setup wizard; there is no production installer media yet. The image has local Linux accounts shared with `tty1`, Desktop/Launcher/Mobile shell modes, built-in Files, Editor, Terminal, Store, Activity Manager, Activitys and Settings apps, shared service providers (PostgreSQL and Valkey), HTTP/HTTPS on 80 and 443 in parallel, always-available Live Recovery with a web-guard fallback and a Boot Recovery Environment with root console and web root terminal, signed A/B update bundles with schema backup, sequential update chains, explicit restart and rollback, and a 20 GiB data partition that grows automatically. Hardware acceptance, full-disk encryption, Secure Boot enforcement, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity.
+rumahl OS is in development; the current development image is 1.0.65. The developer server runs the real Rust platform and the React shell. The API reference is generated from the current release. Web, container and signed system packages are implemented, including trust revocation; streamed apps and rumahl Linux Runtime (RLR) are implemented as early/alpha paths through the Display Engine. The public store is live at store.rumahl.com (deployed on Vercel), with downloads and updates from github.com/rumahl/apps. A UEFI disk image can be flashed with `flash.sh` and boots into a console setup screen and a five-step web setup wizard; there is no production installer media yet. The image has local Linux accounts shared with `tty1`, Desktop/Launcher/Mobile shell modes, built-in Files, Editor, Terminal, Store, Activity Manager, Activitys and Settings apps, shared service providers (PostgreSQL and Valkey), HTTP/HTTPS on 80 and 443 in parallel, always-available Live Recovery with a web-guard fallback and a Boot Recovery Environment with root console and web root terminal, signed A/B update bundles with schema backup, sequential update chains, explicit restart and rollback, and a 20 GiB data partition that grows automatically. Hardware acceptance, full-disk encryption, Secure Boot enforcement, independent security certification and a support promise are not released. The store can show a GitHub-verified developer identity. The shell includes Liquid Glass and Old Glass variants, configurable glass widgets with quality/video controls, natural mobile touch behavior, titlebar recovery when a window leaves the visible screen, custom ZIP apps with explicit consent, per-container-port dynamic and static host ports with authenticated app access and opt-in unauthenticated interface selection, and public Live Recovery access. Community and private homelab stores can be built from a GitHub repository; local custom apps install from a ZIP without a store.
 
 ## Documentation areas
 
@@ -71,10 +71,10 @@ rumahl OS is in development; the current development image is 1.0.32. The develo
 | Area | What it covers |
 | --- | --- |
 | rumahl OS | Setup and networking, desktop, files, editor, terminal, Store and apps, Activity Manager and logs, Settings, recovery, storage and updates |
-| Apps | Build, package, host, connect, APIs and SDKs — the largest developer area |
+| Apps | Build, package, custom ZIP apps, host, connect, APIs and SDKs — the largest developer area |
 | Guides | Task recipes: notifications, settings, HTTP, personal files, weather warnings, diagnostics, surfaces, streaming and app-to-app capabilities |
 | Reference | Lookup tables for bridge methods, permissions, manifest fields, routes, shell events, limits and errors |
-| Stores | Sources, custom storefronts, publishing and trust |
+| Stores | Sources, community/private stores, custom storefronts, publishing and trust — see Build your own store |
 | Themes | RUI authoring, tokens, packaging and install |
 | Platform | Architecture, identity, data and shell contracts |
 
@@ -126,6 +126,7 @@ Product, documentation and site changes for rumahl.dev, including the rumahl OS 
 
  Developer platform
  Newest first
+ rumahl OS 1.0.65
  npm · 0.1.0
 
 
@@ -135,13 +136,47 @@ Product, documentation and site changes for rumahl.dev, including the rumahl OS 
 
 
 
- 16 entries
+ 17 entries
  Filter in the sidebar
 
 
 
 
- 26 Dec 2026 Latest
+ 31 Dec 2026 Latest
+
+ Site Docs Apps Stores Platform
+
+
+## rumahl OS 1.0.65 docs, Build your own store, custom apps and two security pipelines
+
+
+
+The documentation now follows the 1.0.65 development image and opens software distribution to the community: a GitHub repository is enough to run a Community Store or a private homelab store with your own apps, themes and packages, with an optional own storefront later.
+
+
+
+- New guide [Build your own store](/docs/community-store/): create a working store from one GitHub repository, publish `store.json`, package documents, apps and themes, run it privately for a homelab or publicly with community curation, and add a static or self-hosted storefront when wanted.
+
+- New guide [Custom apps and local ZIP installs](/docs/custom-apps/): explicit unsigned consent, 64 MiB ZIP/limit details, icon extraction, clean install without a marketplace and why custom apps stay outside store review but inside runtime permissions.
+
+- Security checks are now documented as two separate pipelines: automated read-only integrity validation for every submission, and a separate privileged Security & trust review for publisher keys, admissions, tooling and advisories. The split is explained for the public store and for your own repository.
+
+- Updated the OS guide for the 1.0.65 features: Liquid Glass and Old Glass with Old Glass Color, configurable glass widgets, titlebar recovery on refresh or monitor change, natural mobile touch, and the new app port model.
+
+- App port documentation now covers internal container ports, dynamic OS ports plus optional static host ports at the same time, custom internal ports, protected app-host access and opt-in unauthenticated access with interface selection; ports 80/443 are reserved.
+
+- Update and PWA docs now state that the web shell never updates separately — it ships inside the OS slot — and explain the one-time legacy service-worker recovery on upgrades.
+
+- File docs now reflect streamed uploads/downloads without a fixed transport body cap (bounded by admin policy, account quota and free space), while the app bridge keeps its own content cap.
+
+- Updated project status, runtime kinds, API reference, API guide, versioning, store contract, storefront, review, certification, agent docs and `llms.txt` to the 1.0.65 implementation and the private/community store model.
+
+ [Build your own store](/docs/community-store/)[Custom apps](/docs/custom-apps/)[Two security pipelines](/docs/review/#pipelines)[Project status](/docs/status/)
+
+
+
+
+ 26 Dec 2026
 
  Site Docs rumahl OS Platform
 
@@ -169,7 +204,7 @@ rumahl.dev now mirrors the operating system people actually use in rumahl OS 1.0
 
 
 
- 11 Dec 2026 Latest
+ 11 Dec 2026
 
  Apps Stores Docs
 
@@ -703,7 +738,7 @@ rumahl OS boots into a browser-based desktop with your local accounts, files, ap
  [Explore the desktop](/docs/os-desktop/)
 
 
- rumahl OS 1.0.32 · in development
+ rumahl OS 1.0.65 · in development
  Local accounts
  A/B updates
  Live & boot recovery
@@ -974,11 +1009,11 @@ The same account can use the desktop shell in three layouts. The shell mode is a
 | --- | --- |
 | Desktop | A wallpaper with desktop icons, optional widgets, a top bar and a dock or taskbar. Windows float, snap or maximize inside the workspace. |
 | Launcher | A phone/tablet-style home surface with pages, folders, an app drawer and card view. Apps still run in the same window layer. |
-| Mobile | A compact layout with touch-sized controls and a bottom navigation island. It adapts the same apps and settings pages to small screens. |
+| Mobile | A compact layout with natural touch gestures, touch-sized controls and a bottom navigation island. It adapts the same apps and settings pages to small screens. |
 
 
 
-Change the mode in **Settings → Display**. Widgets, folders, pinned items and window placement are saved as workspace preferences on the device or account.
+Change the mode in **Settings → Display**. Widgets, folders, pinned items and free grid cells for desktop/launcher icons are saved in the account workspace and follow the account to other devices; open windows and their positions stay device-specific.
 
 ## Windows and multitasking
 
@@ -989,6 +1024,8 @@ Change the mode in **Settings → Display**. Widgets, folders, pinned items and 
 - **Window controls:** minimize, maximize/restore and close. The always-on window menu offers close, resize, snap and management actions without hiding the titlebar.
 
 - **Snapping and placement:** snap windows left or right, keep a floating size or maximize to the workspace. Available space respects widgets and the dock clearance setting.
+
+- **Titlebar recovery:** floating windows may be moved freely, including partially off-screen, but if the titlebar leaves the visible desktop (for example after a shell refresh, an accidental drag, a rotation or opening a window last used on a larger monitor) rumahl OS automatically centers it in the visible work area. Opening a window from a large desktop on a phone or narrow screen fits and centers it instead of leaving the titlebar unreachable.
 
 - **Task switching:** use the dock or taskbar and its window previews to focus open windows; minimizing hides a window without stopping the app.
 
@@ -1006,7 +1043,7 @@ Change the mode in **Settings → Display**. Widgets, folders, pinned items and 
 
 - **Desktop shortcuts:** open an app, open a folder or create app folders. Show or hide shortcuts from the desktop menu and reset the arrangement if needed.
 
-- **Widgets:** desktop widgets include the clock and extension widgets. Free-placement grids let widgets and shortcuts share the widget area; widgets can be resized and hidden.
+- **Widgets and workspace layout:** desktop widgets include the clock (Glass digits, contour/analog and more), calendar, weather, system resources, notes and extension widgets. Free-placement grids let widgets and shortcuts share the widget area; widgets can be resized, configured and hidden, and their grid cells sync with the account workspace. Glass widgets work in both Liquid Glass and Old Glass, including the old glass colour.
 
 - **Dock:** pinned and running apps, window groups with hover previews, notification badges and status indicators. Pinned apps, open-app grouping and the dock layout are configured in Settings → Personalization → Dock and Start Menu.
 
@@ -1080,9 +1117,11 @@ Settings → Display controls light/dark mode, theme, wallpaper, typography, win
 
 ## PWA, offline kit and updates
 
-rumahl OS can be installed as a Progressive Web App with its own window, dock icon, shortcuts and badge counters. The service worker caches only the public offline kit and splash screen; private files, sessions and app content are never cached offline. HTTP connections do not register a service worker, so the offline kit needs a trusted HTTPS certificate.
+rumahl OS can be installed as a Progressive Web App with its own window, dock icon, shortcuts and badge counters. The service worker caches only the public offline kit and splash screen; private files, sessions and app content are never cached offline. HTTP connections do not register a service worker, so the offline kit needs a trusted HTTPS certificate. The shell itself still boots over plain HTTP: UUIDs and SHA-256 use portable fallbacks when `crypto.randomUUID` or `crypto.subtle` are unavailable outside a secure context.
 
-Settings → System → This device shows browser, display mode, standalone state, offline kit version, cached resources, registration status and app installation state. It also offers app installation and update checks. Failed registration is retryable, and new worker versions activate immediately to avoid a stuck old offline worker.
+There is no separate frontend update: the shell and offline service worker are part of the OS image and change with a system update. Opening the shell or a deep link without a session returns the sign-in page directly with HTTP 200; without the `rumahl_bootstrap=2` cookie the first load sends one-time `Clear-Site-Data: "storage"` and calls `registration.update()`, so a legacy cached worker from before an upgrade is replaced instead of keeping a dead shell on screen. New workers activate immediately.
+
+Settings → System → This device shows browser, display mode, standalone state, offline kit version, cached resources, registration status and app installation state. It also offers app installation and the offline worker registration/update check. Failed registration is retryable.
 
 > **Offline is a recovery page, not an offline desktop**
 > When the network drops, the OS shows the offline/recovery handover page and reconnects when the device returns. Sign-in, private files and apps still require the device.
@@ -1151,7 +1190,7 @@ Folders are shown with friendly labels (`Desktop` as Desktop, `Downloads` as Dow
 
 | Action | Details |
 | --- | --- |
-| Upload | Use the upload button, drag files from the desktop or use the topbar action. Progress is shown for each upload; files must match the active selection filter when one is used. |
+| Upload | Use the upload button, drag files from the desktop or use the topbar action. Uploads stream to disk without a fixed transport body limit and show progress; the default per-file and account limits are unlimited and bounded by free space, unless an administrator sets a file cap or quota. Files must match the active selection filter when one is used. |
 | New folder / new file | Create directly in the current writable folder. Inline rename keeps the extension selected when appropriate. |
 | Rename, move, delete | Context menu, desktop drag or keyboard shortcuts. Deletes ask for confirmation; non-empty folders are not removed silently. |
 | Download | Download a file from personal storage to the browser. |
@@ -1400,7 +1439,7 @@ rumahl shell                 # open the Rumahl Shell (same as rsh)
 
 
 
-`rumahl install` accepts a Store app id, slug or title as well as a local package directory or ZIP. `rumahl start`, `stop`, `remove` and `update` talk to the local platform, and failures report the concrete reason from the OS instead of a generic shell error. `rumahl run` only runs files with the native `.rux` extension.
+`rumahl install` accepts a Store app id, slug or title as well as a local package directory or ZIP. A local unsigned app requires explicit confirmation and `--allow-unsigned` (see [Custom apps](/docs/custom-apps/)). `rumahl start`, `stop`, `remove` and `update` talk to the local platform, and failures report the concrete reason from the OS instead of a generic shell error. `rumahl run` only runs files with the native `.rux` extension.
 
 `rsh` is useful on minimal images where common coreutils are not installed. Its own commands cover files and folders (`pwd`, `cd`, `ls`, `cat`, `head`, `tail`, `mkdir`, `rmdir`, `rm`, `touch`, `cp`, `mv`, `wc`, `find`), text and tools (`echo`, `grep`, `clear`, `whoami`, `hostname`, `date`, `uname`, `env`, `which`) and the rumahl commands above, with simple redirection, pipes and command sequences. `help` lists everything, `help ` explains one command, and `exit` / `quit` closes the shell.
 
@@ -1459,7 +1498,7 @@ Starting a shell, reconnecting and opening a new tab all use the same saved appe
 
 URL: https://rumahl.dev/docs/os-store/
 
-Use the rumahl OS Store and app management: discover, install, update and remove apps; app details, variables, environment, ports, shared services, resources and logs.
+Use the rumahl OS Store and app management: discover, install, update and remove apps, install custom ZIP apps, and configure app variables, network ports, security and shared services.
 
 The Store is a native rumahl OS app, and installed apps are managed under Settings → Apps. Together they cover installing signed packages, updating them, configuring app variables and ports and understanding what an app stores and runs.
 
@@ -1500,7 +1539,7 @@ App detail pages show screenshots, the app description, developer information, v
 
 - **Uninstall:** removes the app, its runtime and its private data. If other apps depend on a shared service provider, the confirmation lists them first; a provider in use cannot be removed underneath its consumers.
 
-- **Install ZIP:** install a local package from Installed Apps. The Store warns that custom apps are not checked by a marketplace, asks you to confirm, and rejects invalid, too-large or unsigned packages with a clear reason.
+- **Install ZIP:** install a local custom app from Installed Apps. The Store shows its title, version, app ID, file count and extracted icon, warns that custom apps are not checked by a marketplace, and requires an explicit confirmation. Invalid, too-large or malformed ZIPs are rejected with a clear reason; an unsigned package is allowed only with that explicit consent, while a present signature is still verified. Custom apps cannot declare privileged system packages and keep the normal sandbox, permissions and consent prompts. See [Custom apps and local ZIP installs](/docs/custom-apps/).
 
 - **Disabled or unavailable:** OS policies can disable app installs; a mode or missing source shows a clear explanation instead of a silent failure.
 
@@ -1552,18 +1591,35 @@ Below the manifest options, **Environment variables** let you add up to 64 custo
 
 ## Network ports
 
-When a container app declares service ports, rumahl OS assigns a fixed host port on this device for each declared port and protocol. The app’s requested port is only a hint shown in the app settings; it is not bound automatically.
+Network ports are configured for container apps under **Settings → Apps → → Network ports**. Each known internal container port is shown with its mapping: the port the app listens on inside its container, the dynamic host port assigned by rumahl OS, an optional static host port, and whether the port may be reached without sign-in.
 
 
 
-- **Automatic ports:** OS-assigned ports stay in the unprivileged range `20000–29999` and avoid every other app’s ports, the OS shell ports and app proxy ports. Each port supports TCP and UDP as declared, and an app can declare several ports.
+| Port | Meaning |
+| --- | --- |
+| Container port | The internal port the app listens on inside its container — for example 8123 for Home Assistant. It can come from the signed manifest, the app’s declared HTTP endpoint, or a custom entry you add yourself. |
+| Dynamic host port | The OS-assigned port in 20000–29999 on this device. Every known container port gets one automatically; it avoids other apps’ ports, the OS ports and app proxy ports. |
+| Static host port | Optional additional host port between 1 and 65535. The dynamic and static ports are forwarded at the same time. Leave it empty to use only the dynamic port. |
+| Without sign-in | Off by default: the app host requires a valid rumahl OS session or launch lease. When enabled, the port is reachable from the network without signing in to rumahl OS. |
 
-- **Manual ports:** in the app’s **Settings → Network ports** you can replace an automatic assignment with a manual port between 1 and 65535, including ports below 1024 when the OS permits it. Ports 80 and 443 are reserved for the OS and rejected. A manual choice is stored per installation; **Use automatic** returns to the OS-assigned port.
 
-- **Apply immediately:** saving ports restarts a running app so the forwarding changes at once. Invalid input is rejected before saving.
 
-- **No declared ports:** the section explains that the app declares none rather than showing an empty form.
 
+- **Reserved OS ports:** `80` and `443` are reserved for rumahl OS and are rejected as static host ports.
+
+- **Dynamic + static together:** each internal container port always has its dynamic host port and may additionally have one static host port. Both mappings are active at the same time; a requested host port from the manifest is only a hint/placeholder and is not bound automatically.
+
+- **Custom internal ports:** an app does not need to declare a port in its manifest. Add a container port with its service, internal port and TCP/UDP protocols; remove it again later. Custom entries are stored per installation.
+
+- **Protected by default:** installed apps and their published ports are behind the authenticated app host. An app may request unauthenticated access for a port, but it is only granted with your approval. You can also enable or disable **Without sign-in** manually for any port and choose **All interfaces** or a specific multi-select of network interfaces. Changes are saved per installation.
+
+- **Apply immediately:** saving ports restarts a running app so the runtime mapping updates at once. Invalid input, duplicate host ports, reserved ports `80`/`443` and incomplete interface selections are rejected before saving.
+
+- **No declared ports:** the section still lets you add a custom internal container port; it does not rely on the manifest having declared one.
+
+
+> **What “reachable without sign-in” means**
+> Without the switch, requests through an app port need a signed-in rumahl OS session, even when the port is open on the network. With the switch, the selected host ports bypass the sign-in gate on the chosen interfaces while it stays enabled. The app itself remains sandboxed and keeps its permissions.
 
 ## Shared services
 
@@ -1807,9 +1863,9 @@ The Personalization page collects appearance, layout and workspace preferences. 
 | Shell mode | Desktop, Launcher or Mobile (phones default to Mobile). The mode changes the presentation, not the platform. |
 | Theme | Gallery of built-in, installed and Store themes with preview; apply, export, remove and install a theme package (JSON or ZIP with theme.json ). Themes may include code: sandboxed code is the default, while full system access is a separate explicit choice with a warning and can be disabled by device policy. |
 | Colour mode | Automatic, light or dark, depending on what the active theme supports. |
-| Wallpaper | Bundled wallpapers, solid colours and your own pictures or videos chosen from Files (JPEG, PNG, WebP, MP4, WebM or MOV; videos under 250 MB). Your collection is saved for later reuse. |
+| Wallpaper | Bundled wallpapers, solid colours and your own pictures or videos chosen from Files (JPEG, PNG, WebP, MP4, WebM or MOV; videos under 250 MB). Custom wallpaper media is collected in a reusable manager with previews, assignment and reset; background blur, saturation and brightness can be tuned. |
 | Typography | Font presets, text size presets, a custom size from 75 % to 200 % and adaptive sizing that fits 100 % to the current display. |
-| Surface effects | Transparency and glass materials, wallpaper tinting, animated backgrounds, glass technique (automatic, SVG refraction, WebGL, CSS blur), quality, refraction, colour fringes, tint, saturation and test image/video. |
+| Surface effects | Transparency and glass materials, wallpaper tinting, animated backgrounds and test image/video. Glass variant: Liquid Glass (Glass-Cards shader, marked as extremely GPU-intensive) or Old Glass (previous glass engine; clocks and widgets keep the same look, with Old Glass Color for the earlier widget tint). Technique (automatic, SVG refraction, WebGL, CSS blur), blur/clarity, quality slider between performance and quality with automatic mode, video glass quality, refraction, colour fringes, saturation, border and glass colour. |
 | Performance | Performance mode, animation switch, and a warning banner when glass effects were reduced automatically for performance, with an Undo action. |
 | Surface overrides and material tune | Optional fine-tuning for panel, text and material values; automatic values are the default. |
 | Workspace and windows | Fullscreen chrome behavior (hide top bar, hide dock, keep dock clearance) and app folders; preferences are saved per account or device. |
@@ -1854,13 +1910,14 @@ Visible when the shell is in Mobile mode. It explains the phone shell and offers
 
 ## Updates
 
-The Updates page checks the web frontend, the rumahl OS system image, apps and themes. “Check for updates” runs all checks and shows the last checked time and separate results.
+The Updates page checks the rumahl OS system image, apps and themes. There is no separate web frontend update: the shell and the offline service worker ship inside each OS slot and change only when a system update is installed. “Check for updates” runs the available checks and shows the last checked time and separate results.
 
 
 
 | Area | What you can do |
 | --- | --- |
 | rumahl OS | Choose stable or beta releases, enable automatic download of stable updates and enable sequential installation of intermediate versions. Check the system, choose among offered versions (patch, minor or major) and read “What’s new” from the release description. Download shows received bytes and progress; download can be deleted before install. Installing and rolling back require an administrator. |
+| Web shell | Ships with the OS image and updates only with a system update. After an OS update, reload to use the new shell. Opening the shell or a deep link without a session returns the sign-in page directly; the first visit without the bootstrap marker sends a one-time Clear-Site-Data: "storage" header and re-registers the worker, so a legacy service worker cannot keep an old dead shell on screen. |
 | Restart to finish | After an update is written to the inactive slot, the page shows a clear restart-required state with an explicit Restart rumahl OS button. The frontend waits and reconnects when the device is back; it never reboots automatically. |
 | Rollback | When a previous slot and a pre-update state backup exist, an administrator can roll back to the previous version and its data state. |
 | Apps | Installed apps and system components with installed version, available update and individual Update actions. Automatic app updates can be enabled. A missing store certificate or unreachable source is reported per app. |
@@ -1951,7 +2008,7 @@ Only administrators and the owner see the Administration group:
 | Page | What it manages |
 | --- | --- |
 | Users | Create accounts (full name, username, temporary password, role), change display name and username, enable or disable access, reset passwords (which signs out existing sessions), review sessions, and remove accounts while keeping personal files. Roles are Standard, Manager, Administrator and Owner. At least one administrator must remain. |
-| Policies | Rules for the device, a group or a single account, with user values winning over group and group over device. Categories include passwords and lockout (minimum length, character classes, failed attempts, lockout duration), session lifetime, operating system (advanced mode, full-access themes), home directories, personal files (quota, largest file), apps (install/uninstall allowed, durable grants, app-data budget, trusted publishers, native apps and publisher list), and cross-user read for administrators. Each rule has a clear help text, an inherited default, and can be cleared back to the default. |
+| Policies | Rules for the device, a group or a single account, with user values winning over group and group over device. Categories include passwords and lockout (minimum length, character classes, failed attempts, lockout duration), session lifetime, login (always hide usernames on the sign-in page, otherwise usernames are shown only from private network addresses), operating system (advanced mode, full-access themes), home directories, personal files (quota, largest file), apps (install/uninstall allowed, durable grants, app-data budget, trusted publishers, native apps and publisher list), and cross-user read for administrators. Each rule has a clear help text, an inherited default, and can be cleared back to the default. |
 | Groups | Create groups, add or remove members, and use a group as the subject of shared policy rules. |
 | Audit log | Recent security, application and administration events across accounts, newest first. |
 
@@ -1988,6 +2045,8 @@ The Recovery Environment (RRE) is a separate, independent surface for diagnosing
 Open the Recovery Environment from the command palette with **RRE · rumahl Recovery Environment**, from the `Ctrl+Alt+E` shortcut, or directly at `/recovery`. When rumahl OS fails during start, shutdown or a platform outage, the browser is sent there automatically.
 
 Recovery has its own password, chosen during device setup and independent of every rumahl OS account. Keep it somewhere offline: the recovery password is the only key to the Recovery Environment, and it is not the same as your administrator password. Recovery sessions are separate cookies with a lockout after too many wrong attempts, and **Lock recovery session** ends the current session.
+
+Live recovery can also be reached from outside the local network through a forwarded public host while the normal shell keeps rejecting that host. Opened from the shell, the recovery exit dialog asks whether to leave recovery only or sign out of rumahl OS and exit.
 
 ## Live and Boot recovery
 
@@ -2159,6 +2218,7 @@ Start with the web runtime. Bundle the interface and its assets, then sign the m
 
 
  [Tutorial ### Build your first app From an empty folder to a signed, launchable web app. Start the tutorial](/docs/build-an-app/)
+ [Distribution ### Custom apps & local ZIPs Install a local app ZIP with explicit consent, icon rules, limits and how it differs from a store app. Build a custom app](/docs/custom-apps/)
  [Contract ### App packages & manifest Every field, limit, entrypoint, permission and digest. Read the package contract](/docs/app-packages/)
  [Runtime ### Hosting & bridge Catalog, launch authority, leases, isolation and the bridge. Read the hosting contract](/docs/app-hosting/)
  [Operations ### Lifecycle & data Install journal, app operations, logs, environment and uninstall order. Read the lifecycle](/docs/app-lifecycle/)
@@ -2660,7 +2720,7 @@ The app project uses the published npm packages for the bridge and contracts, an
 > Complete Quickstart first. You need a running developer server and a browser profile that trusts the local certificate before the import steps will work.
 
 > **Using an existing rumahl OS device?**
-> This tutorial imports a local test package through the developer server. A real device installs signed packages through the Store; use the developer server for building and testing the package before you publish it.
+> This tutorial imports a local test package through the developer server. A real device installs signed packages through the Store or a local custom ZIP in Store → Installed Apps; use the developer server for building and testing the package before you publish it. See Custom apps for the local ZIP path and Build your own store for your own GitHub repository.
 
 ## Understand the three boundaries
 
@@ -3163,6 +3223,153 @@ Test the app in the same order the platform checks it. A successful page load is
 
 ---
 
+## Custom apps and local ZIP installs
+
+URL: https://rumahl.dev/docs/custom-apps/
+
+Build and install custom rumahl OS apps from a ZIP without a store: package layout, limits, unsigned consent, icons, themes and how custom apps relate to store sources and security pipelines.
+
+Install an app directly from a ZIP file without a store or marketplace. Custom apps are the fastest route for homelab tools, prototypes and private packages; they keep the ordinary sandbox, permissions and consent model, but nobody reviewed them for you.
+
+
+
+## What a custom app is
+
+In rumahl OS, **Store → Installed Apps → Install ZIP** accepts an app package as a local ZIP file. The entry is not from a marketplace and is not tied to a store source. The Store shows the app ID, title, version, file count and icon, warns that custom apps are not checked, and requires an explicit checkbox before installing.
+
+
+
+| Custom app | Store app |
+| --- | --- |
+| Installed from a local ZIP in Store → Installed Apps. | Installed from an HTTPS or GitHub store index. |
+| May be unsigned; explicit user consent is required. If package.sig.json is present, the signature is still verified normally. | Must verify as a signed package against the device trust store. |
+| No marketplace review, rating or curated listing. | May carry signed-package metadata, publisher identity and optional developer verification. |
+| Runs with the same web/container runtime isolation and the normal permission/consent prompts. | Runs with the same runtime isolation and permission model. |
+| Cannot declare a privileged app.system package. | System packages only through the signed official system-store path. |
+
+
+
+> **The warning is the trust model**
+> A custom ZIP has not been checked by a store or marketplace. Only install files from sources you trust. The Store warns before install and still enforces the normal permissions, network consent, storage limits and uninstall cleanup.
+
+## ZIP layout and limits
+
+The ZIP contains `package.json` at its root or inside one top-level folder. Keep every payload file exactly as listed in the manifest; extra files, path traversal and duplicate paths are rejected.
+
+
+
+**custom app ZIP**
+
+```
+notes.zip
+├── package.json          # signed manifest (app identity, runtime, files)
+├── package.sig.json      # optional: if present it must verify
+└── frontend/
+    ├── index.html
+    ├── style.css
+    └── main.js
+```
+
+
+
+
+
+| Limit | Value |
+| --- | --- |
+| ZIP file size (Store reader) | 64 MiB; larger local packages fail before upload |
+| Files per archive | 2,048 |
+| Uncompressed payload total | 32 MiB for the Store ZIP reader; the importer enforces its own 256 MiB total package limit |
+| Manifest size | 1 MiB |
+| Compression | Stored and deflate entries; encrypted archives are rejected |
+| Paths | Relative only; no absolute paths,. or.., symlinks or unlisted files |
+
+
+
+A signed package directory produced by `rumahl-package sign` already has the correct `package.json`, `package.sig.json` and payload layout. Zip those files to get a verified custom app. To install it as an explicitly unsigned custom app, omit `package.sig.json` while keeping the manifest and file digests intact.
+
+## Build a custom ZIP
+
+
+
+**shell**
+
+```
+# Build the payload and manifest as in Build your first app
+rumahl-package sign \
+  --package dist/notes \
+  --manifest manifest.template.json \
+  --keystore ~/keys/home-2026-1.json
+
+# Option A: signed custom ZIP (signature is verified on install)
+(cd dist/notes && zip -r ../../notes.zip .)
+
+# Option B: unsigned custom ZIP for local use (explicit consent in Store)
+rm dist/notes/package.sig.json
+(cd dist/notes && zip -r ../../notes-unsigned.zip .)
+```
+
+
+
+
+
+**terminal**
+
+```
+# Developer/terminal route: installs through the same OS pipeline
+rml install --file notes.zip
+rml install --file notes-unsigned.zip --allow-unsigned
+```
+
+
+
+Use a stable reverse-DNS app ID and publisher ID. Updates keep the same identity; a new installation does not inherit another app's grants or data. The app still declares its runtime, entrypoint, permissions and settings in the signed manifest. See [Build your first app](/docs/build-an-app/) and [App packages](/docs/app-packages/).
+
+## Icons
+
+The Store extracts a custom app icon while reading the ZIP. It looks for a manifest-declared icon path first, then conventional raster/SVG names such as `icon.png`, `app-icon.png`, `appicon.png` or `logo.png` near the package root (up to two directory levels). Supported formats are PNG, JPEG, WebP, GIF, AVIF and SVG up to 256 KiB. If no icon is found the app uses its normal monogram artwork; runtime icons remain available everywhere after install.
+
+## Custom themes
+
+Themes use their own package path, not Install ZIP. Open **Settings → Display → Themes → Install theme** and select a `.json` or `.zip` with `theme.json` at the root (or one directory deep). Themes are data by default; optional code needs separate trust. See [Theme packages](/docs/themes/packages/).
+
+## Security and how it fits the pipelines
+
+Custom apps are deliberately outside the store submission pipelines. They do not pass a catalog review, publisher trust check or community admission. Keep the distinction explicit:
+
+
+
+| Pipeline | Handles custom ZIP apps? | What still applies |
+| --- | --- | --- |
+| Store pipeline 1 · Automated integrity | No; it validates store package submissions. | For signed custom ZIPs the normal import signature and payload digest verification still runs. |
+| Store pipeline 2 · Security & trust review | No; it reviews publisher keys, trust and tooling for the store. | Custom apps never gain store trust or an official badge; the user confirms the custom-app warning locally. |
+| Runtime enforcement | Yes, always. | Manifest validation, sandboxed runtime, explicit permission/network consent, app host authentication, resource limits, audit log and uninstall cleanup apply to custom apps exactly as to store apps. |
+
+
+
+> **Custom does not mean unrestricted**
+> Installing an unsigned custom app is an explicit local trust decision. It does not grant permissions, bypass the app host or allow privileged system packages. A custom app that needs network origins, files or secrets still asks the user in rumahl OS.
+
+## Moving from custom ZIP to a store
+
+When a custom app is ready to share, publish it through a store source: sign it with your publisher key, generate a package document and add a `store.json` entry. See [Build your own store](/docs/community-store/) for a GitHub repository that works as a private homelab store or a community store, and [Publish an app](/docs/publish/) for the public store.
+
+> **Trust keys for private stores**
+> Store sources verify packages against the device package trust store. A private store can reuse a trusted key, build its own device image with build.sh --trust-store, or distribute local apps as custom ZIPs instead. A custom store source cannot add publisher keys to a device.
+
+## Next
+
+
+
+- [Build your first app](/docs/build-an-app/) — the manifest, payload and signer.
+
+- [Build your own store](/docs/community-store/) — GitHub community and private homelab stores.
+
+- [Store and installed apps](/docs/os-store/) — Install ZIP in the OS interface.
+
+- [Review and release](/docs/review/) — the two security pipelines.
+
+---
+
 ## App packages and manifest
 
 URL: https://rumahl.dev/docs/app-packages/
@@ -3339,9 +3546,9 @@ A container package can declare `runtime.services[]` instead of one embedded `co
 | environment[] | Literal value or a per-installation secret name. |
 | volumes[] | Stable data name and absolute container path. |
 | dependsOn[] | Start-order dependencies inside the stack. |
-| ports[] | Optional loopback-published ports; LAN access goes through the app host. |
+| ports[] | Optional loopback-published ports for a service inside the stack; external LAN access goes through the app host. |
 | capabilities[], devices[], sysctls[] | Small allowlisted privileges for a specific service. |
-| ports[] | Container port to fixed OS host port mapping ( {container, host, protocol?} ); host network cannot also publish ports. |
+| runtime.ports[] | Declares an internal container port and an optional requested host-port hint ( {container, host, protocol?} ). rumahl OS assigns each container port a dynamic host port in 20000–29999; users can add a static host port or custom internal ports in Settings. Ports 80/443 stay reserved. Host network cannot publish ports. |
 | user, network, readOnlyRootfs, command[] | Per-service runtime identity, network mode, root filesystem and command arguments. |
 
 
@@ -3627,6 +3834,8 @@ Keep the private key out of the package and the repository. Verification is a bu
 
 ## Import and uninstall
 
+A signed package can also be zipped and installed locally as a custom app from **Store → Installed Apps → Install ZIP**; an unsigned ZIP requires explicit consent and cannot declare a system package. See [Custom apps and local ZIP installs](/docs/custom-apps/).
+
 
 
 | Route | Purpose |
@@ -3790,7 +3999,7 @@ Apps that declare `com.rumahl.os.settings` persist manifest values bound to the 
 
 **Web:** assets are published under `$RUMAHL_STATE_DIR/app-assets/ / ` and contain public assets only. The iframe is sandboxed without same-origin access.
 
-**Container:** the signed image archive is staged by the runtime supervisor, the container runs on a per-installation network without a published host port, and the root broker points nginx at the container’s private address. The app host sets a `__Host-` launch cookie and redirects to the declared endpoint; shell cookies and credentials are not forwarded.
+**Container:** the signed image archive is staged by the runtime supervisor, the container runs on a per-installation network without a published host port, and the root broker points nginx at the container’s private address. The app host sets a `__Host-` launch cookie and redirects to the declared endpoint; shell cookies and credentials are not forwarded. Every app-host request is still authorized against a live OS session or a session-bound launch lease. Separate published host ports (dynamic plus optional static) also stay authenticated by default; unauthenticated access is opt-in per port and interface list in the app settings.
 
 **Upstream / streamed:** a package with `streamPresentation` starts an isolated Display Engine session; the gateway proxies stream routes with a short-lived ticket and keeps engine credentials server-side. See [Streams & Display Engine](/docs/streams/).
 
@@ -3941,7 +4150,7 @@ URL: https://rumahl.dev/docs/runtime-kinds/
 
 How web, container, native system and upstream/RLR apps are packaged, installed and launched on rumahl OS, what isolation each runtime gets, and what is still alpha or missing.
 
-Web, container and signed system packages share signed packages and the OS Store, while rumahl Linux Runtime (RLR) runs classic Linux apps through signed upstream distributions and the Display Engine. They differ in isolation, launch surface and which capabilities exist. This page states what ships in the 1.0.32 line and what is still missing or alpha.
+Web, container and signed system packages share signed packages and the OS Store, while rumahl Linux Runtime (RLR) runs classic Linux apps through signed upstream distributions and the Display Engine. They differ in isolation, launch surface and which capabilities exist. This page states what ships in the 1.0.65 line and what is still missing or alpha.
 
 
 
@@ -4111,7 +4320,11 @@ Existing packages that use a standard upstream image are matched by repository o
 
 
 
-- Launch is authorized for one live account, installation and lease; the app host sets a `__Host-` launch cookie and redirects to the declared endpoint.
+- Launch is authorized for one live account, installation and lease; the app host sets a `__Host-` launch cookie and redirects to the declared endpoint. Every subsequent app-host request still requires a valid rumahl OS session or a session-bound launch lease, so apps and their ports are not directly reachable without sign-in.
+
+- **Container ports:** every known internal container port — manifest `ports[]`, the declared HTTP endpoint (for example Home Assistant `8123`) or a user-added custom internal port — gets a dynamic OS host port in `20000–29999`. A user can optionally add a static host port; dynamic and static mappings are active together. Ports `80` and `443` are reserved for rumahl OS. Custom internal ports can be added or removed in the app settings without a manifest change.
+
+- **Public unauthenticated access is opt-in:** an app may request it for any port, but the user must approve it; the user can also turn it on or off manually for any port. When enabled, the user chooses all host interfaces or a specific multi-select list. Denied, malformed or missing interface choices fail closed.
 
 - Containers are read-only, non-root, capability-free, `no-new-privileges`, PID- and memory-limited, with a private data mount.
 
@@ -6153,7 +6366,7 @@ Use `TextEncoder`/`TextDecoder` for UTF-8. Base64 is the transport encoding, not
 | Write params | { key, contentBase64 } |
 | Write result | { name, size } |
 | Bridge content cap | 12 MiB decoded bytes per read or write (base64 expands by about one third) |
-| Platform route cap | 16 MiB per raw HTTP file write |
+| Platform file routes | Personal and shell-workspace file routes stream to disk without a fixed transport body cap; the default file/account limits are unlimited and bounded by free space, unless an administrator sets a per-file cap or quota |
 | Grant resources | Up to 64 file IDs in one grant issue (the picker creates one grant for the selected set) |
 | Wrong or malformed params | invalid-params before the shell handles the request |
 
@@ -6207,11 +6420,11 @@ Installed app iframes must use the bridge. The shell and a trusted same-origin c
 | Route | Purpose |
 | --- | --- |
 | GET/POST/PUT/DELETE /api/v1/files | List, create, move/rename or remove personal files; uses file IDs and parent=root |
-| GET/PUT /api/v1/files/content | Download or replace personal file bytes (16 MiB body limit) |
+| GET/PUT /api/v1/files/content | Download or replace personal file bytes (streamed; bounded by per-file policy, account quota and free space) |
 | PUT /api/v1/files/permissions | Change personal-file permissions |
 | GET/PUT /api/v1/shell/apps/{id}/grants | Read requests/grants or issue an explicit file grant |
 | DELETE /api/v1/shell/apps/{id}/grants/{grant} | Revoke one grant |
-| GET/PUT /api/v1/shell/apps/{id}/files/content | Read or write a granted file for an installation |
+| GET/PUT /api/v1/shell/apps/{id}/files/content | Read or write a granted file for an installation (16 MiB write body limit) |
 
 
 
@@ -6662,7 +6875,7 @@ The shell and a trusted same-origin client can inspect and control an installati
 | GET /api/v1/shell/apps/{id}/environment?installationId=… | Runtime and image environment entries (advanced mode; secret-like names filtered) |
 | PUT /api/v1/shell/apps/{id}/environment | Persist custom per-installation environment variables; running container restarts |
 | GET/PUT /api/v1/shell/apps/{id}/lifecycle?installationId=… | Read or override on-demand / always-on lifecycle where the manifest permits |
-| GET/PUT /api/v1/shell/apps/{id}/ports?installationId=… | Read or override fixed OS ports for declared container ports |
+| GET/PUT /api/v1/shell/apps/{id}/ports?installationId=… | Read or update dynamic/static host ports, custom internal container ports and unauthenticated access interfaces |
 | GET/PUT /api/v1/shell/apps/{id}/memory?installationId=… | Read or set the per-app memory limit (minimum 64 MiB, capped by the OS app budget) |
 | GET /api/v1/shell/apps/{id}/storage?installationId=…&device=… | Storage usage and quota diagnostics |
 | GET /api/v1/shell/apps/{id}/image?installationId=…&device=… | Recorded image environment diagnostics |
@@ -7170,7 +7383,7 @@ URL: https://rumahl.dev/docs/api/
 
 The current rumahl OS HTTP route catalog: shell, system, apps, files, consent, streams, store, warnings, admin, recovery, OIDC and the bridge.
 
-Every documented rumahl OS HTTP route in one place: setup and shell state, system controls, apps and logs, files, consent, streams, store sources, weather warnings, admin, recovery and OIDC. The 1.0.32 source tree is the source of truth.
+Every documented rumahl OS HTTP route in one place: setup and shell state, system controls, apps and logs, files, consent, streams, store sources, weather warnings, admin, recovery and OIDC. The 1.0.65 source tree is the source of truth.
 
 
 
@@ -7245,7 +7458,7 @@ System information, storage, power, network configuration, web access and signed
 
 ## Files and workspace
 
- **Files** 8 routes GET/POST/PUT/DELETE `/api/v1/files` List, create, move/rename or remove personal files GET/PUT `/api/v1/files/content` Download or replace personal file content (16 MiB) PUT `/api/v1/files/permissions` Change personal-file permissions GET/POST/PUT/DELETE `/api/v1/shell/fs` List, create, rename or remove shell-visible entries GET/PUT `/api/v1/shell/fs/content` Read or write shell-visible file content PUT `/api/v1/shell/fs/move` Move an entry between shell areas GET `/api/v1/shell/fs/resolve` Resolve a shell-visible path PUT `/api/v1/shell/fs/permissions` Change shell-workspace entry permissions
+ **Files** 8 routes GET/POST/PUT/DELETE `/api/v1/files` List, create, move/rename or remove personal files GET/PUT `/api/v1/files/content` Download or replace personal file content (streamed; policy/quota-bound) PUT `/api/v1/files/permissions` Change personal-file permissions GET/POST/PUT/DELETE `/api/v1/shell/fs` List, create, rename or remove shell-visible entries GET/PUT `/api/v1/shell/fs/content` Read or write shell-visible file content PUT `/api/v1/shell/fs/move` Move an entry between shell areas GET `/api/v1/shell/fs/resolve` Resolve a shell-visible path PUT `/api/v1/shell/fs/permissions` Change shell-workspace entry permissions
 
 Personal files are addressed by opaque IDs; shell workspace files use named areas. Both stay behind the session, origin, quota and per-file policy checks.
 
@@ -7253,7 +7466,7 @@ Personal files are addressed by opaque IDs; shell workspace files use named area
 
 ## Apps and capabilities
 
- **Apps** 21 routes GET `/api/v1/shell/apps` Bounded, session-filtered app catalog GET `/api/v1/shell/apps/status` Runtime state for catalog apps; optional `?usage=true` GET `/api/v1/shell/apps/operations` Recent app operations for the caller GET `/api/v1/shell/apps/operations/{id}` Operation progress, stage log, result and error POST `/api/v1/shell/apps/import` Import a verified signed package (64 MiB body) POST `/api/v1/shell/apps/{id}/launch` Authorize launch; returns web lease or stream session DELETE `/api/v1/shell/apps/{id}` Uninstall an app (optional `cascade`) GET `/api/v1/shell/apps/{id}/dependents` Apps depending on this installation/capability GET `/api/v1/shell/apps/{id}/settings` Read manifest settings and configured secret keys PUT `/api/v1/shell/apps/{id}/settings` Write settings/secrets and prove required values GET `/api/v1/shell/apps/{id}/data` Read-only app private data browser (advanced mode) GET/POST `/api/v1/shell/apps/{id}/runtime` Read runtime state or send `start`/`stop` GET `/api/v1/shell/apps/{id}/logs` Bounded container output (tail/since/until) GET `/api/v1/shell/apps/{id}/storage` App storage usage and quota diagnostics GET `/api/v1/shell/apps/{id}/image` Recorded image environment diagnostics GET/PUT `/api/v1/shell/apps/{id}/environment` Read or replace custom environment variables GET/PUT `/api/v1/shell/apps/{id}/lifecycle` Read or override on-demand/always-on lifecycle GET/PUT `/api/v1/shell/apps/{id}/ports` Read or override fixed OS ports GET/PUT `/api/v1/shell/apps/{id}/memory` Read or set the per-app memory limit GET `/api/v1/shell/apps/{id}/subapps` Installed sub-apps for a streamed parent app POST `/api/v1/shell/capabilities/invoke` Invoke a declared capability through the platform
+ **Apps** 21 routes GET `/api/v1/shell/apps` Bounded, session-filtered app catalog GET `/api/v1/shell/apps/status` Runtime state for catalog apps; optional `?usage=true` GET `/api/v1/shell/apps/operations` Recent app operations for the caller GET `/api/v1/shell/apps/operations/{id}` Operation progress, stage log, result and error POST `/api/v1/shell/apps/import` Import a verified signed package or a consented custom ZIP via installOrigin=“custom” + allowUnsigned (64 MiB body) POST `/api/v1/shell/apps/{id}/launch` Authorize launch; returns web lease or stream session DELETE `/api/v1/shell/apps/{id}` Uninstall an app (optional `cascade`) GET `/api/v1/shell/apps/{id}/dependents` Apps depending on this installation/capability GET `/api/v1/shell/apps/{id}/settings` Read manifest settings and configured secret keys PUT `/api/v1/shell/apps/{id}/settings` Write settings/secrets and prove required values GET `/api/v1/shell/apps/{id}/data` Read-only app private data browser (advanced mode) GET/POST `/api/v1/shell/apps/{id}/runtime` Read runtime state or send `start`/`stop` GET `/api/v1/shell/apps/{id}/logs` Bounded container output (tail/since/until) GET `/api/v1/shell/apps/{id}/storage` App storage usage and quota diagnostics GET `/api/v1/shell/apps/{id}/image` Recorded image environment diagnostics GET/PUT `/api/v1/shell/apps/{id}/environment` Read or replace custom environment variables GET/PUT `/api/v1/shell/apps/{id}/lifecycle` Read or override on-demand/always-on lifecycle GET/PUT `/api/v1/shell/apps/{id}/ports` Read or update dynamic/static host mappings, custom internal ports and unauthenticated interface access (portsVersion 1) GET/PUT `/api/v1/shell/apps/{id}/memory` Read or set the per-app memory limit GET `/api/v1/shell/apps/{id}/subapps` Installed sub-apps for a streamed parent app POST `/api/v1/shell/capabilities/invoke` Invoke a declared capability through the platform
 
 The catalog is session-filtered. Launch, settings, diagnostics, runtime actions and import authorize the live account, installation, grants and policy again.
 
@@ -7301,7 +7514,7 @@ Requires an administrator actor. Local users, sessions, groups, policies and aud
 
 ## Recovery API
 
-The recovery environment is served directly by Rust and does not need the React desktop or SSR renderer. Host power and maintenance actions require the recovery password, separate recovery broker, peer-UID checks and operator allowlist.
+The recovery environment is served directly by Rust and does not need the React desktop or SSR renderer. Live recovery is also reachable on a forwarded public host; the shell keeps rejecting that host. Host power and maintenance actions require the recovery password, separate recovery broker, peer-UID checks and operator allowlist.
 
  **Recovery** 26 routes GET `/recovery` Recovery page GET `/recovery.js` Recovery client GET `/api/v1/recovery/terminal/session` Recovery web terminal session GET/POST `/api/v1/recovery/auth` Recovery auth status or password login POST `/api/v1/recovery/lock` Lock the recovery environment GET `/api/v1/recovery/status` Recovery status GET `/api/v1/recovery/apps` Installed apps in recovery context GET/POST `/api/v1/recovery/apps/{id}/runtime` Read or change app runtime in recovery GET `/api/v1/recovery/audit` Recovery audit GET `/api/v1/recovery/components` Components GET `/api/v1/recovery/sensors` Sensors GET `/api/v1/recovery/storage` Storage GET `/api/v1/recovery/disks` Disks POST `/api/v1/recovery/disk-test` Run a disk test GET `/api/v1/recovery/diagnostics` Diagnostics GET `/api/v1/recovery/network` Network state POST `/api/v1/recovery/network-test` Run a network test GET `/api/v1/recovery/logs` Logs GET `/api/v1/recovery/crashes` Crash records GET `/api/v1/recovery/boot` Boot state GET `/api/v1/recovery/system` System information POST `/api/v1/recovery/quarantine` Quarantine an item GET/PUT `/api/v1/recovery/settings` Read or update recovery settings GET/POST `/api/v1/recovery/host` Host status or an allowed host action POST `/api/v1/recovery/restart` Restart through the recovery broker POST `/api/v1/recovery/self-heal` Restart stopped always-on services
 
@@ -7354,7 +7567,7 @@ The bridge uses `window.postMessage` with protocol `rumahl.bridge.v1`. The chann
 
 
 > **The source checkout wins**
-> This page tracks the 1.0.32 development source. When a route changes, update the API reference together with the platform code and tests.
+> This page tracks the 1.0.65 development source. When a route changes, update the API reference together with the platform code and tests.
 
 ---
 
@@ -7386,7 +7599,7 @@ curl --cookie session.txt "$RUMAHL/api/v1/shell/snapshot"
 
 
 
-Response documents carry a version field where the shape is public: `catalogVersion`, `launchVersion`, `importVersion`, `settingsVersion`, `networkVersion`, `capabilityVersion`, `operationVersion`, `operationListVersion`, `statusVersion`, `frameVersion`, `logsVersion`, `environmentVersion` and `warningsVersion`. Treat an unknown version as unsupported.
+Response documents carry a version field where the shape is public: `catalogVersion`, `launchVersion`, `importVersion`, `settingsVersion`, `networkVersion`, `capabilityVersion`, `operationVersion`, `operationListVersion`, `statusVersion`, `frameVersion`, `logsVersion`, `environmentVersion`, `portsVersion` and `warningsVersion`. Treat an unknown version as unsupported.
 
 ## Session and origin checks
 
@@ -7567,7 +7780,7 @@ A streamed app returns `presentation: "stream"` with `sessionId`, `title`, `gues
 
 
 
-The importer verifies the detached Ed25519 signature and every SHA-256 digest before publishing assets. A package that fails verification is rejected; a policy denial returns `403 {"error":"denied"}`. The request body is capped at 64 MiB; each package may contain up to 2,048 files, 64 MiB per file and 256 MiB total payload. `installOrigin` is optional; `"store"` identifies a Store install and lets guided mode install a verified package. Signed system packages use the separate `system-store` origin and system trust store.
+The importer verifies the detached Ed25519 signature and every SHA-256 digest before publishing assets. A package that fails verification is rejected; a policy denial returns `403 {"error":"denied"}`. The request body is capped at 64 MiB; each package may contain up to 2,048 files, 64 MiB per file and 256 MiB total payload. `installOrigin` is optional; `"store"` identifies a Store install and lets guided mode install a verified package. `"custom"` identifies a ZIP from **Store → Installed Apps → Install ZIP** and must be paired with `"allowUnsigned": true`; it is accepted only with explicit custom-app consent and cannot declare a privileged system package. Signed system packages use the separate `system-store` origin and system trust store.
 
 ## Example: read and write app settings
 
@@ -7710,6 +7923,60 @@ curl --cookie session.txt \
 
 
 
+## Example: network ports
+
+Port settings are per installation. Every known internal container port — manifest-declared, derived from the declared HTTP endpoint, or custom — has a dynamic OS host port in `20000–29999`. `port` in a change is the optional static host port (`null` removes it); dynamic and static ports are forwarded together. Ports `80` and `443` are reserved and rejected. Unauthenticated access is off by default; an empty interface list means all interfaces, otherwise the list selects the exact interfaces.
+
+
+
+**shell**
+
+```
+curl --cookie session.txt   "$RUMAHL/api/v1/shell/apps/io.home-assistant.app/ports?installationId=0199…"
+
+curl --cookie session.txt -X PUT   -H "Origin: $RUMAHL" -H "Content-Type: application/json"   -d '{"ports":[
+    {"key":"main:8123","port":8123,"unauthenticated":true,"interfaces":["eth0"]},
+    {"key":"main:9000","port":9000,"unauthenticated":false,"interfaces":[],"custom":{"service":"main","containerPort":9000,"protocols":["tcp","udp"]}}
+  ]}'   "$RUMAHL/api/v1/shell/apps/io.home-assistant.app/ports?installationId=0199…"
+```
+
+
+
+
+
+**ports response (shape)**
+
+```
+{
+  "portsVersion": 1,
+  "id": "io.home-assistant.app",
+  "installationId": "0199…",
+  "services": ["main"],
+  "interfaces": [{"name": "eth0", "addresses": ["192.168.1.20"]}],
+  "ports": [{
+    "key": "main:8123",
+    "service": "main",
+    "containerPort": 8123,
+    "protocols": ["tcp"],
+    "requestedPort": 8123,
+    "automaticPort": 20000,
+    "staticPort": 8123,
+    "hostPort": 8123,
+    "origin": "endpoint",
+    "manual": true,
+    "unauthenticatedRequested": false,
+    "unauthenticatedAllowed": true,
+    "unauthenticatedAsked": false,
+    "unauthenticatedInterfaces": ["eth0"]
+  }],
+  "restarted": true
+}
+```
+
+
+
+Use `remove: true` with a custom port key to delete a user-added internal port. Saving restarts a running app so the runtime host mappings update immediately. The app host still requires a valid OS session or lease unless `unauthenticatedAllowed` is true for the selected interfaces. See [Store → network ports](/docs/os-store/#ports).
+
 ## Status codes and error handling
 
 
@@ -7750,8 +8017,8 @@ curl --cookie session.txt \
 | GET/PUT /api/v1/shell/apps/{id}/ports | 16 KiB |
 | POST /api/v1/shell/apps/import | 64 MiB |
 | POST /api/v1/shell/surfaces/{id}/frame | 2 KiB |
-| PUT /api/v1/files/content / PUT /api/v1/shell/apps/{id}/files/content | 16 MiB |
-| PUT /api/v1/shell/fs/content | 16 MiB |
+| PUT /api/v1/shell/apps/{id}/files/content | 16 MiB |
+| PUT /api/v1/files/content / PUT /api/v1/shell/fs/content | Streamed to disk; no fixed transport body limit (per-file policy, account quota and free space apply) |
 | GET/PUT /api/v1/shell/apps/{id}/grants | 16 KiB |
 | GET/PUT/DELETE /api/v1/shell/apps/{id}/network/consent | 4 KiB |
 | POST /api/v1/shell/apps/{id}/network/request | 512 KiB |
@@ -7769,7 +8036,7 @@ curl --cookie session.txt \
 
 The complete grouped route list lives in the [API reference](/docs/api/). These are the groups a developer uses most often:
 
- **Apps** 14 routes GET `/api/v1/shell/apps` Bounded, session-filtered app catalog GET `/api/v1/shell/apps/status` Runtime states and optional usage GET `/api/v1/shell/apps/operations` Recent app operations GET `/api/v1/shell/apps/operations/{id}` Operation progress and result POST `/api/v1/shell/apps/{id}/launch` Authorize launch (web lease or stream session) GET/PUT `/api/v1/shell/apps/{id}/settings` Read or write manifest settings GET `/api/v1/shell/apps/{id}/runtime` Runtime status POST `/api/v1/shell/apps/{id}/runtime` Start or stop a runtime GET `/api/v1/shell/apps/{id}/logs` Bounded container logs GET/POST `/api/v1/shell/apps/{id}/memory` Read or set an app memory limit GET/PUT `/api/v1/shell/apps/{id}/environment` Read or set custom environment entries POST `/api/v1/shell/apps/import` Import a verified package DELETE `/api/v1/shell/apps/{id}` Uninstall an app POST `/api/v1/shell/capabilities/invoke` Invoke a declared capability
+ **Apps** 15 routes GET `/api/v1/shell/apps` Bounded, session-filtered app catalog GET `/api/v1/shell/apps/status` Runtime states and optional usage GET `/api/v1/shell/apps/operations` Recent app operations GET `/api/v1/shell/apps/operations/{id}` Operation progress and result POST `/api/v1/shell/apps/{id}/launch` Authorize launch (web lease or stream session) GET/PUT `/api/v1/shell/apps/{id}/settings` Read or write manifest settings GET `/api/v1/shell/apps/{id}/runtime` Runtime status POST `/api/v1/shell/apps/{id}/runtime` Start or stop a runtime GET `/api/v1/shell/apps/{id}/logs` Bounded container logs GET/POST `/api/v1/shell/apps/{id}/memory` Read or set an app memory limit GET/PUT `/api/v1/shell/apps/{id}/environment` Read or set custom environment entries GET/PUT `/api/v1/shell/apps/{id}/ports` Read or update dynamic/static host ports, custom internal ports and unauthenticated access POST `/api/v1/shell/apps/import` Import a verified package DELETE `/api/v1/shell/apps/{id}` Uninstall an app POST `/api/v1/shell/capabilities/invoke` Invoke a declared capability
 
 The catalog is session-filtered. Launch, operations and diagnostics authorize the live account, installation and policy again.
 
@@ -8942,6 +9209,7 @@ rumahl versions its contracts independently of the operating system release. A p
 | App logs response | logsVersion: 1 | /apps/{id}/logs |
 | App environment response | environmentVersion: 1 | /apps/{id}/environment |
 | Network response | networkVersion: 1 | /apps/{id}/network/request |
+| App ports response | portsVersion: 1 | /api/v1/shell/apps/{id}/ports |
 | Capability response | capabilityVersion: 1 | /api/v1/shell/capabilities/invoke |
 | Surface frame response | frameVersion: 1 | /api/v1/shell/surfaces/{id}/frame |
 | Warnings response/events | warningsVersion: 1 / registrationVersion / publishVersion / clearVersion | /api/v1/shell/warnings and variants |
@@ -8990,7 +9258,7 @@ The public SDK packages have their own version line. They are not the OS release
 
 
 > **No stable support window yet**
-> The project is in active development. There is no long-term support promise and no published deprecation calendar. System updates have stable and beta channels, but no A/B rollback; pin the app and SDK versions you tested and verify them against the checkout you deploy.
+> The project is in active development. There is no long-term support promise and no published deprecation calendar. System updates have stable and beta channels, signed A/B bundles and explicit rollback; pin the app and SDK versions you tested and verify them against the checkout you deploy.
 
 ## Feature detection
 
@@ -9094,13 +9362,13 @@ An update is identified by the installation and the publisher. A package with th
 
 URL: https://rumahl.dev/docs/stores/
 
-Build a store source, add a custom storefront, publish signed apps and understand the shared OS Store frontend and trust rules.
+Build a store source from a GitHub repository, run a community or private homelab store with apps, themes and packages, add an optional storefront, publish signed apps and understand the shared OS Store frontend and trust rules.
 
 Stores
 
 
 
-The public rumahl store is [store.rumahl.com](https://store.rumahl.com/): a storefront and the catalog API at `/api/catalog` for apps and themes. Package downloads and updates resolve to [github.com/rumahl/apps](https://github.com/rumahl/apps). You can also publish from another API source or Git repository; users install and update through the shared Store inside rumahl OS.
+The public rumahl store is [store.rumahl.com](https://store.rumahl.com/): a storefront and the catalog API at `/api/catalog` for apps and themes. Package downloads and updates resolve to [github.com/rumahl/apps](https://github.com/rumahl/apps). You do not need a complete distribution platform to run your own: a GitHub repository with `store.json`, packages and optional themes is a working Community Store or private homelab store, with an optional custom storefront later. Users install and update through the shared Store inside rumahl OS.
 
 
  [Build a store](/docs/store/)
@@ -9149,8 +9417,9 @@ The public store at `store.rumahl.com` is the default destination for apps and t
 
 
  [Public store ### store.rumahl.com The public storefront and catalog API for apps and themes; packages live in github.com/rumahl/apps. Read the store contract](/docs/store/)
- [API-only ### Build a store source An HTTPS store.json index and signed package URLs. No custom storefront. Build the source](/docs/store/)
- [Custom storefront ### Build a custom storefront An external website for discovery on the same signed packages. Build a storefront](/docs/storefront/)
+ [API-only ### The store source contract Every store.json field, source type, trust rule and the shared front page. Read the contract](/docs/store/)
+ [GitHub store ### Build your own store Turn a GitHub repository into a working Community Store or private homelab store for apps, themes and packages, with optional storefront and two security pipelines. Build your own store](/docs/community-store/)
+ [Custom storefront ### Add a custom storefront Optional external discovery website for the same signed packages. Build a storefront](/docs/storefront/)
  [Repository ### A complete store source A full repository with signing, index, storefront and deployment. Open the example](/docs/store-example/)
  [Catalogue ### Store metadata Featured apps, categories, ratings and artwork on the common Store frontend. Read the metadata contract](/docs/store/#front-page)
 
@@ -9175,6 +9444,28 @@ Put the app version, compatibility and support details in the catalogue entry. S
  [Release ### Review & release A repeatable publisher preflight, QA and rollback path. Review a release](/docs/review/)
  [Trust ### Certification & trust What signatures, GitHub developer identity and source trust prove. Read the trust model](/docs/certification/)
  [Policy ### Store guidelines The rules for sources, custom storefronts and metadata. Read the rules](/docs/store-guidelines/)
+
+
+
+
+
+
+ Community & homelab
+
+
+## Distribution for everyone, not just the official store.
+
+
+
+A GitHub repository can host your own apps, themes and packages for a household or a public community. The community curates what enters the catalogue; validation, packaging, catalogue generation, updates and advisory sync are automated. Keep integrity checks and trust decisions in two separate pipelines so maintenance grows with releases, not hand edits.
+
+
+ [Build your own store](/docs/community-store/)
+
+
+ [Guide ### Build your own store from GitHub Create a working community or private homelab store, optional storefront, curation model and the two security pipelines. Open the guide](/docs/community-store/)
+ [Homelab ### Private store for your home Own apps, themes and packages without publishing anything publicly. Private store setup](/docs/community-store/#private)
+ [Local ### Custom apps and ZIP installs The fastest local route for prototypes and private tools, with explicit consent and icon handling. Install custom apps](/docs/custom-apps/)
 
 
 
@@ -9360,14 +9651,19 @@ Source errors stay visible: an unreachable host, a certificate problem, an HTTP 
 | API-only | An HTTPS JSON index and signed package URLs. No custom storefront. | Implemented |
 | API + custom storefront | The same index plus an external website for discovery. The OS Store remains the shared frontend. | Allowed; storefront is external |
 | Git repository | A GitHub repository with store.json, or a single-app repo with manifest.json and store-package.json. | Implemented for GitHub |
+| Private homelab store | A GitHub repository or LAN HTTPS source that is not offered publicly; own apps, themes, packages and local custom ZIP apps. | Supported |
+| Community store | A GitHub repository with multiple contributors, issue/PR curation and automated validation and catalogue maintenance. | Supported; see Build your own store |
 
 
 
 **The most important rule:** inside rumahl OS, all stores render through the one Store app. A custom storefront is an additional discovery surface outside the shell. It must not replace the OS Store, hide the source, or bypass signed-package installation. See [Store guidelines](/docs/store-guidelines/).
 
+> **Do not want to run a distribution platform?**
+> You do not have to. Build your own store shows how a single GitHub repository becomes a Community Store or private homelab store with apps, themes and packages, an optional storefront and two separate security pipelines. For local apps without a store at all, custom ZIP apps install directly with explicit consent.
+
 ## 2. Publish the common index
 
-The shell fetches the index through `GET /api/v1/shell/store/fetch?url=…`. It allows HTTPS only, rejects credentials and fragments, follows no redirects, has a 15 second timeout and limits the document to 32 MiB.
+The shell fetches the index through `GET /api/v1/shell/store/fetch?url=…`. It allows HTTPS only, rejects credentials and fragments, follows no redirects, has a 15 second timeout, and parses an index up to 4 MiB (the platform fetch route itself allows up to 32 MiB). Package documents are capped at 44 MiB by the shell.
 
 
 
@@ -9695,6 +9991,426 @@ scripts/dev-example-store.sh
 
 ---
 
+## Build your own community or private store
+
+URL: https://rumahl.dev/docs/community-store/
+
+Turn a GitHub repository into a working rumahl Community Store or private homelab store: store.json, packages, themes, optional storefront, community curation and two separate security pipelines.
+
+A store is an HTTPS JSON index and signed packages — not a complete distribution platform. Start with one GitHub repository for a public community store or a private homelab store with your own apps, themes and packages. Add a storefront later if you want one; rumahl OS already provides the Store client.
+
+
+
+
+## Why a repository is enough
+
+Inside rumahl OS every source uses the same Store app. A source only has to provide a catalogue index and package documents. The platform verifies signatures, asks for permissions, runs installs and updates, and keeps the install journal. You do not build a storefront, account system, checkout or updater for the Store to work.
+
+That makes a store practical in two very different situations:
+
+
+
+| Store | Who it is for | Where it lives | What it distributes |
+| --- | --- | --- | --- |
+| Private homelab store | You and your household; your own apps, themes and packages — public visibility is optional and often not wanted. | A GitHub repository (public/unlisted for the GitHub source, or self-hosted HTTPS on your LAN for a strictly private source). | Own signed apps, themes and packages; internal tools can also be installed locally as consented custom ZIPs. |
+| Community store | A public community that curates apps and themes together and wants thin maintenance. | A GitHub repository with contributions, validation workflows and optional storefront. | Community-submitted signed apps, themes and optional editorial collections. |
+
+
+
+Neither is the official `store.rumahl.com` frontend. The public store remains the default curated source; a community or private store is an additional source the user adds explicitly in **Settings → Store sources**. The Store UI and trust model stay the same.
+
+> **A source is not a new platform**
+> You publish metadata and package documents. The OS Store still verifies package signatures and payload digests, asks for permissions, records operations and updates only with the account and source trust decisions in place.
+
+## 1. Create the repository
+
+Create a GitHub repository — public for a community store, or public/unlisted for a homelab store used with the GitHub source. This is the smallest working layout:
+
+
+
+**minimal store repository**
+
+```
+my-store/
+├── store.json                         # catalogue index (source contract)
+├── packages/
+│   └── com.example.notes/
+│       └── 1.0.0.package.json         # package document (base64 files)
+├── theme-packages/
+│   └── com.example.ocean/
+│       └── 1.0.0.theme.json           # optional theme package
+├── media/
+│   ├── notes-icon.png
+│   ├── notes-screen.png
+│   └── ocean-preview.png
+└── site/                              # optional custom storefront
+    └── index.html
+```
+
+
+
+Commit `store.json`, the package documents and the media. No server, database or build service is required for this minimal store. GitHub serves the raw files and the rumahl OS Store resolves them directly.
+
+## 2. Write store.json
+
+A GitHub source resolves to `store.json` at the repository root or in a directory:
+
+
+
+**source addresses**
+
+```
+github:owner/repo
+github:owner/repo@main/catalog
+https://github.com/owner/repo/tree/main/catalog
+
+# each resolves to the raw store.json in that directory
+```
+
+
+
+
+
+**store.json**
+
+```
+{
+  "storeVersion": 1,
+  "name": "Home Lab Store",
+  "description": "Private apps and themes for my home.",
+  "apps": [
+    {
+      "id": "com.example.notes",
+      "title": "Notes",
+      "version": "1.0.0",
+      "summary": "A local-first notes app for my household.",
+      "publisher": "Example Home",
+      "packageUrl": "packages/com.example.notes/1.0.0.package.json",
+      "category": "Productivity",
+      "iconUrl": "media/notes-icon.png",
+      "screenshots": ["media/notes-screen.png"]
+    }
+  ],
+  "themes": [
+    {
+      "id": "com.example.ocean",
+      "title": "Ocean",
+      "version": "1.0.0",
+      "summary": "A calm blue theme for dim rooms.",
+      "author": "Example Home",
+      "packageUrl": "theme-packages/com.example.ocean/1.0.0.theme.json",
+      "modes": ["light", "dark"],
+      "categories": ["Colour"],
+      "iconUrl": "media/ocean-preview.png"
+    }
+  ]
+}
+```
+
+
+
+
+
+| Field | Requirement |
+| --- | --- |
+| storeVersion | Must be 1. |
+| name | Non-empty source display name. |
+| apps[] | Array of app entries; at most 256. |
+| apps[].id / version / packageUrl | Valid app ID, package version and HTTPS package document (absolute or relative to the index). |
+| apps[].title | Non-empty display title. |
+| themes[] | Optional array; each entry needs an id, title and HTTPS packageUrl. Themes are shown in the Store discovery area alongside apps. |
+| editorial | Optional hero, featured ids, popular/recent ids and collections. Without it the Store derives a simple layout. |
+
+
+
+Relative package and media URLs are the easiest way to keep a repository portable: they resolve against the index location on GitHub raw or your HTTPS host. Cross-origin media is rejected by the image bridge, so keep artwork next to the index.
+
+## 3. Build package documents
+
+A package document is a small JSON envelope with the signed package files encoded as base64:
+
+
+
+**packages/com.example.notes/1.0.0.package.json**
+
+```
+{
+  "packageVersion": 1,
+  "files": [
+    { "path": "package.json", "content": "<base64>" },
+    { "path": "package.sig.json", "content": "<base64>" },
+    { "path": "frontend/index.html", "content": "<base64>" },
+    { "path": "frontend/main.js", "content": "<base64>" }
+  ]
+}
+```
+
+
+
+A theme package document is the inlined `theme.json` (tokens, optional CSS/code and optional preview). See [Theme packages](/docs/themes/packages/) for its shape.
+
+Build and sign an app with the standalone `rumahl-package` binary from the [rumahl-package releases](https://github.com/rumahl/rumahl-package/releases):
+
+
+
+**sign and package**
+
+```
+rumahl-package keygen \
+  --key-id home-2026-1 --publisher com.example \
+  --keystore ~/keys/home-2026-1.json
+
+rumahl-package sign \
+  --package dist/notes \
+  --manifest manifest.template.json \
+  --keystore ~/keys/home-2026-1.json
+
+node scripts/package-document.mjs dist/notes > \
+  packages/com.example.notes/1.0.0.package.json
+```
+
+
+
+
+
+**scripts/package-document.mjs**
+
+```
+import {readdir, readFile} from "node:fs/promises";
+import {join, relative} from "node:path";
+
+const root = process.argv[2];
+async function walk(directory) {
+  const entries = await readdir(directory, {withFileTypes: true});
+  const files = [];
+  for (const entry of entries) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...await walk(path));
+    else files.push(path);
+  }
+  return files;
+}
+const files = [];
+for (const path of (await walk(root)).sort()) {
+  files.push({
+    path: relative(root, path).split("\\").join("/"),
+    content: (await readFile(path)).toString("base64"),
+  });
+}
+process.stdout.write(JSON.stringify({packageVersion: 1, files}) + "\n");
+```
+
+
+
+> **Trust for private packages**
+> A signed package is checked against the device package trust store. A private store can use packages signed by a key already trusted on the device; a custom-built device image can include your own key with build.sh --trust-store. For a stock device, local unsigned custom apps can be installed explicitly from a ZIP in Store → Installed Apps → Install ZIP (see Custom apps ). A custom store source cannot add publisher keys to the device trust store by itself.
+
+## 4. Use it as a private homelab store
+
+
+
+- **Publish the repository.** A public or unlisted GitHub repository works with `github:owner/repo`. A private GitHub repository is not readable through the unauthenticated raw GitHub source; for a truly private store, serve the same directory over HTTPS on your LAN and pin its certificate when rumahl OS asks.
+
+- **Add the source.** In rumahl OS open **Settings → Store sources**, add `github:owner/repo` or your HTTPS `store.json` URL, enable it and refresh the Store.
+
+- **Add your apps and themes.** Signed apps appear under All apps; themes appear in the Store discovery area. Theme packages can also be installed directly from **Settings → Display → Themes → Install theme**.
+
+- **Keep it private.** Do not submit the repository to the public store and do not add the source to devices you do not control. Users removing the source lose access to its catalogue; already installed apps stay until uninstalled.
+
+
+> **Homelab pattern**
+> For a household, keep the repository small: one folder per app and theme and a store.json generated or committed on each release. Store sources install signed packages; optional internal unsigned tools are installed locally from a custom ZIP in Store → Installed Apps, not through the store index. You do not need editorial metadata, public ratings or a custom storefront for a private store to be useful.
+
+## 5. Grow it into a community store
+
+A community store adds contributions and curation on top of the same contract. Contributors should not need to understand the mirror, package document or catalogue paths; they submit an app or theme, and automation prepares the pull request.
+
+The public [rumahl/apps](https://github.com/rumahl/apps) repository is the working reference implementation. It uses issue forms for submissions, a repository bot, validation, an automated catalog, automatic upstream updates, health checks, security advisories and bot maintenance commands. Fork the repository or copy the pattern for your own catalogue, then replace the names, trust root and signing keys with your own.
+
+
+
+| Community job | Automation in the reference repository | What you configure |
+| --- | --- | --- |
+| Submissions | Issue form for apps and themes; the bot fills listing, manifest and first package for container apps. | Issue templates, maintainers and CODEOWNERS. |
+| Catalogue generation | On every merge to main, build package documents, store.json, detail files and catalog versions; commit them back as the bot. | Your raw base URL, store name and repository. |
+| Validation | Schema, signatures, digests, package limits, forbidden private keys and theme self-containment on every pull request. | Your validation workflow and required check. |
+| Curation | Community maintainers decide admission; new app IDs need a tested approval tied to the exact commit. | Maintainer roles, labels and community rules. |
+| Maintenance | Upstream releases, package updates, advisory syncs, store health checks and stale cleanup run on schedules or dispatches. | Release bot identity, source repository allowlist and secrets. |
+| Trust | Publisher key registrations, trust-store signing and revocations are separated from ordinary app PRs. | Your own root key and security review process. |
+
+
+
+> **Community decides, automation carries out**
+> The community and its curators decide what belongs in the catalog. The repository automation carries out validation, packaging, signing and catalogue maintenance for accepted apps. Maintenance work stays roughly constant per release instead of growing with every hand edit — that is what lets a community store scale.
+
+## 6. Split security into two pipelines
+
+Do not mix fast automated integrity checks with privileged trust decisions in one workflow. Use two separate pipelines with separate permissions and reviewers:
+
+
+
+| Pipeline | Runs on | What it checks | Permissions |
+| --- | --- | --- | --- |
+| 1 · Automated integrity | Every pull request and submission; untrusted code never gets secrets. | Manifest and listing schema, package signatures, every payload SHA-256 and size, package limits, forbidden keys/traversal/symlinks, theme self-containment, deterministic package documents, catalog build and tests. | Read-only. No signing key, no trust-store write. |
+| 2 · Security & trust review | Changes to trust keys, publisher registrations, revocations, release tooling, workflows or store configuration; new app admission; security advisories. | Publisher identity and proof of possession, key rotation/revocation, permission and network scope, data-flow and capability review, new app install/test in rumahl OS, security issue and removal handling. | Maintainer approval and security-approved label; base-branch workflow code only; signing secrets isolated. |
+
+
+
+This is how the public store workflow is divided: `Validate submissions` is the automatic read-only integrity pipeline, while `App admission` and the separate `security-approved` gate cover testing, trust material, tooling and incident changes. Keep the same split when you fork the pattern. The workflows below are illustrative; adapt the script paths and branch names to your repository, and keep the real validator scripts from `rumahl/apps` or your own reviewed copy as the source of truth.
+
+
+
+**pipeline 1 · automatic integrity**
+
+```
+# .github/workflows/validate.yml — pipeline 1, safe on forks
+name: Validate store
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Reject generated files in pull requests
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch origin "${{ github.base_ref }}" --depth=1
+          ! git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -E '^(store\.json|catalog/|packages/|theme-packages/)'
+      - name: Validate packages, signatures, listings and themes
+        run: node scripts/validate.mjs
+      - name: Test updater and import helpers
+        run: node --test scripts/*.test.mjs
+```
+
+
+
+
+
+**pipeline 2 · security & trust gate**
+
+```
+# .github/workflows/security-review.yml — pipeline 2 gate, privileged changes only
+name: Security review gate
+on:
+  pull_request:
+    paths:
+      - "trust/**"
+      - "publishers/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+      - "store.config.json"
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  security-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require explicit security approval
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          case ",${LABELS}," in
+            *,security-approved,*) echo "Security review recorded by a maintainer." ;;
+            *) echo "::error::A maintainer must review keys, permissions and tooling, then add the security-approved label."; exit 1 ;;
+          esac
+      # Privileged verification is a separate protected job on the base branch.
+      # Never check out fork code into a job that can read signing secrets.
+```
+
+
+
+This gate proves only that a maintainer recorded `security-approved`. The privileged follow-up runs from the trusted base branch (for example a maintainer command workflow that reads labels, changed paths and the exact commit SHA) and verifies publisher proofs with `verify-publisher-registration.mjs --file REQUEST.json`, then `verify-store-trust.mjs` and `verify-catalog.mjs`. Signing and trust-store writes stay in protected jobs with secrets that fork pull requests never receive.
+
+> **Never let untrusted PR code reach signing secrets**
+> Pipeline 1 runs read-only against the pull request checkout. Pipeline 2 runs only trusted base-branch workflow code and requires a maintainer decision. Signing and catalog keys belong to protected jobs, never to a fork-triggered job and never to a public submission.
+
+## 7. Add a storefront — optional
+
+The Store inside rumahl OS already renders your catalogue. A custom storefront is for discovery outside the OS, on a normal website. You can add it whenever you want, or never.
+
+
+
+| Option | Effort | How |
+| --- | --- | --- |
+| No storefront | None | Users add the source URL in Settings → Store sources; the OS Store shows apps, themes, search and details. |
+| Static storefront in the same repo | Low | Add site/index.html that fetches store.json and renders it with textContent; GitHub Pages can host it from site/. See Build a custom storefront. |
+| Self-hosted or forked storefront | Medium | Fork or self-host rumahl/store.rumahl.com, set CATALOG_URL to your raw store.json and STORE_SOURCE_URL to your source, and replace the name and branding with your store’s own. Do not present it as the official rumahl store. |
+
+
+
+A storefront must follow the [Store guidelines](/docs/store-guidelines/): it is a discovery surface, never a second installer. It cannot add the source to a device, bypass signatures or grant permissions. The reliable flow is always: copy the source URL, add it in Settings → Store sources, then install in the Store. The reference storefront can hand off to the OS Store at `/app/store?app= ` when the user has saved their device address, but it never installs a package directly.
+
+## 8. Custom apps and local packages
+
+Not every app needs to be in a store. rumahl OS can install a local app ZIP directly from **Store → Installed Apps → Install ZIP** or with `rml install --file PATH --allow-unsigned`. This is the shortest path for a homelab tool, an in-development app or a private custom app; see [Custom apps and local ZIP installs](/docs/custom-apps/).
+
+
+
+- **Local custom apps** are installed with explicit consent, show an unverified warning, keep ordinary runtime isolation and permissions, and cannot declare privileged system packages.
+
+- **Store apps** come from a source index and are verified as signed packages against the device trust store. A custom source cannot bypass that check.
+
+- **Themes** install as JSON or ZIP theme packages from settings or appear through a store source’s `themes[]` catalogue.
+
+
+## 9. GitHub source or HTTPS host
+
+
+
+| Hosting | Index URL | Good for |
+| --- | --- | --- |
+| GitHub repository | github:owner/repo | Public/unlisted community stores and simple homelab stores. Resolves raw.githubusercontent.com/owner/repo/main/store.json. |
+| GitHub subdirectory | github:owner/repo@main/catalog | Keeping the store under catalog/ in an existing project repository. |
+| HTTPS static host | https://store.example/store.json | Own domain, Cloudflare Pages/Netlify/GitHub Pages, or a private LAN HTTPS server. No redirects; valid certificate or explicit pin. |
+| GitHub Pages | https://owner.github.io/repo/store.json | Repository plus static storefront in one place. Keep package and media paths relative. |
+
+
+
+rumahl OS fetches indexes through the authenticated store bridge: HTTPS only, no credentials or fragments, no redirects, 15-second timeout and a 4 MiB index limit. Raw GitHub package URLs are supported; package documents and artwork should stay on the same host as the index or the GitHub raw origin.
+
+## Publish checklist
+
+
+
+- Repository has a valid `store.json` with `storeVersion: 1`, app IDs matching signed manifests and HTTPS relative/absolute package URLs.
+
+- Every package document contains the exact signed manifest, optional signature and payload bytes; private keys and tokens are never committed.
+
+- The source is reachable without authentication through GitHub raw or public HTTPS; a private GitHub repository uses a LAN HTTPS source instead.
+
+- Pipeline 1 validates every contribution read-only; pipeline 2 gates trust, keys, tooling and admissions separately.
+
+- No claim of official, certified, reviewed by rumahl or a support promise is added to a private or community store.
+
+- Optional storefront follows the guidelines, identifies the store honestly and never offers a direct install path.
+
+- A release, removal and key-revocation procedure is written down before the first public submission.
+
+
+## Next
+
+
+
+- [Store contract](/docs/store/) — every index field, source type and front-page contract.
+
+- [Custom storefront](/docs/storefront/) — the external website contract and install handoff.
+
+- [Store guidelines](/docs/store-guidelines/) — rules for every source and storefront.
+
+- [Review & release](/docs/review/) — the two security pipelines in the publisher workflow.
+
+- [Custom apps](/docs/custom-apps/) — local ZIP packages, unsigned consent and icon handling.
+
+- [rumahl/apps](https://github.com/rumahl/apps) — the public reference repository and workflow automation.
+
+---
+
 ## Build a custom storefront
 
 URL: https://rumahl.dev/docs/storefront/
@@ -9705,7 +10421,9 @@ Build a public website where people can find your apps, read release details and
 
 
 
-If you still need an index, define your source and publish a catalogue with the [store source guide](/docs/store/).
+If you still need an index, define your source and publish a catalogue with the [store source guide](/docs/store/), or follow [Build your own store](/docs/community-store/) for a GitHub repository with all of it in one place.
+
+**Fast path:** if you do not want to design a storefront from scratch, the public implementation at [rumahl/store.rumahl.com](https://github.com/rumahl/store.rumahl.com) is a small Next.js storefront that reads a catalog URL at request time. Fork or self-host it, set `CATALOG_URL` to your raw `store.json` (or catalog API) and `STORE_SOURCE_URL` to your source, then replace the rumahl name, wordmark and demo content with your own store branding. Do not present the fork as the official rumahl store. Static hosting with your own `site/index.html` remains a lighter alternative.
 
 
 
@@ -10087,7 +10805,9 @@ Read the complete [Store guidelines](/docs/store-guidelines/) before launch.
 
 - [Store guidelines](/docs/store-guidelines/) — the complete policy.
 
-- [Build a store](/docs/store/) — index, source types and certificate trust.
+- [Build your own store](/docs/community-store/) — community/private store from one GitHub repository, with optional storefront.
+
+- [Store contract](/docs/store/) — index, source types and certificate trust.
 
 - [Publish an app](/docs/publish/) — signed package and catalogue entry.
 
@@ -10153,8 +10873,12 @@ This is a product guarantee, not a limitation you can opt out of. A source contr
 | API-only | An HTTPS index and signed package URLs. No website of your own. | Your catalogue inside the common Store frontend. |
 | API + custom storefront | The same index and packages, plus an external discovery website. | The same common Store frontend. The external website is separate. |
 | Git repository | A GitHub repository containing store.json and package documents. | The same common Store frontend, resolved from the raw GitHub URL. |
+| Private homelab store | A repository or LAN HTTPS index kept for a household; own apps, themes and packages. | The same common Store frontend after the user adds the source. |
+| Community store | A GitHub repository with community submissions, curation and automated validation. | The same common Store frontend; the community decides its catalogue. |
 
 
+
+Local custom ZIP apps are not a store type and never pass through store review; they are installed only with explicit local consent and are covered by [Custom apps](/docs/custom-apps/). A storefront for a private or community store follows the same guidelines as any other source.
 
 A custom storefront does not change the install path. It is an additional presentation layer for a source that already follows the index contract. The public store’s downloads and updates come from `github.com/rumahl/apps`; its storefront/API implementation is a separate repository.
 
@@ -10725,6 +11449,8 @@ The complete external website contract is in [Build a custom storefront](/docs/s
 
 - [Publish an app](/docs/publish/) — the package document in detail.
 
+- [Build your own store](/docs/community-store/) — community/private store workflow, curation and security pipelines.
+
 - [Build a custom storefront](/docs/storefront/) — the external website contract.
 
 - [Store guidelines](/docs/store-guidelines/) — the rules for every source.
@@ -10978,7 +11704,7 @@ The official store imports signed releases from each app's own repository. The a
 
 The updater cannot sign and never accepts a caller-supplied URL. A failed signature or a malformed archive leaves the repository unchanged. See [release automation](https://github.com/rumahl/apps/blob/main/docs/release-automation.md) and the [app release workflow template](https://github.com/rumahl/apps/blob/main/docs/app-release-workflow.yml).
 
-For the official store, a maintainer merges the submission after validation. New publisher keys and validator/workflow changes require a separate `security-approved` review.
+For the official store, a maintainer merges the submission after validation. New publisher keys and validator/workflow changes require a separate `security-approved` review. Validation (integrity) and security/trust decisions are two separate pipelines; see [Review & release](/docs/review/#pipelines). The same split is documented for your own repository in [Build your own store](/docs/community-store/#pipelines).
 
 ## 7. Submit to the public store
 
@@ -11027,7 +11753,11 @@ The public catalog lives in [github.com/rumahl/apps](https://github.com/rumahl/a
 
 
 
-- [Build a store source](/docs/store/) — index, front page and trust.
+- [Build your own store](/docs/community-store/) — community or private homelab store without the public catalogue.
+
+- [Custom apps](/docs/custom-apps/) — local ZIP installs with explicit consent.
+
+- [Store contract](/docs/store/) — index, front page and trust.
 
 - [Review and release](/docs/review/) — a repeatable publisher preflight.
 
@@ -11047,6 +11777,22 @@ A repeatable preflight before a package reaches a store. This is not an independ
 
 
 
+## Two separate security pipelines
+
+Keep automated package integrity and privileged trust decisions in two separate pipelines. They have different triggers, different permissions and different people accountable for them:
+
+
+
+| Pipeline | Trigger | Scope | Output |
+| --- | --- | --- | --- |
+| 1 · Automated integrity | Every pull request, push and submission issue. | Manifest, listing and theme schema; Ed25519 signature and every SHA-256 digest; file limits; forbidden keys, symlinks and path traversal; generated-file discipline; deterministic package documents; build/tests. | Read-only pass/fail check usable on forks. No signing key and no trust-store write. |
+| 2 · Security & trust review | Trust keys, publisher registrations, revocations, validator/script/workflow/store-config changes, new app admission and security advisories. | Publisher identity and proof of possession; key rotation/revocation; permissions, capabilities, network classes and data flow; new app installed and tested in rumahl OS; incident and removal handling. | Maintainer approval and a separate security-approved decision. Runs trusted base-branch workflow code only and isolates signing secrets. |
+
+
+
+> **Do not merge the two gates**
+> Pipeline 1 proves the bytes and metadata are internally consistent and safe to process on untrusted pull requests. It does not decide whether a publisher should be trusted or whether an app is safe. Pipeline 2 makes those decisions with a human maintainer and privileged access. Custom ZIP apps are outside both store pipelines and always require explicit local consent.
+
 ## What review means today
 
 
@@ -11060,13 +11806,14 @@ A repeatable preflight before a package reaches a store. This is not an independ
 | App behaviour and security | The publisher; not rumahl | No |
 | Listing truthfulness | The publisher; not rumahl | No |
 | Independent security certification against published criteria | No independent authority exists yet | No |
+| Local custom ZIP apps | The device user, through explicit custom-app consent | No store review; the runtime and permission model still apply |
 
 
 
 > **Review is not an independent certification**
 > A completed review proves that you checked your own release. It does not create an independent security certification or an endorsement. A GitHub-verified developer mark is a separate identity check. Use the exact words: signed, tested, reviewed by the publisher.
 
-## 1. Automated gate
+## Pipeline 1 · Automated integrity gate
 
 Run the same checks the importer will run, against the same trust store the target device uses.
 
@@ -11170,7 +11917,7 @@ Store the verification output with the release record. It is evidence for the ex
 
 Run the matrix against the signed package, not a development build with different assets.
 
-## 4. Security and privacy review
+## Pipeline 2 · Security and privacy review
 
 
 
@@ -11270,6 +12017,10 @@ release/
 - Keep the install journal and verification evidence for the investigation.
 
 
+## Custom apps and local packages
+
+A ZIP installed from **Store → Installed Apps → Install ZIP** does not pass either store pipeline. It may be unsigned, the Store warns and requires confirmation, and it never gains a store trust badge. The runtime still enforces manifest validation, sandboxing, permissions, network consent and cleanup; privileged system packages are rejected. See [Custom apps and local ZIP installs](/docs/custom-apps/) for the limits and icon rules.
+
 ## What an independent security certification would add
 
 The current release gate is technical verification plus publisher review. A real independent certification program would need more than a badge:
@@ -11328,6 +12079,10 @@ Until that exists, the honest labels are “signed package”, “developer veri
 
 - [Store guidelines](/docs/store-guidelines/) — listing and storefront rules.
 
+- [Build your own store](/docs/community-store/) — community and private stores with the same two-pipeline pattern.
+
+- [Custom apps](/docs/custom-apps/) — local ZIP apps and unsigned consent.
+
 ---
 
 ## Certification and trust
@@ -11353,6 +12108,7 @@ The store verifies package signatures, GitHub developer identity and source trus
 | Is there an independent security certification? | No. There is no independent authority, audit evidence or security certification schema today. |
 | Can a publisher or key be revoked? | Yes. The trust store blocks install, update and launch; revoked apps can still be stopped and uninstalled. |
 | Can a store grant permissions? | No. Only the platform and the user consent path can. |
+| Is a local custom ZIP app reviewed? | No. It is installed only with explicit custom-app consent, may be unsigned, and never gets a store trust badge. Runtime isolation and permissions still apply. |
 
 
 
@@ -12536,7 +13292,7 @@ Apps consume the platform contracts; the Apps area has the package, API and brid
 
 URL: https://rumahl.dev/docs/status/
 
-rumahl OS 1.0.32 status: what works today on the development image, what still needs physical hardware acceptance and what is missing for a public release.
+rumahl OS 1.0.65 status: what works today on the development image, what still needs physical hardware acceptance and what is missing for a public release.
 
 The current development image reaches the five-step web setup, the desktop shell, the Store and Activity Manager, both Recovery Environments and the signed A/B update path. This page separates what is implemented from what still needs physical hardware evidence and from what is intentionally left for later.
 
@@ -12553,12 +13309,12 @@ The current development image reaches the five-step web setup, the desktop shell
 | --- | --- |
 | System and boot | Buildroot x86_64 UEFI GPT image with a boot partition, two read-only A/B slots with per-slot kernels and a 20 GiB data partition that grows automatically at boot and online. GRUB boot menu with rumahl OS, rumahl OS (Backup) and rumahl Recovery Environment; three boot attempts with automatic fallback and panic=10. Per-slot read-only system tree, persistent /etc overlay, ZRAM, TUN device for container VPNs, persistent machine ID and DHCP client identity, Linux login on tty1 with an address banner. |
 | Setup and accounts | Console setup screen with all current addresses, then a five-step web wizard (language and region, account and device, security, accessibility, review) with a logo splash and a no-JavaScript form fallback. Every account is a real Linux account under /user/ with synchronized password and home; the owner account cannot be reassigned; the recovery password is independent and Argon2id-verified. Setup completes without an automatic reboot and offers a separate restart button. |
-| Networking | DHCP with a persistent client identifier and previous IPv4 request, link-local fallback, static IPv4 with validation and Wi-Fi via iwd (including hidden networks) in Settings → Network. HTTP and HTTPS serve shell and apps in parallel on 80 and 443 with no forced redirect or HSTS; optional “Redirect HTTP to HTTPS” is off by default. Device certificate download at /device-ca.pem, mDNS device name, connectivity tests and access addresses. |
-| Shell and built-in apps | Desktop, Launcher and Mobile presentations; movable, resizable, minimizable, maximizable and snappable windows with custom titlebars; dock with pinned/grouped open apps; notifications, command palette and keyboard shortcuts; lock screen and admin-confirmed restart/shutdown handover. Files and the OS file picker, Text Editor, Terminal ( rumahl, rml, rsh ), Store, Activity Manager, Activitys and Settings. Real app icons everywhere; custom shell error screens instead of proxy/iframe error pages; right-click menus in Files, Editor and Terminal. |
-| Apps, Store and services | Web, container, signed system (native com.rumahl only) and upstream/RLR alpha packages; signed Store packages and catalogs; install/update/remove operations with progress events; app details with Info & Control, Settings and Logs; typed app variables with env/default and masked secrets; custom per-app environment variables; fixed OS ports per declared port (automatic 20000–29999, manual override, TCP/UDP); always-on or on-demand lifecycle and background permission for streamed sessions; shared service providers such as service.postgresql and service.valkey with per-app databases and isolated networks; app data cleanup; dynamic storage and memory budgets with automatic growth; shared services and app logs with live/history/activity filters. |
+| Networking | DHCP with a persistent client identifier and previous IPv4 request, link-local fallback, static IPv4 with validation and Wi-Fi via iwd (including hidden networks) in Settings → Network. HTTP and HTTPS serve shell and apps in parallel on 80 and 443 with no forced redirect or HSTS; optional “Redirect HTTP to HTTPS” is off by default. The shell also boots over plain HTTP using portable UUID and SHA-256 fallbacks when Web Crypto is unavailable in an insecure context; only the optional offline service worker needs trusted HTTPS. Device certificate download at /device-ca.pem, mDNS device name, connectivity tests and access addresses. |
+| Shell and built-in apps | Desktop, Launcher and Mobile presentations with natural touch gestures; movable, resizable, minimizable, maximizable and snappable windows with custom titlebars that recover to the center when the titlebar leaves the visible screen; dock with pinned/grouped open apps; configurable widgets including Glass clock digits and contour faces, with free grid cells and workspace layout synced to the account; Liquid Glass and Old Glass (Old Glass Color) renderers with quality/video glass controls and wallpaper manager; notifications, command palette and keyboard shortcuts; lock screen and admin-confirmed restart/shutdown handover. Files with streamed uploads/downloads and a reusable file picker, Text Editor, Terminal ( rumahl, rml, rsh ), Store, Activity Manager, Activitys and Settings. Real app icons everywhere; custom shell error screens instead of proxy/iframe error pages; right-click menus in Files, Editor and Terminal. |
+| Apps, Store and services | Web, container, signed system (native com.rumahl only) and upstream/RLR alpha packages; signed Store packages, catalogs, community sources and custom ZIP apps with explicit consent and icon extraction; install/update/remove operations with progress events; app details with Info & Control, Settings and Logs; typed app variables with env/default and masked secrets; custom per-app environment variables; per-container-port host mappings (dynamic OS port 20000–29999 plus optional static host port, custom internal ports, TCP/UDP, 80/443 reserved) with authenticated app host and opt-in unauthenticated access with interface selection; always-on or on-demand lifecycle and background permission for streamed sessions; shared service providers such as service.postgresql and service.valkey with per-app databases and isolated networks; app data cleanup; dynamic storage and memory budgets with automatic growth; shared services and app logs with live/history/activity filters. |
 | Activity and diagnostics | Activity Manager with overview, live usage and per-core history, processes, running programs and background services; protected OS core processes; current actions and latest problems; storage banner at warning/critical levels. Activitys with Events, System journal, Container archive, App logs and App operations; failed and denied actions recorded with HTTP status and concrete cause; file operations logged; terminal escapes stripped and app log formats parsed. |
-| Storage and updates | 40/95 storage warning thresholds (90 % warning, 95 % critical) with Settings markers, volume warnings, Activity Manager banner and a single critical global toast; free-space checks before installs and updates. Signed A/B system update bundles verified with Ed25519; schema range checks and pre-update database snapshots; automatic fallback and explicit manual rollback; stable/beta channels, sequential update chains, patch/minor/major choice with administrator-only install/rollback, release notes from GitHub releases, explicit restart button and frontend status polling. Complete state backups, restore and automatic backups in Recovery. |
-| Recovery | Live rumahl Recovery Environment available while the OS runs, with its own password, diagnostics, logs, network and storage tools, app start/stop/restart, crash history, complete backups and maintenance actions; the web availability guard takes over port 80/443 and serves Live recovery when nginx or the platform fails, can start the platform service again, protects first-run setup from false fallback and hands renderer failures over after about 20 seconds. Boot rumahl Recovery Environment from the boot menu adds full root access, a root console on tty1 and a web root terminal (xterm). Normal boots never expose root. Safe mode and automatic crash repair are available. |
+| Storage and updates | 40/95 storage warning thresholds (90 % warning, 95 % critical) with Settings markers, volume warnings, Activity Manager banner and a single critical global toast; free-space checks before installs and updates. Signed A/B system update bundles verified with Ed25519; schema range checks and pre-update database snapshots; automatic fallback and explicit manual rollback; stable/beta channels, sequential update chains, patch/minor/major choice with administrator-only install/rollback, release notes from GitHub releases, explicit restart button and frontend status polling. The web shell and offline service worker ship inside the OS slot and update only with a system update; unauthenticated shell and deep-link requests return the sign-in page with HTTP 200, one-time Clear-Site-Data and a fresh worker registration recover legacy service workers. Complete state backups, restore and automatic backups in Recovery. |
+| Recovery | Live rumahl Recovery Environment available while the OS runs and also reachable on a forwarded public host, with its own password, diagnostics, logs, network and storage tools, app start/stop/restart, crash history, complete backups and maintenance actions; exiting from the shell asks whether to exit only or sign out and exit; the web availability guard takes over port 80/443 and serves Live recovery when nginx or the platform fails, can start the platform service again, protects first-run setup from false fallback and hands renderer failures over after about 20 seconds. Boot rumahl Recovery Environment from the boot menu adds full root access, a root console on tty1 and a web root terminal (xterm). Normal boots never expose root. Safe mode and automatic crash repair are available. |
 
 
 
@@ -12620,7 +13376,7 @@ Use the [rumahl OS guide](/docs/os/) for the user-facing behaviour, [Storage & u
 
 
 > **Status pages age**
-> Treat this page as a snapshot for rumahl OS 1.0.32. The release checklist is the source of truth when the two disagree.
+> Treat this page as a snapshot for rumahl OS 1.0.65. The release checklist is the source of truth when the two disagree.
 
 ---
 
@@ -13420,6 +14176,10 @@ release check (stable/beta channel)
 
 - **No automatic reboot:** after the inactive slot is armed the update page shows “Restart required to finish the update” with an explicit **Restart rumahl OS** button. The frontend shows the restart handover, polls until the device is healthy again and returns to the shell. Setup likewise never reboots on its own.
 
+- **The web shell ships with the OS:** there is no separate frontend update. The shell bundle and offline service worker live in the OS slot and change only when a system update installs a new slot. After the restart, browsers load the matching shell from the new slot.
+
+- **Legacy service-worker recovery:** unauthenticated requests to `/` or any shell deep link return the sign-in page directly with HTTP 200 (no `303` redirect that an old worker could mishandle). The first visit without the `rumahl_bootstrap=2` cookie receives one-time `Clear-Site-Data: "storage"` so stale Cache Storage and old local caches are dropped, and `os-client.js` calls `registration.update()`. An old pre-update cached shell therefore cannot trap the browser after an OS upgrade.
+
 - **Sequential updates:** with *Install updates one after another* enabled, the updater persists the selected target and walks every intermediate release up to it one reboot at a time, passing each schema migration and boot confirmation automatically. Changing channel, disabling the feature, a manual rollback or a failed apply clears the chain.
 
 - **Rollback:** after a successful update, an administrator can explicitly roll back to the previous slot; the pre-update database backup is restored before the previous platform binary opens the databases. Rollback is armed for the next boot and, like an update, waits for an explicit restart.
@@ -13500,7 +14260,7 @@ The shell front page is owned by the shell. It is not a user-supplied HTML slot.
 
 - Use shell and launcher variants for structure, not for embedding arbitrary markup.
 
-- Use a storefront source for a custom catalogue front page; see [Build a store](/docs/store/) and [Build a custom storefront](/docs/storefront/).
+- Use a storefront source for a custom catalogue front page; see [Build your own store](/docs/community-store/), [Store contract](/docs/store/) and [Build a custom storefront](/docs/storefront/).
 
 - There is no documented browser new-tab or shell-homepage plugin API. Do not assume one.
 

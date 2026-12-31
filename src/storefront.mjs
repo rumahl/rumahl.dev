@@ -11,10 +11,11 @@ export const storefront = {
 <p class="eyebrow">Stores · storefront</p>
 <h1>Build a custom storefront.</h1>
 <p class="doc-lead">Build a public website where people can find your apps, read release details and copy your source URL. The official rumahl storefront is <code>store.rumahl.com</code>; this guide is for a custom source that keeps the same signed-package and OS Store rules.</p>
-<div class="doc-meta"><span>10 min read</span><span>Updated 7 December 2026</span><span>External website · store.json</span></div>
+<div class="doc-meta"><span>10 min read</span><span>Updated 31 December 2026</span><span>External website · store.json</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
-<p>If you still need an index, define your source and publish a catalogue with the <a href="/docs/store/">store source guide</a>.</p>
+<p>If you still need an index, define your source and publish a catalogue with the <a href="/docs/store/">store source guide</a>, or follow <a href="/docs/community-store/">Build your own store</a> for a GitHub repository with all of it in one place.</p>
+<p><strong>Fast path:</strong> if you do not want to design a storefront from scratch, the public implementation at <a href="https://github.com/rumahl/store.rumahl.com">rumahl/store.rumahl.com</a> is a small Next.js storefront that reads a catalog URL at request time. Fork or self-host it, set <code>CATALOG_URL</code> to your raw <code>store.json</code> (or catalog API) and <code>STORE_SOURCE_URL</code> to your source, then replace the rumahl name, wordmark and demo content with your own store branding. Do not present the fork as the official rumahl store. Static hosting with your own <code>site/index.html</code> remains a lighter alternative.</p>
 <div class="guide-art">${pixelScene('catalog', 576)}</div>
 <h2 id="what">What a custom storefront is</h2>
 <p>It is a normal website hosted by the store. It reads the same public <code>store.json</code> index that rumahl OS reads inside the Store app. It can have a landing page, categories, editorial collections, search and app detail pages. It is not the public <code>store.rumahl.com</code> frontend and must not present itself as one.</p>
@@ -280,7 +281,8 @@ if (!app) {
 <h2 id="next">Next</h2>
 <ul>
   <li><a href="/docs/store-guidelines/">Store guidelines</a> — the complete policy.</li>
-  <li><a href="/docs/store/">Build a store</a> — index, source types and certificate trust.</li>
+  <li><a href="/docs/community-store/">Build your own store</a> — community/private store from one GitHub repository, with optional storefront.</li>
+  <li><a href="/docs/store/">Store contract</a> — index, source types and certificate trust.</li>
   <li><a href="/docs/publish/">Publish an app</a> — signed package and catalogue entry.</li>
   <li><a href="/docs/certification/">Certification and trust</a> — what a signature and developer verification prove.</li>
 </ul>

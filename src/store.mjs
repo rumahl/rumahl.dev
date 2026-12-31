@@ -11,7 +11,7 @@ export const store = {
 <p class="eyebrow">Stores</p>
 <h1>The public store and your own source.</h1>
 <p class="doc-lead">The public rumahl store is <a href="https://store.rumahl.com/">store.rumahl.com</a>: a storefront and the catalog API at <code>/api/catalog</code> for apps and themes. Package downloads and updates resolve to <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a>. Inside rumahl OS, every source uses the same Store app; the platform owns verification, installation and device trust.</p>
-<div class="doc-meta"><span>14 min read</span><span>Updated 7 December 2026</span><span>OS-owned sources · storeVersion 1</span></div>
+<div class="doc-meta"><span>15 min read</span><span>Updated 31 December 2026</span><span>OS-owned sources · storeVersion 1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="model">What a store is</h2>
@@ -55,11 +55,14 @@ ${table(['Store type', 'What it provides', 'Status'], [
   ['API-only', 'An HTTPS JSON index and signed package URLs. No custom storefront.', 'Implemented'],
   ['API + custom storefront', 'The same index plus an external website for discovery. The OS Store remains the shared frontend.', 'Allowed; storefront is external'],
   ['Git repository', 'A GitHub repository with <code>store.json</code>, or a single-app repo with <code>manifest.json</code> and <code>store-package.json</code>.', 'Implemented for GitHub'],
+  ['Private homelab store', 'A GitHub repository or LAN HTTPS source that is not offered publicly; own apps, themes, packages and local custom ZIP apps.', 'Supported'],
+  ['Community store', 'A GitHub repository with multiple contributors, issue/PR curation and automated validation and catalogue maintenance.', 'Supported; see Build your own store'],
 ])}
 <p><strong>The most important rule:</strong> inside rumahl OS, all stores render through the one Store app. A custom storefront is an additional discovery surface outside the shell. It must not replace the OS Store, hide the source, or bypass signed-package installation. See <a href="/docs/store-guidelines/">Store guidelines</a>.</p>
+${callout('note', 'Do not want to run a distribution platform?', 'You do not have to. <a href="/docs/community-store/">Build your own store</a> shows how a single GitHub repository becomes a Community Store or private homelab store with apps, themes and packages, an optional storefront and two separate security pipelines. For local apps without a store at all, <a href="/docs/custom-apps/">custom ZIP apps</a> install directly with explicit consent.')}
 
 <h2 id="source">2. Publish the common index</h2>
-<p>The shell fetches the index through <code>GET /api/v1/shell/store/fetch?url=…</code>. It allows HTTPS only, rejects credentials and fragments, follows no redirects, has a 15 second timeout and limits the document to 32 MiB.</p>
+<p>The shell fetches the index through <code>GET /api/v1/shell/store/fetch?url=…</code>. It allows HTTPS only, rejects credentials and fragments, follows no redirects, has a 15 second timeout, and parses an index up to 4 MiB (the platform fetch route itself allows up to 32 MiB). Package documents are capped at 44 MiB by the shell.</p>
 ${tabs([
   {label: 'HTTPS source', language: 'text', filename: 'Settings → Store sources', code: `https://store.example/index.json`},
   {label: 'GitHub source', language: 'text', filename: 'repository spec', code: `github:owner/repo

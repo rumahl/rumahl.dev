@@ -74,6 +74,8 @@ export const docsIndex = {
     ${guideLink('/docs/streams/', 'Streaming', 'Stream container, system and RLR apps')}
     ${guideLink('/docs/publisher-signing/', 'Publishing', 'Download rumahl-package and register your own signing key')}
     ${guideLink('/docs/build-an-app/', 'Tutorial', 'Build, sign, import and launch your first app')}
+    ${guideLink('/docs/custom-apps/', 'Local', 'Build and install a custom app ZIP with explicit consent')}
+    ${guideLink('/docs/community-store/', 'Stores', 'Build a community or private homelab store from a GitHub repository')}
     ${guideLink('/docs/publish/', 'Distribution', 'Publish an app to the public store')}
   </div>
 </section>
@@ -96,6 +98,7 @@ export const docsIndex = {
         <li><a href="/docs/apps/">Apps overview</a></li>
         <li><a href="/docs/quickstart/">Quickstart</a></li>
         <li><a href="/docs/build-an-app/">Build your first app</a></li>
+        <li><a href="/docs/custom-apps/">Custom apps &amp; ZIPs</a></li>
         <li><a href="/docs/guides/">How-to guides</a></li>
         <li><a href="/docs/app-packages/">Packages &amp; manifest</a></li>
         <li><a href="/docs/runtime-kinds/">Runtime kinds</a></li>
@@ -110,7 +113,8 @@ export const docsIndex = {
       <p>The public store at store.rumahl.com, or your own signed catalog and storefront.</p>
       <ul>
         <li><a href="/docs/stores/">Stores overview</a></li>
-        <li><a href="/docs/store/">Build a store</a></li>
+        <li><a href="/docs/store/">Store contract</a></li>
+        <li><a href="/docs/community-store/">Build your own store</a></li>
         <li><a href="/docs/storefront/">Custom storefront</a></li>
         <li><a href="/docs/store-example/">Complete store example</a></li>
         <li><a href="/docs/publish/">Publish an app</a></li>

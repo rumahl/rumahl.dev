@@ -97,7 +97,7 @@ ${table(['Route', 'What it gives you'], [
   ['<code>GET /api/v1/shell/apps/{id}/environment?installationId=…</code>', 'Runtime and image environment entries (advanced mode; secret-like names filtered)'],
   ['<code>PUT /api/v1/shell/apps/{id}/environment</code>', 'Persist custom per-installation environment variables; running container restarts'],
   ['<code>GET/PUT /api/v1/shell/apps/{id}/lifecycle?installationId=…</code>', 'Read or override on-demand / always-on lifecycle where the manifest permits'],
-  ['<code>GET/PUT /api/v1/shell/apps/{id}/ports?installationId=…</code>', 'Read or override fixed OS ports for declared container ports'],
+  ['<code>GET/PUT /api/v1/shell/apps/{id}/ports?installationId=…</code>', 'Read or update dynamic/static host ports, custom internal container ports and unauthenticated access interfaces'],
   ['<code>GET/PUT /api/v1/shell/apps/{id}/memory?installationId=…</code>', 'Read or set the per-app memory limit (minimum 64 MiB, capped by the OS app budget)'],
   ['<code>GET /api/v1/shell/apps/{id}/storage?installationId=…&amp;device=…</code>', 'Storage usage and quota diagnostics'],
   ['<code>GET /api/v1/shell/apps/{id}/image?installationId=…&amp;device=…</code>', 'Recorded image environment diagnostics'],

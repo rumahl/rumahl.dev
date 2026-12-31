@@ -33,7 +33,7 @@ const storeRules = {
 
 export const stores = {
   title: 'Stores — rumahl.dev',
-  description: 'Build a store source, add a custom storefront, publish signed apps and understand the shared OS Store frontend and trust rules.',
+  description: 'Build a store source from a GitHub repository, run a community or private homelab store with apps, themes and packages, add an optional storefront, publish signed apps and understand the shared OS Store frontend and trust rules.',
   slug: 'stores',
   active: 'stores',
   canonical: '/docs/stores/',
@@ -43,7 +43,7 @@ export const stores = {
   <div class="section-hero-copy">
     <span class="content-eyebrow">${icon('package')} Stores</span>
     <h1>Publish and <span class="gradient-text">distribute.</span></h1>
-    <p class="lead">The public rumahl store is <a href="https://store.rumahl.com/">store.rumahl.com</a>: a storefront and the catalog API at <code>/api/catalog</code> for apps and themes. Package downloads and updates resolve to <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a>. You can also publish from another API source or Git repository; users install and update through the shared Store inside rumahl OS.</p>
+    <p class="lead">The public rumahl store is <a href="https://store.rumahl.com/">store.rumahl.com</a>: a storefront and the catalog API at <code>/api/catalog</code> for apps and themes. Package downloads and updates resolve to <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a>. You do not need a complete distribution platform to run your own: a GitHub repository with <code>store.json</code>, packages and optional themes is a working Community Store or private homelab store, with an optional custom storefront later. Users install and update through the shared Store inside rumahl OS.</p>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="/docs/store/">Build a store ${icon('arrow-right')}</a>
       <a class="rwds-button" data-variant="secondary" href="/docs/store-guidelines/">Store guidelines</a>
@@ -79,8 +79,9 @@ export const stores = {
   </div>
   <div class="content-grid docs-start-grid">
     ${card('/docs/store/', 'store', 'Public store', 'store.rumahl.com', 'The public storefront and catalog API for apps and themes; packages live in github.com/rumahl/apps.', 'Read the store contract')}
-    ${card('/docs/store/', 'store', 'API-only', 'Build a store source', 'An HTTPS store.json index and signed package URLs. No custom storefront.', 'Build the source')}
-    ${card('/docs/storefront/', 'apps', 'Custom storefront', 'Build a custom storefront', 'An external website for discovery on the same signed packages.', 'Build a storefront')}
+    ${card('/docs/store/', 'store', 'API-only', 'The store source contract', 'Every store.json field, source type, trust rule and the shared front page.', 'Read the contract')}
+    ${card('/docs/community-store/', 'github', 'GitHub store', 'Build your own store', 'Turn a GitHub repository into a working Community Store or private homelab store for apps, themes and packages, with optional storefront and two security pipelines.', 'Build your own store')}
+    ${card('/docs/storefront/', 'apps', 'Custom storefront', 'Add a custom storefront', 'Optional external discovery website for the same signed packages.', 'Build a storefront')}
     ${card('/docs/store-example/', 'package', 'Repository', 'A complete store source', 'A full repository with signing, index, storefront and deployment.', 'Open the example')}
     ${card('/docs/store/#front-page', 'apps', 'Catalogue', 'Store metadata', 'Featured apps, categories, ratings and artwork on the common Store frontend.', 'Read the metadata contract')}
   </div>
@@ -99,6 +100,22 @@ export const stores = {
     ${card('/docs/review/', 'reference', 'Release', 'Review & release', 'A repeatable publisher preflight, QA and rollback path.', 'Review a release')}
     ${card('/docs/certification/', 'platform', 'Trust', 'Certification & trust', 'What signatures, GitHub developer identity and source trust prove.', 'Read the trust model')}
     ${card('/docs/store-guidelines/', 'terminal', 'Policy', 'Store guidelines', 'The rules for sources, custom storefronts and metadata.', 'Read the rules')}
+  </div>
+</section>
+
+<section class="docs-section-body">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">Community &amp; homelab</span>
+      <h2>Distribution for everyone, not just the official store.</h2>
+      <p>A GitHub repository can host your own apps, themes and packages for a household or a public community. The community curates what enters the catalogue; validation, packaging, catalogue generation, updates and advisory sync are automated. Keep integrity checks and trust decisions in two separate pipelines so maintenance grows with releases, not hand edits.</p>
+    </div>
+    <a class="rwds-link" href="/docs/community-store/">Build your own store ${icon('arrow-right')}</a>
+  </div>
+  <div class="content-grid docs-start-grid">
+    ${card('/docs/community-store/', 'github', 'Guide', 'Build your own store from GitHub', 'Create a working community or private homelab store, optional storefront, curation model and the two security pipelines.', 'Open the guide')}
+    ${card('/docs/community-store/#private', 'shield', 'Homelab', 'Private store for your home', 'Own apps, themes and packages without publishing anything publicly.', 'Private store setup')}
+    ${card('/docs/custom-apps/', 'package', 'Local', 'Custom apps and ZIP installs', 'The fastest local route for prototypes and private tools, with explicit consent and icon handling.', 'Install custom apps')}
   </div>
 </section>
 

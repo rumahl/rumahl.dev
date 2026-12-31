@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Stores — rumahl.dev</title>
-  <meta name="description" content="Build a store source, add a custom storefront, publish signed apps and understand the shared OS Store frontend and trust rules." />
+  <meta name="description" content="Build a store source from a GitHub repository, run a community or private homelab store with apps, themes and packages, add an optional storefront, publish signed apps and understand the shared OS Store frontend and trust rules." />
   <meta name="theme-color" content="#0b2244" />
   <meta property="og:title" content="Stores — rumahl.dev" />
-  <meta property="og:description" content="Build a store source, add a custom storefront, publish signed apps and understand the shared OS Store frontend and trust rules." />
+  <meta property="og:description" content="Build a store source from a GitHub repository, run a community or private homelab store with apps, themes and packages, add an optional storefront, publish signed apps and understand the shared OS Store frontend and trust rules." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rumahl.dev/docs/stores/" />
   <meta name="twitter:card" content="summary" />
@@ -56,7 +56,7 @@
       <nav class="docs-nav" aria-label="Documentation sections">
       <details class="nav-group" open>
             <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="3" y="4" width="26" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="7" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="15" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="4" width="4" height="7"/><rect class="p-f" fill="var(--foreground)" x="5" y="11" width="22" height="17"/><rect class="p-s" fill="var(--surface)" x="7" y="13" width="18" height="13"/><rect class="p-a" fill="var(--accent)" x="8" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="18" width="6" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="19" width="4" height="2"/></svg><span>Sources</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
-            <ul><li><a href="/docs/stores/" class="active" aria-current="page">Stores overview</a></li><li><a href="/docs/store/">Build a store</a></li><li><a href="/docs/storefront/">Custom storefront</a></li><li><a href="/docs/store-example/">Complete store example</a></li></ul>
+            <ul><li><a href="/docs/stores/" class="active" aria-current="page">Stores overview</a></li><li><a href="/docs/store/">Store contract</a></li><li><a href="/docs/community-store/">Build your own store</a></li><li><a href="/docs/storefront/">Custom storefront</a></li><li><a href="/docs/store-example/">Complete store example</a></li></ul>
           </details><details class="nav-group">
             <summary class="nav-label"><svg class="pixel-icon" width="18" height="18" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="10" width="22" height="17"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="5" width="16" height="6"/><rect class="p-f" fill="var(--foreground)" x="8" y="22" width="16" height="3"/><rect class="p-s" fill="var(--surface)" x="14" y="6" width="4" height="5"/><rect class="p-s" fill="var(--surface)" x="14" y="17" width="4" height="5"/><rect class="p-f" fill="var(--foreground)" x="5" y="14" width="22" height="3"/></svg><span>Publish & trust</span><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="10" y="8" width="4" height="4"/><rect x="14" y="12" width="4" height="8"/><rect x="10" y="20" width="4" height="4"/></g></svg></summary>
             <ul><li><a href="/docs/publish/">Publish an app</a></li><li><a href="/docs/review/">Review & release</a></li><li><a href="/docs/certification/">Certification & trust</a></li><li><a href="/docs/store-guidelines/">Store guidelines</a></li></ul>
@@ -71,7 +71,7 @@
   <div class="section-hero-copy">
     <span class="content-eyebrow"><svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="8" y="4" width="16" height="4"/><rect x="4" y="8" width="24" height="4"/><rect x="6" y="12" width="4" height="16"/><rect x="22" y="12" width="4" height="16"/><rect x="6" y="26" width="20" height="4"/><rect x="14" y="8" width="4" height="22"/></g></svg> Stores</span>
     <h1>Publish and <span class="gradient-text">distribute.</span></h1>
-    <p class="lead">The public rumahl store is <a href="https://store.rumahl.com/">store.rumahl.com</a>: a storefront and the catalog API at <code>/api/catalog</code> for apps and themes. Package downloads and updates resolve to <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a>. You can also publish from another API source or Git repository; users install and update through the shared Store inside rumahl OS.</p>
+    <p class="lead">The public rumahl store is <a href="https://store.rumahl.com/">store.rumahl.com</a>: a storefront and the catalog API at <code>/api/catalog</code> for apps and themes. Package downloads and updates resolve to <a href="https://github.com/rumahl/apps">github.com/rumahl/apps</a>. You do not need a complete distribution platform to run your own: a GitHub repository with <code>store.json</code>, packages and optional themes is a working Community Store or private homelab store, with an optional custom storefront later. Users install and update through the shared Store inside rumahl OS.</p>
     <div class="page-actions">
       <a class="rwds-button" data-variant="primary" href="/docs/store/">Build a store <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
       <a class="rwds-button" data-variant="secondary" href="/docs/store-guidelines/">Store guidelines</a>
@@ -116,15 +116,22 @@
     <a class="rwds-card content-card docs-start-card" href="/docs/store/">
     <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="3" y="4" width="26" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="7" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="15" y="4" width="4" height="7"/><rect class="p-b" fill="var(--accent-secondary)" x="23" y="4" width="4" height="7"/><rect class="p-f" fill="var(--foreground)" x="5" y="11" width="22" height="17"/><rect class="p-s" fill="var(--surface)" x="7" y="13" width="18" height="13"/><rect class="p-a" fill="var(--accent)" x="8" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="20" y="15" width="4" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="18" width="6" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="19" width="4" height="2"/></svg></span>
     <span class="content-area-label">API-only</span>
-    <h3>Build a store source</h3>
-    <p>An HTTPS store.json index and signed package URLs. No custom storefront.</p>
-    <b>Build the source <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+    <h3>The store source contract</h3>
+    <p>Every store.json field, source type, trust rule and the shared front page.</p>
+    <b>Read the contract <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/community-store/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>
+    <span class="content-area-label">GitHub store</span>
+    <h3>Build your own store</h3>
+    <p>Turn a GitHub repository into a working Community Store or private homelab store for apps, themes and packages, with optional storefront and two security pipelines.</p>
+    <b>Build your own store <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
   </a>
     <a class="rwds-card content-card docs-start-card" href="/docs/storefront/">
     <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>
     <span class="content-area-label">Custom storefront</span>
-    <h3>Build a custom storefront</h3>
-    <p>An external website for discovery on the same signed packages.</p>
+    <h3>Add a custom storefront</h3>
+    <p>Optional external discovery website for the same signed packages.</p>
     <b>Build a storefront <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
   </a>
     <a class="rwds-card content-card docs-start-card" href="/docs/store-example/">
@@ -180,6 +187,40 @@
     <h3>Store guidelines</h3>
     <p>The rules for sources, custom storefronts and metadata.</p>
     <b>Read the rules <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+  </div>
+</section>
+
+<section class="docs-section-body">
+  <div class="content-head">
+    <div>
+      <span class="content-eyebrow">Community &amp; homelab</span>
+      <h2>Distribution for everyone, not just the official store.</h2>
+      <p>A GitHub repository can host your own apps, themes and packages for a household or a public community. The community curates what enters the catalogue; validation, packaging, catalogue generation, updates and advisory sync are automated. Keep integrity checks and trust decisions in two separate pipelines so maintenance grows with releases, not hand edits.</p>
+    </div>
+    <a class="rwds-link" href="/docs/community-store/">Build your own store <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></a>
+  </div>
+  <div class="content-grid docs-start-grid">
+    <a class="rwds-card content-card docs-start-card" href="/docs/community-store/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="2" y="4" width="28" height="24"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="4" y="8" width="24" height="18"/><rect class="p-b" fill="var(--accent-secondary)" x="4" y="4" width="24" height="4"/><rect class="p-s" fill="var(--surface)" x="5" y="5" width="2" height="2"/><rect class="p-s" fill="var(--surface)" x="9" y="5" width="2" height="2"/><rect class="p-a" fill="var(--accent)" x="7" y="11" width="7" height="6"/><rect class="p-f" fill="var(--foreground)" x="17" y="11" width="8" height="6"/><rect class="p-f" fill="var(--foreground)" x="7" y="19" width="7" height="5"/><rect class="p-b" fill="var(--accent-secondary)" x="17" y="19" width="8" height="5"/></svg></span>
+    <span class="content-area-label">Guide</span>
+    <h3>Build your own store from GitHub</h3>
+    <p>Create a working community or private homelab store, optional storefront, curation model and the two security pipelines.</p>
+    <b>Open the guide <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/community-store/#private">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="8" y="4" width="16" height="4"/><rect class="p-a" fill="var(--accent)" x="5" y="8" width="22" height="7"/><rect class="p-a" fill="var(--accent)" x="6" y="15" width="20" height="6"/><rect class="p-a" fill="var(--accent)" x="9" y="21" width="14" height="4"/><rect class="p-a" fill="var(--accent)" x="13" y="25" width="6" height="3"/><rect class="p-l" fill="color-mix(in srgb,var(--accent) 14%,var(--surface))" x="9" y="9" width="14" height="8"/><rect class="p-b" fill="var(--accent-secondary)" x="14" y="13" width="4" height="4"/></svg></span>
+    <span class="content-area-label">Homelab</span>
+    <h3>Private store for your home</h3>
+    <p>Own apps, themes and packages without publishing anything publicly.</p>
+    <b>Private store setup <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
+  </a>
+    <a class="rwds-card content-card docs-start-card" href="/docs/custom-apps/">
+    <span class="docs-card-icon"><svg class="pixel-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><rect class="p-a" fill="var(--accent)" x="5" y="10" width="22" height="17"/><rect class="p-b" fill="var(--accent-secondary)" x="8" y="5" width="16" height="6"/><rect class="p-f" fill="var(--foreground)" x="8" y="22" width="16" height="3"/><rect class="p-s" fill="var(--surface)" x="14" y="6" width="4" height="5"/><rect class="p-s" fill="var(--surface)" x="14" y="17" width="4" height="5"/><rect class="p-f" fill="var(--foreground)" x="5" y="14" width="22" height="3"/></svg></span>
+    <span class="content-area-label">Local</span>
+    <h3>Custom apps and ZIP installs</h3>
+    <p>The fastest local route for prototypes and private tools, with explicit consent and icon handling.</p>
+    <b>Install custom apps <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="20" height="4"/><rect x="20" y="8" width="4" height="4"/><rect x="24" y="12" width="4" height="8"/><rect x="20" y="20" width="4" height="4"/></g></svg></b>
   </a>
   </div>
 </section>
@@ -253,8 +294,8 @@
       </div>
       <div class="footer-cols">
         <div><p>rumahl OS</p><a href="/docs/os/">OS overview</a><a href="/docs/os-desktop/">Desktop &amp; windows</a><a href="/docs/os-files/">Files</a><a href="/docs/os-store/">Store &amp; apps</a><a href="/docs/os-settings/">Settings</a><a href="/docs/os-recovery/">Recovery</a></div>
-        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/guides/">How-to guides</a><a href="/docs/reference/">Reference</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
-        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Build a store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Apps</p><a href="/docs/apps/">Apps overview</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/guides/">How-to guides</a><a href="/docs/reference/">Reference</a><a href="/docs/build-an-app/">Build an app</a><a href="/docs/custom-apps/">Custom apps</a><a href="/docs/app-packages/">Packages</a><a href="/docs/permissions/">Permissions</a><a href="/docs/apps/#dos-and-donts">Dos &amp; don’ts</a></div>
+        <div><p>Stores</p><a href="https://store.rumahl.com">Public store</a><a href="/docs/stores/">Stores overview</a><a href="/docs/store/">Store contract</a><a href="/docs/community-store/">Build your own store</a><a href="/docs/storefront/">Custom storefront</a><a href="/docs/publish/">Publish an app</a><a href="/docs/stores/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Themes</p><a href="/docs/themes/">Themes overview</a><a href="/docs/themes/authoring/">Create a theme</a><a href="/docs/themes/tokens/">Tokens</a><a href="/docs/themes/packages/">Packages</a><a href="/docs/themes/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Platform</p><a href="/docs/platform/">Platform overview</a><a href="/docs/architecture/">Architecture</a><a href="/docs/identity/">Identity</a><a href="/docs/shell-ui/">Shell &amp; UI</a><a href="/docs/platform/#dos-and-donts">Dos &amp; don’ts</a></div>
         <div><p>Project</p><a href="https://rumahl.com">rumahl.com</a><a href="https://rumahl.com/design">Design systems</a><a href="https://community.rumahl.com" target="_blank" rel="noreferrer">Community <svg class="icon icon-pixel" width="16" height="16" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="16" height="4"/><rect x="4" y="24" width="16" height="4"/><rect x="4" y="16" width="4" height="8"/><rect x="16" y="16" width="4" height="8"/><rect x="12" y="8" width="12" height="4"/><rect x="20" y="4" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/></g></svg></a><a href="/changelog/">Changelog</a><a href="https://rumahl.com/security">Security</a></div>

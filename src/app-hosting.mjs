@@ -11,7 +11,7 @@ export const appHosting = {
 <p class="eyebrow">Apps · runtime</p>
 <h1>Hosting, leases and the bridge.</h1>
 <p class="doc-lead">Installed apps are not trusted shell code. The platform authorizes a launch for a live account, gives the window a short-lived lease and exposes only declared bridge methods.</p>
-<div class="doc-meta"><span>12 min read</span><span>Updated 27 December 2026</span><span>rumahl.bridge.v1</span></div>
+<div class="doc-meta"><span>12 min read</span><span>Updated 31 December 2026</span><span>rumahl.bridge.v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="catalog">Catalog and launch authority</h2>
@@ -90,7 +90,7 @@ ${callout('important', 'The app never gets the secret', 'A secret setting is dec
 
 <h2 id="boundary">Runtime publication boundary</h2>
 <p><strong>Web:</strong> assets are published under <code>$RUMAHL_STATE_DIR/app-assets/&lt;installation-uuid&gt;/&lt;manifest-path&gt;</code> and contain public assets only. The iframe is sandboxed without same-origin access.</p>
-<p><strong>Container:</strong> the signed image archive is staged by the runtime supervisor, the container runs on a per-installation network without a published host port, and the root broker points nginx at the container’s private address. The app host sets a <code>__Host-</code> launch cookie and redirects to the declared endpoint; shell cookies and credentials are not forwarded.</p>
+<p><strong>Container:</strong> the signed image archive is staged by the runtime supervisor, the container runs on a per-installation network without a published host port, and the root broker points nginx at the container’s private address. The app host sets a <code>__Host-</code> launch cookie and redirects to the declared endpoint; shell cookies and credentials are not forwarded. Every app-host request is still authorized against a live OS session or a session-bound launch lease. Separate published host ports (dynamic plus optional static) also stay authenticated by default; unauthenticated access is opt-in per port and interface list in the app settings.</p>
 <p><strong>Upstream / streamed:</strong> a package with <code>streamPresentation</code> starts an isolated Display Engine session; the gateway proxies stream routes with a short-lived ticket and keeps engine credentials server-side. See <a href="/docs/streams/">Streams &amp; Display Engine</a>.</p>
 <p><strong>Native system packages:</strong> only packages declaring <code>app.system</code> under <code>com.rumahl</code> may carry a <code>native-artifact</code>. They are verified by the separate system trust store, installed once per device and managed outside an ordinary app iframe. Ordinary third-party native apps are rejected.</p>
 ${callout('warning', 'The bridge is a web contract, not a universal app API', 'Container apps are reached through HTTP and the app-host proxy (plus the injected file picker). Streamed apps use the stream/window protocol. Native system packages have no web bridge. Do not describe the web bridge as available on every runtime.')}

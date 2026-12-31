@@ -11,7 +11,7 @@ export const buildApp = {
 <p class="eyebrow">Apps · tutorial</p>
 <h1>Build your first app.</h1>
 <p class="doc-lead">Build a small Notes app that runs in the rumahl shell. You’ll sign and import a web package, use the bridge to expose search to other apps and check what happens when the user denies access.</p>
-<div class="doc-meta"><span>25 min</span><span>Updated 27 December 2026</span><span>Web runtime</span></div>
+<div class="doc-meta"><span>25 min</span><span>Updated 31 December 2026</span><span>Web runtime</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <p>Before starting, open the shell and sign in with the test account from the <a href="/docs/quickstart/">local setup guide</a>.</p>
@@ -48,7 +48,7 @@ ${callout('important', 'A working app is more than a page', 'The platform does n
 <p>The app project uses the published npm packages for the bridge and contracts, and <code>esbuild</code> to produce one local bundle. The signing CLI is a standalone binary from the <code>rumahl-package-v0.1.0</code> release; you can also build it from the rumahl repository.</p>
 
 ${callout('note', 'First time here?', 'Complete <a href="/docs/quickstart/">Quickstart</a> first. You need a running developer server and a browser profile that trusts the local certificate before the import steps will work.')}
-${callout('note', 'Using an existing rumahl OS device?', 'This tutorial imports a local test package through the developer server. A real device installs signed packages through the Store; use the developer server for building and testing the package before you publish it.')}
+${callout('note', 'Using an existing rumahl OS device?', 'This tutorial imports a local test package through the developer server. A real device installs signed packages through the Store or a local custom ZIP in Store → Installed Apps; use the developer server for building and testing the package before you publish it. See <a href="/docs/custom-apps/">Custom apps</a> for the local ZIP path and <a href="/docs/community-store/">Build your own store</a> for your own GitHub repository.')}
 
 <h2 id="boundaries">Understand the three boundaries</h2>
 <h3>The package boundary</h3>

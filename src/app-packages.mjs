@@ -11,7 +11,7 @@ export const appPackages = {
 <p class="eyebrow">Apps · package contract</p>
 <h1>App packages and manifest.</h1>
 <p class="doc-lead">An app is a signed directory package. The manifest is the contract; the signature covers the exact manifest bytes and every payload file is authenticated.</p>
-<div class="doc-meta"><span>22 min read</span><span>Updated 27 December 2026</span><span>Package format v1</span></div>
+<div class="doc-meta"><span>22 min read</span><span>Updated 31 December 2026</span><span>Package format v1</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="boundary">The package boundary</h2>
@@ -109,9 +109,9 @@ ${table(['Service field', 'Purpose'], [
   ['<code>environment[]</code>', 'Literal value or a per-installation <code>secret</code> name.'],
   ['<code>volumes[]</code>', 'Stable data name and absolute container path.'],
   ['<code>dependsOn[]</code>', 'Start-order dependencies inside the stack.'],
-  ['<code>ports[]</code>', 'Optional loopback-published ports; LAN access goes through the app host.'],
+  ['<code>ports[]</code>', 'Optional loopback-published ports for a service inside the stack; external LAN access goes through the app host.'],
   ['<code>capabilities[]</code>, <code>devices[]</code>, <code>sysctls[]</code>', 'Small allowlisted privileges for a specific service.'],
-  ['<code>ports[]</code>', 'Container port to fixed OS host port mapping (<code>{container, host, protocol?}</code>); host network cannot also publish ports.'],
+  ['<code>runtime.ports[]</code>', 'Declares an internal container port and an optional requested host-port hint (<code>{container, host, protocol?}</code>). rumahl OS assigns each container port a dynamic host port in <code>20000–29999</code>; users can add a static host port or custom internal ports in Settings. Ports 80/443 stay reserved. Host network cannot publish ports.'],
   ['<code>user</code>, <code>network</code>, <code>readOnlyRootfs</code>, <code>command[]</code>', 'Per-service runtime identity, network mode, root filesystem and command arguments.'],
 ])}
 <p>An <code>endpoint</code> entrypoint names a <code>service</code> and <code>endpoint</code>, and may add <code>protocol: "http"</code>, <code>port</code>, <code>path</code> and <code>health</code>. A stack may declare at most one HTTP endpoint; a service-only provider has none. Registry services cannot also ship payload files.</p>
@@ -301,6 +301,7 @@ mv rumahl-package-linux-x86_64 rumahl-package
 <p>Keep the private key out of the package and the repository. Verification is a build and import gate; it is not a claim that the app’s behaviour is safe. To publish under your own publisher identity, follow <a href="/docs/publisher-signing/">Publisher signing</a> to create and register the public key.</p>
 
 <h2 id="import">Import and uninstall</h2>
+<p>A signed package can also be zipped and installed locally as a custom app from <strong>Store → Installed Apps → Install ZIP</strong>; an unsigned ZIP requires explicit consent and cannot declare a system package. See <a href="/docs/custom-apps/">Custom apps and local ZIP installs</a>.</p>
 ${table(['Route', 'Purpose'], [
   ['<code>POST /api/v1/shell/apps/import</code>', 'Import a verified package'],
   ['<code>GET /api/v1/shell/apps</code>', 'Session-filtered catalog'],

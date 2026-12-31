@@ -11,9 +11,17 @@ export const review = {
 <p class="eyebrow">Stores · release</p>
 <h1>Review and release.</h1>
 <p class="doc-lead">A repeatable preflight before a package reaches a store. This is not an independent security certification program; it is the work a publisher can do today to make a package safe to install and honest to list.</p>
-<div class="doc-meta"><span>10 min read</span><span>Updated 7 December 2026</span><span>Publisher preflight</span></div>
+<div class="doc-meta"><span>11 min read</span><span>Updated 31 December 2026</span><span>Publisher preflight</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
+<h2 id="pipelines">Two separate security pipelines</h2>
+<p>Keep automated package integrity and privileged trust decisions in two separate pipelines. They have different triggers, different permissions and different people accountable for them:</p>
+${table(['Pipeline', 'Trigger', 'Scope', 'Output'], [
+  ['<strong>1 · Automated integrity</strong>', 'Every pull request, push and submission issue.', 'Manifest, listing and theme schema; Ed25519 signature and every SHA-256 digest; file limits; forbidden keys, symlinks and path traversal; generated-file discipline; deterministic package documents; build/tests.', 'Read-only pass/fail check usable on forks. No signing key and no trust-store write.'],
+  ['<strong>2 · Security &amp; trust review</strong>', 'Trust keys, publisher registrations, revocations, validator/script/workflow/store-config changes, new app admission and security advisories.', 'Publisher identity and proof of possession; key rotation/revocation; permissions, capabilities, network classes and data flow; new app installed and tested in rumahl OS; incident and removal handling.', 'Maintainer approval and a separate <code>security-approved</code> decision. Runs trusted base-branch workflow code only and isolates signing secrets.'],
+])}
+${callout('important', 'Do not merge the two gates', 'Pipeline 1 proves the bytes and metadata are internally consistent and safe to process on untrusted pull requests. It does not decide whether a publisher should be trusted or whether an app is safe. Pipeline 2 makes those decisions with a human maintainer and privileged access. Custom ZIP apps are outside both store pipelines and always require explicit local consent.')}
+
 <h2 id="status">What review means today</h2>
 ${table(['Check', 'Who performs it', 'Automatic?'], [
   ['Package signature and file digests', 'The Rust importer', 'Yes'],
@@ -23,10 +31,11 @@ ${table(['Check', 'Who performs it', 'Automatic?'], [
   ['App behaviour and security', 'The publisher; not rumahl', 'No'],
   ['Listing truthfulness', 'The publisher; not rumahl', 'No'],
   ['Independent security certification against published criteria', 'No independent authority exists yet', 'No'],
+  ['Local custom ZIP apps', 'The device user, through explicit custom-app consent', 'No store review; the runtime and permission model still apply'],
 ])}
 ${callout('important', 'Review is not an independent certification', 'A completed review proves that you checked your own release. It does not create an independent security certification or an endorsement. A GitHub-verified developer mark is a separate identity check. Use the exact words: signed, tested, reviewed by the publisher.')}
 
-<h2 id="automated">1. Automated gate</h2>
+<h2 id="automated">Pipeline 1 · Automated integrity gate</h2>
 <p>Run the same checks the importer will run, against the same trust store the target device uses.</p>
 ${code('bash', `rumahl-package verify \\
   --package dist/notes \\
@@ -90,7 +99,7 @@ ${table(['Area', 'Test'], [
 ])}
 <p>Run the matrix against the signed package, not a development build with different assets.</p>
 
-<h2 id="security">4. Security and privacy review</h2>
+<h2 id="security">Pipeline 2 · Security and privacy review</h2>
 <ul>
   <li>Threat model the app: what can a malicious provider, a compromised origin or a stolen token do?</li>
   <li>Treat every catalogue field and every capability response as untrusted input.</li>
@@ -148,6 +157,9 @@ ${code('text', `release/
   <li>Keep the install journal and verification evidence for the investigation.</li>
 </ul>
 
+<h2 id="custom">Custom apps and local packages</h2>
+<p>A ZIP installed from <strong>Store → Installed Apps → Install ZIP</strong> does not pass either store pipeline. It may be unsigned, the Store warns and requires confirmation, and it never gains a store trust badge. The runtime still enforces manifest validation, sandboxing, permissions, network consent and cleanup; privileged system packages are rejected. See <a href="/docs/custom-apps/">Custom apps and local ZIP installs</a> for the limits and icon rules.</p>
+
 <h2 id="certification">What an independent security certification would add</h2>
 <p>The current release gate is technical verification plus publisher review. A real independent certification program would need more than a badge:</p>
 <ul>
@@ -180,6 +192,8 @@ ${code('text', `release/
   <li><a href="/docs/certification/">Certification and trust</a> — the exact trust vocabulary.</li>
   <li><a href="/docs/testing/">Testing and release</a> — runtime checks.</li>
   <li><a href="/docs/store-guidelines/">Store guidelines</a> — listing and storefront rules.</li>
+  <li><a href="/docs/community-store/">Build your own store</a> — community and private stores with the same two-pipeline pattern.</li>
+  <li><a href="/docs/custom-apps/">Custom apps</a> — local ZIP apps and unsigned consent.</li>
 </ul>
 </div>`,
 };

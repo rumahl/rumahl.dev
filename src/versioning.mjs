@@ -11,7 +11,7 @@ export const versioning = {
 <p class="eyebrow">Reference · compatibility</p>
 <h1>Versions and compatibility.</h1>
 <p class="doc-lead">rumahl versions its contracts independently of the operating system release. A package format, a store index and a bridge protocol are separate promises; do not infer one from another.</p>
-<div class="doc-meta"><span>8 min read</span><span>Updated 27 December 2026</span><span>Current contract versions</span></div>
+<div class="doc-meta"><span>8 min read</span><span>Updated 31 December 2026</span><span>Current contract versions</span></div>
 <hr class="doc-divider" />
 <div class="doc-body">
 <h2 id="surfaces">Versioned surfaces</h2>
@@ -31,6 +31,7 @@ ${table(['Contract', 'Current version', 'Where it appears'], [
   ['App logs response', '<code>logsVersion: 1</code>', '<code>/apps/{id}/logs</code>'],
   ['App environment response', '<code>environmentVersion: 1</code>', '<code>/apps/{id}/environment</code>'],
   ['Network response', '<code>networkVersion: 1</code>', '<code>/apps/{id}/network/request</code>'],
+  ['App ports response', '<code>portsVersion: 1</code>', '<code>/api/v1/shell/apps/{id}/ports</code>'],
   ['Capability response', '<code>capabilityVersion: 1</code>', '<code>/api/v1/shell/capabilities/invoke</code>'],
   ['Surface frame response', '<code>frameVersion: 1</code>', '<code>/api/v1/shell/surfaces/{id}/frame</code>'],
   ['Warnings response/events', '<code>warningsVersion: 1</code> / <code>registrationVersion</code> / <code>publishVersion</code> / <code>clearVersion</code>', '<code>/api/v1/shell/warnings</code> and variants'],
@@ -60,7 +61,7 @@ ${callout('note', 'Pin exact SDK versions', 'The packages are pre-1.0. Use exact
   <li>An app update keeps its app ID but may raise the app version; the publisher identity must remain stable.</li>
   <li>A changed publisher is a different trust identity, not an update of the old app.</li>
 </ul>
-${callout('warning', 'No stable support window yet', 'The project is in active development. There is no long-term support promise and no published deprecation calendar. System updates have stable and beta channels, but no A/B rollback; pin the app and SDK versions you tested and verify them against the checkout you deploy.')}
+${callout('warning', 'No stable support window yet', 'The project is in active development. There is no long-term support promise and no published deprecation calendar. System updates have stable and beta channels, signed A/B bundles and explicit rollback; pin the app and SDK versions you tested and verify them against the checkout you deploy.')}
 
 <h2 id="detect">Feature detection</h2>
 <p>Do not infer bridge support from the OS version. Use the welcome message and the declared permissions.</p>

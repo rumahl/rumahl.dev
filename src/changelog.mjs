@@ -18,6 +18,7 @@ export const changelog = {
       <div class="page-tags">
         <span class="rwds-tag" data-tone="accent">Developer platform</span>
         <span class="rwds-tag">Newest first</span>
+        <span class="rwds-tag">rumahl OS 1.0.65</span>
         <span class="rwds-tag">npm · 0.1.0</span>
       </div>
     </div>
@@ -27,13 +28,33 @@ export const changelog = {
 
 <section class="changelog-body">
   <div class="changelog-summary">
-    <span class="changelog-count" data-changelog-count>16 entries</span>
+    <span class="changelog-count" data-changelog-count>17 entries</span>
     <span class="changelog-summary-note">Filter in the sidebar</span>
   </div>
 
   <div class="changelog-list">
+    <article class="changelog-item" id="2026-12-31-community-store" data-categories="site docs apps stores platform">
+      <div class="changelog-meta"><time datetime="2026-12-31">31 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-card">
+        <div class="changelog-tags"><span>Site</span><span>Docs</span><span>Apps</span><span>Stores</span><span>Platform</span></div>
+        <h2>rumahl OS 1.0.65 docs, Build your own store, custom apps and two security pipelines</h2>
+        <p>The documentation now follows the 1.0.65 development image and opens software distribution to the community: a GitHub repository is enough to run a Community Store or a private homelab store with your own apps, themes and packages, with an optional own storefront later.</p>
+        <ul>
+          <li>New guide <a href="/docs/community-store/">Build your own store</a>: create a working store from one GitHub repository, publish <code>store.json</code>, package documents, apps and themes, run it privately for a homelab or publicly with community curation, and add a static or self-hosted storefront when wanted.</li>
+          <li>New guide <a href="/docs/custom-apps/">Custom apps and local ZIP installs</a>: explicit unsigned consent, 64 MiB ZIP/limit details, icon extraction, clean install without a marketplace and why custom apps stay outside store review but inside runtime permissions.</li>
+          <li>Security checks are now documented as two separate pipelines: automated read-only integrity validation for every submission, and a separate privileged Security &amp; trust review for publisher keys, admissions, tooling and advisories. The split is explained for the public store and for your own repository.</li>
+          <li>Updated the OS guide for the 1.0.65 features: Liquid Glass and Old Glass with Old Glass Color, configurable glass widgets, titlebar recovery on refresh or monitor change, natural mobile touch, and the new app port model.</li>
+          <li>App port documentation now covers internal container ports, dynamic OS ports plus optional static host ports at the same time, custom internal ports, protected app-host access and opt-in unauthenticated access with interface selection; ports 80/443 are reserved.</li>
+          <li>Update and PWA docs now state that the web shell never updates separately — it ships inside the OS slot — and explain the one-time legacy service-worker recovery on upgrades.</li>
+          <li>File docs now reflect streamed uploads/downloads without a fixed transport body cap (bounded by admin policy, account quota and free space), while the app bridge keeps its own content cap.</li>
+          <li>Updated project status, runtime kinds, API reference, API guide, versioning, store contract, storefront, review, certification, agent docs and <code>llms.txt</code> to the 1.0.65 implementation and the private/community store model.</li>
+        </ul>
+        <div class="changelog-links"><a href="/docs/community-store/">Build your own store ${icon('arrow-right')}</a><a href="/docs/custom-apps/">Custom apps ${icon('arrow-right')}</a><a href="/docs/review/#pipelines">Two security pipelines ${icon('arrow-right')}</a><a href="/docs/status/">Project status ${icon('arrow-right')}</a></div>
+      </div>
+    </article>
+
     <article class="changelog-item" id="2026-12-26-os-guide" data-categories="site docs os platform">
-      <div class="changelog-meta"><time datetime="2026-12-26">26 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-meta"><time datetime="2026-12-26">26 Dec 2026</time></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Site</span><span>Docs</span><span>rumahl OS</span><span>Platform</span></div>
         <h2>The rumahl OS guide, current setup, storage and recovery</h2>
@@ -50,7 +71,7 @@ export const changelog = {
     </article>
 
     <article class="changelog-item" id="2026-12-11-search-tags" data-categories="apps stores docs">
-      <div class="changelog-meta"><time datetime="2026-12-11">11 Dec 2026</time><span class="changelog-badge">Latest</span></div>
+      <div class="changelog-meta"><time datetime="2026-12-11">11 Dec 2026</time></div>
       <div class="changelog-card">
         <div class="changelog-tags"><span>Apps</span><span>Stores</span><span>Docs</span></div>
         <h2>Search tags, fuzzy search and version filters</h2>

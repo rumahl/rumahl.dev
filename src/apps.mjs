@@ -75,6 +75,7 @@ export const apps = {
   </div>
   <div class="content-grid docs-start-grid">
     ${card('/docs/build-an-app/', 'apps', 'Tutorial', 'Build your first app', 'From an empty folder to a signed, launchable web app.', 'Start the tutorial')}
+    ${card('/docs/custom-apps/', 'package', 'Distribution', 'Custom apps & local ZIPs', 'Install a local app ZIP with explicit consent, icon rules, limits and how it differs from a store app.', 'Build a custom app')}
     ${card('/docs/app-packages/', 'package', 'Contract', 'App packages & manifest', 'Every field, limit, entrypoint, permission and digest.', 'Read the package contract')}
     ${card('/docs/app-hosting/', 'platform', 'Runtime', 'Hosting & bridge', 'Catalog, launch authority, leases, isolation and the bridge.', 'Read the hosting contract')}
     ${card('/docs/app-lifecycle/', 'terminal', 'Operations', 'Lifecycle & data', 'Install journal, app operations, logs, environment and uninstall order.', 'Read the lifecycle')}
