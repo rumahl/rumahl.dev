@@ -3349,7 +3349,9 @@ Besides installing a ZIP, the Store includes a **Custom App Builder** (marked Be
 
 
 
-- **App & image** — name, app ID, version, HTTP port (leave empty for a background container), and an immutable digest-pinned image reference.
+- **Image first** — enter the immutable digest-pinned image URL first. Matching Store data prefills app details, version, HTTP port, shared services, environment variables, volumes and icons; everything remains editable, and unmatched images derive the app name, ID and a common port from the repository name.
+
+- **App details** — name, app ID, version and HTTP port (leave empty for a background container).
 
 - **Icons** — upload optional PNG/JPEG/WebP/GIF/AVIF/SVG images (up to 256 KiB) for the app icon and separately for the App Store icon. Choosing one icon applies it to both; with neither, a monogram is generated from the app name.
 

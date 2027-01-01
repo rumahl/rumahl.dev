@@ -143,7 +143,8 @@ rml install --file notes-unsigned.zip --allow-unsigned</code></pre>
 <h2 id="builder">Custom App Builder (Beta)</h2>
 <p>Besides installing a ZIP, the Store includes a <strong>Custom App Builder</strong> (marked Beta) under <strong>Store → Installed Apps</strong>. It builds a local container app package from a digest-pinned Docker image (<code>name@sha256:&lt;64 hex&gt;</code>) without a marketplace or manifest editor:</p>
 <ul>
-  <li><strong>App &amp; image</strong> — name, app ID, version, HTTP port (leave empty for a background container), and an immutable digest-pinned image reference.</li>
+  <li><strong>Image first</strong> — enter the immutable digest-pinned image URL first. Matching Store data prefills app details, version, HTTP port, shared services, environment variables, volumes and icons; everything remains editable, and unmatched images derive the app name, ID and a common port from the repository name.</li>
+  <li><strong>App details</strong> — name, app ID, version and HTTP port (leave empty for a background container).</li>
   <li><strong>Icons</strong> — upload optional PNG/JPEG/WebP/GIF/AVIF/SVG images (up to 256 KiB) for the app icon and separately for the App Store icon. Choosing one icon applies it to both; with neither, a monogram is generated from the app name.</li>
   <li><strong>Shared Services</strong> — optionally select PostgreSQL, MariaDB, MySQL, Valkey or Redis. A compatible installed provider is used automatically when available; otherwise the app starts an isolated private copy. Conventional connection variables are added to the container environment and shown in the builder.</li>
   <li><strong>Environment &amp; volumes</strong> — plain or generated-secret variables and persistent container paths, plus image-user and read-only-rootfs options.</li>
