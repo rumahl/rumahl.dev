@@ -3349,20 +3349,20 @@ Besides installing a ZIP, the Store includes a **Custom App Builder** (marked Be
 
 
 
-- **Image first** — enter the immutable digest-pinned image URL first. Matching Store data prefills app details, version, HTTP port, shared services, environment variables, volumes and icons; everything remains editable, and unmatched images derive the app name, ID and a common port from the repository name.
+- **Guided wizard, image first** — four steps (Image, Details & icons, Services & storage, Updates & export) with an explanation on each step. The first step only asks for the immutable digest-pinned image URL. Matching Store data then prefills app details, version, HTTP port, shared services, environment variables, volumes and icons; everything remains editable, and unmatched images derive the app name, ID and a common port from the repository name.
 
-- **App details** — name, app ID, version and HTTP port (leave empty for a background container).
+- **App details & icons** — name, app ID, version and HTTP port (leave empty for a background container). Upload optional PNG/JPEG/WebP/GIF/AVIF/SVG images (up to 256 KiB) for the app icon and separately for the App Store icon. Choosing one icon applies it to both; with neither, a monogram is generated from the app name.
 
-- **Icons** — upload optional PNG/JPEG/WebP/GIF/AVIF/SVG images (up to 256 KiB) for the app icon and separately for the App Store icon. Choosing one icon applies it to both; with neither, a monogram is generated from the app name.
+- **Shared Services & storage** — optionally select PostgreSQL, MariaDB, MySQL, Valkey or Redis. A compatible installed provider is used automatically when available; otherwise the app starts an isolated private copy. Conventional connection variables are shown in the builder and added to the container environment. Plain or generated-secret variables, persistent volumes, image-user and read-only-rootfs options are edited in the same step.
 
-- **Shared Services** — optionally select PostgreSQL, MariaDB, MySQL, Valkey or Redis. A compatible installed provider is used automatically when available; otherwise the app starts an isolated private copy. Conventional connection variables are added to the container environment and shown in the builder.
+- **Optional image updates** — enable *Update automatically* to install a new digest when the repository’s `latest` tag changes, and/or *Show in Update Center* to list available image updates under Settings → Updates. Both options are off by default and can be changed later in the app settings. Automatic image updates keep app data and bump the package patch version, but a new image can be incompatible with configuration or data, so back up important app data first.
 
-- **Environment & volumes** — plain or generated-secret variables and persistent container paths, plus image-user and read-only-rootfs options.
+- **Manifest export** — the builder labels its apps as *Custom App Builder* in the review dialog, app settings and Update Center. *Export manifest* downloads the exact generated `package.json` without builder-only metadata, so it can be signed and imported 1:1 into a store (use a store-compatible app ID and publisher).
 
 - **Review & install** — the builder generates the package and opens the normal custom-app review with the unsigned warning and explicit consent. Installing the same app ID and version again asks to overwrite the installed version.
 
 
-The builder output is an ordinary local custom package: it is unsigned, not store-reviewed, and runs with the normal sandbox, permission and runtime rules. See [App packages](/docs/app-packages/) for the exact manifest fields.
+The builder output is an ordinary local custom package: it is unsigned, not store-reviewed, and runs with the normal sandbox, permission and runtime rules. Builder metadata (source manifest, tracked image and update options) is stored by the OS separately from the exported manifest. See [App packages](/docs/app-packages/) for the exact manifest fields.
 
 ## Custom themes
 
