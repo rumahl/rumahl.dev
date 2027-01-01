@@ -199,7 +199,7 @@ ${table(['Field', 'Purpose'], [
   ['<code>icon</code>, <code>iconPath</code>, <code>storeIcon</code>, <code>storeIconPath</code>', 'Optional top-level compatibility aliases for the same two roles; app-scoped fields take precedence.'],
   ['<code>files[]</code>', 'Path, size and SHA-256 digest for every payload file.'],
 ])}
-<p>Artwork hints are part of the manifest contract and are preserved by <code>rumahl-package sign</code>; unknown fields are still rejected. The parser accepts exactly these camelCase artwork field names. Icon files must be listed in <code>files[]</code> in signed packages (every payload file is verified), while inline <code>data:image/…;base64</code> icons need no payload file. An app icon and a Store icon may differ; if only one is given, both surfaces use it.</p>
+<p>Artwork hints are part of the manifest contract and are preserved by <code>rumahl-package sign</code>; unknown fields are still rejected. The parser accepts exactly these camelCase artwork field names. Icon files must be listed in <code>files[]</code> in signed packages (every payload file is verified), while inline <code>data:image/…;base64</code> icons need no payload file. An app icon and a Store icon may differ; if only one is given, both surfaces use it. Resolved icons are cached on the device and replaced or cleared when the app is updated.</p>
 ${callout('note', 'Not package-manifest fields', 'Database declarations and OIDC client declarations exist in the core platform for first-party/system resources, but the v1 package manifest parser does not accept <code>databases</code>, <code>oidc</code> or <code>eventSubscriptions</code>. Do not put them in a package template.')}
 
 <h2 id="permissions">Permissions, capabilities and settings</h2>
