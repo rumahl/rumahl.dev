@@ -3341,6 +3341,8 @@ An app can use a different icon in the OS than it shows in the App Store listing
 
 Without explicit icon fields, the Store scans conventional names up to two directory levels deep: `icon.png`, `app-icon.png`, `appicon.png` or `logo.png` for the app icon, and `store-icon.png`, `storeicon.png` or `store-logo.png` for a separate Store icon. Supported formats are PNG, JPEG, WebP, GIF, AVIF and SVG up to 256 KiB. Icon files that are not listed in the manifest are used for the device icon cache but are not uploaded/signed as payload; a signed package must list every icon file it ships in `files[]`. If no icon is found the app uses its normal monogram artwork; runtime icons remain available everywhere after install.
 
+Resolved app and App Store icons are stored in the device icon cache, so the launcher, desktop and Store keep them after a reboot or in a fresh browser. An app update replaces the stored icons with the new package’s icons; if an update drops an icon role, that stored role is cleared and falls back to the remaining icon, the catalog icon or the monogram.
+
 ## Custom App Builder (Beta)
 
 Besides installing a ZIP, the Store includes a **Custom App Builder** (marked Beta) under **Store → Installed Apps**. It builds a local container app package from a digest-pinned Docker image (`name@sha256: `) without a marketplace or manifest editor:
@@ -3700,7 +3702,7 @@ The supervisor connects the provider to the consumer network, injects the connec
 
 
 
-Artwork hints are part of the manifest contract and are preserved by `rumahl-package sign`; unknown fields are still rejected. The parser accepts exactly these camelCase artwork field names. Icon files must be listed in `files[]` in signed packages (every payload file is verified), while inline `data:image/…;base64` icons need no payload file. An app icon and a Store icon may differ; if only one is given, both surfaces use it.
+Artwork hints are part of the manifest contract and are preserved by `rumahl-package sign`; unknown fields are still rejected. The parser accepts exactly these camelCase artwork field names. Icon files must be listed in `files[]` in signed packages (every payload file is verified), while inline `data:image/…;base64` icons need no payload file. An app icon and a Store icon may differ; if only one is given, both surfaces use it. Resolved icons are cached on the device and replaced or cleared when the app is updated.
 
 > **Not package-manifest fields**
 > Database declarations and OIDC client declarations exist in the core platform for first-party/system resources, but the v1 package manifest parser does not accept databases, oidc or eventSubscriptions. Do not put them in a package template.
