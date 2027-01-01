@@ -3324,9 +3324,41 @@ rml install --file notes-unsigned.zip --allow-unsigned
 
 Use a stable reverse-DNS app ID and publisher ID. Updates keep the same identity; a new installation does not inherit another app's grants or data. The app still declares its runtime, entrypoint, permissions and settings in the signed manifest. See [Build your first app](/docs/build-an-app/) and [App packages](/docs/app-packages/).
 
-## Icons
+## Icons: app icon and App Store icon
 
-The Store extracts a custom app icon while reading the ZIP. It looks for a manifest-declared icon path first, then conventional raster/SVG names such as `icon.png`, `app-icon.png`, `appicon.png` or `logo.png` near the package root (up to two directory levels). Supported formats are PNG, JPEG, WebP, GIF, AVIF and SVG up to 256 KiB. If no icon is found the app uses its normal monogram artwork; runtime icons remain available everywhere after install.
+An app can use a different icon in the OS than it shows in the App Store listing. The Store resolves two artwork roles while reading the ZIP or a Store package:
+
+
+
+- **App icon** — used in the launcher, desktop, dock and other installed-app surfaces: `app.iconPath` (package-relative file path) or `app.icon` (path or inline `data:image/…;base64` URL).
+
+- **App Store icon** — used in App Store listings and installed-app cards: `app.storeIconPath` (path) or `app.storeIcon` (path or data URL).
+
+- **One icon for both** — if only one of the two roles is supplied, or only one conventional icon file exists, the app and App Store use the same image. If both roles are supplied with different images, the app icon and the App Store icon stay separate.
+
+- **Top-level aliases** — `icon`, `iconPath`, `storeIcon` and `storeIconPath` at the manifest root are accepted as legacy/compatibility fallbacks; the `app.*` fields take precedence.
+
+
+Without explicit icon fields, the Store scans conventional names up to two directory levels deep: `icon.png`, `app-icon.png`, `appicon.png` or `logo.png` for the app icon, and `store-icon.png`, `storeicon.png` or `store-logo.png` for a separate Store icon. Supported formats are PNG, JPEG, WebP, GIF, AVIF and SVG up to 256 KiB. Icon files that are not listed in the manifest are used for the device icon cache but are not uploaded/signed as payload; a signed package must list every icon file it ships in `files[]`. If no icon is found the app uses its normal monogram artwork; runtime icons remain available everywhere after install.
+
+## Custom App Builder (Beta)
+
+Besides installing a ZIP, the Store includes a **Custom App Builder** (marked Beta) under **Store → Installed Apps**. It builds a local container app package from a digest-pinned Docker image (`name@sha256: `) without a marketplace or manifest editor:
+
+
+
+- **App & image** — name, app ID, version, HTTP port (leave empty for a background container), and an immutable digest-pinned image reference.
+
+- **Icons** — upload optional PNG/JPEG/WebP/GIF/AVIF/SVG images (up to 256 KiB) for the app icon and separately for the App Store icon. Choosing one icon applies it to both; with neither, a monogram is generated from the app name.
+
+- **Shared Services** — optionally select PostgreSQL, MariaDB, MySQL, Valkey or Redis. A compatible installed provider is used automatically when available; otherwise the app starts an isolated private copy. Conventional connection variables are added to the container environment and shown in the builder.
+
+- **Environment & volumes** — plain or generated-secret variables and persistent container paths, plus image-user and read-only-rootfs options.
+
+- **Review & install** — the builder generates the package and opens the normal custom-app review with the unsigned warning and explicit consent. Installing the same app ID and version again asks to overwrite the installed version.
+
+
+The builder output is an ordinary local custom package: it is unsigned, not store-reviewed, and runs with the normal sandbox, permission and runtime rules. See [App packages](/docs/app-packages/) for the exact manifest fields.
 
 ## Custom themes
 
@@ -3661,9 +3693,14 @@ The supervisor connects the provider to the consumer network, injects the connec
 | app.surfaces[] | Up to four shell surfaces (declarative card or isolated web frame). See Shell surfaces. |
 | app.streamPresentation | Optional streamed presentation: entrypoint, size/fps preferences and minimum engine version. See Streams. |
 | app.distribution | Signed provenance for bundled, upstream or external vendor software. |
+| app.icon / app.iconPath | Optional app icon for the launcher, desktop and installed-app surfaces. Value is an inline data:image/…;base64 URL or a package-relative file path; icon files in a signed package must be listed in files[]. |
+| app.storeIcon / app.storeIconPath | Optional separate App Store listing icon. If only one icon is supplied (one role or a conventional icon file), both the app and App Store use the same icon. |
+| icon, iconPath, storeIcon, storeIconPath | Optional top-level compatibility aliases for the same two roles; app-scoped fields take precedence. |
 | files[] | Path, size and SHA-256 digest for every payload file. |
 
 
+
+Artwork hints are part of the manifest contract and are preserved by `rumahl-package sign`; unknown fields are still rejected. The parser accepts exactly these camelCase artwork field names. Icon files must be listed in `files[]` in signed packages (every payload file is verified), while inline `data:image/…;base64` icons need no payload file. An app icon and a Store icon may differ; if only one is given, both surfaces use it.
 
 > **Not package-manifest fields**
 > Database declarations and OIDC client declarations exist in the core platform for first-party/system resources, but the v1 package manifest parser does not accept databases, oidc or eventSubscriptions. Do not put them in a package template.

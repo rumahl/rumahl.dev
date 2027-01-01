@@ -62,8 +62,26 @@ rml install --file notes.zip
 rml install --file notes-unsigned.zip --allow-unsigned`, 'terminal')}
 <p>Use a stable reverse-DNS app ID and publisher ID. Updates keep the same identity; a new installation does not inherit another app's grants or data. The app still declares its runtime, entrypoint, permissions and settings in the signed manifest. See <a href="/docs/build-an-app/">Build your first app</a> and <a href="/docs/app-packages/">App packages</a>.</p>
 
-<h2 id="icons">Icons</h2>
-<p>The Store extracts a custom app icon while reading the ZIP. It looks for a manifest-declared icon path first, then conventional raster/SVG names such as <code>icon.png</code>, <code>app-icon.png</code>, <code>appicon.png</code> or <code>logo.png</code> near the package root (up to two directory levels). Supported formats are PNG, JPEG, WebP, GIF, AVIF and SVG up to 256 KiB. If no icon is found the app uses its normal monogram artwork; runtime icons remain available everywhere after install.</p>
+<h2 id="icons">Icons: app icon and App Store icon</h2>
+<p>An app can use a different icon in the OS than it shows in the App Store listing. The Store resolves two artwork roles while reading the ZIP or a Store package:</p>
+<ul>
+  <li><strong>App icon</strong> — used in the launcher, desktop, dock and other installed-app surfaces: <code>app.iconPath</code> (package-relative file path) or <code>app.icon</code> (path or inline <code>data:image/…;base64</code> URL).</li>
+  <li><strong>App Store icon</strong> — used in App Store listings and installed-app cards: <code>app.storeIconPath</code> (path) or <code>app.storeIcon</code> (path or data URL).</li>
+  <li><strong>One icon for both</strong> — if only one of the two roles is supplied, or only one conventional icon file exists, the app and App Store use the same image. If both roles are supplied with different images, the app icon and the App Store icon stay separate.</li>
+  <li><strong>Top-level aliases</strong> — <code>icon</code>, <code>iconPath</code>, <code>storeIcon</code> and <code>storeIconPath</code> at the manifest root are accepted as legacy/compatibility fallbacks; the <code>app.*</code> fields take precedence.</li>
+</ul>
+<p>Without explicit icon fields, the Store scans conventional names up to two directory levels deep: <code>icon.png</code>, <code>app-icon.png</code>, <code>appicon.png</code> or <code>logo.png</code> for the app icon, and <code>store-icon.png</code>, <code>storeicon.png</code> or <code>store-logo.png</code> for a separate Store icon. Supported formats are PNG, JPEG, WebP, GIF, AVIF and SVG up to 256 KiB. Icon files that are not listed in the manifest are used for the device icon cache but are not uploaded/signed as payload; a signed package must list every icon file it ships in <code>files[]</code>. If no icon is found the app uses its normal monogram artwork; runtime icons remain available everywhere after install.</p>
+
+<h2 id="builder">Custom App Builder (Beta)</h2>
+<p>Besides installing a ZIP, the Store includes a <strong>Custom App Builder</strong> (marked Beta) under <strong>Store → Installed Apps</strong>. It builds a local container app package from a digest-pinned Docker image (<code>name@sha256:&lt;64 hex&gt;</code>) without a marketplace or manifest editor:</p>
+<ul>
+  <li><strong>App &amp; image</strong> — name, app ID, version, HTTP port (leave empty for a background container), and an immutable digest-pinned image reference.</li>
+  <li><strong>Icons</strong> — upload optional PNG/JPEG/WebP/GIF/AVIF/SVG images (up to 256 KiB) for the app icon and separately for the App Store icon. Choosing one icon applies it to both; with neither, a monogram is generated from the app name.</li>
+  <li><strong>Shared Services</strong> — optionally select PostgreSQL, MariaDB, MySQL, Valkey or Redis. A compatible installed provider is used automatically when available; otherwise the app starts an isolated private copy. Conventional connection variables are added to the container environment and shown in the builder.</li>
+  <li><strong>Environment &amp; volumes</strong> — plain or generated-secret variables and persistent container paths, plus image-user and read-only-rootfs options.</li>
+  <li><strong>Review &amp; install</strong> — the builder generates the package and opens the normal custom-app review with the unsigned warning and explicit consent. Installing the same app ID and version again asks to overwrite the installed version.</li>
+</ul>
+<p>The builder output is an ordinary local custom package: it is unsigned, not store-reviewed, and runs with the normal sandbox, permission and runtime rules. See <a href="/docs/app-packages/">App packages</a> for the exact manifest fields.</p>
 
 <h2 id="themes">Custom themes</h2>
 <p>Themes use their own package path, not Install ZIP. Open <strong>Settings → Display → Themes → Install theme</strong> and select a <code>.json</code> or <code>.zip</code> with <code>theme.json</code> at the root (or one directory deep). Themes are data by default; optional code needs separate trust. See <a href="/docs/themes/packages/">Theme packages</a>.</p>
